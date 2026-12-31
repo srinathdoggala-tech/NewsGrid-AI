@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-3",
+  "news_date": "2026-12-25",
+  "grid": [
+    "PUNJAB##C",
+    "A###I###E",
+    "D#A#S#R#N",
+    "D#Y#H#A#T",
+    "Y#A#W#C#U",
+    "#GAVASKAR",
+    "##N#R#E#I",
+    "####Y#T#O",
+    "KISHAN##N"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "PUNJAB",
+      "clue": "Northern state holding Assembly elections in two months",
+      "topic": "current_affairs",
+      "source": {
+        "title": "In Punjab, 6 AAP candidates face ED heat on poll eve: CM’s OSD to Minister, MLAs",
+        "url": "https://indianexpress.com/article/political-pulse/punjab-assembly-elections-aap-candidates-ed-probes-bhagwant-mann-11020987/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "PADDY",
+      "clue": "Cereal crop whose remnants are frequently burned by farmers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "A third of stubble-management machines defunct: Centre’s audit",
+        "url": "https://indianexpress.com/article/india/a-third-of-stubble-management-machines-defunct-centres-audit-11021252/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "AISHWARYA",
+      "clue": "Famous model and actress who became Miss World in 1994",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amitabh Bachchan’s granddaughter Aaradhya dances to Rajesh Khanna’s iconic song. Watch",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amitabh-bachchan-granddaughter-aaradhya-dances-rajesh-khanna-jai-jai-shiv-shankar-watch-11020784/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "CENTURION",
+      "clue": "Venue for the Boxing Day Test match",
+      "topic": "sports",
+      "source": {
+        "title": "Why is England’s breakout Test debutant Asa Tribe out of the South Africa series?",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-ruled-out-south-africa-test-series-emergency-eye-surgery-11021052/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "AYAAN",
+      "clue": "Young boy whose religious ritual was praised as an act of true parenting",
+      "topic": "entertainment",
+      "source": {
+        "title": "Allu Arjun’s son Allu Ayaan takes Ayyappa Deeksha, Upasana calls it ‘true parenting’",
+        "url": "https://indianexpress.com/article/entertainment/telugu/allu-arjuns-son-allu-ayaan-takes-ayyappa-deeksha-upasana-calls-it-true-parenting-11020810/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "RACKET",
+      "clue": "Organised, often dishonest, scheme to extract money from job seekers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "3 interview rounds, then a Rs 36,000 demand: Inside India’s job scam racket",
+        "url": "https://indianexpress.com/article/technology/inside-india-job-scam-racket-the-safe-side-11019699/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "GAVASKAR",
+      "clue": "Former India captain supporting a struggling batter",
+      "topic": "sports",
+      "source": {
+        "title": "Sunil Gavaskar bats for giving Shreyas Iyer a long rope after ODI drop",
+        "url": "https://indianexpress.com/article/sports/cricket/shreyas-iyer-india-drop-sunil-gavaskar-gautam-gambhir-11021097/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "KISHAN",
+      "clue": "Wicketkeeper considered for the ODI captaincy role",
+      "topic": "sports",
+      "source": {
+        "title": "‘It has been a turbulent year’: Aakash Chopra on Shreyas Iyer",
+        "url": "https://indianexpress.com/article/sports/cricket/aakash-chopra-shreyas-iyer-turbulent-2026-zimbabwe-odi-captaincy-11020698/",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PADDY"
+        },
+        {
+          "word": "2D",
+          "guess": "AISHWARYA"
+        },
+        {
+          "word": "3D",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "5D",
+          "guess": "RACKET"
+        },
+        {
+          "word": "6A",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "7A",
+          "guess": "KISHAN"
+        },
+        {
+          "word": "1A",
+          "guess": "PUNJAB"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PADDY"
+        },
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "2D",
+          "guess": "AISHWARYA"
+        },
+        {
+          "word": "3D",
+          "guess": "MELBOURNE"
+        },
+        {
+          "word": "5D",
+          "guess": "SCAMMY"
+        },
+        {
+          "word": "6A",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "1A",
+          "guess": "PUNJAB"
+        },
+        {
+          "word": "7A",
+          "guess": "KISHAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PUNJAB"
+        },
+        {
+          "word": "1D",
+          "guess": "PADDY"
+        },
+        {
+          "word": "2D",
+          "guess": "AISHWARYA"
+        },
+        {
+          "word": "3D",
+          "guess": "MELBOURNE"
+        },
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "5D",
+          "guess": "RACKET"
+        },
+        {
+          "word": "6A",
+          "guess": "GAVASKAR"
+        },
+        {
+          "word": "7A",
+          "guess": "ISAMAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

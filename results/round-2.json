@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-2",
+  "news_date": "2026-12-24",
+  "grid": [
+    "#SHAHEEN#",
+    "#H#S####S",
+    "#R#S##S#I",
+    "KAMINDU#G",
+    "#D####R#N",
+    "#D##CHINA",
+    "#H####Y#L",
+    "SARFARAZ#",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SHAHEEN",
+      "clue": "Pakistan pacer his franchise owner wishes to pay big money",
+      "topic": "sports",
+      "source": {
+        "title": "Would be happy to pay Shaheen $8.4 million if PSL allows: Lahore Qalandars owner",
+        "url": "https://indianexpress.com/article/sports/cricket/lahore-qalandars-sameen-rana-shaheen-afridi-psl-pay-disparity-11019903/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SHRADDHA",
+      "clue": "Kangana Ranaut praises this actor's performance in the film Eetha",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/kangana-ranaut-praises-beautiful-shraddha-kapoors-performance-in-eetha-11020076/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ASSI",
+      "clue": "Film directed by Anubhav Sinha alongside Mulk and Thappad",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anubhav Sinha on why Indian films struggle to make a global mark, explains filmmakers’ dilemma",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/anubhav-sinha-expresso-why-indian-films-struggle-globally-filmmakers-dilemma-11019793/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "SIGNAL",
+      "clue": "Messaging app that adopted quantum-resistant upgrades earlier than its competitor",
+      "topic": "current_affairs",
+      "source": {
+        "title": "WhatsApp begins rolling out post-quantum protection to chats: What changes and why?",
+        "url": "https://indianexpress.com/article/technology/tech-news-technology/whatsapp-post-quantum-protection-to-chats-what-changes-why-11019267/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "SURIYA",
+      "clue": "Actor who starred in the 2006 Tamil film Sillunu Oru Kaadhal",
+      "topic": "entertainment",
+      "source": {
+        "title": "Kasautii Zindagi Kay actor Shriya Sharma ties the knot in Goa. Watch",
+        "url": "https://indianexpress.com/article/entertainment/television/kasautii-zindagi-kay-actor-shriya-sharma-ties-the-knot-in-goa-watch-11019773/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "KAMINDU",
+      "clue": "Sri Lankan batsman caught by Arshdeep Singh in the match",
+      "topic": "sports",
+      "source": {
+        "title": "Arshdeep Singh’s new-ball burst dents Lankan hopes, helps India seal series",
+        "url": "https://indianexpress.com/article/sports/cricket/ishan-kishan-bowlers-india-defeat-sri-lanka-seal-series-2nd-t20i-11020113/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 5,
+      "answer": "CHINA",
+      "clue": "Nation targeted by US export controls on advanced semiconductor components",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why",
+        "url": "https://indianexpress.com/article/explained/explained-global/trump-new-us-bill-ai-chips-china-trade-war-tariff-11019998/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "SARFARAZ",
+      "clue": "Captain who led Mumbai to five consecutive tournament triumphs",
+      "topic": "sports",
+      "source": {
+        "title": "Yashasvi Jaiswal hits third straight Vijay Hazare ton a day after ODI omission",
+        "url": "https://indianexpress.com/article/sports/cricket/yashasvi-jaiswal-third-straight-vijay-hazare-ton-odi-omission-wrap-11019992/",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SHAHEEN"
+        },
+        {
+          "word": "1D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "5A",
+          "guess": "KAMINDU"
+        },
+        {
+          "word": "6A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "3D",
+          "guess": "SIGNAL"
+        },
+        {
+          "word": "2D",
+          "guess": "ARTI"
+        },
+        {
+          "word": "4D",
+          "guess": "SURIYA"
+        },
+        {
+          "word": "7A",
+          "guess": "SARDESAI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SHAHEEN"
+        },
+        {
+          "word": "1D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "2D",
+          "guess": "ANEK"
+        },
+        {
+          "word": "3D",
+          "guess": "SIGNAL"
+        },
+        {
+          "word": "4D",
+          "guess": "SURIYA"
+        },
+        {
+          "word": "6A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "5A",
+          "guess": "DASUNKU"
+        },
+        {
+          "word": "7A",
+          "guess": "SARFARAZ"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SHAHEEN"
+        },
+        {
+          "word": "1D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "2D",
+          "guess": "ANEK"
+        },
+        {
+          "word": "3D",
+          "guess": "SIGNAL"
+        },
+        {
+          "word": "4D",
+          "guess": "SURIYA"
+        },
+        {
+          "word": "5A",
+          "guess": "KAMINDU"
+        },
+        {
+          "word": "6A",
+          "guess": "CHINA"
+        },
+        {
+          "word": "7A",
+          "guess": "GAVASKAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-3",
+  "news_date": "2026-12-25",
+  "grid": [
+    "#ZIMBABWE",
+    "A#####E#N",
+    "DHAKA#N#G",
+    "I##R##G#L",
+    "TAHIL#A#A",
+    "Y##S##L#N",
+    "A##H##U#D",
+    "###N##R##",
+    "ISTANBUL#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "ZIMBABWE",
+      "clue": "Nation playing an upcoming ODI series against India",
+      "topic": "sports",
+      "source": {
+        "title": "‘It has been a turbulent year’: Aakash Chopra on Shreyas Iyer",
+        "url": "https://indianexpress.com/article/sports/cricket/aakash-chopra-shreyas-iyer-turbulent-2026-zimbabwe-odi-captaincy-11020698/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "BENGALURU",
+      "clue": "City where Mehmood owned a farmhouse for his horses",
+      "topic": "entertainment",
+      "source": {
+        "title": "Angered by Rajesh Khanna’s tantrums, Mehmood slapped him: ‘Hoga star apne ghar pe’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/when-mehmood-slapped-rajesh-khanna-for-tardiness-11020853/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "ENGLAND",
+      "clue": "Nation whose team is touring South Africa for cricket",
+      "topic": "sports",
+      "source": {
+        "title": "Why is England’s breakout Test debutant Asa Tribe out of the South Africa series?",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-ruled-out-south-africa-test-series-emergency-eye-surgery-11021052/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "ADITYA",
+      "clue": "Director of the film Naseeruddin Shah strongly disliked",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dalip-tahil-mocks-naseeruddin-shahs-dhurandhar-remarks-senior-actors-nostalgia-syndrome-11020909/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DHAKA",
+      "clue": "Capital where the former Prime Minister is wanted for trial",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Hasina faces ‘immediate arrest’ if she returns to Bangladesh from India, Dhaka prosecutor says",
+        "url": "https://indianexpress.com/article/world/us-israel-iran-war-live-updates-two-oil-tankers-ablaze-the-strait-of-hormuz-shipping-indian-crude-oil-prices-today-11021291/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 4,
+      "answer": "KRISHNA",
+      "clue": "Lord who served as charioteer during the great war",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Amid ‘gaddar’ row, Akhilesh Yadav swipe at Rahul Gandhi: ‘True friend flags shortcomings’",
+        "url": "https://indianexpress.com/article/political-pulse/akhilesh-yadav-rahul-gandhi-gaddar-row-junagadh-india-bloc-11021086/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "TAHIL",
+      "clue": "Veteran actor mocking Naseeruddin Shah's recent remarks",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dalip-tahil-mocks-naseeruddin-shahs-dhurandhar-remarks-senior-actors-nostalgia-syndrome-11020909/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ISTANBUL",
+      "clue": "Turkish city hosting the FIDE World Rapid and Blitz Championship",
+      "topic": "sports",
+      "source": {
+        "title": "No Gukesh, no issue! Arjun, Pragg and Nihal lead 22-player-strong Indian challenge to Magnus Carlsen",
+        "url": "https://indianexpress.com/article/sports/chess/gukesh-arjun-erigaisi-praggnanandhaa-nihal-sarin-magnus-carlsen-11021158/",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ZIMBABWE"
+        },
+        {
+          "word": "3D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "5A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "6D",
+          "guess": "KRISHNA"
+        },
+        {
+          "word": "7A",
+          "guess": "DALIP"
+        },
+        {
+          "word": "8A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "2D",
+          "guess": "BANGALURU"
+        },
+        {
+          "word": "4D",
+          "guess": "ADOORR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "DALIP"
+        },
+        {
+          "word": "2D",
+          "guess": "BENGALURU"
+        },
+        {
+          "word": "4D",
+          "guess": "ADITYA"
+        },
+        {
+          "word": "5A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "8A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "1A",
+          "guess": "ZIMBABWE"
+        },
+        {
+          "word": "3D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "6D",
+          "guess": "KRISHNA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "7A",
+          "guess": "DALIP"
+        },
+        {
+          "word": "6D",
+          "guess": "KRISHNA"
+        },
+        {
+          "word": "3D",
+          "guess": "ENGLAND"
+        },
+        {
+          "word": "8A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "1A",
+          "guess": "MOBUTUNE"
+        },
+        {
+          "word": "2D",
+          "guess": "BENGALURU"
+        },
+        {
+          "word": "4D",
+          "guess": "ADHURA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-31T13:16:08.700633+00:00",
+  "timestamp_utc": "2026-12-31T13:20:55.441207+00:00",
   "model": "gemini-3.1-flash-lite",
   "review_model": "gemini-3.1-flash-lite",
   "thinking_level": "low",
@@ -16,39 +16,44 @@
   "final_days": [],
   "repeats_per_final_puzzle": 3,
   "gemini_usage": {
-    "calls": 20,
-    "input_tokens": 93454,
-    "output_tokens": 41122,
+    "calls": 68,
+    "input_tokens": 322710,
+    "output_tokens": 150475,
     "errors": 1,
     "by_role": {
       "label": {
-        "calls": 1,
-        "input_tokens": 4116,
-        "output_tokens": 2824
+        "calls": 3,
+        "input_tokens": 12258,
+        "output_tokens": 9312
       },
       "player_read": {
-        "calls": 6,
-        "input_tokens": 33475,
-        "output_tokens": 7208
+        "calls": 16,
+        "input_tokens": 96879,
+        "output_tokens": 21775
       },
       "creator_write": {
-        "calls": 4,
-        "input_tokens": 33820,
-        "output_tokens": 9829
+        "calls": 13,
+        "input_tokens": 130614,
+        "output_tokens": 55876
       },
       "creator_review": {
-        "calls": 1,
-        "input_tokens": 4887,
-        "output_tokens": 3544
+        "calls": 4,
+        "input_tokens": 18858,
+        "output_tokens": 13644
       },
       "player_solve": {
-        "calls": 8,
-        "input_tokens": 17156,
-        "output_tokens": 17717
+        "calls": 31,
+        "input_tokens": 62934,
+        "output_tokens": 49403
+      },
+      "learner_reflect": {
+        "calls": 1,
+        "input_tokens": 1167,
+        "output_tokens": 465
       }
     },
     "by_model": {
-      "gemini-3.1-flash-lite": 20
+      "gemini-3.1-flash-lite": 68
     }
   }
 }
