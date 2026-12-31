@@ -1,1327 +1,854 @@
-// NewsGrid AI Dashboard — Main Application Logic
-// Loads data from results/ and renders interactive visualizations
+/* NewsGrid AI Dashboard — reads live JSON from ../results/, zero hardcoded fake metrics. */
+(() => {
+  "use strict";
 
-(function() {
-  'use strict';
+  const BASE = "../results/";
+  const PERSONAS = [
+    { key: "sports_fan", label: "Sports fan" },
+    { key: "entertainment_fan", label: "Entertainment fan" },
+    { key: "current_affairs_fan", label: "Current affairs fan" },
+  ];
+  const LIMIT = { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 };
+  const LOW = 5;
+  const HIGH = 6;
+  const SVG_NS = "http://www.w3.org/2000/svg";
 
-  // ============================================================
-  // Data Loading
-  // ============================================================
-  const BASE_PATH = '../results/';
-
-  async function loadJSON(filename) {
-    try {
-      const response = await fetch(BASE_PATH + filename);
-      if (!response.ok) throw new Error(`Failed to load ${filename}`);
-      return await response.json();
-    } catch (e) {
-      console.warn(`Could not load ${filename}:`, e.message);
-      return null;
-    }
-  }
-
-  async function loadText(filename) {
-    try {
-      const response = await fetch(BASE_PATH + filename);
-      if (!response.ok) throw new Error(`Failed to load ${filename}`);
-      return await response.text();
-    } catch (e) {
-      console.warn(`Could not load ${filename}:`, e.message);
-      return null;
-    }
-  }
-
-  // ============================================================
-  // State
-  // ============================================================
-  let state = {
-    rounds: [],
-    comparisons: [],
+  const app = {
+    metrics: null,
+    memory: null,
+    config: null,
     ablation: null,
-    finalPuzzles: [],
-    baselinePuzzles: [],
-    strategy: null,
-    learningMemory: null,
-    runConfig: null,
+    strategy0: null,
+    strategiesByRound: [],
+    comparisons: [],
+    puzzles: [],
+    puzzleMap: new Map(),
+    currentPuzzle: null,
+    cells: [],
+    selected: { r: 0, c: 0 },
+    dir: "across",
+    activeWordId: null,
+    entries: {},
+    checked: false,
   };
 
-  let currentPuzzle = null;
-  let puzzleGrid = [];
-  let selectedCell = null;
-  let selectedDirection = 'across'; // 'across' or 'down'
-  let userAnswers = {};
+  const $ = (id) => document.getElementById(id);
 
-  // ============================================================
-  // Utility Functions
-  // ============================================================
-  function el(id) { return document.getElementById(id); }
-  function qsel(sel) { return document.querySelector(sel); }
-  function qselAll(sel) { return document.querySelectorAll(sel); }
-
-  function showToast(message, type = 'info') {
-    const toast = el('toast');
-    toast.textContent = message;
-    toast.className = 'toast ' + type;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 3000);
-  }
-
-  function formatDate(dateStr) {
-    const d = new Date(dateStr + 'T00:00:00');
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  }
-
-  function scoreToPersona(plays, persona) {
-    const p = plays.find(x => x.persona === persona);
-    return p ? p.words_solved : 0;
+  function toast(msg) {
+    const t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("is-open");
+    clearTimeout(toast._tm);
+    toast._tm = setTimeout(() => t.classList.remove("is-open"), 2600);
   }
 
   function offTarget(plays) {
-    const LIMIT = { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 };
-    let total = 0;
-    for (const p of plays) {
-      const target = 5.5; // midpoint of 5-6
-      total += Math.abs(p.words_solved - target);
+    return (plays || []).reduce((acc, p) => {
+      const s = p.words_solved ?? 0;
+      return acc + Math.max(LOW - s, s - HIGH, 0);
+    }, 0);
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return "";
+    const d = new Date(`${iso}T00:00:00Z`);
+    return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  async function fetchJSON(name) {
+    try {
+      const res = await fetch(`${BASE}${name}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
     }
-    return Math.round(total);
   }
 
-  // ============================================================
-  // Chart Rendering (SVG)
-  // ============================================================
-  const CHART_W = 760;
-  const CHART_H = 320;
-  const TOP = 60;
-  const BOTTOM = 260;
-  const LEFT = 60;
-  const RIGHT = 50;
-  const PLOT_W = CHART_W - LEFT - RIGHT;
-  const PLOT_H = BOTTOM - TOP;
-
-  const COLORS = {
-    sports: '#38bdf8',
-    entertainment: '#fbbf24',
-    current_affairs: '#34d399',
-    first: '#f47230',
-    learned: '#257de0',
-    grid: '#e2e8f0',
-    text: '#475569',
-    textDark: '#0f172a',
-    targetBand: '#e3f3e6',
-  };
-
-  const PERSONAS = [
-    { key: 'sports_fan', label: 'Sports Fan', color: COLORS.sports },
-    { key: 'entertainment_fan', label: 'Entertainment Fan', color: COLORS.entertainment },
-    { key: 'current_affairs_fan', label: 'Current Affairs Fan', color: COLORS.current_affairs },
-  ];
-
-  function solvedY(n) {
-    return BOTTOM - n * PLOT_H / 8;
+  function svgEl(tag, attrs, parent) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
   }
 
-  function createSVG(width, height) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-    svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-    svg.setAttribute('width', width);
-    svg.setAttribute('height', height);
-    svg.setAttribute('role', 'img');
-    svg.style.fontFamily = 'Inter, Segoe UI, Arial, sans-serif';
-    return svg;
+  function wordCells(w) {
+    const out = [];
+    const dr = w.direction === "down" ? 1 : 0;
+    const dc = w.direction === "across" ? 1 : 0;
+    // dubdub JSON uses 1-indexed row/col
+    for (let i = 0; i < w.answer.length; i++) {
+      out.push({ r: w.row - 1 + i * dr, c: w.col - 1 + i * dc });
+    }
+    return out;
   }
 
-  function svgText(svg, x, y, text, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    el.setAttribute('x', x);
-    el.setAttribute('y', y);
-    el.setAttribute('font-size', opts.size || 12);
-    el.setAttribute('fill', opts.color || COLORS.text);
-    el.setAttribute('text-anchor', opts.anchor || 'middle');
-    el.setAttribute('font-weight', opts.weight || 'normal');
-    el.textContent = text;
-    svg.appendChild(el);
-    return el;
+  /* ── Tabs & URL hash state ─────────────────────────────────── */
+  const TAB_IDS = ["overview", "charts", "timeline", "player"];
+
+  function activateTab(name, updateHash = true) {
+    const target = TAB_IDS.includes(name) ? name : "overview";
+    for (const id of TAB_IDS) {
+      const tab = $(`tab-${id}`);
+      const panel = $(`view-${id}`);
+      const active = id === target;
+      tab?.setAttribute("aria-selected", String(active));
+      panel?.classList.toggle("is-active", active);
+    }
+    if (updateHash && location.hash !== `#${target}`) {
+      history.replaceState(null, "", `#${target}`);
+    }
   }
 
-  function svgLine(svg, x1, y1, x2, y2, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    el.setAttribute('x1', x1);
-    el.setAttribute('y1', y1);
-    el.setAttribute('x2', x2);
-    el.setAttribute('y2', y2);
-    el.setAttribute('stroke', opts.color || COLORS.grid);
-    el.setAttribute('stroke-width', opts.width || 1);
-    svg.appendChild(el);
-    return el;
-  }
-
-  function svgRect(svg, x, y, w, h, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    el.setAttribute('x', x);
-    el.setAttribute('y', y);
-    el.setAttribute('width', w);
-    el.setAttribute('height', h);
-    if (opts.fill) el.setAttribute('fill', opts.fill);
-    if (opts.stroke) el.setAttribute('stroke', opts.stroke);
-    if (opts.rx) el.setAttribute('rx', opts.rx);
-    svg.appendChild(el);
-    return el;
-  }
-
-  function svgCircle(svg, cx, cy, r, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    el.setAttribute('cx', cx);
-    el.setAttribute('cy', cy);
-    el.setAttribute('r', r);
-    if (opts.fill) el.setAttribute('fill', opts.fill);
-    if (opts.stroke) el.setAttribute('stroke', opts.stroke);
-    if (opts['stroke-width']) el.setAttribute('stroke-width', opts['stroke-width']);
-    svg.appendChild(el);
-    return el;
-  }
-
-  function svgPolyline(svg, points, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
-    el.setAttribute('points', points.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '));
-    if (opts.fill) el.setAttribute('fill', opts.fill);
-    if (opts.stroke) el.setAttribute('stroke', opts.stroke);
-    if (opts['stroke-width']) el.setAttribute('stroke-width', opts['stroke-width']);
-    if (opts['stroke-linejoin']) el.setAttribute('stroke-linejoin', opts['stroke-linejoin']);
-    svg.appendChild(el);
-    return el;
-  }
-
-  function svgPath(svg, d, opts = {}) {
-    const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    el.setAttribute('d', d);
-    if (opts.fill) el.setAttribute('fill', opts.fill);
-    if (opts.stroke) el.setAttribute('stroke', opts.stroke);
-    if (opts['stroke-width']) el.setAttribute('stroke-width', opts['stroke-width']);
-    svg.appendChild(el);
-    return el;
-  }
-
-  // Chart: Words Solved per Round
-  function renderSolvedChart(rounds) {
-    const svg = createSVG(CHART_W, CHART_H);
-    const n = rounds.length;
-
-    // Background
-    svgRect(svg, 0, 0, CHART_W, CHART_H, { fill: '#ffffff' });
-
-    // Title area
-    svgText(svg, 20, 28, 'Words Solved in Each Round', { size: 16, weight: '700', color: COLORS.textDark, anchor: 'start' });
-    svgText(svg, 20, 46, `Out of 8. Green band = target (5 or 6). Each round uses a different day's news.`, { size: 11, color: COLORS.text, anchor: 'start' });
-
-    // Panels per persona
-    const panelW = 220;
-    const panelGap = 20;
-    const startX = 40;
-
-    PERSONAS.forEach((persona, pi) => {
-      const left = startX + pi * (panelW + panelGap);
-
-      // Target band
-      svgRect(svg, left, solvedY(6.5), panelW, solvedY(4.5) - solvedY(6.5), { fill: COLORS.targetBand });
-
-      // Y axis lines & labels
-      [0, 2, 4, 6, 8].forEach(v => {
-        svgLine(svg, left, solvedY(v), left + panelW, solvedY(v));
-        svgText(svg, left - 6, solvedY(v) + 4, v, { size: 10, anchor: 'end' });
+  function bindTabs() {
+    for (const id of TAB_IDS) {
+      const tab = $(`tab-${id}`);
+      tab?.addEventListener("click", () => activateTab(id));
+      tab?.addEventListener("keydown", (e) => {
+        const idx = TAB_IDS.indexOf(id);
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          const next = TAB_IDS[(idx + 1) % TAB_IDS.length];
+          activateTab(next);
+          $(`tab-${next}`)?.focus();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          const prev = TAB_IDS[(idx - 1 + TAB_IDS.length) % TAB_IDS.length];
+          activateTab(prev);
+          $(`tab-${prev}`)?.focus();
+        }
       });
+    }
+  }
 
-      // Persona label
-      svgText(svg, left, 56, persona.label, { size: 12, weight: '700', color: COLORS.textDark, anchor: 'start' });
+  /* ── Summary & Overview Tables ─────────────────────────────── */
+  function renderHeroAndOverview() {
+    const m = app.metrics;
+    if (!m) return;
 
-      // Data line
-      const points = rounds.map((r, i) => {
-        const x = left + 15 + i * (panelW - 30) / Math.max(n - 1, 1);
-        const y = solvedY(scoreToPersona(r.plays, persona.key));
-        return [x, y];
-      });
+    const fc = m.final_comparison;
+    const rounds = m.learning_rounds || [];
+    const lastBrier = [...rounds].reverse().find((r) => r.pre_round_brier != null)?.pre_round_brier;
+    const firstBrier = rounds.find((r) => r.pre_round_brier != null)?.pre_round_brier;
 
-      svgPolyline(svg, points, { stroke: persona.color, 'stroke-width': 2.5, 'stroke-linejoin': 'round', fill: 'none' });
+    if (fc) {
+      $("hero-off-target").textContent = fc.learned.mean_off_target_per_puzzle.toFixed(2);
+      const sig = fc.delta.significance;
+      const pct = fc.first.mean_off_target_per_puzzle
+        ? ((fc.delta.off_target_per_puzzle / fc.first.mean_off_target_per_puzzle) * 100).toFixed(1)
+        : "0.0";
+      $("sig-note").textContent =
+        `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (${pct}%). ` +
+        (sig
+          ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} pairs.`
+          : "");
+    }
+    if (lastBrier != null && firstBrier != null) {
+      $("hero-brier").textContent = lastBrier.toFixed(3);
+    }
+    const allP = app.puzzles.map((x) => x.puzzle);
+    const totalCrossViol = (m.final_puzzles || []).concat(m.baseline_puzzles || []).reduce((s, x) => s + (x.crossing_violations || 0), 0);
+    const totalLenViol = (m.final_puzzles || []).concat(m.baseline_puzzles || []).reduce((s, x) => s + (x.wrong_length_guesses || 0), 0);
+    $("hero-violations").textContent = `${totalCrossViol} / ${totalLenViol}`;
+    $("hero-pass").textContent = `${allP.length} / ${allP.length}`;
 
-      // Dots
-      points.forEach(([x, y], i) => {
-        svgCircle(svg, x, y, 4.5, { fill: persona.color, stroke: '#ffffff', 'stroke-width': 2 });
-        svgText(svg, x, BOTTOM + 16, i + 1, { size: 10, anchor: 'middle' });
-      });
+    if (app.config) {
+      const days = app.config.final_days || [];
+      if (days.length) {
+        $("eval-meta").textContent = `${fmtDate(days[0])} to ${fmtDate(days[days.length - 1])}, ${app.config.model}, ${app.config.repeats_per_final_puzzle} repeats`;
+      }
+    }
 
-      svgText(svg, left + panelW / 2, BOTTOM + 32, 'Round', { size: 10, color: COLORS.text, anchor: 'middle' });
+    // Comparison table
+    const cb = $("comparison-body");
+    if (cb && app.comparisons.length) {
+      const rows = [];
+      for (const strat of ["first", "learned"]) {
+        const label = strat === "first" ? "First (v0)" : `Learned (v${app.memory?.current_strategy?.version ?? 1})`;
+        for (const p of PERSONAS) {
+          const byDay = app.comparisons.map((c) => (c[strat] || []).map((run) => run[p.key]));
+          const flat = byDay.flat();
+          const mean = flat.reduce((a, b) => a + b, 0) / Math.max(flat.length, 1);
+          const hits = flat.filter((v) => v >= LOW && v <= HIGH).length;
+          const cls = strat === "learned" ? ' class="is-highlight"' : "";
+          rows.push(
+            `<tr${cls}>
+              <td>${esc(label)}</td>
+              <td>${esc(p.label)}</td>
+              <td class="mono">${esc(byDay.map((d) => d.join(", ")).join(" / "))}</td>
+              <td class="num">${mean.toFixed(1)}</td>
+              <td class="num">${hits} / ${flat.length}</td>
+            </tr>`
+          );
+        }
+      }
+      cb.innerHTML = rows.join("");
+    }
+
+    // Rounds ledger
+    const rb = $("rounds-body");
+    if (rb && rounds.length) {
+      rb.innerHTML = rounds.map((r) => {
+        const sc = r.scores_before || {};
+        const gate = r.kept === null
+          ? '<span class="tag tag-ok">On target</span>'
+          : r.kept
+            ? `<span class="tag tag-ok">Kept (${r.off_target_before} to ${r.practice_off_target})</span>`
+            : `<span class="tag tag-warn">Undone (${r.off_target_before} to ${r.practice_off_target})</span>`;
+        return `<tr>
+          <td class="num">${r.round}</td>
+          <td class="mono">${esc(r.day)}</td>
+          <td class="num">${sc.sports_fan ?? "-"} / ${sc.entertainment_fan ?? "-"} / ${sc.current_affairs_fan ?? "-"}</td>
+          <td class="num">${r.off_target_before}</td>
+          <td class="num">${r.pre_round_brier != null ? r.pre_round_brier.toFixed(3) : "-"}</td>
+          <td>${gate}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    // Sensitivity table
+    const sb = $("sensitivity-body");
+    const sens = m.sensitivity;
+    if (sb && sens) {
+      const sRows = [];
+      for (const [param, entries] of Object.entries(sens)) {
+        for (const [val, info] of Object.entries(entries)) {
+          sRows.push(`<tr>
+            <td>${esc(param.replace("_", " "))}</td>
+            <td class="num">${esc(val)}</td>
+            <td class="num">${info.headline_words}</td>
+            <td class="num">${Number(info.expected_cost).toFixed(3)}</td>
+          </tr>`);
+        }
+      }
+      sb.innerHTML = sRows.join("");
+    }
+
+    // Ablation status
+    if (app.ablation?.summary) {
+      const s = app.ablation.summary;
+      $("ablation-status").textContent =
+        `Ablation complete: first ${s.first.mean_off_target.toFixed(2)}, mix-only ${s.mix_only.mean_off_target.toFixed(2)}, rules-only ${s.rules_only.mean_off_target.toFixed(2)}, learned ${s.learned.mean_off_target.toFixed(2)}.`;
+    }
+  }
+
+  /* ── Data Charts (Token-colored, inline SVG) ───────────────── */
+  function renderCharts() {
+    const rounds = app.metrics?.learning_rounds || [];
+    renderBrierChart(rounds);
+    renderOffTargetChart(rounds);
+    renderComparisonChart(app.comparisons);
+    renderStrategySection();
+  }
+
+  function renderBrierChart(rounds) {
+    const host = $("chart-brier");
+    if (!host) return;
+    host.replaceChildren();
+    const pts = rounds.filter((r) => r.pre_round_brier != null);
+    if (!pts.length) return;
+    const W = 960, H = 220, L = 58, R = 28, T = 24, B = 38;
+    const pw = W - L - R, ph = H - T - B;
+    const lo = 0.10, hi = 0.28;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Pre-round Brier score from round 1 to round 5" }, host);
+
+    for (const tick of [0.10, 0.15, 0.20, 0.25]) {
+      const y = T + ph - ((tick - lo) / (hi - lo)) * ph;
+      svgEl("line", { x1: L, y1: y, x2: W - R, y2: y, stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
+      const t = svgEl("text", { x: L - 10, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      t.textContent = tick.toFixed(2);
+    }
+
+    const coords = pts.map((r, i) => {
+      const x = L + (i * pw) / Math.max(pts.length - 1, 1);
+      const y = T + ph - ((r.pre_round_brier - lo) / (hi - lo)) * ph;
+      return { x, y, r };
     });
 
-    // Legend
-    const legendY = CHART_H - 30;
-    PERSONAS.forEach((p, i) => {
-      const lx = 320 + i * 180;
-      svgCircle(svg, lx, legendY, 5, { fill: p.color });
-      svgText(svg, lx + 10, legendY + 4, p.label, { size: 11, anchor: 'start', color: COLORS.text });
-    });
+    svgEl("polyline", {
+      points: coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
+      fill: "none",
+      stroke: "var(--color-series-learned)",
+      "stroke-width": 2,
+      "stroke-linejoin": "round",
+    }, svg);
 
-    return svg;
+    for (const p of coords) {
+      svgEl("circle", { cx: p.x, cy: p.y, r: 4.5, fill: "var(--color-series-learned)", stroke: "var(--color-sheet)", "stroke-width": 2 }, svg);
+      const lbl = svgEl("text", { x: p.x, y: p.y - 10, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 11, "font-weight": 500 }, svg);
+      lbl.textContent = p.r.pre_round_brier.toFixed(3);
+      const ax = svgEl("text", { x: p.x, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      ax.textContent = `R${p.r.round} (${p.r.day.slice(5)})`;
+    }
   }
 
-  // Chart: Off Target per Round
   function renderOffTargetChart(rounds) {
-    const svg = createSVG(CHART_W, CHART_H);
-    const n = rounds.length;
-    const values = rounds.map(r => offTarget(r.plays));
-    const maxVal = Math.max(4, ...values);
-    const slot = PLOT_W / n;
+    const host = $("chart-off-target");
+    if (!host) return;
+    host.replaceChildren();
+    if (!rounds.length) return;
+    const W = 480, H = 220, L = 40, R = 18, T = 24, B = 38;
+    const pw = W - L - R, ph = H - T - B;
+    const maxV = Math.max(4, ...rounds.map((r) => r.off_target_before));
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Off-target words per round" }, host);
 
-    svgRect(svg, 0, 0, CHART_W, CHART_H, { fill: '#ffffff' });
-    svgText(svg, 20, 28, 'Words Off Target in Each Round', { size: 16, weight: '700', color: COLORS.textDark, anchor: 'start' });
-    svgText(svg, 20, 46, 'How far the three personas were from 5–6, added up. Lower is better; 0 is perfect.', { size: 11, color: COLORS.text, anchor: 'start' });
+    for (let v = 0; v <= maxV; v++) {
+      const y = T + ph - (v / maxV) * ph;
+      svgEl("line", { x1: L, y1: y, x2: W - R, y2: y, stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
+      const t = svgEl("text", { x: L - 8, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      t.textContent = String(v);
+    }
 
-    // Baseline
-    svgLine(svg, LEFT, BOTTOM, CHART_W - RIGHT, BOTTOM);
-
+    const slot = pw / rounds.length;
     rounds.forEach((r, i) => {
-      const val = values[i];
-      const x = LEFT + slot * (i + 0.5);
-      const y = BOTTOM - (val / maxVal) * PLOT_H;
-
-      if (val > 0) {
-        // Bar shape
-        const bw = slot * 0.6;
-        const barX = x - bw / 2;
-        svgPath(svg, `M${barX},${BOTTOM} V${y + 4} q0,-4 4,-4 h${bw - 8} q4,0 4,4 V${BOTTOM} z`, { fill: COLORS.sports });
+      const v = r.off_target_before;
+      const bw = Math.min(24, slot * 0.45);
+      const x = L + slot * (i + 0.5) - bw / 2;
+      const bh = (v / maxV) * ph;
+      const y = T + ph - bh;
+      if (v > 0) {
+        svgEl("rect", { x, y, width: bw, height: bh, fill: "var(--color-series-learned)" }, svg);
       }
-
-      svgText(svg, x, y - 10, val, { size: 12, weight: '700', color: COLORS.textDark, anchor: 'middle' });
-      svgText(svg, x, BOTTOM + 16, `R${i + 1}`, { size: 10, color: COLORS.textDark, anchor: 'middle' });
-      svgText(svg, x, BOTTOM + 30, r.news_date || `Round ${i + 1}`, { size: 9, color: COLORS.text, anchor: 'middle' });
+      const tv = svgEl("text", { x: x + bw / 2, y: y - 7, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      tv.textContent = String(v);
+      const ax = svgEl("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      ax.textContent = `R${r.round}`;
     });
-
-    // Y axis
-    [0, 1, 2, 3, 4].forEach(v => {
-      if (v <= maxVal) {
-        const y = BOTTOM - (v / maxVal) * PLOT_H;
-        svgLine(svg, LEFT - 4, y, LEFT, y);
-        svgText(svg, LEFT - 8, y + 4, v, { size: 10, anchor: 'end' });
-      }
-    });
-
-    return svg;
   }
 
-  // Chart: Comparison (First vs Learned)
   function renderComparisonChart(comparisons) {
-    const svg = createSVG(CHART_W, CHART_H);
+    const host = $("chart-comparison");
+    if (!host) return;
+    host.replaceChildren();
+    if (!comparisons.length) return;
+    const W = 480, H = 220, L = 32, R = 14, T = 26, B = 38;
+    const ph = H - T - B;
+    const yOf = (n) => T + ph - (n / 8) * ph;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Dot plot comparing first and learned creator scores" }, host);
 
-    svgRect(svg, 0, 0, CHART_W, CHART_H, { fill: '#ffffff' });
-    svgText(svg, 20, 28, 'First Creator vs Learned Creator', { size: 16, weight: '700', color: COLORS.textDark, anchor: 'start' });
-    svgText(svg, 20, 46, 'Each dot = one play (3 repeats × 3 days = 9 plays per condition). Green band = target (5 or 6).', { size: 11, color: COLORS.text, anchor: 'start' });
+    const panelW = (W - L - R - 24) / 3;
+    PERSONAS.forEach((p, pi) => {
+      const left = L + pi * (panelW + 12);
+      svgEl("rect", { x: left, y: yOf(6.5), width: panelW, height: yOf(4.5) - yOf(6.5), fill: "var(--color-target-band)" }, svg);
+      for (const tick of [0, 4, 8]) {
+        svgEl("line", { x1: left, y1: yOf(tick), x2: left + panelW, y2: yOf(tick), stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
+        if (pi === 0) {
+          const lt = svgEl("text", { x: left - 6, y: yOf(tick) + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
+          lt.textContent = String(tick);
+        }
+      }
+      const head = svgEl("text", { x: left, y: 16, fill: "var(--color-ink)", "font-family": "var(--font-body)", "font-size": 11, "font-weight": 500 }, svg);
+      head.textContent = p.label.replace(" fan", "");
 
-    const panelW = 220;
-    const panelGap = 20;
-    const startX = 40;
-
-    PERSONAS.forEach((persona, pi) => {
-      const left = startX + pi * (panelW + panelGap);
-
-      // Target band
-      svgRect(svg, left, solvedY(6.5), panelW, solvedY(4.5) - solvedY(6.5), { fill: COLORS.targetBand });
-
-      // Y axis
-      [0, 2, 4, 6, 8].forEach(v => {
-        svgLine(svg, left, solvedY(v), left + panelW, solvedY(v));
-        svgText(svg, left - 6, solvedY(v) + 4, v, { size: 10, anchor: 'end' });
-      });
-
-      svgText(svg, left, 56, persona.label, { size: 12, weight: '700', color: COLORS.textDark, anchor: 'start' });
-
-      // First (orange) and Learned (blue) positions
-      const firstX = left + 55;
-      const learnedX = left + 165;
-
-      ['first', 'learned'].forEach((cond, ci) => {
-        const cx = ci === 0 ? firstX : learnedX;
-        const color = ci === 0 ? COLORS.first : COLORS.learned;
-        const plays = comparisons.flatMap(d => d[cond] || []).map(s => s[persona.key]);
-
+      ["first", "learned"].forEach((cond, ci) => {
+        const cx = left + (ci === 0 ? panelW * 0.28 : panelW * 0.72);
+        const vals = comparisons.flatMap((c) => (c[cond] || []).map((r) => r[p.key]));
         const counts = {};
-        plays.forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+        for (const v of vals) counts[v] = (counts[v] || 0) + 1;
+        for (const [scoreStr, cnt] of Object.entries(counts)) {
+          const score = Number(scoreStr);
+          for (let k = 0; k < cnt; k++) {
+            const dx = (k - (cnt - 1) / 2) * Math.min(8, 36 / cnt);
+            svgEl("circle", {
+              cx: cx + dx,
+              cy: yOf(score),
+              r: 3.4,
+              fill: ci === 0 ? "var(--color-series-first)" : "var(--color-series-learned)",
+            }, svg);
+          }
+        }
+        const ax = svgEl("text", { x: cx, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-body)", "font-size": 10 }, svg);
+        ax.textContent = ci === 0 ? "First" : "Learned";
+      });
+    });
+  }
 
-        Object.entries(counts).forEach(([solved, count]) => {
-          const y = solvedY(parseInt(solved));
-          const spread = Math.min(10, 80 / count);
-          for (let i = 0; i < count; i++) {
-            const dx = (i - (count - 1) / 2) * spread;
-            svgCircle(svg, cx + dx, y, 5, { fill: color, stroke: '#ffffff', 'stroke-width': 1.5 });
+  function renderStrategySection() {
+    const mixHost = $("strategy-mix");
+    if (mixHost && app.strategy0) {
+      const segs = [
+        ["sports/headline", "mix-seg-sh", false],
+        ["sports/article", "mix-seg-sa", true],
+        ["entertainment/headline", "mix-seg-eh", false],
+        ["entertainment/article", "mix-seg-ea", true],
+        ["current_affairs/headline", "mix-seg-ch", false],
+        ["current_affairs/article", "mix-seg-ca", true],
+      ];
+      const list = [{ label: `Initial (v${app.strategy0.version})`, mix: app.strategy0.mix }];
+      for (const s of app.strategiesByRound) {
+        if (s?.data?.mix) list.push({ label: `After R${s.round} (v${s.data.version})`, mix: s.data.mix });
+      }
+      mixHost.innerHTML = list.map((row) => {
+        const hh = Object.entries(row.mix).filter(([k]) => k.endsWith("/headline")).reduce((a, [, v]) => a + v, 0);
+        const aa = 8 - hh;
+        const bar = segs.map(([k, cls, light]) => {
+          const n = row.mix[k] || 0;
+          if (!n) return "";
+          return `<div class="mix-seg ${cls}${light ? " mix-seg--light" : ""}" style="flex:${n}" title="${esc(k)}: ${n}">${n}</div>`;
+        }).join("");
+        return `<div class="mix-row">
+          <span class="mix-label">${esc(row.label)}</span>
+          <div class="mix-bar">${bar}</div>
+          <span class="mono" style="font-size: var(--text-xs); color: var(--color-muted); text-align:right;">${hh}H / ${aa}A</span>
+        </div>`;
+      }).join("");
+    }
+
+    const rulesHost = $("strategy-rules");
+    const cur = app.memory?.current_strategy;
+    if (rulesHost && cur) {
+      $("strategy-version-label").textContent = `Strategy v${cur.version}`;
+      if (!cur.rules?.length) {
+        rulesHost.innerHTML = '<p class="caption">No active clue rules.</p>';
+      } else {
+        rulesHost.innerHTML = cur.rules.map((r) => {
+          const details = r.result_details || [];
+          const pills = details.map((d) =>
+            `<span class="tag ${d.off_target === 0 ? "tag-ok" : "tag-warn"}">${esc(d.puzzle_id)}: ${d.off_target} off</span>`
+          ).join("");
+          return `<div class="rule-item">
+            <p><strong class="mono" style="color:var(--color-accent); margin-right: var(--space-2);">${esc(r.id)}</strong>${esc(r.text)}</p>
+            ${pills ? `<div class="rule-meta">${pills}</div>` : ""}
+          </div>`;
+        }).join("");
+      }
+    }
+  }
+
+  /* ── Timeline ──────────────────────────────────────────────── */
+  function renderTimeline() {
+    const host = $("timeline-list");
+    const rounds = app.memory?.rounds || [];
+    if (!host) return;
+    if (!rounds.length) {
+      host.innerHTML = '<p class="caption">No learning rounds found in results/learning_memory.json.</p>';
+      return;
+    }
+    host.innerHTML = rounds.map((r) => {
+      const sc = r.scores_before || {};
+      const badge = r.kept === null
+        ? '<span class="tag tag-ok">On target</span>'
+        : r.kept
+          ? `<span class="tag tag-ok">Kept (v${r.strategy_version_after})</span>`
+          : `<span class="tag tag-warn">Undone (kept v${r.strategy_version_after})</span>`;
+      const changes = (r.changes || []).map((c) => `<li>${esc(c)}</li>`).join("");
+      return `<article class="log-entry">
+        <div class="log-aside">
+          <span class="log-round">Round ${r.round}</span>
+          <span class="mono caption">${esc(fmtDate(r.day))}</span>
+          <div>${badge}</div>
+          <span class="mono caption">${r.gemini_calls_round ?? 0} calls</span>
+        </div>
+        <div class="stack-2">
+          <div class="log-scores">
+            <span>Sports ${sc.sports_fan ?? "-"}/8</span>
+            <span>Ent. ${sc.entertainment_fan ?? "-"}/8</span>
+            <span>CA ${sc.current_affairs_fan ?? "-"}/8</span>
+            <span>Off target ${r.off_target_before}</span>
+            ${r.pre_round_brier != null ? `<span>Brier ${r.pre_round_brier.toFixed(3)}</span>` : ""}
+          </div>
+          ${r.diagnosis ? `<p>${esc(r.diagnosis)}</p>` : '<p class="caption">All three personas landed in the 5 to 6 band, so no strategy edit was proposed.</p>'}
+          ${changes ? `<ul style="margin: var(--space-2) 0 0; padding-left: var(--space-5); font-size: var(--text-sm);">${changes}</ul>` : ""}
+          ${r.practice_off_target != null ? `<p class="caption">Practice puzzle scored ${r.practice_off_target} off target (before: ${r.off_target_before}). Expected off-target moved ${r.expected_off_target_before?.toFixed(2)} to ${r.expected_off_target_after?.toFixed(2)}.</p>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  /* ── Interactive Crossword Player (1-indexed safe) ─────────── */
+  function buildPicker() {
+    const sel = $("puzzle-picker");
+    if (!sel) return;
+    sel.innerHTML = app.puzzles.map((item) =>
+      `<option value="${esc(item.puzzle.puzzle_id)}">${esc(item.puzzle.puzzle_id)} (${esc(item.puzzle.news_date)})</option>`
+    ).join("");
+    sel.addEventListener("change", () => loadPuzzle(sel.value));
+    const initial = app.puzzles.find((x) => x.puzzle.puzzle_id === "final-1") || app.puzzles[0];
+    if (initial) {
+      sel.value = initial.puzzle.puzzle_id;
+      loadPuzzle(initial.puzzle.puzzle_id);
+    }
+  }
+
+  function loadPuzzle(puzzleId) {
+    const rec = app.puzzleMap.get(puzzleId);
+    if (!rec) return;
+    app.currentPuzzle = rec.puzzle;
+    app.entries = {};
+    app.checked = false;
+    app.cells = Array.from({ length: 9 }, () => Array(9).fill(null));
+
+    const numMap = {};
+    for (const w of app.currentPuzzle.words) {
+      const num = w.id.replace(/\D+/g, "");
+      numMap[`${w.row - 1},${w.col - 1}`] = num;
+      wordCells(w).forEach(({ r, c }, idx) => {
+        if (!app.cells[r][c]) {
+          app.cells[r][c] = { answer: w.answer[idx], words: [] };
+        }
+        app.cells[r][c].words.push({ id: w.id, dir: w.direction, idx });
+      });
+    }
+
+    const firstWord = app.currentPuzzle.words[0];
+    app.activeWordId = firstWord?.id || null;
+    app.dir = firstWord?.direction || "across";
+    app.selected = firstWord ? { r: firstWord.row - 1, c: firstWord.col - 1 } : { r: 0, c: 0 };
+
+    $("player-heading").textContent = `Play ${app.currentPuzzle.puzzle_id}`;
+    $("player-meta").textContent = `${fmtDate(app.currentPuzzle.news_date)}, 8 connected words, off target ${offTarget(app.currentPuzzle.plays)}`;
+    renderGrid(numMap);
+    renderClues();
+    renderPersonaPlays();
+  }
+
+  function activeWord() {
+    return app.currentPuzzle?.words.find((w) => w.id === app.activeWordId) || null;
+  }
+
+  function renderGrid(numMapOverride) {
+    const host = $("xw-grid");
+    if (!host || !app.currentPuzzle) return;
+    const numMap = numMapOverride || {};
+    if (!numMapOverride) {
+      for (const w of app.currentPuzzle.words) {
+        numMap[`${w.row - 1},${w.col - 1}`] = w.id.replace(/\D+/g, "");
+      }
+    }
+    const aw = activeWord();
+    const inWordSet = new Set(aw ? wordCells(aw).map((p) => `${p.r},${p.c}`) : []);
+
+    host.replaceChildren();
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const cell = app.cells[r][c];
+        const div = document.createElement("div");
+        if (!cell) {
+          div.className = "xw-cell xw-cell--black";
+          div.setAttribute("aria-hidden", "true");
+          host.appendChild(div);
+          continue;
+        }
+        const key = `${r},${c}`;
+        const val = app.entries[key] || "";
+        const isSel = app.selected.r === r && app.selected.c === c;
+        const isWord = inWordSet.has(key);
+        let cls = "xw-cell";
+        if (isWord) cls += " xw-cell--inword";
+        if (isSel) cls += " xw-cell--active";
+        if (app.checked && val) {
+          cls += val === cell.answer ? " xw-cell--ok" : " xw-cell--bad";
+        }
+        div.className = cls;
+
+        if (numMap[key]) {
+          const sp = document.createElement("span");
+          sp.className = "xw-num";
+          sp.textContent = numMap[key];
+          div.appendChild(sp);
+        }
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.maxLength = 1;
+        input.value = val;
+        input.className = "xw-input";
+        input.dataset.r = String(r);
+        input.dataset.c = String(c);
+        input.setAttribute("autocomplete", "off");
+        input.setAttribute("spellcheck", "false");
+        input.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}`);
+
+        input.addEventListener("focus", () => selectCell(r, c, false));
+        input.addEventListener("click", () => {
+          if (app.selected.r === r && app.selected.c === c) toggleDirection(r, c);
+          else selectCell(r, c, false);
+        });
+        input.addEventListener("input", (e) => {
+          const ch = e.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(-1);
+          app.entries[key] = ch;
+          e.target.value = ch;
+          app.checked = false;
+          if (ch) stepAlongWord(r, c, 1);
+          else updateCellStyles();
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Backspace" && !app.entries[key]) {
+            e.preventDefault();
+            stepAlongWord(r, c, -1);
+          } else if (e.key === " ") {
+            e.preventDefault();
+            toggleDirection(r, c);
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault();
+            moveArrow(r, c, 0, 1);
+          } else if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            moveArrow(r, c, 0, -1);
+          } else if (e.key === "ArrowDown") {
+            e.preventDefault();
+            moveArrow(r, c, 1, 0);
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            moveArrow(r, c, -1, 0);
           }
         });
+        div.appendChild(input);
+        host.appendChild(div);
+      }
+    }
+  }
 
-        const onTarget = plays.filter(v => v >= 5 && v <= 6).length;
-        svgText(svg, cx, BOTTOM + 16, cond === 'first' ? 'First' : 'Learned', { size: 11, weight: '600', color: color, anchor: 'middle' });
-        svgText(svg, cx, BOTTOM + 30, `${onTarget} of ${plays.length} on target`, { size: 9, color: COLORS.text, anchor: 'middle' });
+  function updateCellStyles() {
+    const aw = activeWord();
+    const inWordSet = new Set(aw ? wordCells(aw).map((p) => `${p.r},${p.c}`) : []);
+    const inputs = $("xw-grid")?.querySelectorAll("input.xw-input") || [];
+    for (const inp of inputs) {
+      const r = Number(inp.dataset.r), c = Number(inp.dataset.c);
+      const key = `${r},${c}`;
+      const div = inp.parentElement;
+      const val = app.entries[key] || "";
+      inp.value = val;
+      div.className = "xw-cell";
+      if (inWordSet.has(key)) div.classList.add("xw-cell--inword");
+      if (app.selected.r === r && app.selected.c === c) div.classList.add("xw-cell--active");
+      if (app.checked && val) {
+        div.classList.add(val === app.cells[r][c].answer ? "xw-cell--ok" : "xw-cell--bad");
+      }
+    }
+    document.querySelectorAll(".clue-row").forEach((btn) => {
+      btn.classList.toggle("is-selected", btn.dataset.wordId === app.activeWordId);
+    });
+  }
+
+  function focusGridInput(r, c) {
+    const inp = $("xw-grid")?.querySelector(`input[data-r="${r}"][data-c="${c}"]`);
+    inp?.focus();
+  }
+
+  function selectCell(r, c, shouldFocus = true) {
+    const cell = app.cells[r]?.[c];
+    if (!cell) return;
+    app.selected = { r, c };
+    const match = cell.words.find((w) => w.dir === app.dir) || cell.words[0];
+    if (match) {
+      app.activeWordId = match.id;
+      app.dir = match.dir;
+    }
+    updateCellStyles();
+    if (shouldFocus) focusGridInput(r, c);
+  }
+
+  function toggleDirection(r, c) {
+    const cell = app.cells[r]?.[c];
+    if (!cell || cell.words.length < 2) return;
+    const next = cell.words.find((w) => w.dir !== app.dir);
+    if (next) {
+      app.dir = next.dir;
+      app.activeWordId = next.id;
+      updateCellStyles();
+    }
+  }
+
+  function stepAlongWord(r, c, delta) {
+    const aw = activeWord();
+    if (!aw) return;
+    const list = wordCells(aw);
+    const idx = list.findIndex((p) => p.r === r && p.c === c);
+    const target = list[idx + delta];
+    if (target) {
+      selectCell(target.r, target.c, true);
+    } else {
+      updateCellStyles();
+    }
+  }
+
+  function moveArrow(r, c, dr, dc) {
+    let nr = r + dr, nc = c + dc;
+    while (nr >= 0 && nr < 9 && nc >= 0 && nc < 9) {
+      if (app.cells[nr][nc]) {
+        selectCell(nr, nc, true);
+        return;
+      }
+      nr += dr;
+      nc += dc;
+    }
+  }
+
+  function renderClues() {
+    const acrossHost = $("across-list");
+    const downHost = $("down-list");
+    if (!acrossHost || !downHost || !app.currentPuzzle) return;
+
+    const mkBtn = (w) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `clue-row${w.id === app.activeWordId ? " is-selected" : ""}`;
+      btn.dataset.wordId = w.id;
+      const srcLink = w.source?.url
+        ? `<a class="clue-source" href="${esc(w.source.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Source (${esc(w.source.published_date)})</a>`
+        : "";
+      btn.innerHTML = `<span class="clue-id">${esc(w.id)}</span>
+        <span class="clue-body">${esc(w.clue)} <span class="mono" style="color:var(--color-muted);font-size:var(--text-xs);">(${w.answer.length})</span><br>${srcLink}</span>`;
+      btn.addEventListener("click", () => {
+        app.dir = w.direction;
+        app.activeWordId = w.id;
+        selectCell(w.row - 1, w.col - 1, true);
       });
+      return btn;
+    };
+
+    const sorted = [...app.currentPuzzle.words].sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
+    acrossHost.replaceChildren(...sorted.filter((w) => w.direction === "across").map(mkBtn));
+    downHost.replaceChildren(...sorted.filter((w) => w.direction === "down").map(mkBtn));
+  }
+
+  function renderPersonaPlays() {
+    const body = $("persona-plays-body");
+    if (!body || !app.currentPuzzle) return;
+    body.innerHTML = app.currentPuzzle.plays.map((p) => {
+      const name = PERSONAS.find((x) => x.key === p.persona)?.label || p.persona;
+      return `<tr>
+        <td>${esc(name)}</td>
+        <td class="num">${p.words_solved} / 8</td>
+        <td class="num">${p.attempts.length} (limit ${LIMIT[p.persona] ?? "-"})</td>
+        <td>${p.gave_up ? '<span class="tag tag-warn">Yes</span>' : '<span class="tag tag-ok">No</span>'}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  /* ── Player Controls & Hero Actions ────────────────────────── */
+  function bindActions() {
+    $("btn-play-latest")?.addEventListener("click", () => {
+      activateTab("player");
+      $("view-player")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
-    return svg;
-  }
-
-  // ============================================================
-  // Render Functions
-  // ============================================================
-  function renderRoundsTable() {
-    const tbody = el('rounds-body');
-    if (!tbody || !state.rounds.length) return;
-
-    tbody.innerHTML = state.rounds.map((r, i) => {
-      const scores = {};
-      r.plays.forEach(p => { scores[p.persona] = p.words_solved; });
-      const off = offTarget(r.plays);
-      const kept = r.kept !== undefined ? r.kept : (off === 0 || !r.changes?.length);
-      return `
-        <tr>
-          <td>${i + 1}</td>
-          <td>${formatDate(r.day)}</td>
-          <td>${scores.sports_fan ?? '—'}</td>
-          <td>${scores.entertainment_fan ?? '—'}</td>
-          <td>${scores.current_affairs_fan ?? '—'}</td>
-          <td><span class="badge ${off === 0 ? 'badge-success' : 'badge-destructive'}">${off}</span></td>
-          <td>${kept ? '<span class="badge badge-success">Kept</span>' : '<span class="badge badge-warning">Undone</span>'}</td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  function renderPersonaComparison() {
-    const container = el('persona-comparison');
-    if (!container || !state.comparisons.length) return;
-
-    // Aggregate across all comparison days
-    const firstPlays = { sports_fan: [], entertainment_fan: [], current_affairs_fan: [] };
-    const learnedPlays = { sports_fan: [], entertainment_fan: [], current_affairs_fan: [] };
-
-    state.comparisons.forEach(c => {
-      (c.first || []).forEach(s => {
-        PERSONAS.forEach(p => firstPlays[p.key].push(s[p.key]));
-      });
-      (c.learned || []).forEach(s => {
-        PERSONAS.forEach(p => learnedPlays[p.key].push(s[p.key]));
-      });
+    $("btn-copy-cli")?.addEventListener("click", async () => {
+      const cmd = "python -u run.py all";
+      try {
+        await navigator.clipboard.writeText(cmd);
+        toast(`Copied: ${cmd}`);
+      } catch {
+        toast(`Run in terminal: ${cmd}`);
+      }
     });
 
-    container.innerHTML = PERSONAS.map(p => {
-      const first = firstPlays[p.key];
-      const learned = learnedPlays[p.key];
-      const firstAvg = first.reduce((a, b) => a + b, 0) / first.length;
-      const learnedAvg = learned.reduce((a, b) => a + b, 0) / learned.length;
-      const firstOnTarget = first.filter(v => v >= 5 && v <= 6).length;
-      const learnedOnTarget = learned.filter(v => v >= 5 && v <= 6).length;
+    $("btn-check")?.addEventListener("click", () => {
+      if (!app.currentPuzzle) return;
+      app.checked = true;
+      updateCellStyles();
+      let rightWords = 0;
+      for (const w of app.currentPuzzle.words) {
+        const guess = wordCells(w).map(({ r, c }) => app.entries[`${r},${c}`] || "").join("");
+        if (guess === w.answer) rightWords++;
+      }
+      toast(`Checked: ${rightWords} of ${app.currentPuzzle.words.length} words complete and correct`);
+    });
 
-      return `
-        <div class="card">
-          <div class="card-content">
-            <div class="flex justify-between items-center mb-3">
-              <h4 class="font-semibold">${p.label}</h4>
-              <span class="persona-badge persona-${p.key.replace('_fan', '')}">${p.label}</span>
-            </div>
-            <div class="grid grid-cols-2 gap-4">
-              <div class="text-center p-3 rounded-lg" style="background: hsl(var(--secondary))">
-                <div class="font-mono text-xl font-bold text-destructive">${firstAvg.toFixed(1)}</div>
-                <div class="text-xs text-muted">First Avg</div>
-                <div class="text-xs text-muted mt-1">${firstOnTarget}/${first.length} on target</div>
-              </div>
-              <div class="text-center p-3 rounded-lg" style="background: hsl(var(--primary) / 0.1)">
-                <div class="font-mono text-xl font-bold text-primary">${learnedAvg.toFixed(1)}</div>
-                <div class="text-xs text-muted">Learned Avg</div>
-                <div class="text-xs text-muted mt-1">${learnedOnTarget}/${learned.length} on target</div>
-              </div>
-            </div>
-            <div class="mt-3">
-              <div class="flex justify-between text-xs text-muted mb-1">
-                <span>First</span><span>Learned</span>
-              </div>
-              <div class="comparison-bar" style="height: 24px;">
-                <div class="comparison-segment comparison-first" style="width: ${(firstOnTarget / first.length * 100).toFixed(1)}%">${firstOnTarget}/${first.length}</div>
-                <div class="comparison-segment comparison-learned" style="width: ${(learnedOnTarget / learned.length * 100).toFixed(1)}%">${learnedOnTarget}/${learned.length}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
+    $("btn-reveal-word")?.addEventListener("click", () => {
+      const aw = activeWord();
+      if (!aw) return;
+      wordCells(aw).forEach(({ r, c }, idx) => { app.entries[`${r},${c}`] = aw.answer[idx]; });
+      app.checked = true;
+      updateCellStyles();
+      toast(`Revealed ${aw.id}`);
+    });
+
+    $("btn-reveal-all")?.addEventListener("click", () => {
+      if (!app.currentPuzzle) return;
+      for (const w of app.currentPuzzle.words) {
+        wordCells(w).forEach(({ r, c }, idx) => { app.entries[`${r},${c}`] = w.answer[idx]; });
+      }
+      app.checked = true;
+      updateCellStyles();
+      toast("Revealed all 8 answers");
+    });
+
+    $("btn-clear")?.addEventListener("click", () => {
+      app.entries = {};
+      app.checked = false;
+      updateCellStyles();
+      toast("Cleared grid");
+    });
+
+    $("btn-print")?.addEventListener("click", () => window.print());
+
+    $("btn-download-json")?.addEventListener("click", () => {
+      if (!app.currentPuzzle) return;
+      const blob = new Blob([JSON.stringify(app.currentPuzzle, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${app.currentPuzzle.puzzle_id}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`Downloaded ${app.currentPuzzle.puzzle_id}.json`);
+    });
   }
 
-  function renderTimeline() {
-    const container = el('timeline');
-    if (!container || !state.rounds.length) return;
+  /* ── Init ──────────────────────────────────────────────────── */
+  async function init() {
+    bindTabs();
+    bindActions();
+    activateTab((location.hash || "#overview").slice(1), false);
 
-    container.innerHTML = state.rounds.map((r, i) => {
-      const scores = {};
-      r.plays.forEach(p => { scores[p.persona] = p.words_solved; });
-      const off = offTarget(r.plays);
-      const kept = r.kept !== undefined ? r.kept : (off === 0 || !r.changes?.length);
-      const diag = r.diagnosis || '—';
+    const status = $("load-status");
+    const [metrics, memory, config, ablation, strategy0] = await Promise.all([
+      fetchJSON("metrics.json"),
+      fetchJSON("learning_memory.json"),
+      fetchJSON("run_config.json"),
+      fetchJSON("ablation.json"),
+      fetchJSON("strategy-0.json"),
+    ]);
 
-      return `
-        <article class="timeline-item">
-          <div class="timeline-dot" style="background: ${off === 0 ? '#34d399' : '#f47230'}"></div>
-          <div class="timeline-content">
-            <div class="timeline-date">Round ${i + 1} · ${formatDate(r.day)}</div>
-            <div class="timeline-title">Strategy ${r.strategy_version_before || `v${i}`} → ${r.strategy_version_after || `v${i + 1}`}</div>
-            <div class="timeline-meta">
-              <span class="timeline-tag">Sports: ${scores.sports_fan ?? '—'}</span>
-              <span class="timeline-tag">Ent: ${scores.entertainment_fan ?? '—'}</span>
-              <span class="timeline-tag">CA: ${scores.current_affairs_fan ?? '—'}</span>
-              <span class="timeline-tag ${off === 0 ? 'badge-success' : 'badge-destructive'}">Off target: ${off}</span>
-              <span class="timeline-tag ${kept ? 'badge-success' : 'badge-warning'}">${kept ? 'Kept' : 'Undone'}</span>
-            </div>
-            ${r.changes?.length ? `<div class="mt-2 text-sm"><strong>Changes:</strong> ${r.changes.join('; ')}</div>` : ''}
-            ${diag !== '—' ? `<div class="mt-2 text-sm text-muted"><strong>Diagnosis:</strong> ${diag}</div>` : ''}
-          </div>
-        </article>
-      `;
-    }).join('');
-  }
-
-  function renderStrategyMix() {
-    const container = el('strategy-mix');
-    if (!container || !state.rounds.length) return;
-
-    // Initial strategy
-    const initial = state.learningMemory?.current_strategy || state.strategy;
-    if (!initial) return;
-
-    const rounds = [initial, ...state.rounds.map(r => ({ mix: r.strategy_version_after }))].filter(Boolean);
-
-    container.innerHTML = rounds.map((s, i) => {
-      const mix = s.mix || {};
-      const labels = [
-        { key: 'sports_headline', label: 'Sports H', class: 'strategy-h' },
-        { key: 'sports_article', label: 'Sports A', class: 'strategy-a' },
-        { key: 'entertainment_headline', label: 'Ent H', class: 'strategy-eh' },
-        { key: 'entertainment_article', label: 'Ent A', class: 'strategy-ea' },
-        { key: 'current_affairs_headline', label: 'CA H', class: 'strategy-ch' },
-        { key: 'current_affairs_article', label: 'CA A', class: 'strategy-ca' },
-      ];
-
-      const total = labels.reduce((sum, l) => sum + (mix[l.key] || 0), 0);
-
-      return `
-        <div>
-          <div class="flex justify-between text-sm mb-2">
-            <span class="font-medium">${i === 0 ? 'Initial (v0)' : `After Round ${i} (${s.version || `v${i}`})`}</span>
-            <span class="text-muted">${total} words total</span>
-          </div>
-          <div class="strategy-bar" role="img" aria-label="${labels.map(l => `${l.label}: ${mix[l.key] || 0}`).join(', ')}">
-            ${labels.map(l => `<div class="strategy-segment ${l.class}" title="${l.label}: ${mix[l.key] || 0}">${mix[l.key] || 0}</div>`).join('')}
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  function renderStrategyRules() {
-    const container = el('strategy-rules');
-    if (!container) return;
-
-    const rules = state.learningMemory?.current_strategy?.rules || state.strategy?.rules || [];
-
-    if (!rules.length) {
-      container.innerHTML = '<p class="text-muted text-center py-8">No rules learned yet.</p>';
+    if (!metrics) {
+      if (status) {
+        status.hidden = false;
+        status.innerHTML = 'Could not load <code>../results/metrics.json</code>. Serve the repository over HTTP (for example: <code>python -m http.server 8080</code>) and open <code>/dashboard/</code>.';
+      }
       return;
     }
 
-    container.innerHTML = rules.map((rule, i) => `
-      <div class="card">
-        <div class="card-content">
-          <div class="flex gap-3">
-            <span class="badge badge-info font-mono">Rule ${i + 1}</span>
-            <p class="text-sm flex-1">${rule.text || rule}</p>
-          </div>
-          ${rule.results?.length ? `
-            <div class="mt-2 flex gap-2 flex-wrap" aria-label="Round results">
-              ${rule.results.map((r, ri) => `
-                <span class="badge ${r === 0 ? 'badge-success' : (r <= 2 ? 'badge-warning' : 'badge-destructive')} font-mono text-xs">
-                  R${ri + 1}: ${r}
-                </span>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
-      </div>
-    `).join('');
-  }
-
-  function renderPuzzles() {
-    const container = el('puzzles-grid');
-    if (!container || !state.finalPuzzles.length) return;
-
-    container.innerHTML = state.finalPuzzles.map((puzzle, i) => {
-      const baseline = state.baselinePuzzles[i];
-      const learnedOff = offTarget(puzzle.plays);
-      const baselineOff = baseline ? offTarget(baseline.plays) : null;
-
-      const scores = {};
-      puzzle.plays.forEach(p => { scores[p.persona] = p.words_solved; });
-
-      return `
-        <article class="card puzzle-card" data-puzzle-index="${i}" tabindex="0" role="button" aria-label="Play puzzle ${i + 1} from ${formatDate(puzzle.news_date)}">
-          <div class="card-header">
-            <div class="flex justify-between items-start">
-              <div>
-                <h3 class="font-semibold">Puzzle ${i + 1}</h3>
-                <p class="text-sm text-muted">${formatDate(puzzle.news_date)}</p>
-              </div>
-              <span class="badge ${learnedOff === 0 ? 'badge-success' : 'badge-warning'}">${learnedOff} off target</span>
-            </div>
-          </div>
-          <div class="card-content">
-            <div class="grid grid-cols-3 gap-2 text-center mb-4">
-              <div class="p-2 rounded" style="background: hsl(var(--brand-blue) / 0.1); border: 1px solid hsl(var(--brand-blue) / 0.3)">
-                <div class="font-mono text-xl font-bold text-primary">${scores.sports_fan ?? '—'}</div>
-                <div class="text-xs text-muted">Sports</div>
-              </div>
-              <div class="p-2 rounded" style="background: hsl(var(--brand-amber) / 0.1); border: 1px solid hsl(var(--brand-amber) / 0.3)">
-                <div class="font-mono text-xl font-bold text-amber">${scores.entertainment_fan ?? '—'}</div>
-                <div class="text-xs text-muted">Entertainment</div>
-              </div>
-              <div class="p-2 rounded" style="background: hsl(var(--brand-accent) / 0.1); border: 1px solid hsl(var(--brand-accent) / 0.3)">
-                <div class="font-mono text-xl font-bold text-primary">${scores.current_affairs_fan ?? '—'}</div>
-                <div class="text-xs text-muted">Current Affairs</div>
-              </div>
-            </div>
-            ${baselineOff !== null ? `
-              <div class="text-sm text-muted">
-                Baseline: <span class="font-mono text-destructive">${baselineOff}</span> off target
-                <span class="mx-2">→</span>
-                Learned: <span class="font-mono text-primary">${learnedOff}</span> off target
-                <span class="font-semibold text-primary ml-2">(${learnedOff - baselineOff >= 0 ? '+' : ''}${learnedOff - baselineOff})</span>
-              </div>
-            ` : ''}
-            <div class="mt-4 flex gap-2">
-              <button class="btn btn-primary flex-1" data-action="play" data-index="${i}">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                Play Puzzle
-              </button>
-              <button class="btn btn-ghost" data-action="view-json" data-index="${i}" aria-label="View puzzle JSON">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-
-    // Add click handlers
-    container.querySelectorAll('[data-action="play"]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const idx = parseInt(btn.dataset.index);
-        openPuzzlePlayer(idx);
-      });
-    });
-
-    container.querySelectorAll('[data-action="view-json"]').forEach(btn => {
-      btn.addEventListener('click', e => {
-        e.stopPropagation();
-        const idx = parseInt(btn.dataset.index);
-        viewPuzzleJSON(idx);
-      });
-    });
-
-    container.querySelectorAll('.puzzle-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const idx = parseInt(card.dataset.puzzleIndex);
-        openPuzzlePlayer(idx);
-      });
-      card.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const idx = parseInt(card.dataset.puzzleIndex);
-          openPuzzlePlayer(idx);
-        }
-      });
-    });
-  }
-
-  function renderAblation() {
-    const tbody = el('ablation-body');
-    if (!tbody || !state.ablation) return;
-
-    const summary = state.ablation.summary;
-    const conditions = ['first', 'mix_only', 'rules_only', 'learned'];
-
-    tbody.innerHTML = conditions.map(key => {
-      const s = summary[key];
-      if (!s) return '';
-      const labels = {
-        first: 'Baseline (v0)',
-        mix_only: 'Mix Only',
-        rules_only: 'Rules Only',
-        learned: 'Full Learned',
-      };
-      return `
-        <tr>
-          <td><strong>${labels[key]}</strong></td>
-          <td>${key === 'first' ? 'v0 baseline' : (key.includes('mix') ? 'learned' : 'v0 baseline')}</td>
-          <td>${key === 'first' ? 'none' : (key.includes('rules') ? 'learned' : 'none')}</td>
-          <td class="font-mono">${s.mean_words_solved?.toFixed(2) ?? '—'}</td>
-          <td class="font-mono ${key === 'learned' ? 'text-primary' : (key === 'first' ? 'text-destructive' : '')}">${s.mean_off_target_per_puzzle?.toFixed(2) ?? '—'}</td>
-          <td class="font-mono">${(s.target_hit_rate * 100).toFixed(0)}%</td>
-        </tr>
-      `;
-    }).join('');
-  }
-
-  // ============================================================
-  // Puzzle Player Logic
-  // ============================================================
-  function buildPuzzleGrid(puzzle) {
-    const words = puzzle.words;
-    const gridSize = 9;
-    const grid = Array(gridSize).fill(null).map(() => Array(gridSize).fill(null));
-
-    // Mark black cells
-    words.forEach(w => {
-      const len = w.answer.length;
-      const dr = w.direction === 'down' ? 1 : 0;
-      const dc = w.direction === 'across' ? 1 : 0;
-      for (let i = 0; i < len; i++) {
-        const r = w.row + i * dr;
-        const c = w.col + i * dc;
-        if (r >= 0 && r < gridSize && c >= 0 && c < gridSize) {
-          grid[r][c] = { answer: w.answer[i], wordId: w.id, index: i, direction: w.direction };
-        }
-      }
-    });
-
-    // Determine clue numbers
-    const clueNums = {};
-    let num = 1;
-    for (let r = 0; r < gridSize; r++) {
-      for (let c = 0; c < gridSize; c++) {
-        if (!grid[r][c]) continue;
-        const acrossStart = (c === 0 || !grid[r][c-1]);
-        const downStart = (r === 0 || !grid[r-1][c]);
-        if (acrossStart || downStart) {
-          clueNums[`${r},${c}`] = num++;
-        }
-      }
-    }
-
-    return { grid, clueNums, words: words.reduce((acc, w) => { acc[w.id] = w; return acc; }, {}) };
-  }
-
-  function openPuzzlePlayer(index) {
-    currentPuzzle = state.finalPuzzles[index];
-    const { grid, clueNums, words } = buildPuzzleGrid(currentPuzzle);
-    puzzleGrid = grid;
-    userAnswers = {};
-    selectedCell = null;
-    selectedDirection = 'across';
-
-    // Update UI
-    el('player-title').textContent = `Play Puzzle ${index + 1}`;
-    el('player-subtitle').textContent = `${formatDate(currentPuzzle.news_date)} · ${currentPuzzle.words.length} words · ${currentPuzzle.words.filter(w => w.direction === 'across').length} Across, ${currentPuzzle.words.filter(w => w.direction === 'down').length} Down`;
-    document.getElementById('puzzle-player').style.display = 'block';
-    document.getElementById('final-evaluation').style.display = 'none';
-    document.getElementById('learning-progress').style.display = 'none';
-
-    renderPuzzleGrid(grid, clueNums, words);
-    renderClues(words, clueNums);
-    renderPuzzleInfo(currentPuzzle, words);
-
-    // Focus first cell
-    setTimeout(() => focusFirstCell(), 100);
-  }
-
-  function focusFirstCell() {
-    for (let r = 0; r < 9; r++) {
-      for (let c = 0; c < 9; c++) {
-        if (puzzleGrid[r][c]) {
-          selectCell(r, c);
-          return;
-        }
-      }
-    }
-  }
-
-  function renderPuzzleGrid(grid, clueNums, words) {
-    const container = el('puzzle-grid-container');
-    const svgNS = 'http://www.w3.org/2000/svg';
-    const cellSize = 44;
-    const gap = 2;
-    const gridSize = 9;
-    const width = gridSize * (cellSize + gap) - gap;
-    const height = gridSize * (cellSize + gap) - gap;
-
-    let svg = `<svg xmlns="${svgNS}" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="grid" aria-label="Crossword grid">`;
-
-    for (let r = 0; r < gridSize; r++) {
-      for (let c = 0; c < gridSize; c++) {
-        const x = c * (cellSize + gap);
-        const y = r * (cellSize + gap);
-        const cell = grid[r][c];
-        const num = clueNums[`${r},${c}`];
-        const isSelected = selectedCell && selectedCell.r === r && selectedCell.c === c;
-        const userAns = userAnswers[`${r},${c}`]?.toUpperCase() || '';
-        const correctAns = cell ? cell.answer : '';
-        const isCorrect = userAns && userAns === correctAns;
-        const isIncorrect = userAns && userAns !== correctAns;
-
-        if (!cell) {
-          svg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="hsl(var(--foreground))" rx="2"/>`;
-        } else {
-          const fill = isSelected ? 'hsl(var(--primary) / 0.15)' : (isCorrect ? 'hsl(var(--primary) / 0.2)' : (isIncorrect ? 'hsl(var(--destructive) / 0.1)' : 'hsl(var(--background))'));
-          const stroke = isSelected ? 'hsl(var(--primary))' : (isCorrect ? 'hsl(var(--primary))' : (isIncorrect ? 'hsl(var(--destructive))' : 'hsl(var(--border))'));
-          const strokeWidth = isSelected || isCorrect || isIncorrect ? '2' : '1';
-
-          svg += `<rect x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" rx="3" data-r="${r}" data-c="${c}" tabindex="0" role="gridcell" aria-label="${num ? `${num} Across/Down` : 'Cell'}"/>`
-
-          if (num) {
-            svg += `<text x="${x + 4}" y="${y + 12}" font-size="9" font-weight="600" font-family="JetBrains Mono, monospace" fill="hsl(var(--muted-foreground))" pointer-events="none">${num}</text>`;
-          }
-
-          if (userAns) {
-            svg += `<text x="${x + cellSize/2}" y="${y + cellSize/2 + 5}" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace" fill="${isCorrect ? 'hsl(var(--primary))' : 'hsl(var(--destructive))'}" text-anchor="middle" pointer-events="none">${userAns}</text>`;
-          } else if (correctAns && (isSelected || isCorrect || isIncorrect)) {
-            // Show answer when revealed
-            svg += `<text x="${x + cellSize/2}" y="${y + cellSize/2 + 5}" font-size="18" font-weight="700" font-family="JetBrains Mono, monospace" fill="hsl(var(--muted-foreground))" text-anchor="middle" pointer-events="none" opacity="0.5">${correctAns}</text>`;
-          }
-        }
-      }
-    }
-
-    svg += '</svg>';
-    container.innerHTML = svg;
-
-    // Add click handlers
-    container.querySelectorAll('[data-r]').forEach(rect => {
-      rect.addEventListener('click', () => {
-        selectCell(parseInt(rect.dataset.r), parseInt(rect.dataset.c));
-      });
-      rect.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          selectCell(parseInt(rect.dataset.r), parseInt(rect.dataset.c));
-        }
-      });
-    });
-  }
-
-  function selectCell(r, c) {
-    if (!puzzleGrid[r][c]) return;
-    selectedCell = { r, c };
-    // Determine direction preference
-    const cell = puzzleGrid[r][c];
-    const acrossStart = (c === 0 || !puzzleGrid[r][c-1]);
-    const downStart = (r === 0 || !puzzleGrid[r-1][c]);
-    if (acrossStart && !downStart) selectedDirection = 'across';
-    else if (downStart && !acrossStart) selectedDirection = 'down';
-    // If both, keep current direction
-
-    renderPuzzleGrid(puzzleGrid, getClueNums(), getWords());
-    highlightCluesForCell(r, c);
-  }
-
-  function getClueNums() {
-    const clueNums = {};
-    let num = 1;
-    for (let r = 0; r < 9; r++) {
-      for (let c = 0; c < 9; c++) {
-        if (!puzzleGrid[r][c]) continue;
-        const acrossStart = (c === 0 || !puzzleGrid[r][c-1]);
-        const downStart = (r === 0 || !puzzleGrid[r-1][c]);
-        if (acrossStart || downStart) {
-          clueNums[`${r},${c}`] = num++;
-        }
-      }
-    }
-    return clueNums;
-  }
-
-  function getWords() {
-    return currentPuzzle.words.reduce((acc, w) => { acc[w.id] = w; return acc; }, {});
-  }
-
-  function highlightCluesForCell(r, c) {
-    const clueNums = getClueNums();
-    const num = clueNums[`${r},${c}`];
-    if (!num) return;
-
-    // Find the clue elements and highlight
-    document.querySelectorAll('.clue-item').forEach(item => {
-      const label = item.querySelector('.clue-label');
-      if (label && label.textContent.includes(String(num))) {
-        item.style.borderColor = 'hsl(var(--primary))';
-        item.style.boxShadow = 'var(--shadow-sm)';
-        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      } else {
-        item.style.borderColor = '';
-        item.style.boxShadow = '';
-      }
-    });
-  }
-
-  function renderClues(wordsMap, clueNums) {
-    const acrossContainer = el('across-clues');
-    const downContainer = el('down-clues');
-
-    const across = [];
-    const down = [];
-
-    currentPuzzle.words.forEach(w => {
-      const num = clueNums[`${w.row},${w.col}`];
-      if (!num) return;
-      const item = { num, id: w.id, clue: w.clue, length: w.answer.length, direction: w.direction, answer: w.answer };
-      if (w.direction === 'across') across.push(item);
-      else down.push(item);
-    });
-
-    across.sort((a, b) => a.num - b.num);
-    down.sort((a, b) => a.num - b.num);
-
-    const renderClueList = (items, container) => {
-      container.innerHTML = items.map(item => {
-        const userAns = getUserAnswerForWord(item.id);
-        const isCorrect = userAns && userAns.toUpperCase() === item.answer;
-        const isIncorrect = userAns && userAns.toUpperCase() !== item.answer;
-        return `
-          <div class="clue-item" data-word-id="${item.id}" data-direction="${item.direction}">
-            <span class="clue-label">${item.num}${item.direction === 'across' ? 'A' : 'D'}</span>
-            <span class="clue-text">${item.clue}</span>
-            <span class="font-mono text-xs text-muted">(${item.length})</span>
-            <input type="text" class="clue-input ${isCorrect ? 'correct' : ''} ${isIncorrect ? 'incorrect' : ''}" 
-                   maxlength="${item.length}" 
-                   data-word-id="${item.id}" 
-                   data-direction="${item.direction}"
-                   value="${userAns || ''}"
-                   placeholder="${'□'.repeat(item.length)}"
-                   aria-label="${item.num}${item.direction === 'across' ? ' Across' : ' Down'} clue"
-                   autocomplete="off" spellcheck="false">
-          </div>
-        `;
-      }).join('');
-    };
-
-    renderClueList(across, acrossContainer);
-    renderClueList(down, downContainer);
-
-    // Add input handlers
-    document.querySelectorAll('.clue-input').forEach(input => {
-      input.addEventListener('input', e => {
-        e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
-        const wordId = e.target.dataset.wordId;
-        const direction = e.target.dataset.direction;
-        const val = e.target.value;
-        if (val) {
-          // Fill grid cells
-          const word = wordsMap[wordId];
-          if (word) {
-            const dr = direction === 'down' ? 1 : 0;
-            const dc = direction === 'across' ? 1 : 0;
-            for (let i = 0; i < val.length && i < word.answer.length; i++) {
-              const r = word.row + i * dr;
-              const c = word.col + i * dc;
-              userAnswers[`${r},${c}`] = val[i];
-            }
-          }
-        }
-        renderPuzzleGrid(puzzleGrid, getClueNums(), wordsMap);
-        updateClueInputStates(wordsMap);
-      });
-
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Backspace' && !e.target.value) {
-          // Clear the cell and move to previous
-          const wordId = e.target.dataset.wordId;
-          const direction = e.target.dataset.direction;
-          const word = wordsMap[wordId];
-          if (word) {
-            const dr = direction === 'down' ? 1 : 0;
-            const dc = direction === 'across' ? 1 : 0;
-            for (let i = 0; i < word.answer.length; i++) {
-              const r = word.row + i * dr;
-              const c = word.col + i * dc;
-              delete userAnswers[`${r},${c}`];
-            }
-          }
-          renderPuzzleGrid(puzzleGrid, getClueNums(), wordsMap);
-          updateClueInputStates(wordsMap);
-        }
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-          navigateGrid(e.key);
-        }
-        if (e.key === ' ' || e.key === 'Space') {
-          e.preventDefault();
-          toggleDirection();
-        }
-      });
-
-      input.addEventListener('focus', () => {
-        const wordId = input.dataset.wordId;
-        const direction = input.dataset.direction;
-        highlightWordInGrid(wordId, direction);
-      });
-    });
-  }
-
-  function getUserAnswerForWord(wordId) {
-    const word = currentPuzzle.words.find(w => w.id === wordId);
-    if (!word) return '';
-    const dr = word.direction === 'down' ? 1 : 0;
-    const dc = word.direction === 'across' ? 1 : 0;
-    let ans = '';
-    for (let i = 0; i < word.answer.length; i++) {
-      const r = word.row + i * dr;
-      const c = word.col + i * dc;
-      ans += userAnswers[`${r},${c}`] || '';
-    }
-    return ans;
-  }
-
-  function updateClueInputStates(wordsMap) {
-    document.querySelectorAll('.clue-input').forEach(input => {
-      const wordId = input.dataset.wordId;
-      const userAns = getUserAnswerForWord(wordId);
-      const word = wordsMap[wordId];
-      if (!word) return;
-      const isComplete = userAns.length === word.answer.length;
-      const isCorrect = isComplete && userAns === word.answer;
-      const isIncorrect = isComplete && userAns !== word.answer;
-      input.classList.toggle('correct', isCorrect);
-      input.classList.toggle('incorrect', isIncorrect);
-    });
-  }
-
-  function highlightWordInGrid(wordId, direction) {
-    const word = currentPuzzle.words.find(w => w.id === wordId);
-    if (!word) return;
-    const dr = direction === 'down' ? 1 : 0;
-    const dc = direction === 'across' ? 1 : 0;
-    const cells = [];
-    for (let i = 0; i < word.answer.length; i++) {
-      cells.push({ r: word.row + i * dr, c: word.col + i * dc });
-    }
-    // Could add visual highlight here
-  }
-
-  function navigateGrid(key) {
-    if (!selectedCell) return;
-    let { r, c } = selectedCell;
-    let moved = false;
-
-    switch (key) {
-      case 'ArrowUp': r = Math.max(0, r - 1); moved = true; break;
-      case 'ArrowDown': r = Math.min(8, r + 1); moved = true; break;
-      case 'ArrowLeft': c = Math.max(0, c - 1); moved = true; break;
-      case 'ArrowRight': c = Math.min(8, c + 1); moved = true; break;
-    }
-
-    if (moved) {
-      // Find next valid cell in that direction
-      let nr = r, nc = c;
-      for (let i = 0; i < 9; i++) {
-        if (puzzleGrid[nr][nc]) {
-          selectCell(nr, nc);
-          break;
-        }
-        // Continue in same direction
-        switch (key) {
-          case 'ArrowUp': nr = Math.max(0, nr - 1); break;
-          case 'ArrowDown': nr = Math.min(8, nr + 1); break;
-          case 'ArrowLeft': nc = Math.max(0, nc - 1); break;
-          case 'ArrowRight': nc = Math.min(8, nc + 1); break;
-        }
-      }
-    }
-  }
-
-  function toggleDirection() {
-    if (!selectedCell) return;
-    const { r, c } = selectedCell;
-    const acrossStart = (c === 0 || !puzzleGrid[r][c-1]);
-    const downStart = (r === 0 || !puzzleGrid[r-1][c]);
-    if (acrossStart && downStart) {
-      selectedDirection = selectedDirection === 'across' ? 'down' : 'across';
-      highlightCluesForCell(r, c);
-    }
-  }
-
-  function checkPuzzle() {
-    const wordsMap = getWords();
-    let correct = 0;
-    let total = 0;
-
-    currentPuzzle.words.forEach(w => {
-      const userAns = getUserAnswerForWord(w.id);
-      if (userAns.length === w.answer.length) {
-        total++;
-        if (userAns === w.answer) correct++;
-      }
-    });
-
-    const pct = total ? Math.round(correct / total * 100) : 0;
-    showToast(`Checked: ${correct}/${total} correct (${pct}%)`, correct === total && total > 0 ? 'success' : 'info');
-
-    // Highlight correct/incorrect
-    updateClueInputStates(wordsMap);
-    renderPuzzleGrid(puzzleGrid, getClueNums(), wordsMap);
-  }
-
-  function revealPuzzle() {
-    currentPuzzle.words.forEach(w => {
-      const dr = w.direction === 'down' ? 1 : 0;
-      const dc = w.direction === 'across' ? 1 : 0;
-      for (let i = 0; i < w.answer.length; i++) {
-        const r = w.row + i * dr;
-        const c = w.col + i * dc;
-        userAnswers[`${r},${c}`] = w.answer[i];
-      }
-    });
-    const wordsMap = getWords();
-    updateClueInputStates(wordsMap);
-    renderPuzzleGrid(puzzleGrid, getClueNums(), wordsMap);
-    showToast('All answers revealed', 'info');
-  }
-
-  function clearPuzzle() {
-    userAnswers = {};
-    const wordsMap = getWords();
-    updateClueInputStates(wordsMap);
-    renderPuzzleGrid(puzzleGrid, getClueNums(), wordsMap);
-    showToast('Puzzle cleared', 'info');
-  }
-
-  function printPuzzle() {
-    window.print();
-  }
-
-  function viewPuzzleJSON(index) {
-    const puzzle = state.finalPuzzles[index];
-    const blob = new Blob([JSON.stringify(puzzle, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `final-${index + 1}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Downloaded puzzle JSON', 'success');
-  }
-
-  function renderPuzzleInfo(puzzle, wordsMap) {
-    const container = el('puzzle-info');
-    const stats = {};
-    puzzle.plays.forEach(p => { stats[p.persona] = p.words_solved; });
-
-    container.innerHTML = `
-      <div class="space-3">
-        <div>
-          <span class="text-xs text-muted">Date</span>
-          <div class="font-mono">${formatDate(puzzle.news_date)}</div>
-        </div>
-        <div>
-          <span class="text-xs text-muted">Words</span>
-          <div class="font-mono">${puzzle.words.length}</div>
-        </div>
-        <div>
-          <span class="text-xs text-muted">Crossings</span>
-          <div class="font-mono">${puzzle.crossings ?? '—'}</div>
-        </div>
-        <div>
-          <span class="text-xs text-muted">Unique Stories</span>
-          <div class="font-mono">${puzzle.unique_stories ?? '—'}</div>
-        </div>
-        <div class="pt-2 border-t">
-          <span class="text-xs text-muted">Persona Scores</span>
-          <div class="flex gap-4 mt-1 text-sm">
-            <span class="persona-badge persona-sports">Sports: ${stats.sports_fan ?? '—'}/8</span>
-            <span class="persona-badge persona-entertainment">Ent: ${stats.entertainment_fan ?? '—'}/8</span>
-            <span class="persona-badge persona-current">CA: ${stats.current_affairs_fan ?? '—'}/8</span>
-          </div>
-        </div>
-        <div class="pt-2 border-t">
-          <span class="text-xs text-muted">Clues</span>
-          <div class="mt-2 space-1 text-xs" style="max-height: 200px; overflow-y: auto;">
-            ${puzzle.words.map(w => `
-              <div class="flex gap-2">
-                <span class="font-mono text-primary">${w.id}</span>
-                <span class="text-muted flex-1 truncate">${w.clue}</span>
-                <span class="font-mono">${w.answer}</span>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function closePuzzlePlayer() {
-    document.getElementById('puzzle-player').style.display = 'none';
-    document.getElementById('final-evaluation').style.display = 'block';
-    document.getElementById('learning-progress').style.display = 'block';
-    currentPuzzle = null;
-  }
-
-  // ============================================================
-  // Tab Handling
-  // ============================================================
-  function setupTabs() {
-    document.querySelectorAll('.tabs').forEach(tabList => {
-      const tabs = tabList.querySelectorAll('.tab');
-      tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-          const panelId = tab.getAttribute('aria-controls');
-          const tabListId = tabList.id;
-
-          // Update tabs
-          tabList.querySelectorAll('.tab').forEach(t => {
-            t.classList.remove('active');
-            t.setAttribute('aria-selected', 'false');
-          });
-          tab.classList.add('active');
-          tab.setAttribute('aria-selected', 'true');
-
-          // Update panels
-          const panelPrefix = tabListId === 'learning-tabs' ? 'panel-' : 'panel-';
-          document.querySelectorAll(`[id^="${panelPrefix}"]`).forEach(panel => {
-            panel.classList.remove('active');
-          });
-          document.getElementById(panelId).classList.add('active');
-        });
-      });
-    });
-  }
-
-  // ============================================================
-  // Main Initialization
-  // ============================================================
-  async function init() {
-    // Load all data
-    const [rounds, comparisons, ablation, finalPuzzles, baselinePuzzles, strategy, learningMemory, runConfig] = await Promise.all([
-      loadJSON('round-1.json').then(r => r ? [r] : []),
-      // Actually load all rounds
-      (async () => {
-        const roundFiles = [];
-        for (let i = 1; i <= 5; i++) {
-          const r = await loadJSON(`round-${i}.json`);
-          if (r) roundFiles.push(r);
-        }
-        return roundFiles;
-      })(),
-      loadJSON('compare-1.json').then(c => c ? [c] : []),
-      (async () => {
-        const compFiles = [];
-        for (let i = 1; i <= 3; i++) {
-          const c = await loadJSON(`compare-${i}.json`);
-          if (c) compFiles.push(c);
-        }
-        return compFiles;
-      })(),
-      loadJSON('ablation.json'),
-      (async () => {
-        const puzzles = [];
-        for (let i = 1; i <= 3; i++) {
-          const p = await loadJSON(`final-${i}.json`);
-          if (p) puzzles.push(p);
-        }
-        return puzzles;
-      })(),
-      (async () => {
-        const puzzles = [];
-        for (let i = 1; i <= 3; i++) {
-          const p = await loadJSON(`baseline-${i}.json`);
-          if (p) puzzles.push(p);
-        }
-        return puzzles;
-      })(),
-      loadJSON('strategy.json'),
-      loadJSON('learning_memory.json'),
-      loadJSON('run_config.json'),
+    const roundStratProms = [1, 2, 3, 4, 5].map(async (n) => ({ round: n, data: await fetchJSON(`strategy-after-round-${n}.json`) }));
+    const compProms = [1, 2, 3].map((n) => fetchJSON(`compare-${n}.json`));
+    const puzzleSpecs = [
+      "final-1", "final-2", "final-3",
+      "baseline-1", "baseline-2", "baseline-3",
+      "round-1", "round-2", "round-3", "round-4", "round-5",
+      "practice-1", "practice-2", "practice-3", "practice-4", "practice-5",
+    ].map(async (id) => ({ id, puzzle: await fetchJSON(`${id}.json`) }));
+
+    const [strategiesByRound, comparisonsRaw, puzzlesRaw] = await Promise.all([
+      Promise.all(roundStratProms),
+      Promise.all(compProms),
+      Promise.all(puzzleSpecs),
     ]);
 
-    state = { rounds, comparisons, ablation, finalPuzzles, baselinePuzzles, strategy, learningMemory, runConfig };
+    app.metrics = metrics;
+    app.memory = memory;
+    app.config = config;
+    app.ablation = ablation;
+    app.strategy0 = strategy0;
+    app.strategiesByRound = strategiesByRound.filter((s) => s.data);
+    app.comparisons = comparisonsRaw.filter(Boolean);
+    app.puzzles = puzzlesRaw.filter((p) => p.puzzle);
+    app.puzzleMap = new Map(app.puzzles.map((p) => [p.puzzle.puzzle_id, p]));
 
-    // Render everything
+    renderHeroAndOverview();
     renderCharts();
-    renderRoundsTable();
-    renderPersonaComparison();
     renderTimeline();
-    renderStrategyMix();
-    renderStrategyRules();
-    renderPuzzles();
-    renderAblation();
-
-    // Setup UI
-    setupTabs();
-    setupEventListeners();
-
-    // Initialize Hairline figure
-    initHairlineFigure();
+    buildPicker();
   }
 
-  function renderCharts() {
-    // Solved chart
-    const solvedSvg = renderSolvedChart(state.rounds);
-    const solvedContainer = el('chart-solved');
-    if (solvedContainer) {
-      solvedContainer.innerHTML = '';
-      solvedContainer.appendChild(solvedSvg);
-    }
-
-    // Off-target chart
-    const offTargetSvg = renderOffTargetChart(state.rounds);
-    const offTargetContainer = el('chart-off-target');
-    if (offTargetContainer) {
-      offTargetContainer.innerHTML = '';
-      offTargetContainer.appendChild(offTargetSvg);
-    }
-
-    // Comparison chart
-    const comparisonSvg = renderComparisonChart(state.comparisons);
-    const comparisonContainer = el('chart-comparison');
-    if (comparisonContainer) {
-      comparisonContainer.innerHTML = '';
-      comparisonContainer.appendChild(comparisonSvg);
-    }
-  }
-
-  function setupEventListeners() {
-    // Puzzle player buttons
-    el('btn-back-to-puzzles')?.addEventListener('click', closePuzzlePlayer);
-    el('btn-check-puzzle')?.addEventListener('click', checkPuzzle);
-    el('btn-reveal-puzzle')?.addEventListener('click', revealPuzzle);
-    el('btn-clear-puzzle')?.addEventListener('click', clearPuzzle);
-    el('btn-print-puzzle')?.addEventListener('click', printPuzzle);
-
-    // Hero buttons (would need backend to actually run)
-    el('btn-run-learn')?.addEventListener('click', () => showToast('Run `python run.py learn` in terminal', 'info'));
-    el('btn-run-final')?.addEventListener('click', () => showToast('Run `python run.py final` in terminal', 'info'));
-    el('btn-view-puzzles')?.addEventListener('click', () => {
-      const puzzlesTab = document.querySelector('#tab-puzzles');
-      if (puzzlesTab) puzzlesTab.click();
-      el('panel-puzzles')?.scrollIntoView({ behavior: 'smooth' });
-    });
-
-    // Keyboard shortcuts for puzzle player
-    document.addEventListener('keydown', e => {
-      if (currentPuzzle && !e.target.matches('input, textarea')) {
-        if (e.key === 'Escape') closePuzzlePlayer();
-      }
-    });
-  }
-
-  // ============================================================
-  // Hairline Figure Initialization
-  // ============================================================
-  function initHairlineFigure() {
-    // The hairline figure is auto-initialized by the hairline kernel
-    // when the crossword-figure.js loads. We just need to ensure
-    // the canvas is ready.
-    const canvas = document.getElementById('hairline-crossword');
-    if (canvas && window.hairline) {
-      // Hairline will mount automatically
-      console.log('Hairline figure ready');
-    }
-  }
-
-  // Start
-  document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener("DOMContentLoaded", init);
 })();

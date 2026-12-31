@@ -1,318 +1,158 @@
-// NewsGrid AI — Crossword Hairline Figure
-// An isometric crossword grid that answers the pointer
-// Built on @lucasmarkes/hairline engine
+/**
+ * NewsGrid: isometric 9×9 crossword tray built from final-1 (2026-12-28).
+ * Hovering lifts the clue run in a distance-staggered wave on the 700ms ease-out
+ * curve; pressing a crossing toggles between Across and Down. No labels or fills.
+ */
+const {
+  Cam, clamp, disposer, facing, fit, flatDot, mk, place, pointer,
+  prism, proj, put, register, rings, seg, solid,
+  tdone, tset, tval, tween, unproj,
+} = HL;
 
-// Wait for Hairline to load (UMD global)
-function waitForHairline() {
-  return new Promise(resolve => {
-    const check = () => {
-      if (window.Hairline && window.Hairline.hairline && window.Hairline.HL) {
-        resolve(window.Hairline);
-      } else if (window.hairline && window.HL) {
-        resolve({ hairline: window.hairline, HL: window.HL });
-      } else {
-        setTimeout(check, 50);
-      }
-    };
-    check();
-  });
+const GRID = [
+  "#R#K#####", "KERALAM##", "#N#N####H", "HEAD####O", "#G#L#R##M",
+  "#A#A#A##B", "#D##SNEHA", "#E###J##L", "#SIDDIQUE",
+];
+const WORDS = [
+  { id: "1D", dir: "d", r: 0, c: 1, len: 9 }, { id: "2D", dir: "d", r: 0, c: 3, len: 6 },
+  { id: "3A", dir: "a", r: 1, c: 0, len: 7 }, { id: "4D", dir: "d", r: 2, c: 8, len: 7 },
+  { id: "5A", dir: "a", r: 3, c: 0, len: 4 }, { id: "6D", dir: "d", r: 4, c: 5, len: 5 },
+  { id: "7A", dir: "a", r: 6, c: 4, len: 5 }, { id: "8A", dir: "a", r: 8, c: 1, len: 8 },
+];
+
+const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
+const REST_FOCUS = "3A";
+
+const WORD_OF = new Map();
+for (const w of WORDS) {
+  for (let i = 0; i < w.len; i++) {
+    const k = `${w.r + (w.dir === "d" ? i : 0)},${w.c + (w.dir === "a" ? i : 0)}`;
+    if (!WORD_OF.has(k)) WORD_OF.set(k, []);
+    WORD_OF.get(k).push({ w, i });
+  }
 }
 
-let hairline, HL;
-waitForHairline().then(api => {
-  hairline = api.hairline;
-  HL = api.HL;
-  initFigure();
-}).catch(() => {
-  console.warn('Hairline not loaded, figure will not render');
-});
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let liftMax = value;
+  const C = Cam(45, 0.5, 1.48);
+  fit(C, [[X0, X0, -BASE_H], [X1, X1, -BASE_H], [X1, X0, 0], [X0, X1, 0], [X0, X0, 20], [X1, X1, 14]], 200, 166);
+  const P = proj(C), front = facing(C);
 
-function initFigure() {
-  const { stage, svg, prism, roundedRing, spring, register, tick, ease } = HL;
+  const g = mk("g", {}, svg);
+  const trayRings = rings(X0, X0, X1, X1, 7, 1.8);
+  put(solid(g), prism(P, front, trayRings[0], trayRings[1], -BASE_H, 0));
 
-  const CELL = 28;
-  const GAP = 2;
-  const GRID_W = 9;
-  const GRID_H = 9;
-  const ORIGIN_X = 160;
-  const ORIGIN_Y = 120;
+  const guide = mk("path", { class: "nf dash lo" }, g);
+  let gd = "";
+  for (let k = 0; k <= N; k += 3) {
+    gd += seg(P(k * CELL, 0, 0.05), P(k * CELL, T1, 0.05)) + seg(P(0, k * CELL, 0.05), P(T1, k * CELL, 0.05));
+  }
+  guide.setAttribute("d", gd);
 
-  // Puzzle pattern: 1 = white cell, 0 = black cell
-  const PATTERN = [
-    [1,1,1,1,1,1,1,1,1],
-    [1,0,1,1,1,0,1,1,1],
-    [1,1,1,1,1,1,1,0,1],
-    [1,1,1,0,1,1,1,1,1],
-    [1,1,1,1,1,1,1,1,1],
-    [1,1,0,1,1,1,0,1,1],
-    [1,1,1,1,1,1,1,1,1],
-    [1,1,1,1,0,1,1,1,1],
-    [1,1,1,1,1,1,1,1,1],
-  ];
+  const tiles = [];
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      if (GRID[r][c] === "#") continue;
+      const x0 = c * CELL + GAP * 0.5, y0 = r * CELL + GAP * 0.5;
+      const x1 = (c + 1) * CELL - GAP * 0.5, y1 = (r + 1) * CELL - GAP * 0.5;
+      const [ring, inner] = rings(x0, y0, x1, y1, 2.2, 1.1);
+      const members = WORD_OF.get(`${r},${c}`) || [];
+      const cross = members.length > 1;
+      const restZ = 2.6 + (cross ? 2.4 : 0) + Math.sin(r * 0.6 + c * 0.45) * 1.1;
+      tiles.push({ r, c, x0, y0, x1, y1, ring, inner, members, cross, restZ, z: tween(restZ), lastZ: -1 });
+    }
+  }
+  tiles.sort((a, b) => (a.r + a.c) - (b.r + b.c));
+  for (const t of tiles) {
+    t.el = solid(g);
+    t.dot = t.cross ? flatDot(t.el.g, C, 1.35, "dot m") : null;
+  }
 
-  // Clue numbers for numbered cells
-  const CLUE_NUMS = {};
-  let clueNum = 1;
-  for (let r = 0; r < GRID_H; r++) {
-    for (let c = 0; c < GRID_W; c++) {
-      if (!PATTERN[r][c]) continue;
-      const acrossStart = (c === 0 || !PATTERN[r][c-1]);
-      const downStart = (r === 0 || !PATTERN[r-1][c]);
-      if (acrossStart || downStart) {
-        CLUE_NUMS[`${r},${c}`] = clueNum++;
-      }
+  function pickTile([sx, sy]) {
+    const [wx, wy] = unproj(C, sx, sy, 2.5);
+    const c = Math.floor(wx / CELL), r = Math.floor(wy / CELL);
+    if (r < 0 || r >= N || c < 0 || c >= N || GRID[r][c] === "#") return null;
+    return tiles.find((t) => t.r === r && t.c === c) || null;
+  }
+
+  function paintTile(t, zNow) {
+    put(t.el, prism(P, front, t.ring, t.inner, 0, zNow));
+    if (t.dot) place(t.dot, P((t.x0 + t.x1) / 2, (t.y0 + t.y1) / 2, zNow));
+  }
+
+  const restAnchor = tiles.find((t) => t.members.some((m) => m.w.id === REST_FOCUS)) || tiles[0];
+  let activeWord = REST_FOCUS, activeAnchor = restAnchor, toggleIdx = 0;
+
+  function applyHighlight() {
+    for (const t of tiles) {
+      const hit = !!activeWord && t.members.some((m) => m.w.id === activeWord);
+      t.el.sil.classList.toggle("hi", hit);
+      if (t.dot) t.dot.classList.toggle("m", !hit);
     }
   }
 
-  // Answers for the demo puzzle (final-1)
-  const ANSWERS = {
-    // Across
-    "0,0": "CROSSWORD",  // 1A - 9 letters
-    "0,2": "NEWS",       // 4A - 4 letters (but crosses)
-    // Actually let's use a simpler approach - just show the grid structure
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    for (const t of tiles) {
+      const zNow = tval(t.z, now);
+      if (zNow !== t.lastZ) { t.lastZ = zNow; paintTile(t, zNow); }
+      if (!tdone(t.z, now)) moving = true;
+    }
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  function selectWord(wordId, anchorTile, now) {
+    activeWord = wordId;
+    activeAnchor = anchorTile;
+    for (const t of tiles) {
+      const onWord = !!wordId && t.members.some((m) => m.w.id === wordId);
+      const dist = anchorTile ? Math.abs(t.r - anchorTile.r) + Math.abs(t.c - anchorTile.c) : 0;
+      tset(t.z, onWord ? t.restZ + liftMax : t.restZ, now, dist * 38);
+    }
+    applyHighlight();
+    const w = wordId ? WORDS.find((x) => x.id === wordId) : null;
+    read.textContent = w ? `${w.id} · ${w.len}L` : "rest";
+    B.wake();
+  }
+
+  function onMove(pt) {
+    const t = pickTile(pt);
+    if (!t) { if (activeWord !== null) selectWord(null, null, performance.now()); return; }
+    const chosen = t.members[toggleIdx % t.members.length].w.id;
+    if (chosen !== activeWord || t !== activeAnchor) selectWord(chosen, t, performance.now());
+  }
+
+  function onDown(pt) {
+    const t = pickTile(pt);
+    if (!t) return;
+    if (t.members.length > 1) toggleIdx++;
+    selectWord(t.members[toggleIdx % t.members.length].w.id, t, performance.now());
+  }
+
+  function onLeave() {
+    toggleIdx = 0;
+    selectWord(REST_FOCUS, restAnchor, performance.now());
+  }
+
+  applyHighlight();
+  read.textContent = "rest";
+  for (const t of tiles) { t.lastZ = t.restZ; paintTile(t, t.restZ); }
+
+  bag.add(pointer(stage, { move: onMove, down: onDown, leave: onLeave }));
+  bag.add(() => svg.replaceChildren());
+  return {
+    set(v) { liftMax = clamp(v, 2, 16); if (activeWord) selectWord(activeWord, activeAnchor, performance.now()); },
+    destroy: bag.dispose,
   };
-
-  function isoX(col, row) {
-    return ORIGIN_X + (col - row) * (CELL * 0.866);
-  }
-
-  function isoY(col, row) {
-    return ORIGIN_Y + (col + row) * (CELL * 0.5);
-  }
-
-  function cellCorners(col, row) {
-    const x = isoX(col, row);
-    const y = isoY(col, row);
-    const h = CELL * 0.5;
-    const w = CELL * 0.866;
-    return [
-      [x, y - h],      // top
-      [x + w, y],      // right
-      [x, y + h],      // bottom
-      [x - w, y],      // left
-    ];
-  }
-
-  function drawCellFace(ctx, col, row, fill, stroke) {
-    const corners = cellCorners(col, row);
-    ctx.beginPath();
-    ctx.moveTo(...corners[0]);
-    for (let i = 1; i < 4; i++) ctx.lineTo(...corners[i]);
-    ctx.closePath();
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-    }
-  }
-
-  function drawCellSide(ctx, col, row, which, fill, stroke) {
-    const corners = cellCorners(col, row);
-    const h = CELL * 0.5;
-    let pts;
-    if (which === 'right') {
-      pts = [corners[1], corners[2], [corners[2][0], corners[2][1] + h], [corners[1][0], corners[1][1] + h]];
-    } else if (which === 'left') {
-      pts = [corners[3], corners[0], [corners[0][0], corners[0][1] + h], [corners[3][0], corners[3][1] + h]];
-    }
-    if (!pts) return;
-    ctx.beginPath();
-    ctx.moveTo(...pts[0]);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(...pts[i]);
-    ctx.closePath();
-    if (fill) {
-      ctx.fillStyle = fill;
-      ctx.fill();
-    }
-    if (stroke) {
-      ctx.strokeStyle = stroke;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-  }
-
-  function mount({ stage, svg, read }, value) {
-    // value: 0 = rest, 0.5 = hover, 1 = active
-    const intensity = value;
-
-    // State
-    let hoverCell = null;
-    let activeCell = null;
-    let revealProgress = 0;
-    let revealTarget = 0;
-
-    const cells = [];
-    for (let r = 0; r < GRID_H; r++) {
-      for (let c = 0; c < GRID_W; c++) {
-        if (PATTERN[r][c]) {
-          cells.push({ r, c, num: CLUE_NUMS[`${r},${c}`] || null });
-        }
-      }
-    }
-
-    // Pointer interaction
-    function hitTest(px, py) {
-      for (const cell of cells) {
-        const corners = cellCorners(cell.c, cell.r);
-        // Simple point-in-polygon for diamond
-        let inside = false;
-        for (let i = 0, j = corners.length - 1; i < corners.length; j = i++) {
-          const [xi, yi] = corners[i];
-          const [xj, yj] = corners[j];
-          const intersect = ((yi > py) !== (yj > py)) &&
-            (px < (xj - xi) * (py - yi) / (yj - yi) + xi);
-          if (intersect) inside = !inside;
-        }
-        if (inside) return cell;
-      }
-      return null;
-    }
-
-    stage.on('pointermove', (e) => {
-      const rect = svg.getBoundingClientRect();
-      const px = e.clientX - rect.left;
-      const py = e.clientY - rect.top;
-      hoverCell = hitTest(px, py);
-      read.set(hoverCell ? `Cell ${hoverCell.num || '—'} — ${hoverCell.r + 1},${hoverCell.c + 1}` : 'Crossword grid — hover a cell');
-    });
-
-    stage.on('pointerdown', (e) => {
-      if (hoverCell) {
-        activeCell = hoverCell;
-        revealTarget = 1;
-        read.set(`Revealing ${activeCell.num || 'cell'}…`);
-      }
-    });
-
-    stage.on('pointerup', () => {
-      if (activeCell) {
-        revealTarget = 0;
-        activeCell = null;
-        read.set(hoverCell ? `Cell ${hoverCell.num || '—'} — ${hoverCell.r + 1},${hoverCell.c + 1}` : 'Crossword grid — hover a cell');
-      }
-    });
-
-    stage.on('pointerleave', () => {
-      hoverCell = null;
-      activeCell = null;
-      revealTarget = 0;
-      read.set('Crossword grid — hover a cell');
-    });
-
-    // Animation loop
-    register(stage, (dt) => {
-      revealProgress += (revealTarget - revealProgress) * Math.min(dt * 8, 1);
-    });
-
-    // Render
-    function render() {
-      const ctx = svg.getContext('2d');
-      const { width, height } = svg;
-      ctx.clearRect(0, 0, width, height);
-
-      // Draw cells back-to-front (higher rows first for isometric)
-      const sorted = [...cells].sort((a, b) => (a.r + a.c) - (b.r + b.c));
-
-      for (const cell of sorted) {
-        const isHover = hoverCell && hoverCell.r === cell.r && hoverCell.c === cell.c;
-        const isActive = activeCell && activeCell.r === cell.r && activeCell.c === cell.c;
-        const num = cell.num;
-
-        // Base colors
-        const topFill = isActive ? '#34d399' : (isHover ? '#6ee7b7' : '#1b222c');
-        const topStroke = isActive || isHover ? '#34d399' : '#26303e';
-        const sideFill = isActive ? '#10b981' : (isHover ? '#34d399' : '#0f172a');
-        const sideStroke = '#1a2a3a';
-
-        // Draw right side
-        drawCellSide(ctx, cell.c, cell.r, 'right', sideFill, sideStroke);
-        // Draw left side
-        drawCellSide(ctx, cell.c, cell.r, 'left', sideFill, sideStroke);
-        // Draw top face
-        drawCellFace(ctx, cell.c, cell.r, topFill, topStroke);
-
-        // Draw clue number
-        if (num) {
-          const corners = cellCorners(cell.c, cell.r);
-          const x = corners[0][0];
-          const y = corners[0][1] - CELL * 0.35;
-          ctx.font = 'bold 9px "JetBrains Mono", monospace';
-          ctx.fillStyle = isActive || isHover ? '#34d399' : '#6b7280';
-          ctx.textAlign = 'center';
-          ctx.fillText(String(num), x, y);
-        }
-
-        // Draw reveal animation on active cell
-        if (isActive && revealProgress > 0.1) {
-          const corners = cellCorners(cell.c, cell.r);
-          const x = corners[0][0];
-          const y = corners[0][1] - CELL * 0.1;
-          ctx.font = 'bold 18px "JetBrains Mono", monospace';
-          ctx.fillStyle = `rgba(52, 211, 153, ${revealProgress})`;
-          ctx.textAlign = 'center';
-          ctx.fillText('?', x, y);
-        }
-      }
-
-      // Draw grid lines on top for clarity
-      ctx.strokeStyle = 'rgba(100, 116, 139, 0.3)';
-      ctx.lineWidth = 0.5;
-      for (const cell of cells) {
-        const corners = cellCorners(cell.c, cell.r);
-        ctx.beginPath();
-        ctx.moveTo(...corners[0]);
-        for (let i = 1; i < 4; i++) ctx.lineTo(...corners[i]);
-        ctx.closePath();
-        ctx.stroke();
-      }
-    }
-
-    // High-DPI canvas
-    function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = svg.parentElement.getBoundingClientRect();
-      svg.width = rect.width * dpr;
-      svg.height = rect.height * dpr;
-      svg.style.width = rect.width + 'px';
-      svg.style.height = rect.height + 'px';
-      const ctx = svg.getContext('2d');
-      ctx.scale(dpr, dpr);
-    }
-
-    resize();
-    window.addEventListener('resize', resize);
-
-    // Animation frame
-    function frame() {
-      render();
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-
-    return {
-      set(v) {
-        intensity = v;
-      },
-      destroy() {
-        window.removeEventListener('resize', resize);
-      },
-    };
-  }
-
-  hairline({
-    name: 'crossword',
-    means: 'An isometric 9×9 crossword grid that reveals clues on press — the core object of NewsGrid AI.',
-    rules: [1, 4, 5, 7, 9, 10],
-    range: [0, 0.5, 1],
-    tour: [
-      [160, 120],   // center
-      [200, 80],    // top-right
-      [120, 160],   // bottom-left
-    ],
-    mount,
-  });
 }
+
+hairline({
+  name: "newsgrid",
+  means: "Isometric 9×9 grid of final-1 (2026-12-28): hover lifts the clue run, press toggles crossings.",
+  rules: [1, 2, 4, 5, 9, 10],
+  range: [4, 9, 14],
+  tour: [[148, 128], [202, 166], [244, 184], null],
+  mount,
+});

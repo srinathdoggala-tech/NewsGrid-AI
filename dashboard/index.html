@@ -3,651 +3,391 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NewsGrid AI — Autonomous News Crossword Agent Dashboard">
-  <title>NewsGrid AI — Dashboard</title>
+  <meta name="description" content="NewsGrid AI: an autonomous Indian news crossword engine, evaluation ledger, and interactive puzzle player.">
+  <title>NewsGrid AI, Edition 2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../tokens.css">
-  <style>
-    /* Dashboard-specific styles */
-    .hairline-canvas {
-      width: 100%;
-      height: 400px;
-      max-width: 600px;
-      margin: 0 auto;
-      background: transparent;
-    }
-
-    .puzzle-card {
-      transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
-    }
-    .puzzle-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .metric-card {
-      background: hsl(var(--card));
-      border: 1px solid hsl(var(--border));
-      border-radius: var(--radius);
-      padding: var(--space-6);
-      text-align: center;
-      transition: border-color var(--duration-fast) var(--ease-out);
-    }
-    .metric-card:hover { border-color: hsl(var(--accent)); }
-
-    .metric-value {
-      font-size: var(--text-3xl);
-      font-weight: var(--weight-extrabold);
-      font-family: var(--font-display);
-      line-height: 1;
-    }
-    .metric-label {
-      font-size: var(--text-sm);
-      color: hsl(var(--muted-foreground));
-      margin-top: var(--space-1);
-    }
-
-    .chart-svg {
-      width: 100%;
-      height: 100%;
-      max-height: 380px;
-      display: block;
-    }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; animation: fade-in var(--duration-normal) var(--ease-out); }
-
-    .persona-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-1);
-      padding: var(--space-1) var(--space-2);
-      font-size: var(--text-xs);
-      font-weight: var(--weight-medium);
-      border-radius: calc(var(--radius) * 2);
-    }
-    .persona-sports { background: hsl(var(--brand-blue) / 0.15); color: var(--brand-blue); border: 1px solid hsl(var(--brand-blue) / 0.3); }
-    .persona-entertainment { background: hsl(var(--brand-amber) / 0.15); color: var(--brand-amber); border: 1px solid hsl(var(--brand-amber) / 0.3); }
-    .persona-current { background: hsl(var(--brand-accent) / 0.15); color: var(--brand-accent); border: 1px solid hsl(var(--brand-accent) / 0.3); }
-
-    .strategy-bar {
-      display: flex;
-      gap: var(--space-1);
-      height: 28px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: hsl(var(--secondary));
-    }
-    .strategy-segment {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 var(--space-2);
-      font-size: var(--text-xs);
-      font-weight: var(--weight-bold);
-      font-family: var(--font-mono);
-      color: white;
-      min-width: 32px;
-    }
-    .strategy-h { background: #2563eb; }
-    .strategy-a { background: #93c5fd; color: #1e3a5f; }
-    .strategy-eh { background: #ea580c; }
-    .strategy-ea { background: #fdba74; color: #7c2d12; }
-    .strategy-ch { background: #16a34a; }
-    .strategy-ca { background: #86efac; color: #14532d; }
-
-    .timeline-item {
-      position: relative;
-      padding-left: var(--space-8);
-      padding-bottom: var(--space-6);
-    }
-    .timeline-item::before {
-      content: '';
-      position: absolute;
-      left: 8px;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: hsl(var(--border));
-    }
-    .timeline-item:last-child::before { display: none; }
-    .timeline-dot {
-      position: absolute;
-      left: 0;
-      top: 2px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: hsl(var(--primary));
-      border: 3px solid hsl(var(--background));
-      box-shadow: 0 0 0 1px hsl(var(--border));
-    }
-    .timeline-content { background: hsl(var(--card)); border: 1px solid hsl(var(--border)); border-radius: var(--radius); padding: var(--space-4); }
-    .timeline-date { font-size: var(--text-xs); color: hsl(var(--muted-foreground)); font-family: var(--font-mono); margin-bottom: var(--space-1); }
-    .timeline-title { font-weight: var(--weight-semibold); margin-bottom: var(--space-2); }
-    .timeline-meta { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--text-xs); }
-    .timeline-tag { padding: var(--space-1) var(--space-2); background: hsl(var(--secondary)); border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius) * 2); }
-
-    .comparison-bar {
-      display: flex;
-      height: 32px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      background: hsl(var(--secondary));
-      position: relative;
-    }
-    .comparison-segment {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 var(--space-3);
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      color: white;
-    }
-    .comparison-first { background: #f47230; }
-    .comparison-learned { background: #257de0; }
-    .comparison-label { position: absolute; left: var(--space-3); top: 50%; transform: translateY(-50%); font-size: var(--text-xs); font-weight: var(--weight-bold); color: white; text-shadow: 0 1px 2px rgba(0,0,0,0.3); pointer-events: none; }
-
-    .puzzle-grid-container {
-      display: flex;
-      justify-content: center;
-      overflow-x: auto;
-      padding: var(--space-4);
-    }
-
-    .clues-panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-6);
-    }
-    @media (max-width: 768px) {
-      .clues-panel { grid-template-columns: 1fr; }
-    }
-
-    .clue-section-title {
-      font-size: var(--text-sm);
-      font-weight: var(--weight-semibold);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: hsl(var(--muted-foreground));
-      margin-bottom: var(--space-3);
-      padding-bottom: var(--space-2);
-      border-bottom: 1px solid hsl(var(--border));
-    }
-
-    .keyboard-hint {
-      font-size: var(--text-xs);
-      color: hsl(var(--muted-foreground));
-      padding: var(--space-2) var(--space-3);
-      background: hsl(var(--secondary));
-      border: 1px solid hsl(var(--border));
-      border-radius: var(--radius);
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
-    .kbd {
-      font-family: var(--font-mono);
-      font-size: var(--text-xs);
-      padding: 1px 6px;
-      background: hsl(var(--background));
-      border: 1px solid hsl(var(--border));
-      border-radius: 3px;
-      box-shadow: 0 1px 0 hsl(var(--border));
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: var(--space-12);
-      color: hsl(var(--muted-foreground));
-    }
-    .empty-state-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto var(--space-4);
-      opacity: 0.5;
-    }
-
-    .loading-skeleton {
-      background: linear-gradient(90deg, hsl(var(--secondary)) 25%, hsl(var(--muted)) 50%, hsl(var(--secondary)) 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.5s infinite;
-      border-radius: var(--radius);
-    }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
-    }
-
-    .toast {
-      position: fixed;
-      bottom: var(--space-6);
-      right: var(--space-6);
-      padding: var(--space-3) var(--space-4);
-      background: hsl(var(--card));
-      border: 1px solid hsl(var(--border));
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-xl);
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: transform var(--duration-normal) var(--ease-out), opacity var(--duration-normal) var(--ease-out);
-      z-index: 1000;
-    }
-    .toast.show { transform: translateY(0); opacity: 1; }
-    .toast.success { border-color: hsl(var(--primary)); }
-    .toast.error { border-color: hsl(var(--destructive)); }
-
-    /* Print styles for puzzle */
-    @media print {
-      .no-print { display: none !important; }
-      .puzzle-print { page-break-inside: avoid; }
-    }
-  </style>
 </head>
 <body>
-  <header class="hero" role="banner">
-    <div class="container hero-content">
-      <div class="hero-badge animate-fade-in stagger-1">
-        <span class="badge badge-success">Self-Improving News Agent</span>
-      </div>
-      <h1 class="hero-title animate-fade-in stagger-2">NewsGrid AI</h1>
-      <p class="hero-subtitle animate-fade-in stagger-3">Turns real daily Indian news into 9×9 crosswords — and calibrates itself autonomously from simulated readers.</p>
-
-      <div class="hero-stats animate-fade-in stagger-4" role="list" aria-label="Key metrics">
-        <div class="hero-stat" role="listitem">
-          <div class="hero-stat-value" id="metric-off-target">−56.6%</div>
-          <div class="hero-stat-label">Off-target reduction</div>
-        </div>
-        <div class="hero-stat" role="listitem">
-          <div class="hero-stat-value" id="metric-on-target">48% → 63%</div>
-          <div class="hero-stat-label">On-target rate (5–6/8)</div>
-        </div>
-        <div class="hero-stat" role="listitem">
-          <div class="hero-stat-value" id="metric-check">16 / 16</div>
-          <div class="hero-stat-label">check_puzzle.py PASS</div>
-        </div>
-        <div class="hero-stat" role="listitem">
-          <div class="hero-stat-value" id="metric-deps">0</div>
-          <div class="hero-stat-label">Dependencies (stdlib only)</div>
-        </div>
-      </div>
-
-      <div class="flex gap-3 flex-wrap animate-fade-in stagger-5" role="group" aria-label="Primary actions">
-        <button class="btn btn-primary btn-lg" id="btn-run-learn" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          Run Learning Loop
-        </button>
-        <button class="btn btn-outline btn-lg" id="btn-run-final" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12-10-12z"/></svg>
-          Evaluate Final
-        </button>
-        <button class="btn btn-ghost btn-lg" id="btn-view-puzzles" type="button">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          View Puzzles
-        </button>
-      </div>
-    </div>
-
-    <!-- Hairline Crossword Figure -->
-    <div class="container" style="margin-top: var(--space-8);">
-      <div class="hairline-canvas" id="hairline-crossword" role="img" aria-label="Interactive isometric crossword grid — hover cells to see coordinates, press to reveal"></div>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a class="brand" href="#overview" aria-label="NewsGrid AI home">
+        <span>NewsGrid AI</span>
+        <span class="brand-edition">Dec 2026</span>
+      </a>
+      <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+        <button class="nav-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="view-overview" type="button">Overview</button>
+        <button class="nav-tab" role="tab" id="tab-charts" aria-selected="false" aria-controls="view-charts" type="button">Charts &amp; strategy</button>
+        <button class="nav-tab" role="tab" id="tab-timeline" aria-selected="false" aria-controls="view-timeline" type="button">Learning log</button>
+        <button class="nav-tab" role="tab" id="tab-player" aria-selected="false" aria-controls="view-player" type="button">Play puzzles</button>
+      </nav>
     </div>
   </header>
 
-  <main role="main">
-    <!-- Learning Progress Section -->
-    <section class="section" id="learning-progress" aria-labelledby="learning-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="learning-title" class="section-title">Learning Progress</h2>
-          <p class="section-subtitle">Five rounds of autonomous learning on chronological news days (2026-12-23 → 2026-12-27). Each round evaluates out-of-sample, proposes changes, validates on a practice puzzle, and keeps only strict improvements.</p>
-        </header>
-
-        <div class="tabs" role="tablist" aria-label="Learning progress views" id="learning-tabs">
-          <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-overview" id="tab-overview">Overview</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-charts" id="tab-charts">Charts</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-timeline" id="tab-timeline">Timeline</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-strategy" id="tab-strategy">Strategy Evolution</button>
+  <main>
+    <section class="stage no-print" aria-labelledby="hero-title">
+      <div class="container stage-grid">
+        <div class="stage-copy">
+          <h1 id="hero-title">Daily news crosswords that calibrate themselves.</h1>
+          <p class="stage-lead">Eight connected words from verified Indian journalism, tested against three isolated reader personas and tuned automatically across five rounds.</p>
+          <div class="stage-actions">
+            <button class="btn btn-primary" id="btn-play-latest" type="button">Play final-1</button>
+            <button class="btn" id="btn-copy-cli" type="button">Copy run command</button>
+          </div>
+          <div class="stage-figures" aria-label="Verified run summary">
+            <div class="stat-item">
+              <div class="stat-val stat-val--accent" id="hero-off-target">2.00</div>
+              <div class="stat-label">Learned off-target (vs 2.56)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="hero-brier">0.142</div>
+              <div class="stat-label">R5 Brier score (from 0.250)</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="hero-violations">0 / 0</div>
+              <div class="stat-label">Crossing / length errors</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-val" id="hero-pass">14 / 14</div>
+              <div class="stat-label">check_puzzle.py pass</div>
+            </div>
+          </div>
         </div>
 
-        <div class="tab-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-4" role="list" aria-label="Key metrics">
-            <article class="metric-card" role="listitem">
-              <div class="metric-value text-primary" id="overview-rounds">5</div>
-              <div class="metric-label">Rounds Completed</div>
-            </article>
-            <article class="metric-card" role="listitem">
-              <div class="metric-value text-destructive" id="overview-initial-off">2.56</div>
-              <div class="metric-label">Initial Off-Target / Puzzle</div>
-            </article>
-            <article class="metric-card" role="listitem">
-              <div class="metric-value text-primary" id="overview-final-off">1.11</div>
-              <div class="metric-label">Final Off-Target / Puzzle</div>
-            </article>
-            <article class="metric-card" role="listitem">
-              <div class="metric-value text-accent" id="overview-brier">0.250 → 0.144</div>
-              <div class="metric-label">Brier Score Improvement</div>
-            </article>
+        <figure class="plate" aria-label="Interactive isometric crossword grid of final-1">
+          <div class="plate-head">
+            <span class="plate-name">final-1, 28 Dec 2026</span>
+            <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
+          <div class="hairline-host" id="hl-stage"></div>
+          <figcaption class="plate-controls">
+            <span class="plate-caption">Hover a tile to lift its clue run. Press a crossing to switch direction.</span>
+            <button class="btn btn-sm" id="btn-hl-tour" type="button" aria-pressed="false">Play tour</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Round Summary</h3>
-              </header>
-              <div class="card-content">
+    <div class="workspace">
+      <div class="container">
+        <div id="load-status" class="status-box" hidden role="status" aria-live="polite"></div>
+
+        <!-- View 1: Overview & Evaluation Ledger -->
+        <section class="view-panel is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="stack-6">
+            <div class="split-2">
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Unseen 3-day evaluation</h2>
+                  <span class="caption" id="eval-meta">28 to 30 Dec 2026, 3 repeats per puzzle</span>
+                </div>
                 <div class="table-wrap">
-                  <table class="table" id="rounds-table">
+                  <table class="ledger" id="comparison-table">
+                    <thead>
+                      <tr>
+                        <th>Strategy</th>
+                        <th>Persona</th>
+                        <th>Solved by day</th>
+                        <th class="num">Mean</th>
+                        <th class="num">On 5 to 6</th>
+                      </tr>
+                    </thead>
+                    <tbody id="comparison-body">
+                      <tr><td colspan="5" class="caption">Loading saved comparison records…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="caption" id="sig-note" style="margin-top: var(--space-4);"></p>
+              </article>
+
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Five-round learning ledger</h2>
+                  <span class="caption">Out-of-sample before updating</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="ledger">
                     <thead>
                       <tr>
                         <th>Round</th>
                         <th>Date</th>
-                        <th>Sports</th>
-                        <th>Ent.</th>
-                        <th>Curr. Aff.</th>
-                        <th>Off Target</th>
-                        <th>Result</th>
+                        <th class="num">S / E / CA</th>
+                        <th class="num">Off</th>
+                        <th class="num">Brier</th>
+                        <th>Gate</th>
                       </tr>
                     </thead>
-                    <tbody id="rounds-body"></tbody>
+                    <tbody id="rounds-body">
+                      <tr><td colspan="6" class="caption">Loading round ledger…</td></tr>
+                    </tbody>
                   </table>
                 </div>
+              </article>
+            </div>
+
+            <div class="split-even">
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Hyperparameter sensitivity</h2>
+                  <span class="caption">Stability across fade, lean, penalty, and crossing bonus</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="ledger">
+                    <thead>
+                      <tr>
+                        <th>Parameter</th>
+                        <th>Value</th>
+                        <th class="num">Headline words</th>
+                        <th class="num">Expected cost</th>
+                      </tr>
+                    </thead>
+                    <tbody id="sensitivity-body">
+                      <tr><td colspan="4" class="caption">Loading sensitivity matrix…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+
+              <article class="well">
+                <div class="sheet-head">
+                  <h2>Constraint and taste audit</h2>
+                  <span class="caption">All 14 saved puzzles</span>
+                </div>
+                <div class="table-wrap">
+                  <table class="ledger">
+                    <thead>
+                      <tr>
+                        <th>Check</th>
+                        <th class="num">Prior run</th>
+                        <th class="num">Current run</th>
+                      </tr>
+                    </thead>
+                    <tbody id="audit-body">
+                      <tr><td>Crossing-letter violations</td><td class="num">42</td><td class="num">0</td></tr>
+                      <tr><td>Wrong-length guesses</td><td class="num">47</td><td class="num">0</td></tr>
+                      <tr><td>Taste-filter flags</td><td class="num">1</td><td class="num">0</td></tr>
+                      <tr><td>Generic filler answers</td><td class="num">4</td><td class="num">0</td></tr>
+                      <tr><td>Partial proper nouns</td><td class="num">2</td><td class="num">0</td></tr>
+                      <tr><td>Repeated answers (final 1 to 3)</td><td class="num">1</td><td class="num">0</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="caption" id="ablation-status" style="margin-top: var(--space-4);">Four-arm ablation is wired via <code class="mono">python run.py ablate</code> and awaits fresh daily API quota.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 2: Charts & Strategy -->
+        <section class="view-panel" id="view-charts" role="tabpanel" aria-labelledby="tab-charts">
+          <div class="stack-6">
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Pre-round out-of-sample Brier score</h2>
+                <span class="caption">Predicted solve probability before reading each new day (lower is better)</span>
+              </div>
+              <div class="chart-frame" id="chart-brier"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="swatch swatch-learned"></span>Observed pre-round Brier score</span>
               </div>
             </article>
 
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Persona Performance (Learned vs Initial)</h3>
-              </header>
-              <div class="card-content">
-                <div class="space-4" id="persona-comparison">
-                  <!-- Populated by JS -->
+            <div class="split-even">
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Words off target by round</h2>
+                  <span class="caption">Baseline zero, lower is better</span>
+                </div>
+                <div class="chart-frame" id="chart-off-target"></div>
+              </article>
+
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>First vs learned on unseen days</h2>
+                  <span class="caption">Nine plays per persona per strategy, target band shaded</span>
+                </div>
+                <div class="chart-frame" id="chart-comparison"></div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="swatch swatch-first"></span>First (strategy-0)</span>
+                  <span class="legend-item"><span class="swatch swatch-learned"></span>Learned (final strategy)</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="split-even">
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Word mix evolution</h2>
+                  <span class="caption">Dark segments are own-headline words; light segments are body-only</span>
+                </div>
+                <div class="stack-4" id="strategy-mix"></div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="swatch swatch-sports-h"></span>Sports headline</span>
+                  <span class="legend-item"><span class="swatch swatch-sports-a"></span>Sports article</span>
+                  <span class="legend-item"><span class="swatch swatch-ent-h"></span>Ent. headline</span>
+                  <span class="legend-item"><span class="swatch swatch-ent-a"></span>Ent. article</span>
+                  <span class="legend-item"><span class="swatch swatch-ca-h"></span>CA headline</span>
+                  <span class="legend-item"><span class="swatch swatch-ca-a"></span>CA article</span>
+                </div>
+              </article>
+
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Active clue rules</h2>
+                  <span class="caption" id="strategy-version-label">Latest saved strategy</span>
+                </div>
+                <div id="strategy-rules"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- View 3: Learning Log -->
+        <section class="view-panel" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+          <article class="sheet">
+            <div class="sheet-head">
+              <h2>Autonomous round-by-round log</h2>
+              <span class="caption">Generated directly from results/learning_memory.json</span>
+            </div>
+            <div id="timeline-list"></div>
+          </article>
+        </section>
+
+        <!-- View 4: Interactive Crossword Player -->
+        <section class="view-panel" id="view-player" role="tabpanel" aria-labelledby="tab-player">
+          <article class="sheet">
+            <div class="player-toolbar no-print">
+              <div class="stack-2">
+                <h2 id="player-heading">Play final-1</h2>
+                <span class="caption" id="player-meta">Select any saved puzzle to solve with keyboard navigation and source verification.</span>
+              </div>
+              <div style="display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;">
+                <label for="puzzle-picker" class="caption">Puzzle</label>
+                <select id="puzzle-picker" class="puzzle-select" aria-label="Choose a saved crossword puzzle"></select>
+                <button class="btn btn-sm" id="btn-download-json" type="button">Download JSON</button>
+              </div>
+            </div>
+
+            <div class="player-layout">
+              <div>
+                <div class="xw-grid" id="xw-grid" role="grid" aria-label="Interactive 9 by 9 crossword grid"></div>
+                <div class="player-actions no-print">
+                  <button class="btn btn-primary btn-sm" id="btn-check" type="button">Check puzzle</button>
+                  <button class="btn btn-sm" id="btn-reveal-word" type="button">Reveal word</button>
+                  <button class="btn btn-sm" id="btn-reveal-all" type="button">Reveal all</button>
+                  <button class="btn btn-sm" id="btn-clear" type="button">Clear</button>
+                  <button class="btn btn-sm" id="btn-print" type="button">Print</button>
+                </div>
+                <p class="key-help no-print">
+                  Keys: <kbd>Arrow</kbd> move, <kbd>Space</kbd> toggle across/down, <kbd>Backspace</kbd> clear letter, <kbd>Tab</kbd> next clue.
+                </p>
+              </div>
+
+              <div class="stack-6">
+                <div class="clue-columns">
+                  <div>
+                    <div class="clue-head">Across</div>
+                    <div id="across-list"></div>
+                  </div>
+                  <div>
+                    <div class="clue-head">Down</div>
+                    <div id="down-list"></div>
+                  </div>
+                </div>
+
+                <div class="well">
+                  <div class="sheet-head">
+                    <h3>Recorded persona plays</h3>
+                    <span class="caption">No cross-puzzle memory, answers hidden</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="ledger">
+                      <thead>
+                        <tr>
+                          <th>Persona</th>
+                          <th class="num">Solved</th>
+                          <th class="num">Attempts</th>
+                          <th>Gave up</th>
+                        </tr>
+                      </thead>
+                      <tbody id="persona-plays-body"></tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
-            </article>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-charts" role="tabpanel" aria-labelledby="tab-charts">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="card chart-container">
-              <header>
-                <h3 class="chart-title">Words Solved per Round</h3>
-                <p class="chart-subtitle">Out of 8. Green band = target (5 or 6). Each round uses a different day's news.</p>
-              </header>
-              <svg class="chart-svg" id="chart-solved" viewBox="0 0 760 320" role="img" aria-label="Line chart showing words solved per persona per round"></svg>
-            </article>
-            <article class="card chart-container">
-              <header>
-                <h3 class="chart-title">Words Off Target per Round</h3>
-                <p class="chart-subtitle">How far the three personas were from 5–6, added up. Lower is better; 0 is perfect.</p>
-              </header>
-              <svg class="chart-svg" id="chart-off-target" viewBox="0 0 760 320" role="img" aria-label="Bar chart showing off-target words per round"></svg>
-            </article>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline">
-          <div class="space-6" id="timeline">
-            <!-- Populated by JS -->
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-strategy" role="tabpanel" aria-labelledby="tab-strategy">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Word Mix Evolution</h3>
-                <p class="text-sm text-muted mt-1">Dark = headline-only words, Light = article-only words. H = headline, A = article.</p>
-              </header>
-              <div class="card-content space-6" id="strategy-mix">
-                <!-- Populated by JS -->
-              </div>
-            </article>
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Learned Clue Rules</h3>
-              </header>
-              <div class="card-content space-4" id="strategy-rules">
-                <!-- Populated by JS -->
-              </div>
-            </article>
-          </div>
-        </div>
+            </div>
+          </article>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <!-- Final Evaluation Section -->
-    <section class="section" id="final-evaluation" aria-labelledby="final-title">
-      <div class="container">
-        <header class="section-header">
-          <h2 id="final-title" class="section-title">Final Evaluation (Unseen Days)</h2>
-          <p class="section-subtitle">Learned strategy vs. initial strategy on three unseen news days (2026-12-28, 29, 30). 3 repeats per puzzle = 27 paired persona plays each. Strictly forward-in-time evaluation.</p>
-        </header>
-
-        <div class="tabs" role="tablist" aria-label="Final evaluation views" id="final-tabs">
-          <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-comparison" id="tab-comparison">Comparison</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-ablation" id="tab-ablation">Ablation</button>
-          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-puzzles" id="tab-puzzles">Puzzles</button>
-        </div>
-
-        <div class="tab-panel active" id="panel-comparison" role="tabpanel" aria-labelledby="tab-comparison">
-          <div class="card">
-            <div class="card-content">
-              <div class="chart-container" style="padding: var(--space-6);">
-                <svg class="chart-svg" id="chart-comparison" viewBox="0 0 760 320" role="img" aria-label="Dot plot comparing first vs learned creator by persona"></svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Sports Fan</h3>
-              </header>
-              <div class="card-content">
-                <div class="comparison-bar" id="bar-sports" role="img" aria-label="Sports fan comparison"></div>
-                <div class="flex justify-between text-sm text-muted mt-2">
-                  <span>First: <span id="sports-first-avg" class="font-mono">4.1</span></span>
-                  <span>Learned: <span id="sports-learned-avg" class="font-mono">4.8</span></span>
-                </div>
-              </div>
-            </article>
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Entertainment Fan</h3>
-              </header>
-              <div class="card-content">
-                <div class="comparison-bar" id="bar-ent" role="img" aria-label="Entertainment fan comparison"></div>
-                <div class="flex justify-between text-sm text-muted mt-2">
-                  <span>First: <span id="ent-first-avg" class="font-mono">6.1</span></span>
-                  <span>Learned: <span id="ent-learned-avg" class="font-mono">5.0</span></span>
-                </div>
-              </div>
-            </article>
-            <article class="card">
-              <header class="card-header">
-                <h3 class="text-lg font-semibold">Current Affairs Fan</h3>
-              </header>
-              <div class="card-content">
-                <div class="comparison-bar" id="bar-ca" role="img" aria-label="Current affairs fan comparison"></div>
-                <div class="flex justify-between text-sm text-muted mt-2">
-                  <span>First: <span id="ca-first-avg" class="font-mono">4.6</span></span>
-                  <span>Learned: <span id="ca-learned-avg" class="font-mono">5.3</span></span>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <div class="card mt-8">
-            <header class="card-header">
-              <h3 class="text-lg font-semibold">Summary Metrics</h3>
-            </header>
-            <div class="card-content">
-              <div class="table-wrap">
-                <table class="table">
-                  <thead>
-                    <tr>
-                      <th>Metric</th>
-                      <th>First Strategy</th>
-                      <th>Learned Strategy</th>
-                      <th>Delta</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Mean off-target / puzzle</td>
-                      <td class="font-mono text-destructive" id="summary-first-off">2.56</td>
-                      <td class="font-mono text-primary" id="summary-learned-off">1.11</td>
-                      <td class="font-mono font-semibold text-primary" id="summary-delta-off">−1.45 (−56.6%)</td>
-                    </tr>
-                    <tr>
-                      <td>On-target rate (5–6/8)</td>
-                      <td class="font-mono" id="summary-first-on">48%</td>
-                      <td class="font-mono" id="summary-learned-on">63%</td>
-                      <td class="font-mono font-semibold text-primary" id="summary-delta-on">+15 pp</td>
-                    </tr>
-                    <tr>
-                      <td>Total persona plays</td>
-                      <td class="font-mono" colspan="2">27 each</td>
-                      <td>—</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+    <section class="ink-band no-print" aria-labelledby="cli-title">
+      <div class="container split-2">
+        <div class="stack-4">
+          <h2 id="cli-title">Reproduce from one command.</h2>
+          <p>Zero third-party packages. News ingests straight from The Indian Express and The Hindu RSS feeds with JSON-LD publication-date checks.</p>
+          <div class="stage-actions">
+            <a class="btn btn--on-ink" href="../REPORT.md">Read one-page report</a>
+            <a class="btn btn--on-ink" href="https://github.com/srinathdoggala-tech/NewsGrid-AI" target="_blank" rel="noopener">View source</a>
           </div>
         </div>
-
-        <div class="tab-panel" id="panel-ablation" role="tabpanel" aria-labelledby="tab-ablation">
-          <div class="card">
-            <div class="card-content">
-              <h3 class="text-lg font-semibold mb-4">Ablation Study: Word Mix vs. Clue Rules</h3>
-              <p class="text-sm text-muted mb-6">Isolating the contribution of mix optimization (learned mix, no rules) vs. rule edits (baseline mix, learned rules) on the same unseen days.</p>
-              <div class="table-wrap">
-                <table class="table" id="ablation-table">
-                  <thead>
-                    <tr>
-                      <th>Condition</th>
-                      <th>Mix</th>
-                      <th>Clue Rules</th>
-                      <th>Mean Solved</th>
-                      <th>Mean Off-Target</th>
-                      <th>On-Target Rate</th>
-                    </tr>
-                  </thead>
-                  <tbody id="ablation-body"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-panel" id="panel-puzzles" role="tabpanel" aria-labelledby="tab-puzzles">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="puzzles-grid">
-            <!-- Puzzle cards populated by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Interactive Puzzle Player Section -->
-    <section class="section" id="puzzle-player" aria-labelledby="player-title" style="display: none;">
-      <div class="container">
-        <header class="section-header flex justify-between items-end">
-          <div>
-            <h2 id="player-title" class="section-title">Play Puzzle</h2>
-            <p class="section-subtitle" id="player-subtitle">Interactive crossword — click cells or clues to solve</p>
-          </div>
-          <button class="btn btn-ghost" id="btn-back-to-puzzles" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-            Back to Puzzles
-          </button>
-        </header>
-
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2">
-            <article class="card puzzle-print">
-              <div class="card-content p-0">
-                <div class="puzzle-grid-container" id="puzzle-grid-container">
-                  <!-- Puzzle grid rendered here -->
-                </div>
-              </div>
-            </article>
-
-            <div class="clues-panel mt-6">
-              <section aria-labelledby="across-title">
-                <h3 id="across-title" class="clue-section-title">Across</h3>
-                <div class="clue-list" id="across-clues"></div>
-              </section>
-              <section aria-labelledby="down-title">
-                <h3 id="down-title" class="clue-section-title">Down</h3>
-                <div class="clue-list" id="down-clues"></div>
-              </section>
-            </div>
-
-            <div class="flex gap-3 mt-6 flex-wrap no-print">
-              <button class="btn btn-primary" id="btn-check-puzzle" type="button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                Check Answers
-              </button>
-              <button class="btn btn-secondary" id="btn-reveal-puzzle" type="button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                Reveal All
-              </button>
-              <button class="btn btn-outline" id="btn-clear-puzzle" type="button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-                Clear
-              </button>
-              <button class="btn btn-ghost" id="btn-print-puzzle" type="button">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                Print
-              </button>
-            </div>
-
-            <div class="keyboard-hint mt-4 no-print">
-              <kbd>Tab</kbd> / <kbd>Shift+Tab</kbd> navigate · <kbd>Arrow keys</kbd> move · <kbd>Space</kbd> toggle across/down · <kbd>Backspace</kbd> delete
-            </div>
-          </div>
-
-          <aside class="card" aria-label="Puzzle info">
-            <header class="card-header">
-              <h3 class="text-lg font-semibold" id="puzzle-info-title">Puzzle Info</h3>
-            </header>
-            <div class="card-content space-4" id="puzzle-info">
-              <!-- Populated by JS -->
-            </div>
-          </aside>
-        </div>
+        <pre class="code-sample"><span class="code-head">command</span>
+python -u run.py learn
+python -u run.py final 2026-12-28 2026-12-29 2026-12-30
+python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30
+python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json</pre>
       </div>
     </section>
   </main>
 
-  <footer class="footer" role="contentinfo">
-    <div class="container flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-start">
-      <p>NewsGrid AI — Autonomous News Crossword Agent</p>
-      <p class="flex items-center gap-2">
-        <span>Built for dubdub AI Engineer (Intern – Content Engine) assignment</span>
-        <a href="https://github.com/srinathdoggala-tech/NewsGrid-AI" target="_blank" rel="noopener" class="text-primary hover:underline">GitHub</a>
-        <span>·</span>
-        <a href="https://indianexpress.com/" target="_blank" rel="noopener" class="text-primary hover:underline">The Indian Express</a>
-        <span>·</span>
-        <a href="https://www.thehindu.com/" target="_blank" rel="noopener" class="text-primary hover:underline">The Hindu</a>
-      </p>
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span>NewsGrid AI, dubdub AI Engineer (Intern) assignment</span>
+      <div class="footer-links">
+        <a href="../results/improvement_log.md">Improvement log</a>
+        <a href="../results/comparison.md">Comparison</a>
+        <a href="https://indianexpress.com/" target="_blank" rel="noopener">The Indian Express</a>
+        <a href="https://www.thehindu.com/" target="_blank" rel="noopener">The Hindu</a>
+      </div>
     </div>
   </footer>
 
-  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Load Hairline kernel and figure -->
-  <script src="https://cdn.jsdelivr.net/npm/@lucasmarkes/hairline@latest/dist/index.js"></script>
+  <script src="hairline-kernel.js"></script>
+  <script>
+    window.hairline = (figure) => {
+      const stage = document.getElementById("hl-stage");
+      const readEl = document.getElementById("hl-read");
+      const tourBtn = document.getElementById("btn-hl-tour");
+      if (!stage || !window.HL) return;
+      HL.inject(document);
+      stage.setAttribute("data-hairline", figure.name);
+      stage.setAttribute("role", "img");
+      stage.setAttribute("aria-label", figure.means);
+      const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+      const read = {
+        get textContent() { return readEl ? readEl.textContent : ""; },
+        set textContent(v) { if (readEl) readEl.textContent = v == null ? "" : String(v); },
+      };
+      const handle = figure.mount({ stage, svg, read }, figure.range[1]);
+      window.hairline.figure = handle;
+      let playing = null;
+      tourBtn?.addEventListener("click", () => {
+        const active = tourBtn.getAttribute("aria-pressed") === "true";
+        if (active && playing) {
+          playing.stop();
+          playing = null;
+        } else {
+          playing = HL.tour(stage, figure.tour || HL.LAP);
+        }
+        tourBtn.setAttribute("aria-pressed", String(!active));
+        tourBtn.textContent = active ? "Play tour" : "Stop tour";
+      });
+    };
+  </script>
   <script src="crossword-figure.js"></script>
   <script src="dashboard.js"></script>
 </body>
