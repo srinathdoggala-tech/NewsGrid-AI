@@ -113,7 +113,7 @@ function mount({ stage, svg, read }, value) {
     }
     applyHighlight();
     const w = wordId ? WORDS.find((x) => x.id === wordId) : null;
-    read.textContent = w ? `${w.id} · ${w.len}L` : "rest";
+    read.textContent = w ? `${w.id}, ${w.len} letters` : "rest";
     B.wake();
   }
 
@@ -153,6 +153,6 @@ hairline({
   means: "Isometric 9×9 grid of final-1 (2026-12-28): hover lifts the clue run, press toggles crossings.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
-  tour: [[148, 128], [202, 166], [244, 184], null],
+  tour: [[183, 113], [267, 205], [150, 213], null],
   mount,
 });

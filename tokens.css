@@ -157,6 +157,10 @@ p {
   max-width: 62ch;
 }
 
+figure {
+  margin: 0;
+}
+
 a {
   color: var(--color-ink);
   text-decoration: underline;
@@ -277,6 +281,7 @@ img, svg {
 
 /* Surfaces: sheet & well (no shadows, two rule weights) */
 .sheet {
+  min-width: 0;
   background: var(--color-sheet);
   border-top: var(--rule-bar) solid var(--color-ink);
   border-bottom: var(--rule-hair) solid var(--color-rule-2);
@@ -284,6 +289,7 @@ img, svg {
 }
 
 .well {
+  min-width: 0;
   background: var(--color-paper-2);
   border-top: var(--rule-bar) solid var(--color-rule-2);
   padding: var(--space-5);
@@ -508,6 +514,8 @@ table.ledger tbody tr.is-highlight td {
 /* Hairline isometric plate */
 .plate {
   position: relative;
+  min-width: 0;
+  margin: 0;
   background: var(--color-sheet);
   border-top: var(--rule-bar) solid var(--color-ink);
   border-bottom: var(--rule-hair) solid var(--color-rule-2);
@@ -977,6 +985,8 @@ table.ledger tbody tr.is-highlight td {
 
 .code-sample {
   margin: 0;
+  min-width: 0;
+  max-width: 100%;
   padding: var(--space-4);
   background: transparent;
   border-top: var(--rule-bar) solid var(--color-accent);
@@ -1067,21 +1077,45 @@ table.ledger tbody tr.is-highlight td {
 }
 
 @media (max-width: 560px) {
+  :root {
+    --container-gutter: 1rem;
+  }
+  h1 {
+    font-size: clamp(1.875rem, 8vw, var(--text-display));
+  }
+  .sheet,
+  .well {
+    padding: var(--space-4);
+  }
+  .stage {
+    padding: var(--space-6) 0 var(--space-5);
+  }
+  .plate-controls {
+    flex-wrap: wrap;
+  }
+  .nav-tab {
+    padding: 0 var(--space-2);
+    font-size: var(--text-xs);
+  }
   .log-entry {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-2);
   }
   .mix-row {
-    grid-template-columns: 96px minmax(0, 1fr) 44px;
+    grid-template-columns: 92px minmax(0, 1fr) 44px;
     gap: var(--space-2);
   }
   .xw-grid {
-    grid-template-columns: repeat(9, 34px);
-    grid-template-rows: repeat(9, 34px);
+    width: 100%;
+    max-width: 342px;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-rows: none;
+    aspect-ratio: 1;
   }
   .xw-cell {
-    width: 34px;
-    height: 34px;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1;
   }
   .xw-input {
     font-size: var(--text-base);

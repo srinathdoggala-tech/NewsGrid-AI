@@ -206,7 +206,7 @@
             : `<span class="tag tag-warn">Undone (${r.off_target_before} to ${r.practice_off_target})</span>`;
         return `<tr>
           <td class="num">${r.round}</td>
-          <td class="mono">${esc(r.day)}</td>
+          <td class="mono" style="white-space:nowrap;">${esc(fmtDate(r.day))}</td>
           <td class="num">${sc.sports_fan ?? "-"} / ${sc.entertainment_fan ?? "-"} / ${sc.current_affairs_fan ?? "-"}</td>
           <td class="num">${r.off_target_before}</td>
           <td class="num">${r.pre_round_brier != null ? r.pre_round_brier.toFixed(3) : "-"}</td>
@@ -256,7 +256,7 @@
     host.replaceChildren();
     const pts = rounds.filter((r) => r.pre_round_brier != null);
     if (!pts.length) return;
-    const W = 960, H = 220, L = 58, R = 28, T = 24, B = 38;
+    const W = 960, H = 220, L = 62, R = 56, T = 26, B = 38;
     const pw = W - L - R, ph = H - T - B;
     const lo = 0.10, hi = 0.28;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Pre-round Brier score from round 1 to round 5" }, host);
@@ -715,12 +715,14 @@
   function renderPersonaPlays() {
     const body = $("persona-plays-body");
     if (!body || !app.currentPuzzle) return;
+    const ansByWord = new Map(app.currentPuzzle.words.map((w) => [w.id, w.answer]));
     body.innerHTML = app.currentPuzzle.plays.map((p) => {
       const name = PERSONAS.find((x) => x.key === p.persona)?.label || p.persona;
+      const misses = (p.attempts || []).filter((a) => a.guess !== ansByWord.get(a.word)).length;
       return `<tr>
         <td>${esc(name)}</td>
         <td class="num">${p.words_solved} / 8</td>
-        <td class="num">${p.attempts.length} (limit ${LIMIT[p.persona] ?? "-"})</td>
+        <td class="num">${misses} / ${LIMIT[p.persona] ?? "-"}</td>
         <td>${p.gave_up ? '<span class="tag tag-warn">Yes</span>' : '<span class="tag tag-ok">No</span>'}</td>
       </tr>`;
     }).join("");
