@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-1",
+  "news_date": "2026-12-28",
+  "grid": [
+    "MRIDANGAM",
+    "###H###P#",
+    "GAGANYAAN",
+    "###K###R#",
+    "K#HAVERTZ",
+    "A######M#",
+    "RENEGADES",
+    "A######N#",
+    "N##SQLITE"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MRIDANGAM",
+      "clue": "Traditional percussion instrument played by Vijay Ganesh during the concert.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mylai Karthikeyan’s nagaswaram shines in an experimental musical setting",
+        "url": "https://www.thehindu.com/entertainment/music/mylai-karthikeyan-nagaswaram-experimental-chamber-concert-madhuradhwani/article71864873.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "DHAKA",
+      "clue": "Metropolitan capital where a former cricket captain and politician was arrested.",
+      "topic": "sports",
+      "source": {
+        "title": "Former Bangladesh captain Mashrafe Mortaza, father arrested: Reports",
+        "url": "https://indianexpress.com/article/sports/cricket/former-bangladesh-captain-mashrafe-mortaza-father-arrested-reports-11024646/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "APARTMENT",
+      "clue": "Spacious new Mumbai dwelling with warm lighting and designed interiors.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mahhi Vij gives tour of new Mumbai home after Bigg Boss 20, enjoying single life post divorce with Jay Bhanushali",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/mahhi-vij-tour-new-mumbai-home-bigg-boss-20-single-life-divorce-with-jay-bhanushali-11024124/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "GAGANYAAN",
+      "clue": "Mission whose orbital module successfully underwent environmental tests.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Orbital Module of Gaganyaan-1 clears environmental tests",
+        "url": "https://indianexpress.com/article/india/isro-gaganyaan-1-mission-orbital-module-tests-11024797/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "KARAN",
+      "clue": "Talk show host left speechless by a guest's pick on his show.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Best Koffee episode was with Kangana Ranaut’: Karan Johar reacts to Rannvijay’s choice",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/best-koffee-episode-was-with-kangana-ranaut-karan-johar-reacts-to-rannvijays-choice-11024053/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "HAVERTZ",
+      "clue": "German footballer who scored a disputed goal for the Gunners.",
+      "topic": "sports",
+      "source": {
+        "title": "Arteta fumes at sloppy Arsenal after Palace draw",
+        "url": "https://www.thehindu.com/sport/football/arteta-fumes-at-sloppy-arsenal-after-palace-draw/article71866391.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "RENEGADES",
+      "clue": "Big Bash League team attracting interest from several potential buyers.",
+      "topic": "sports",
+      "source": {
+        "title": "IPL franchise among six in fray to buy Melbourne Renegades for $200 million",
+        "url": "https://indianexpress.com/article/sports/cricket/ipl-franchise-in-fray-buy-melbourne-renegades-bbl-11024500/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "SQLITE",
+      "clue": "Database type associated with improper handling causing product vulnerabilities.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "CERT-In warns of Apple vulnerability for second time in a week",
+        "url": "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "HAVERTZ"
+        },
+        {
+          "word": "2D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "7A",
+          "guess": "RENEGADES"
+        },
+        {
+          "word": "5D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "1A",
+          "guess": "NAGASWARAM"
+        },
+        {
+          "word": "3D",
+          "guess": "APARTMENT"
+        },
+        {
+          "word": "4A",
+          "guess": "GAGANYAAN"
+        },
+        {
+          "word": "8A",
+          "guess": "MEMORY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MRIDANGAM"
+        },
+        {
+          "word": "3D",
+          "guess": "APARTMENT"
+        },
+        {
+          "word": "4A",
+          "guess": "GAGANYAAN"
+        },
+        {
+          "word": "5D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "7A",
+          "guess": "RENEGADES"
+        },
+        {
+          "word": "2D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "6A",
+          "guess": "HAVERTZ"
+        },
+        {
+          "word": "8A",
+          "guess": "FORMAT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "GAGANYAAN"
+        },
+        {
+          "word": "7A",
+          "guess": "MELBOURNE"
+        },
+        {
+          "word": "3D",
+          "guess": "APARTMENT"
+        },
+        {
+          "word": "1A",
+          "guess": "NAGASWARA"
+        },
+        {
+          "word": "2D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "5D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "6A",
+          "guess": "HAVERTZ"
+        },
+        {
+          "word": "8A",
+          "guess": "ORACLE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

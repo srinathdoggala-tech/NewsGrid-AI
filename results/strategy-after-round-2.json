@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "mix": {
+    "sports/headline": 1,
+    "sports/article": 1,
+    "entertainment/headline": 1,
+    "entertainment/article": 1,
+    "current_affairs/headline": 3,
+    "current_affairs/article": 1
+  },
+  "rules": [
+    {
+      "id": "v1-1",
+      "text": "Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.",
+      "results": [
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-26",
+  "grid": [
+    "SAIMA#M##",
+    "A###K#U##",
+    "VAISHALI#",
+    "I###I#T#M",
+    "T#KOLKATA",
+    "H#####N#R",
+    "A#######S",
+    "###JINNAH",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SAIMA",
+      "clue": "Ousted leader's daughter urging citizens to safeguard her mother.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "She is risking her life, people must protect her: Sheikh Hasina’s daughter Saima",
+        "url": "https://indianexpress.com/article/india/she-is-risking-her-life-people-must-protect-her-sheikh-hasina-daughter-saima-11022217/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "SAVITHA",
+      "clue": "Indian player won her first three games before a fourth-round defeat.",
+      "topic": "sports",
+      "source": {
+        "title": "World Rapid: Vaishali, Vantika stay in contention; 12-year-old Charvi makes headlines",
+        "url": "https://indianexpress.com/article/sports/chess/world-rapid-championship-vaishali-vantika-charvi-uzbek-players-11022141/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "AKHIL",
+      "clue": "Telugu actor who faced online backlash over blockbuster comments.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Akhil Akkineni faces backlash over saying he’d turn down Rs 332 cr hit Bethlehem Kudumba Unit",
+        "url": "https://indianexpress.com/article/entertainment/telugu/akhil-akkineni-faces-backlash-says-hed-turn-down-bethlehem-kudumba-unit-11021820/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "MULTAN",
+      "clue": "Pakistan Super League franchise defending its massive spending on overseas stars.",
+      "topic": "sports",
+      "source": {
+        "title": "Six times less than Marsh? Multan Sultans owner tells Pakistani players why they can’t match foreign pay",
+        "url": "https://indianexpress.com/article/sports/cricket/multan-sultans-owner-gohar-shah-defends-psl-overseas-spending-ipl-clash-11022011/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "VAISHALI",
+      "clue": "Grandmaster trails four joint leaders after opening day of FIDE tournament.",
+      "topic": "sports",
+      "source": {
+        "title": "World Rapid: Vaishali, Vantika stay in contention; 12-year-old Charvi makes headlines",
+        "url": "https://indianexpress.com/article/sports/chess/world-rapid-championship-vaishali-vantika-charvi-uzbek-players-11022141/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "MARSH",
+      "clue": "Australian T20 captain poached from the Indian Premier League.",
+      "topic": "sports",
+      "source": {
+        "title": "Six times less than Marsh? Multan Sultans owner tells Pakistani players why they can’t match foreign pay",
+        "url": "https://indianexpress.com/article/sports/cricket/multan-sultans-owner-gohar-shah-defends-psl-overseas-spending-ipl-clash-11022011/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "KOLKATA",
+      "clue": "City where the controversial action sequence was set.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "JINNAH",
+      "clue": "Historical figure whose 150th birth anniversary was recently commemorated.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jinnah at 150: Four questions about the man who founded Pakistan",
+        "url": "https://indianexpress.com/article/explained/explained-history/jinnah-150-birth-anniversary-pakistan-founder-facts-myths-11021863/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "7A",
+          "guess": "JINNAH"
+        },
+        {
+          "word": "1A",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "2D",
+          "guess": "AKHIL"
+        },
+        {
+          "word": "4A",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "1D",
+          "guess": "SHIVANI"
+        },
+        {
+          "word": "5D",
+          "guess": "MARSH"
+        },
+        {
+          "word": "6A",
+          "guess": "KOLKATA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "2D",
+          "guess": "AKHIL"
+        },
+        {
+          "word": "3D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "5D",
+          "guess": "MARSH"
+        },
+        {
+          "word": "7A",
+          "guess": "JINNAH"
+        },
+        {
+          "word": "1D",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "4A",
+          "guess": "VANTIKA"
+        },
+        {
+          "word": "6A",
+          "guess": "KOLKATA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "7A",
+          "guess": "JINNAH"
+        },
+        {
+          "word": "1D",
+          "guess": "CHARVI"
+        },
+        {
+          "word": "2D",
+          "guess": "AKHIL"
+        },
+        {
+          "word": "3D",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "4A",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "5D",
+          "guess": "MARSH"
+        },
+        {
+          "word": "6A",
+          "guess": "KOLKATA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "SNAPCHAT#",
+    "####R####",
+    "BADRINATH",
+    "####C#R##",
+    "##R#K#Y##",
+    "CROREPATI",
+    "U#H#T#N##",
+    "B#I#E####",
+    "ANTHROPIC"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SNAPCHAT",
+      "clue": "App whose owner agreed to a massive settlement over teen safety",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Snap to pay U.S. States $350 million, strengthen teen safety measures on Snapchat",
+        "url": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CRICKETER",
+      "clue": "Ex-player investigated over alleged pub incident involving drugged beverages.",
+      "topic": "sports",
+      "source": {
+        "title": "Former England cricketer accused of sexual assault and spiking drinks",
+        "url": "https://indianexpress.com/article/sports/cricket/former-england-cricketer-spiking-sexual-assault-file-passed-to-cps-11027219/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "BADRINATH",
+      "clue": "Former cricketer doubts national team squad can claim upcoming trophy.",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t think they have the team to reach or win the final’: Badrinath on India’s chances at 2027 World Cup",
+        "url": "https://indianexpress.com/article/sports/cricket/subramaniam-badrinath-india-2027-odi-world-cup-semi-final-prediction-virat-kohli-11027420/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ARYAN",
+      "clue": "Star kid whose luxury fashion brand sold out quickly.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rs 72k shoes, Rs 41k T-shirt: Amid King’s mediocre run, Aryan Khan’s brand sells out in 24 hours",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-mediocre-run-shah-rukh-khan-aryan-brand-rs-72000-shoes-rs-41000-tshirt-24-hours-11027186/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "ROHIT",
+      "clue": "Senior batsman rumored alongside a teammate to feel discontented.",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t think they have the team to reach or win the final’: Badrinath on India’s chances at 2027 World Cup",
+        "url": "https://indianexpress.com/article/sports/cricket/subramaniam-badrinath-india-2027-odi-world-cup-semi-final-prediction-virat-kohli-11027420/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "CROREPATI",
+      "clue": "Popular television quiz show hosted by a megastar.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Virat Kohli has a spiritual side to him’: Amitabh Bachchan recalls their meeting in Rishikesh",
+        "url": "https://indianexpress.com/article/entertainment/television/virat-kohli-spiritual-side-amitabh-bachchan-meeting-in-rishikesh-kbc-11027223/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "CUBA",
+      "clue": "Country where American military power struck at the end of 2026",
+      "topic": "current_affairs",
+      "source": {
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ANTHROPIC",
+      "clue": "AI company criticized for policy updates regarding data retention",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anthropic drops zero-data retention guarantee for select Claude users: Report",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/anthropic-claude-data-retention-policy-update-report-11027123/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SNAPCHAT"
+        },
+        {
+          "word": "2D",
+          "guess": "CRICKETER"
+        },
+        {
+          "word": "3A",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "5D",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "6A",
+          "guess": "KAUNBANEY"
+        },
+        {
+          "word": "6D",
+          "guess": "IRAN"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SNAPCHAT"
+        },
+        {
+          "word": "2D",
+          "guess": "CRICKETER"
+        },
+        {
+          "word": "3A",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "5D",
+          "guess": "VIRAT"
+        },
+        {
+          "word": "6A",
+          "guess": "CROREPATI"
+        },
+        {
+          "word": "6D",
+          "guess": "IRAN"
+        },
+        {
+          "word": "7A",
+          "guess": "ANTHROPIC"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "SNAPCHAT"
+        },
+        {
+          "word": "2D",
+          "guess": "CRICKETER"
+        },
+        {
+          "word": "3A",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "5D",
+          "guess": "VIRAT"
+        },
+        {
+          "word": "6A",
+          "guess": "KAUNBANE"
+        },
+        {
+          "word": "6D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "7A",
+          "guess": "ANTHROPIC"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

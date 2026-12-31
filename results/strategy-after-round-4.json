@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "mix": {
+    "sports/headline": 2,
+    "sports/article": 1,
+    "entertainment/headline": 0,
+    "entertainment/article": 2,
+    "current_affairs/headline": 3,
+    "current_affairs/article": 0
+  },
+  "rules": [
+    {
+      "id": "v3-1",
+      "text": "Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.",
+      "results": [
+        0
+      ]
+    }
+  ]
+}

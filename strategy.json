@@ -1,0 +1,12 @@
+{
+  "version": 0,
+  "mix": {
+    "sports/headline": 1,
+    "sports/article": 2,
+    "entertainment/headline": 1,
+    "entertainment/article": 2,
+    "current_affairs/headline": 1,
+    "current_affairs/article": 1
+  },
+  "rules": []
+}

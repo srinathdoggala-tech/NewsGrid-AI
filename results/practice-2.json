@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-2",
+  "news_date": "2026-12-24",
+  "grid": [
+    "VIKAS####",
+    "##A#U#T##",
+    "#ARSHDEEP",
+    "M#N#A#H##",
+    "N#A#N#R##",
+    "RATNAYAKE",
+    "E#A###N##",
+    "##K######",
+    "WHATSAPP#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "VIKAS",
+      "clue": "Educator and author who joined a cultural discussion in New Delhi.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anubhav Sinha on why Indian films struggle to make a global mark, explains filmmakers’ dilemma",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/anubhav-sinha-expresso-why-indian-films-struggle-globally-filmmakers-dilemma-11019793/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "KARNATAKA",
+      "clue": "Southern state included in the expanded rural job scheme for dry regions.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Government nod to 50 more days of work under VB-G RAM G in drought-hit areas of 5 states",
+        "url": "https://indianexpress.com/article/india/government-nod-to-50-more-days-of-work-under-vb-g-ram-g-in-drought-hit-areas-of-5-states-11020238/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SUHANA",
+      "clue": "Star kid praised as a worthy successor after her theatrical debut.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar praises King; calls Suhana Khan a worthy successor to Shah Rukh Khan",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-praises-king-calls-suhana-khan-a-worthy-successor-to-shah-rukh-khan-11019842/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "TEHRAN",
+      "clue": "Iranian capital whose Revolutionary Guards reported vessels striking naval explosives.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US-Iran War: Tehran’s IRGC says two more tankers hit mines in Persian Gulf",
+        "url": "https://indianexpress.com/article/world/us-israel-iran-war-live-updates-trump-cost-of-tehran-strikes-crisis-strait-of-hormuz-shipping-indian-oil-prices-11020303/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "ARSHDEEP",
+      "clue": "Seamer seals series for India against Sri Lanka.",
+      "topic": "sports",
+      "source": {
+        "title": "Arshdeep Singh’s new-ball burst dents Lankan hopes, helps India seal series",
+        "url": "https://indianexpress.com/article/sports/cricket/ishan-kishan-bowlers-india-defeat-sri-lanka-seal-series-2nd-t20i-11020113/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "MNRE",
+      "clue": "Renewable energy ministry promoting transformer-level energy storage to fix grid stability.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "MNRE pushes battery storage at distribution transformers to tackle rooftop solar challenges",
+        "url": "https://indianexpress.com/article/business/rooftop-solar-battery-storage-grid-stability-11020124/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "RATNAYAKE",
+      "clue": "Batsman who scored an unbeaten half-century for the visitors.",
+      "topic": "sports",
+      "source": {
+        "title": "Arshdeep Singh’s new-ball burst dents Lankan hopes, helps India seal series",
+        "url": "https://indianexpress.com/article/sports/cricket/ishan-kishan-bowlers-india-defeat-sri-lanka-seal-series-2nd-t20i-11020113/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "WHATSAPP",
+      "clue": "Popular messaging platform upgrading its encryption standards against future computing threats.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "WhatsApp begins rolling out post-quantum protection to chats: What changes and why?",
+        "url": "https://indianexpress.com/article/technology/tech-news-technology/whatsapp-post-quantum-protection-to-chats-what-changes-why-11019267/",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5A",
+          "guess": "ARSHDEEP"
+        },
+        {
+          "word": "7A",
+          "guess": "RATNAYAKE"
+        },
+        {
+          "word": "4D",
+          "guess": "TEHRAN"
+        },
+        {
+          "word": "3D",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "8A",
+          "guess": "WHATSAPP"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "DIVYAKIRTI"
+        },
+        {
+          "word": "3D",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "4D",
+          "guess": "TEHRAN"
+        },
+        {
+          "word": "5A",
+          "guess": "ARSHDEEP"
+        },
+        {
+          "word": "7A",
+          "guess": "ISHANKISHAN"
+        },
+        {
+          "word": "8A",
+          "guess": "WHATSAPP"
+        },
+        {
+          "word": "2D",
+          "guess": "KARNATAKA"
+        },
+        {
+          "word": "6D",
+          "guess": "MNRE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "TEHRAN"
+        },
+        {
+          "word": "5A",
+          "guess": "ARSHDEEP"
+        },
+        {
+          "word": "6D",
+          "guess": "MNRE"
+        },
+        {
+          "word": "2D",
+          "guess": "KARNATAKA"
+        },
+        {
+          "word": "3D",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "8A",
+          "guess": "WHATSAPP"
+        },
+        {
+          "word": "1A",
+          "guess": "LOKES"
+        },
+        {
+          "word": "7A",
+          "guess": "RUTURAJAS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

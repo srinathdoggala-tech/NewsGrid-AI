@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "baseline-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "#K#######",
+    "WANG#D###",
+    "#L###I##S",
+    "#Y##GOA#O",
+    "#A#Q#G##M",
+    "#N#A#E##A",
+    "#ISTANBUL",
+    "###A#E##I",
+    "##KRISHNA"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "KALYANI",
+      "clue": "Luxury expert who discussed a fast-selling collaborative collection.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rs 72k shoes, Rs 41k T-shirt: Amid King’s mediocre run, Aryan Khan’s brand sells out in 24 hours",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-mediocre-run-shah-rukh-khan-aryan-brand-rs-72000-shoes-rs-41000-tshirt-24-hours-11027186/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "WANG",
+      "clue": "Tech executive who apologized after controversial remarks about intelligence and the economy.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Meta’s Alexandr Wang apologises after warning AI giants could ‘hollow out’ economy",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/meta-alexandr-wang-apology-controversial-ai-remarks-11027303/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "DIOGENES",
+      "clue": "Missing Santos goalkeeper involved in a tragic aquatic mishap.",
+      "topic": "sports",
+      "source": {
+        "title": "Neymar’s teammate Diogenes goes missing after fatal boat accident kills his mother, son",
+        "url": "https://indianexpress.com/article/sports/football/santos-goalkeeper-diogenes-vinicius-missing-brazil-boat-accident-buzios-11027065/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "SOMALIA",
+      "clue": "African nation subjected to a sustained air campaign by the US administration.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "GOA",
+      "clue": "Coastal state where an actor's wedding ceremony took place.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Krishna Mukherjee announces separation after 3 years of marriage: ‘To new beginnings’",
+        "url": "https://indianexpress.com/article/entertainment/television/krishna-mukherjee-announces-separation-husband-chirag-batliwala-after-3-years-of-marriage-11027091/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "QATAR",
+      "clue": "Nation where the star previously secured tournament glory.",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "ISTANBUL",
+      "clue": "Turkish city where the blitz championship took place.",
+      "topic": "sports",
+      "source": {
+        "title": "After controversy in semis, Magnus Carlsen claims 10th World Blitz title",
+        "url": "https://indianexpress.com/article/sports/chess/controversy-magnus-carlsen-10th-world-blitz-championship-11027524/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "KRISHNA",
+      "clue": "Television actress who announced her separation after three years of marriage.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Krishna Mukherjee announces separation after 3 years of marriage: ‘To new beginnings’",
+        "url": "https://indianexpress.com/article/entertainment/television/krishna-mukherjee-announces-separation-husband-chirag-batliwala-after-3-years-of-marriage-11027091/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "WANG"
+        },
+        {
+          "word": "3D",
+          "guess": "DIOGENES"
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "8A",
+          "guess": "MUKHERJEE"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "CUBAN"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "KRISHNA"
+        },
+        {
+          "word": "2A",
+          "guess": "WANG"
+        },
+        {
+          "word": "3D",
+          "guess": "DIOGENES"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "COSTA"
+        },
+        {
+          "word": "5A",
+          "guess": "GOA"
+        },
+        {
+          "word": "6D",
+          "guess": "QATAR"
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "WANG"
+        },
+        {
+          "word": "4D",
+          "guess": "NIGERIA"
+        },
+        {
+          "word": "8A",
+          "guess": "MUKHERJEE"
+        },
+        {
+          "word": "3D",
+          "guess": "DIOGENES"
+        },
+        {
+          "word": "1D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "5A",
+          "guess": "GOA"
+        },
+        {
+          "word": "6D",
+          "guess": "QATAR"
+        },
+        {
+          "word": "7A",
+          "guess": "ISTANBUL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

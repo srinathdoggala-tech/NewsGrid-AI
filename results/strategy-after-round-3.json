@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "mix": {
+    "sports/headline": 3,
+    "sports/article": 1,
+    "entertainment/headline": 1,
+    "entertainment/article": 1,
+    "current_affairs/headline": 2,
+    "current_affairs/article": 0
+  },
+  "rules": [
+    {
+      "id": "v2-1",
+      "text": "Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.",
+      "results": [
+        1
+      ]
+    }
+  ]
+}

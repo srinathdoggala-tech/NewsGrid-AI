@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#C####R#L",
+    "#U#HASINA",
+    "#B#O##J#N",
+    "#ARMY#I#K",
+    "###B##J#A",
+    "ISTANBUL#",
+    "###L#####",
+    "FIREPOWER",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "CUBA",
+      "clue": "Caribbean nation targeted in recent US military action",
+      "topic": "current_affairs",
+      "source": {
+        "title": "World News Highlights: UK says it ‘can’t support’ US strikes on Cuba, cites lack of evidence to justify action",
+        "url": "https://indianexpress.com/article/world/us-strikes-cuba-iran-israel-live-updates-trump-warns-attack-global-protest-hormuz-shipping-india-oil-prices-today-11024803/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "RIJIJU",
+      "clue": "Union minister discussed tribal representation in Lok Sabha",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Congress neglected tribal communities despite enjoying their electoral support: Kiren Rijiju in Lok Sabha",
+        "url": "https://indianexpress.com/article/india/congress-neglected-tribal-population-despite-enjoying-its-overwhelming-support-kiren-rijiju-11024812/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "LANKA",
+      "clue": "Touring island nation on the receiving end of a comprehensive series defeat.",
+      "topic": "sports",
+      "source": {
+        "title": "Team India showcases its firepower in whitewash",
+        "url": "https://www.thehindu.com/sport/cricket/team-india-showcases-its-firepower-in-whitewash/article71866048.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "HASINA",
+      "clue": "Ousted leader seeking a political return to Bangladesh",
+      "topic": "current_affairs",
+      "source": {
+        "title": "For Sheikh Hasina, a political win, but not much ground mobilisation",
+        "url": "https://indianexpress.com/article/explained/sheikh-hasina-bangladesh-return-attempt-analysis-tarique-rahman-government-11024771/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "HOMBALE",
+      "clue": "Major production banner announcing a brand new Kannada cinematic venture.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Hombale Films announces new Kannada film with Ganesh",
+        "url": "https://www.thehindu.com/entertainment/movies/hombale-films-announces-new-kannada-film-with-ganesh/article71865033.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "ARMY",
+      "clue": "Military force targeted by a plotted conspiracy in an actioner's trailer.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Operation Tral trailer: Jayasurya, Ritika Singh go off-book as NIA officers in new actioner",
+        "url": "https://indianexpress.com/article/entertainment/malayalam/operation-tral-trailer-jayasurya-ritika-singh-go-off-book-as-nia-officers-in-new-actioner-11024555/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "ISTANBUL",
+      "clue": "Turkish city that hosted the dramatic chess championship tournament.",
+      "topic": "sports",
+      "source": {
+        "title": "Miracle of Istanbul: 45th seed Pranav beats Pragg, ends Magnus Carlsen’s reign to become World Rapid Champion",
+        "url": "https://indianexpress.com/article/sports/chess/pranav-praggnanandhaa-magnus-carlsen-world-rapid-champion-11024700/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "FIREPOWER",
+      "clue": "Destructive batting strength displayed by the national cricket team.",
+      "topic": "sports",
+      "source": {
+        "title": "Team India showcases its firepower in whitewash",
+        "url": "https://www.thehindu.com/sport/cricket/team-india-showcases-its-firepower-in-whitewash/article71866048.ece",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "2D",
+          "guess": "KIREN"
+        },
+        {
+          "word": "3D",
+          "guess": "SRILANKA"
+        },
+        {
+          "word": "4A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "5A",
+          "guess": "NIA"
+        },
+        {
+          "word": "6A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "7A",
+          "guess": "FIREPOWER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "2D",
+          "guess": "KIREN"
+        },
+        {
+          "word": "4A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "6A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "7A",
+          "guess": "FIREPOWER"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "2D",
+          "guess": "RIJIJU"
+        },
+        {
+          "word": "3D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "4A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "5A",
+          "guess": "NIA"
+        },
+        {
+          "word": "6A",
+          "guess": "ISTANBUL"
+        },
+        {
+          "word": "7A",
+          "guess": "FIREPOWER"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-5",
+  "news_date": "2026-12-27",
+  "grid": [
+    "GUKESH##K",
+    "####H#B#O",
+    "##DHANUSH",
+    "####M#D#L",
+    "DEEPIKA#I",
+    "######P##",
+    "##JAZEERA",
+    "######S##",
+    "CHATBOTS#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "GUKESH",
+      "clue": "Indian grandmaster who finished second in annual prize earnings.",
+      "topic": "sports",
+      "source": {
+        "title": "Gukesh out-earned Magnus Carlsen, Pragg to end 2nd in 2026 prize money list",
+        "url": "https://indianexpress.com/article/sports/chess/gukesh-out-earned-magnus-carlsen-pragg-2026-prize-money-list-11023117/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SHAMI",
+      "clue": "Prominent Indian cricketer entering regional politics by joining a political party in Amroha.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
+        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "KOHLI",
+      "clue": "Famed cricketer whose family car was mobbed after a vacation.",
+      "topic": "sports",
+      "source": {
+        "title": "Virat Kohli & family mobbed in Mysuru, SP says ‘police security was declined’",
+        "url": "https://indianexpress.com/article/sports/virat-kohli-children-scared-confused-fans-mob-car-anushka-sharma-11022511/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "BUDAPEST",
+      "clue": "European city where the athlete frequently spent months training.",
+      "topic": "sports",
+      "source": {
+        "title": "I had to become an influencer to afford being a fencer. Now, I’m calling it quits",
+        "url": "https://indianexpress.com/article/sports/jyotika-dutta-retirement-fencing-epee-instagram-influencer-olympics-11022428/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "DHANUSH",
+      "clue": "Reality show victor crowned in Karnataka.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss Kannada 13 winner: Dhanush lifts the trophy; Asiya is runner-up",
+        "url": "https://indianexpress.com/article/entertainment/regional/bigg-boss-kannada-season-13-winner-is-dhanush-manjunath-11023002/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "DEEPIKA",
+      "clue": "Prominent actress featuring in the ensemble cast.",
+      "topic": "entertainment",
+      "source": {
+        "title": "King box office collection day 4 Updates: Shah Rukh Khan film earns over Rs 343 crore worldwide",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-box-office-collection-day-3-shah-rukh-khan-suhana-khan-live-updates-11021954/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 3,
+      "answer": "JAZEERA",
+      "clue": "International news network whose operations were recently blocked by authorities in Islamabad.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Pakistan banned Al Jazeera: The trouble began well before Reko Diq attack",
+        "url": "https://indianexpress.com/article/explained/explained-global/why-pakistan-banned-al-jazeera-reko-diq-rules-11022973/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "CHATBOTS",
+      "clue": "Automated conversational tools found to abandon safe medical guidelines when users push back.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "What happens when you challenge AI chatbots’ medical advice? Key findings from study",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/ai-chatbots-medical-advice-new-research-study-11022704/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "GUKESH"
+        },
+        {
+          "word": "3D",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "5A",
+          "guess": "DHANUSH"
+        },
+        {
+          "word": "6A",
+          "guess": "NAYANTHARA"
+        },
+        {
+          "word": "2D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEERA"
+        },
+        {
+          "word": "8A",
+          "guess": "CHATBOTS"
+        },
+        {
+          "word": "4D",
+          "guess": "EUROPEAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PRAGG"
+        },
+        {
+          "word": "2D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "3D",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "DHANUSH"
+        },
+        {
+          "word": "6A",
+          "guess": "NAYANTHARA"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEERA"
+        },
+        {
+          "word": "8A",
+          "guess": "CHATBOTS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PRAGG"
+        },
+        {
+          "word": "2D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "3D",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "5A",
+          "guess": "DHANUSH"
+        },
+        {
+          "word": "7A",
+          "guess": "ALJAZEERA"
+        },
+        {
+          "word": "8A",
+          "guess": "CHATBOTS"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

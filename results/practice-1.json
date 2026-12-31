@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-1",
+  "news_date": "2026-12-23",
+  "grid": [
+    "##C######",
+    "SUHANA###",
+    "##H###P#N",
+    "#JAGUAR#I",
+    "S#B###A#H",
+    "E#R###N#A",
+    "BLACKWELL",
+    "I#####S##",
+    "##ANUSHKA"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "CHHABRA",
+      "clue": "Former Nokia executive appointed as chairman and managing director.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BSNL gets first private-sector chief in Nokia India’s former head",
+        "url": "https://indianexpress.com/article/business/govt-appoints-former-nokia-india-head-tarun-chhabra-as-bsnl-cmd-for-three-year-term-in-first-private-sector-hire-11018655/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "SUHANA",
+      "clue": "Superstar's daughter making her silver screen debut.",
+      "topic": "entertainment",
+      "source": {
+        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "PRANESH",
+      "clue": "Grandmaster representing Team Orangutan who stunned his opponent in the final.",
+      "topic": "sports",
+      "source": {
+        "title": "Why MS Dhoni backs India’s esports potential on the global stage",
+        "url": "https://indianexpress.com/article/sports/ms-dhoni-backs-indian-esports-potential-global-stage-11018397/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "NIHAL",
+      "clue": "Indian chess star who had his passport and credit cards stolen in London.",
+      "topic": "sports",
+      "source": {
+        "title": "‘No clue how I won vs Hans Niemann’: Nihal Sarin’s wild two weeks after passport theft",
+        "url": "https://indianexpress.com/article/sports/chess/how-won-hans-niemann-nihal-sarin-wild-2-weeks-passport-theft-11018437/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 2,
+      "answer": "JAGUAR",
+      "clue": "Luxury automotive brand that faced a recent cyberattack.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tata Sons Chairman Chandrasekaran asks employees to brace for prolonged volatility",
+        "url": "https://indianexpress.com/article/business/tata-sons-n-chandrasekaran-new-year-ai-revenue-volatility-manufacturing-jobs-11018512/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "SEBI",
+      "clue": "Market regulator scrapped post-Hindenburg rules for foreign investors.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "SEBI scraps post-Hindenburg rules for foreign investors. Will this help India attract more capital?",
+        "url": "https://indianexpress.com/article/explained/explained-economics/sebi-scraps-additional-disclosure-framework-fpi-rules-explained-11018248/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "BLACKWELL",
+      "clue": "Advanced processors contained within discovered drone chips.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Nvidia chips found in Iranian drones, says report",
+        "url": "https://www.thehindu.com/sci-tech/technology/nvidia-chips-found-in-iranian-drones-says-report/article71847597.ece",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ANUSHKA",
+      "clue": "Actor wife photographed with cricketer Virat Kohli in Mumbai.",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Rahul Dravid held his own kit bag, Virat Kohli comes with massive entourage’: Anuja Chauhan",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/rahul-dravid-held-his-kit-bag-virat-kohli-surrounded-by-entourage-anuja-chauhan-11018478/",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "PRANESH"
+        },
+        {
+          "word": "4D",
+          "guess": "NIHAL"
+        },
+        {
+          "word": "6D",
+          "guess": "SEBI"
+        },
+        {
+          "word": "1D",
+          "guess": "KARUNAN"
+        },
+        {
+          "word": "2A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "5A",
+          "guess": "JAGUAR"
+        },
+        {
+          "word": "7A",
+          "guess": "BULLDOZER"
+        },
+        {
+          "word": "8A",
+          "guess": "ANUSHKA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PRAJAPATI"
+        },
+        {
+          "word": "2A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "3D",
+          "guess": "ORANGUT"
+        },
+        {
+          "word": "4D",
+          "guess": "NIHAL"
+        },
+        {
+          "word": "5A",
+          "guess": "PORSCHE"
+        },
+        {
+          "word": "6D",
+          "guess": "SEBI"
+        },
+        {
+          "word": "7A",
+          "guess": "NVIDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "ANUSHKA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CHHABRA"
+        },
+        {
+          "word": "6D",
+          "guess": "SEBI"
+        },
+        {
+          "word": "7A",
+          "guess": "BLACKWELL"
+        },
+        {
+          "word": "3D",
+          "guess": "NIHAL"
+        },
+        {
+          "word": "2A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "NIHAL"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

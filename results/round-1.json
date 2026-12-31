@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-1",
+  "news_date": "2026-12-23",
+  "grid": [
+    "#SURPASS#",
+    "###A#####",
+    "###J####D",
+    "#B#A##L#H",
+    "#S#SUHANA",
+    "#N#T##T#K",
+    "#LAHORE#A",
+    "###A##N##",
+    "ORANGUTAN"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SURPASS",
+      "clue": "Action movie unable to beat previous blockbusters at box office.",
+      "topic": "entertainment",
+      "source": {
+        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "RAJASTHAN",
+      "clue": "This Indian Premier League franchise was acquired by a sports investment group.",
+      "topic": "sports",
+      "source": {
+        "title": "Aditya Mittal-led consortium completes Rajasthan Royals acquisition",
+        "url": "https://indianexpress.com/article/sports/cricket/rajasthan-royals-acquisition-aditya-mittal-led-consortium-ipl-sale-11018680/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "DHAKA",
+      "clue": "Capital city where political tensions simmered over a planned homecoming.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Sheikh Hasina’s return: Son accuses Tarique Rahman government of blocking her homecoming",
+        "url": "https://indianexpress.com/article/world/sajeeb-wazed-accuses-tarique-rahman-govt-blocking-sheikh-hasina-return-11018645/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "BSNL",
+      "clue": "State-owned telecom operator that appointed a private-sector chief.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BSNL gets first private-sector chief in Nokia India’s former head",
+        "url": "https://indianexpress.com/article/business/govt-appoints-former-nokia-india-head-tarun-chhabra-as-bsnl-cmd-for-three-year-term-in-first-private-sector-hire-11018655/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "LATENT",
+      "clue": "Controversial online show created by a popular stand-up comedian.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Samay Raina yawns during Koffee with Karan’s rapid fire, says he’s never seen the show",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/samay-raina-yawns-koffee-with-karan-rapid-fire-never-seen-the-show-11018580/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "SUHANA",
+      "clue": "Star kid making her big-screen debut alongside her father.",
+      "topic": "entertainment",
+      "source": {
+        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "LAHORE",
+      "clue": "This PSL franchise bought the Pakistani pacer for millions.",
+      "topic": "sports",
+      "source": {
+        "title": "‘Give us money as well’: Haris Rauf asks for same money as overseas PSL players",
+        "url": "https://indianexpress.com/article/sports/cricket/haris-rauf-psl-pay-disparity-local-players-international-signings-11018231/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "ORANGUTAN",
+      "clue": "This team was represented by the grandmaster who won the tense chess final.",
+      "topic": "sports",
+      "source": {
+        "title": "Why MS Dhoni backs India’s esports potential on the global stage",
+        "url": "https://indianexpress.com/article/sports/ms-dhoni-backs-indian-esports-potential-global-stage-11018397/",
+        "published_date": "2026-12-23"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "RAJASTHAN"
+        },
+        {
+          "word": "4D",
+          "guess": "BSNL"
+        },
+        {
+          "word": "7A",
+          "guess": "MULTAN"
+        },
+        {
+          "word": "8A",
+          "guess": "ORANGUTAN"
+        },
+        {
+          "word": "1A",
+          "guess": "KING"
+        },
+        {
+          "word": "3D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "5D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KING"
+        },
+        {
+          "word": "2D",
+          "guess": "RAJASTHAN"
+        },
+        {
+          "word": "4D",
+          "guess": "BSNL"
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "3D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "5D",
+          "guess": "LATENT"
+        },
+        {
+          "word": "7A",
+          "guess": "LAHORE"
+        },
+        {
+          "word": "8A",
+          "guess": "RAJASTHAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KING"
+        },
+        {
+          "word": "2D",
+          "guess": "RAJASTHANROYALS"
+        },
+        {
+          "word": "3D",
+          "guess": "DHAKA"
+        },
+        {
+          "word": "4D",
+          "guess": "BSNL"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "LAHORE"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

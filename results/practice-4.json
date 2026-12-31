@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-4",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#SOHA####",
+    "#W#######",
+    "WILLIAMS#",
+    "#T###X#M#",
+    "VAISHALI#",
+    "#L#A#R#T#",
+    "#S#I###H#",
+    "#K#M#####",
+    "CIGARETTE"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "SOHA",
+      "clue": "Podcast host who spoke with an actress about her pregnancy weight gain.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amrita Arora on losing 14 kg in a year, recalls husband’s words: ‘This is not the person I know’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amrita-arora-on-losing-14-kg-in-a-year-recalls-husbands-words-11021688/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "SWITALSKI",
+      "clue": "Diplomat discussing bilateral trade targets and shared history.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India, Poland eye doubling trade by 2030:  Polish envoy Piotr Antoni Switalski",
+        "url": "https://indianexpress.com/article/business/india-poland-eye-doubling-trade-by-2030-polish-envoy-piotr-antoni-switalski-11022242/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "WILLIAMS",
+      "clue": "Vessel namesake sighted off the coast during escalating tensions.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US warship USS Hershel ‘Woody’ Williams, choppers spotted off Cuba as Trump weighs military action",
+        "url": "https://indianexpress.com/article/world/us-warship-spotted-off-cuba-trump-military-action-11022070/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "AXAR",
+      "clue": "All-rounder has firmly secured his spot in the T20I team.",
+      "topic": "sports",
+      "source": {
+        "title": "Varun, Kuldeep, Washington or Dhir: who is Axar Patel’s T20I spin partner?",
+        "url": "https://indianexpress.com/article/sports/cricket/axar-patel-t20i-spin-partner-india-varun-kuldeep-washington-dhir-11022027/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "SMITH",
+      "clue": "Australian star retained by his PSL franchise.",
+      "topic": "sports",
+      "source": {
+        "title": "Six times less than Marsh? Multan Sultans owner tells Pakistani players why they can’t match foreign pay",
+        "url": "https://indianexpress.com/article/sports/cricket/multan-sultans-owner-gohar-shah-defends-psl-overseas-spending-ipl-clash-11022011/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "VAISHALI",
+      "clue": "Indian grandmaster starts strongly at the Istanbul rapid event.",
+      "topic": "sports",
+      "source": {
+        "title": "World Rapid: Vaishali, Vantika stay in contention; 12-year-old Charvi makes headlines",
+        "url": "https://indianexpress.com/article/sports/chess/world-rapid-championship-vaishali-vantika-charvi-uzbek-players-11022141/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 4,
+      "answer": "SAIMA",
+      "clue": "Daughter of an ousted leader calling for protection.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "She is risking her life, people must protect her: Sheikh Hasina’s daughter Saima",
+        "url": "https://indianexpress.com/article/india/she-is-risking-her-life-people-must-protect-her-sheikh-hasina-daughter-saima-11022217/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "CIGARETTE",
+      "clue": "Item lit using a burning photograph during a character's introductory cameo.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Aryan Khan was reluctant to act in King, came up with idea of burning Shah Rukh Khan’s photo",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/how-aryan-khan-planned-cameo-in-shah-rukh-khan-king-11021922/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "AXAR"
+        },
+        {
+          "word": "4D",
+          "guess": "SMITH"
+        },
+        {
+          "word": "5A",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "6D",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": "SWITALSKI"
+        },
+        {
+          "word": "2A",
+          "guess": "WILLIAMS"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "CIGARETTE"
+        },
+        {
+          "word": "2A",
+          "guess": "WILLIAMS"
+        },
+        {
+          "word": "1D",
+          "guess": "SWITALSKI"
+        },
+        {
+          "word": "5A",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "6D",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "SWITALSKI"
+        },
+        {
+          "word": "2A",
+          "guess": "WILLIAMS"
+        },
+        {
+          "word": "6D",
+          "guess": "SAIMA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "AXAR"
+        },
+        {
+          "word": "4D",
+          "guess": "MARSH"
+        },
+        {
+          "word": "5A",
+          "guess": "VAISHALI"
+        },
+        {
+          "word": "7A",
+          "guess": "SRIKANTH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

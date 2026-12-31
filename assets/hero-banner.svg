@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#0f172a"/>
+    <stop offset="55%" stop-color="#162133"/>
+    <stop offset="100%" stop-color="#102a2e"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#38bdf8"/>
+    <stop offset="50%" stop-color="#34d399"/>
+    <stop offset="100%" stop-color="#fbbf24"/>
+  </linearGradient>
+</defs>
+<rect width="1120" height="340" rx="16" fill="url(#bg)"/>
+<rect x="0" y="0" width="1120" height="5" rx="2" fill="url(#accent)"/>
+<rect x="52" y="48" width="248" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
+<text x="176" y="65" font-size="11.5" font-weight="600" fill="#6ee7b7" text-anchor="middle" letter-spacing="0.8">SELF-IMPROVING NEWS AGENT</text>
+<text x="52" y="132" font-size="58" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">NewsGrid AI</text>
+<text x="52" y="170" font-size="19" fill="#cbd5e1">Turns real daily Indian news into 9&#215;9 crosswords &#8212;</text>
+<text x="52" y="196" font-size="19" fill="#cbd5e1">and calibrates itself autonomously from simulated readers.</text>
+<rect x="52" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="66" y="260" font-size="22" font-weight="800" fill="#34d399">−56.6%</text>
+<text x="66" y="280" font-size="11" fill="#94a3b8">Off-target error</text>
+<rect x="220" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="234" y="260" font-size="22" font-weight="800" fill="#38bdf8">48% → 63%</text>
+<text x="234" y="280" font-size="11" fill="#94a3b8">On-target (5–6/8)</text>
+<rect x="388" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="402" y="260" font-size="22" font-weight="800" fill="#fbbf24">16 / 16</text>
+<text x="402" y="280" font-size="11" fill="#94a3b8">check_puzzle PASS</text>
+<rect x="556" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+<text x="570" y="260" font-size="22" font-weight="800" fill="#c4b5fd">0 Deps</text>
+<text x="570" y="280" font-size="11" fill="#94a3b8">Python 3.11 stdlib</text>
+<rect x="774" y="28" width="284" height="284" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+<rect x="790" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="44" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="831.0" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">C</text>
+<rect x="846" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="902" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="930" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="44" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="971.0" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">R</text>
+<rect x="986" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="44" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="1027.0" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">L</text>
+<rect x="790" y="72" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="72" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="831.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">U</text>
+<rect x="846" y="72" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="72" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="887.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">H</text>
+<rect x="902" y="72" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="915.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+<rect x="930" y="72" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="943.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">S</text>
+<rect x="958" y="72" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="971.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">I</text>
+<rect x="986" y="72" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="999.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">N</text>
+<rect x="1014" y="72" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="1027.0" y="91" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+<rect x="790" y="100" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="100" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="831.0" y="119" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">B</text>
+<rect x="846" y="100" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="100" width="26" height="26" rx="3" fill="#fed7aa"/>
+<text x="887.0" y="119" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">O</text>
+<rect x="902" y="100" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="930" y="100" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="100" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="971.0" y="119" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">J</text>
+<rect x="986" y="100" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="100" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="1027.0" y="119" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">N</text>
+<rect x="790" y="128" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="128" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="831.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+<rect x="846" y="128" width="26" height="26" rx="3" fill="#fed7aa"/>
+<text x="859.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">R</text>
+<rect x="874" y="128" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="887.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">M</text>
+<rect x="902" y="128" width="26" height="26" rx="3" fill="#fed7aa"/>
+<text x="915.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">Y</text>
+<rect x="930" y="128" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="128" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="971.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">I</text>
+<rect x="986" y="128" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="128" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="1027.0" y="147" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">K</text>
+<rect x="790" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="846" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="156" width="26" height="26" rx="3" fill="#fed7aa"/>
+<text x="887.0" y="175" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">B</text>
+<rect x="902" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="930" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="156" width="26" height="26" rx="3" fill="#bbf7d0"/>
+<text x="971.0" y="175" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">J</text>
+<rect x="986" y="156" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="156" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="1027.0" y="175" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+<rect x="790" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="803.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">I</text>
+<rect x="818" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="831.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">S</text>
+<rect x="846" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="859.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">T</text>
+<rect x="874" y="184" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="887.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">A</text>
+<rect x="902" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="915.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">N</text>
+<rect x="930" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="943.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">B</text>
+<rect x="958" y="184" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="971.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">U</text>
+<rect x="986" y="184" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="999.0" y="203" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">L</text>
+<rect x="1014" y="184" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="790" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="846" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="212" width="26" height="26" rx="3" fill="#fed7aa"/>
+<text x="887.0" y="231" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">L</text>
+<rect x="902" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="930" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="986" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="212" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="790" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="803.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">F</text>
+<rect x="818" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="831.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">I</text>
+<rect x="846" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="859.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">R</text>
+<rect x="874" y="240" width="26" height="26" rx="3" fill="#fde68a"/>
+<text x="887.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">E</text>
+<rect x="902" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="915.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">P</text>
+<rect x="930" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="943.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">O</text>
+<rect x="958" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="971.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">W</text>
+<rect x="986" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="999.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">E</text>
+<rect x="1014" y="240" width="26" height="26" rx="3" fill="#bfdbfe"/>
+<text x="1027.0" y="259" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">R</text>
+<rect x="790" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="818" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="846" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="874" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="902" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="930" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="958" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="986" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<rect x="1014" y="268" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
+<text x="916.0" y="306" font-size="10.5" fill="#94a3b8" text-anchor="middle">final-1 &#183; 2026-12-28 &#183; 0 off target</text>
+</svg>

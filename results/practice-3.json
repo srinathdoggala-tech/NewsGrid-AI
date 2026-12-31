@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-3",
+  "news_date": "2026-12-25",
+  "grid": [
+    "VACANCIES",
+    "####I####",
+    "#MARSH##C",
+    "##Y#H###A",
+    "#HARIDWAR",
+    "##A#K###L",
+    "JINDAL##S",
+    "####N###E",
+    "#ADITYA#N"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "VACANCIES",
+      "clue": "Shortages flagged by a House panel within the safety regulator.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Amid Bengal tragedy, House panel flags shortage in mine safety staff",
+        "url": "https://indianexpress.com/article/india/asansol-blast-amid-chinakuri-din-house-panel-flags-shortage-in-mine-safety-staff-11021254/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "NISHIKANT",
+      "clue": "Parliamentarian cleared by court regarding election commissioner comments.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘No offence’: Delhi court dismisses plea seeking FIR against Nishikant Dubey for remarks on former CEC",
+        "url": "https://indianexpress.com/article/india/court-dismisses-plea-seeking-fir-against-nishikant-dubey-11021273/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "MARSH",
+      "clue": "Walked away from an IPL contract.",
+      "topic": "sports",
+      "source": {
+        "title": "PSL gig a ‘retirement package’, says Delhi Capitals co-owner Parth Jindal",
+        "url": "https://indianexpress.com/article/sports/cricket/parth-jindal-psl-retirement-package-unprofessional-ipl-11021112/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "AYAAN",
+      "clue": "Star kid praised for taking up a sacred spiritual Deeksha.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Allu Arjun’s son Allu Ayaan takes Ayyappa Deeksha, Upasana calls it ‘true parenting’",
+        "url": "https://indianexpress.com/article/entertainment/telugu/allu-arjuns-son-allu-ayaan-takes-ayyappa-deeksha-upasana-calls-it-true-parenting-11020810/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "CARLSEN",
+      "clue": "Top seed and defending champion in rapid and blitz.",
+      "topic": "sports",
+      "source": {
+        "title": "No Gukesh, no issue! Arjun, Pragg and Nihal lead 22-player-strong Indian challenge to Magnus Carlsen",
+        "url": "https://indianexpress.com/article/sports/chess/gukesh-arjun-erigaisi-praggnanandhaa-nihal-sarin-magnus-carlsen-11021158/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "HARIDWAR",
+      "clue": "Pilgrimage destination connected by new trial highway.",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Delhi to Haridwar in 2.5 hours: How new 51-km Haridwar Spur will cut travel time",
+        "url": "https://indianexpress.com/article/explained/delhi-to-haridwar-spur-highway-reduced-travel-kumbh-mela-11020700/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "JINDAL",
+      "clue": "Delhi Capitals co-owner who commented on league defections.",
+      "topic": "sports",
+      "source": {
+        "title": "PSL gig a ‘retirement package’, says Delhi Capitals co-owner Parth Jindal",
+        "url": "https://indianexpress.com/article/sports/cricket/parth-jindal-psl-retirement-package-unprofessional-ipl-11021112/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "ADITYA",
+      "clue": "Director of a blockbuster spy thriller released in late 2025.",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dalip-tahil-mocks-naseeruddin-shahs-dhurandhar-remarks-senior-actors-nostalgia-syndrome-11020909/",
+        "published_date": "2026-12-25"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "PARTH"
+        },
+        {
+          "word": "3A",
+          "guess": "MARSH"
+        },
+        {
+          "word": "5D",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "6A",
+          "guess": "HARIDWAR"
+        },
+        {
+          "word": "1A",
+          "guess": "MANPOWER"
+        },
+        {
+          "word": "2D",
+          "guess": "NISHIKANT"
+        },
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "8A",
+          "guess": "PATHAN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "6A",
+          "guess": "HARIDWAR"
+        },
+        {
+          "word": "7A",
+          "guess": "PARTH"
+        },
+        {
+          "word": "8A",
+          "guess": "ADITYA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "NISHIKANT"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "HARIDWAR"
+        },
+        {
+          "word": "7A",
+          "guess": "JINDAL"
+        },
+        {
+          "word": "2D",
+          "guess": "NISHIKANT"
+        },
+        {
+          "word": "1A",
+          "guess": "VACANCIES"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "AYAAN"
+        },
+        {
+          "word": "5D",
+          "guess": "MAGNUS"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
