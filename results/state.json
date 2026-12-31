@@ -6,36 +6,23 @@
     "2026-12-26",
     "2026-12-27"
   ],
-  "done": 5,
+  "done": 1,
   "strategy": {
-    "version": 4,
+    "version": 0,
     "mix": {
-      "sports/headline": 2,
-      "sports/article": 1,
+      "sports/headline": 1,
+      "sports/article": 2,
       "entertainment/headline": 1,
-      "entertainment/article": 1,
-      "current_affairs/headline": 3,
-      "current_affairs/article": 0
+      "entertainment/article": 2,
+      "current_affairs/headline": 1,
+      "current_affairs/article": 1
     },
-    "rules": [
-      {
-        "id": "v4-1",
-        "text": "Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves.",
-        "results": [
-          2
-        ]
-      }
-    ]
+    "rules": []
   },
   "evidence": [
     [
       [
         "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
         "current_affairs/headline",
         true
       ],
@@ -43,6 +30,11 @@
         "sports_fan",
         "sports/article",
         false
+      ],
+      [
+        "sports_fan",
+        "sports/headline",
+        true
       ],
       [
         "sports_fan",
@@ -52,6 +44,11 @@
       [
         "sports_fan",
         "entertainment/headline",
+        true
+      ],
+      [
+        "sports_fan",
+        "entertainment/article",
         false
       ],
       [
@@ -65,14 +62,19 @@
         false
       ],
       [
-        "sports_fan",
-        "entertainment/article",
+        "entertainment_fan",
+        "current_affairs/article",
         true
       ],
       [
         "entertainment_fan",
-        "entertainment/headline",
+        "sports/article",
         false
+      ],
+      [
+        "entertainment_fan",
+        "entertainment/article",
+        true
       ],
       [
         "entertainment_fan",
@@ -82,245 +84,6 @@
       [
         "entertainment_fan",
         "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
         true
       ],
       [
@@ -341,26 +104,16 @@
       [
         "current_affairs_fan",
         "current_affairs/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
         true
       ],
       [
         "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
         "sports/headline",
+        true
+      ],
+      [
+        "current_affairs_fan",
+        "current_affairs/headline",
         true
       ],
       [
@@ -377,118 +130,6 @@
         "current_affairs_fan",
         "sports/article",
         false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
       ],
       [
         "current_affairs_fan",
@@ -498,734 +139,11 @@
       [
         "current_affairs_fan",
         "sports/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "entertainment/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        true
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
-        false
-      ]
-    ],
-    [
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "sports_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "sports_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "entertainment_fan",
-        "entertainment/article",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "entertainment_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "current_affairs/headline",
-        true
-      ],
-      [
-        "current_affairs_fan",
-        "sports/article",
-        false
-      ],
-      [
-        "current_affairs_fan",
-        "entertainment/article",
         false
       ]
     ]
   ],
-  "history": [
-    "Round 1: Changed the word mix: sports/article 2 to 1, entertainment/headline 1 to 0, current_affairs/article 1 to 3; Added rule \"Make article-level clues for current affairs more direct by focusing on the main event rather than minor background details.\" because Current affairs fan missed words relying on deeper article context, needing clearer focal points to reach the target score.. Undone: the practice puzzle was 2 off target, against 1 before.",
-    "Round 2: Changed the word mix: sports/article 2 to 1, entertainment/article 2 to 1, current_affairs/headline 1 to 3; Added rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" because All readers missed multiple article-level questions because the clues pointed to obscure details instead of the core subject.. Kept: the practice puzzle was 0 off target, against 5 before.",
-    "Round 3: Changed the word mix: sports/headline 1 to 3, current_affairs/headline 3 to 2, current_affairs/article 1 to 0; Changed rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" because Readers struggled with article-level clues because they relied on obscure background details instead of the primary subject.. Kept: the practice puzzle was 1 off target, against 3 before.",
-    "Round 4: Changed the word mix: sports/headline 3 to 2, entertainment/headline 1 to 0, entertainment/article 1 to 2, current_affairs/headline 2 to 3; Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" because Readers solved almost all headline-level clues easily, pushing their scores above the target range of 5 to 6 words.. Kept: the practice puzzle was 0 off target, against 2 before.",
-    "Round 5: Changed the word mix: entertainment/headline 0 to 1, entertainment/article 2 to 1; Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" to \"Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves.\" because The previous attempt to make headline clues subtle caused unnecessary misses for non-expert readers, while article clues remained too obscure to solve.. Kept: the practice puzzle was 2 off target, against 3 before."
-  ],
+  "history": [],
   "rounds": [
     {
       "round": 1,
@@ -1234,9 +152,9 @@
       "scores_before": {
         "sports_fan": 5,
         "entertainment_fan": 6,
-        "current_affairs_fan": 4
+        "current_affairs_fan": 5
       },
-      "off_target_before": 1,
+      "off_target_before": 0,
       "pre_round_brier": 0.25,
       "metrics": {
         "puzzle_id": "round-1",
@@ -1244,334 +162,66 @@
         "scores": {
           "sports_fan": 5,
           "entertainment_fan": 6,
-          "current_affairs_fan": 4
-        },
-        "off_target": 1,
-        "target_hits": 2,
-        "total_personas": 3,
-        "give_ups": 0,
-        "midpoint_mae": 0.833,
-        "solve_accuracy": 0.625,
-        "ambiguity_proxy_wrong_guess_rate": 0.778,
-        "wrong_nonempty_guesses": 7,
-        "wrong_empty_guesses": 2,
-        "crossings": 9,
-        "grid_fill_ratio": 0.5309,
-        "avg_clue_words": 10,
-        "max_clue_words": 13,
-        "leak_free_rate": 1.0,
-        "non_lazy_rate": 1.0,
-        "unique_sources": 7,
-        "topic_counts": {
-          "entertainment": 3,
-          "sports": 3,
-          "current_affairs": 2
-        },
-        "creator_stats": {
-          "raw_candidates": 82,
-          "code_rejected": 18,
-          "editor_checked": 64,
-          "editor_rejected": 3,
-          "editor_rejection_rate": 0.047,
-          "pool_size": 43,
-          "mix_changed": false,
-          "own_headline_matches": 3,
-          "headline_words": 3
-        }
-      },
-      "diagnosis": "Current affairs fan scored too low because article-level clues on unfamiliar topics were too obscure, while sports and entertainment fans hit their targets.",
-      "changes": [
-        "Changed the word mix: sports/article 2 to 1, entertainment/headline 1 to 0, current_affairs/article 1 to 3",
-        "Added rule \"Make article-level clues for current affairs more direct by focusing on the main event rather than minor background details.\" because Current affairs fan missed words relying on deeper article context, needing clearer focal points to reach the target score."
-      ],
-      "practice_scores": {
-        "sports_fan": 6,
-        "entertainment_fan": 4,
-        "current_affairs_fan": 4
-      },
-      "practice_off_target": 2,
-      "kept": false,
-      "expected_off_target_before": 2.9077,
-      "expected_off_target_after": 2.1895,
-      "strategy_version_after": 0,
-      "gemini_calls_round": 30
-    },
-    {
-      "round": 2,
-      "day": "2026-12-24",
-      "strategy_version_before": 0,
-      "scores_before": {
-        "sports_fan": 2,
-        "entertainment_fan": 4,
-        "current_affairs_fan": 4
-      },
-      "off_target_before": 5,
-      "pre_round_brier": 0.2352,
-      "metrics": {
-        "puzzle_id": "round-2",
-        "news_date": "2026-12-24",
-        "scores": {
-          "sports_fan": 2,
-          "entertainment_fan": 4,
-          "current_affairs_fan": 4
-        },
-        "off_target": 5,
-        "target_hits": 0,
-        "total_personas": 3,
-        "give_ups": 1,
-        "midpoint_mae": 2.167,
-        "solve_accuracy": 0.476,
-        "ambiguity_proxy_wrong_guess_rate": 1.0,
-        "wrong_nonempty_guesses": 11,
-        "wrong_empty_guesses": 0,
-        "crossings": 8,
-        "grid_fill_ratio": 0.5802,
-        "avg_clue_words": 10.88,
-        "max_clue_words": 13,
-        "leak_free_rate": 1.0,
-        "non_lazy_rate": 1.0,
-        "unique_sources": 8,
-        "topic_counts": {
-          "entertainment": 3,
-          "sports": 3,
-          "current_affairs": 2
-        },
-        "creator_stats": {
-          "raw_candidates": 84,
-          "code_rejected": 18,
-          "editor_checked": 66,
-          "editor_rejected": 3,
-          "editor_rejection_rate": 0.045,
-          "pool_size": 57,
-          "mix_changed": false,
-          "own_headline_matches": 3,
-          "headline_words": 3
-        }
-      },
-      "diagnosis": "All readers scored below their target range because article-level clues relied on obscure side details rather than main events, making them coin-flips.",
-      "changes": [
-        "Changed the word mix: sports/article 2 to 1, entertainment/article 2 to 1, current_affairs/headline 1 to 3",
-        "Added rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" because All readers missed multiple article-level questions because the clues pointed to obscure details instead of the core subject."
-      ],
-      "practice_scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 6
-      },
-      "practice_off_target": 0,
-      "kept": true,
-      "expected_off_target_before": 3.1305,
-      "expected_off_target_after": 1.5306,
-      "strategy_version_after": 1,
-      "gemini_calls_round": 28
-    },
-    {
-      "round": 3,
-      "day": "2026-12-25",
-      "strategy_version_before": 1,
-      "scores_before": {
-        "sports_fan": 3,
-        "entertainment_fan": 4,
-        "current_affairs_fan": 5
-      },
-      "off_target_before": 3,
-      "pre_round_brier": 0.1437,
-      "metrics": {
-        "puzzle_id": "round-3",
-        "news_date": "2026-12-25",
-        "scores": {
-          "sports_fan": 3,
-          "entertainment_fan": 4,
           "current_affairs_fan": 5
         },
-        "off_target": 3,
-        "target_hits": 1,
-        "total_personas": 3,
-        "give_ups": 1,
-        "midpoint_mae": 1.5,
-        "solve_accuracy": 0.545,
-        "ambiguity_proxy_wrong_guess_rate": 0.4,
-        "wrong_nonempty_guesses": 4,
-        "wrong_empty_guesses": 6,
-        "crossings": 8,
-        "grid_fill_ratio": 0.4815,
-        "avg_clue_words": 9.5,
-        "max_clue_words": 11,
-        "leak_free_rate": 1.0,
-        "non_lazy_rate": 1.0,
-        "unique_sources": 6,
-        "topic_counts": {
-          "current_affairs": 4,
-          "sports": 2,
-          "entertainment": 2
-        },
-        "creator_stats": {
-          "raw_candidates": 84,
-          "code_rejected": 23,
-          "editor_checked": 61,
-          "editor_rejected": 0,
-          "editor_rejection_rate": 0.0,
-          "pool_size": 28,
-          "mix_changed": false,
-          "own_headline_matches": 5,
-          "headline_words": 5
-        }
-      },
-      "diagnosis": "The sports and entertainment fans scored below their target range due to article-level clues requiring deep context and headline clues being occasionally obscure.",
-      "changes": [
-        "Changed the word mix: sports/headline 1 to 3, current_affairs/headline 3 to 2, current_affairs/article 1 to 0",
-        "Changed rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" because Readers struggled with article-level clues because they relied on obscure background details instead of the primary subject."
-      ],
-      "practice_scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 4,
-        "current_affairs_fan": 5
-      },
-      "practice_off_target": 1,
-      "kept": true,
-      "expected_off_target_before": 1.4467,
-      "expected_off_target_after": 1.2243,
-      "strategy_version_after": 2,
-      "gemini_calls_round": 30
-    },
-    {
-      "round": 4,
-      "day": "2026-12-26",
-      "strategy_version_before": 2,
-      "scores_before": {
-        "sports_fan": 7,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 7
-      },
-      "off_target_before": 2,
-      "pre_round_brier": 0.1465,
-      "metrics": {
-        "puzzle_id": "round-4",
-        "news_date": "2026-12-26",
-        "scores": {
-          "sports_fan": 7,
-          "entertainment_fan": 6,
-          "current_affairs_fan": 7
-        },
-        "off_target": 2,
-        "target_hits": 1,
+        "off_target": 0,
+        "target_hits": 3,
         "total_personas": 3,
         "give_ups": 0,
-        "midpoint_mae": 1.167,
-        "solve_accuracy": 0.833,
+        "midpoint_mae": 0.5,
+        "solve_accuracy": 0.667,
         "ambiguity_proxy_wrong_guess_rate": 1.0,
-        "wrong_nonempty_guesses": 4,
+        "wrong_nonempty_guesses": 8,
         "wrong_empty_guesses": 0,
+        "crossing_violations": 0,
+        "crossing_violation_rate": 0.0,
+        "wrong_length_guesses": 0,
+        "wrong_length_rate": 0.0,
         "crossings": 9,
-        "grid_fill_ratio": 0.4938,
-        "avg_clue_words": 9.62,
-        "max_clue_words": 11,
-        "leak_free_rate": 1.0,
-        "non_lazy_rate": 1.0,
-        "unique_sources": 6,
-        "topic_counts": {
-          "current_affairs": 2,
-          "sports": 4,
-          "entertainment": 2
-        },
-        "creator_stats": {
-          "raw_candidates": 84,
-          "code_rejected": 22,
-          "editor_checked": 62,
-          "editor_rejected": 13,
-          "editor_rejection_rate": 0.21,
-          "pool_size": 32,
-          "mix_changed": false,
-          "own_headline_matches": 6,
-          "headline_words": 6
-        }
-      },
-      "diagnosis": "All readers scored slightly above the target range, solving 6 or 7 out of 8 words, indicating that headline-level clues gave away too much information.",
-      "changes": [
-        "Changed the word mix: sports/headline 3 to 2, entertainment/headline 1 to 0, entertainment/article 1 to 2, current_affairs/headline 2 to 3",
-        "Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" because Readers solved almost all headline-level clues easily, pushing their scores above the target range of 5 to 6 words."
-      ],
-      "practice_scores": {
-        "sports_fan": 6,
-        "entertainment_fan": 5,
-        "current_affairs_fan": 5
-      },
-      "practice_off_target": 0,
-      "kept": true,
-      "expected_off_target_before": 1.3708,
-      "expected_off_target_after": 1.2465,
-      "strategy_version_after": 3,
-      "gemini_calls_round": 28
-    },
-    {
-      "round": 5,
-      "day": "2026-12-27",
-      "strategy_version_before": 3,
-      "scores_before": {
-        "sports_fan": 3,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 4
-      },
-      "off_target_before": 3,
-      "pre_round_brier": 0.1747,
-      "metrics": {
-        "puzzle_id": "round-5",
-        "news_date": "2026-12-27",
-        "scores": {
-          "sports_fan": 3,
-          "entertainment_fan": 6,
-          "current_affairs_fan": 4
-        },
-        "off_target": 3,
-        "target_hits": 1,
-        "total_personas": 3,
-        "give_ups": 1,
-        "midpoint_mae": 1.5,
-        "solve_accuracy": 0.565,
-        "ambiguity_proxy_wrong_guess_rate": 0.3,
-        "wrong_nonempty_guesses": 3,
-        "wrong_empty_guesses": 7,
-        "crossings": 11,
-        "grid_fill_ratio": 0.5185,
-        "avg_clue_words": 8.88,
+        "grid_fill_ratio": 0.5062,
+        "avg_clue_words": 9.5,
         "max_clue_words": 12,
         "leak_free_rate": 1.0,
         "non_lazy_rate": 1.0,
-        "unique_sources": 8,
+        "generic_answer_count": 0,
+        "partial_noun_count": 0,
+        "taste_flag_count": 0,
+        "unique_sources": 7,
         "topic_counts": {
-          "entertainment": 2,
-          "current_affairs": 3,
-          "sports": 3
+          "current_affairs": 2,
+          "sports": 3,
+          "entertainment": 3
         },
         "creator_stats": {
           "raw_candidates": 84,
-          "code_rejected": 11,
-          "editor_checked": 73,
-          "editor_rejected": 1,
-          "editor_rejection_rate": 0.014,
-          "pool_size": 56,
+          "code_rejected": 8,
+          "editor_checked": 76,
+          "editor_rejected": 23,
+          "editor_rejection_rate": 0.303,
+          "pool_size": 45,
           "mix_changed": false,
-          "own_headline_matches": 4,
-          "headline_words": 5
+          "own_headline_matches": 3,
+          "headline_words": 3
         }
       },
-      "diagnosis": "Sports fan and current affairs fan scored below the target range because headline clues were made too subtle and article clues remained too obscure.",
-      "changes": [
-        "Changed the word mix: entertainment/headline 0 to 1, entertainment/article 2 to 1",
-        "Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" to \"Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves.\" because The previous attempt to make headline clues subtle caused unnecessary misses for non-expert readers, while article clues remained too obscure to solve."
-      ],
-      "practice_scores": {
-        "sports_fan": 5,
-        "entertainment_fan": 4,
-        "current_affairs_fan": 4
-      },
-      "practice_off_target": 2,
-      "kept": true,
-      "expected_off_target_before": 1.3717,
-      "expected_off_target_after": 1.1686,
-      "strategy_version_after": 4,
-      "gemini_calls_round": 25
+      "diagnosis": "",
+      "changes": [],
+      "practice_scores": null,
+      "practice_off_target": null,
+      "kept": null,
+      "strategy_version_after": 0,
+      "gemini_calls_round": 20
     }
   ],
-  "log": "# Improvement log\n\nWritten by the code. Target: each persona solves 5 or 6 of 8. \"Off target\" is how many words the three personas are away from that in total, so 0 is perfect.\nEach round evaluates on a new day before updating (out-of-sample), then tests proposed changes on a same-day practice puzzle. True generalization is measured separately on unseen final days.\n\n## Round 1: 2026-12-23\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 5 of 8 | no |\n| entertainment_fan | 6 of 8 | no |\n| current_affairs_fan | 4 of 8 | no |\n\nMade with strategy 0 (mix: `{'sports/headline': 1, 'sports/article': 2, 'entertainment/headline': 1, 'entertainment/article': 2, 'current_affairs/headline': 1, 'current_affairs/article': 1}`). Off target: **1**. Pre-round solve-rate Brier score: **0.250**.\n\n**What went wrong:** Current affairs fan scored too low because article-level clues on unfamiliar topics were too obscure, while sports and entertainment fans hit their targets.\n\n**Changes tried:**\n\n- Changed the word mix: sports/article 2 to 1, entertainment/headline 1 to 0, current_affairs/article 1 to 3\n- Added rule \"Make article-level clues for current affairs more direct by focusing on the main event rather than minor background details.\" because Current affairs fan missed words relying on deeper article context, needing clearer focal points to reach the target score.\n\n**Practice puzzle, same news:** {'sports_fan': 6, 'entertainment_fan': 4, 'current_affairs_fan': 4}, 2 off target (expected off-target 2.91 -> 2.19).\n\n**Result:** Undone: the practice puzzle was 2 off target, against 1 before. The next round uses strategy 0. (30 Gemini calls)\n\n## Round 2: 2026-12-24\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 2 of 8 | yes |\n| entertainment_fan | 4 of 8 | no |\n| current_affairs_fan | 4 of 8 | no |\n\nMade with strategy 0 (mix: `{'sports/headline': 1, 'sports/article': 2, 'entertainment/headline': 1, 'entertainment/article': 2, 'current_affairs/headline': 1, 'current_affairs/article': 1}`). Off target: **5**. Pre-round solve-rate Brier score: **0.235**.\n\n**What went wrong:** All readers scored below their target range because article-level clues relied on obscure side details rather than main events, making them coin-flips.\n\n**Changes tried:**\n\n- Changed the word mix: sports/article 2 to 1, entertainment/article 2 to 1, current_affairs/headline 1 to 3\n- Added rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" because All readers missed multiple article-level questions because the clues pointed to obscure details instead of the core subject.\n\n**Practice puzzle, same news:** {'sports_fan': 5, 'entertainment_fan': 6, 'current_affairs_fan': 6}, 0 off target (expected off-target 3.13 -> 1.53).\n\n**Result:** Kept: the practice puzzle was 0 off target, against 5 before. The next round uses strategy 1. (28 Gemini calls)\n\n## Round 3: 2026-12-25\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 3 of 8 | yes |\n| entertainment_fan | 4 of 8 | no |\n| current_affairs_fan | 5 of 8 | no |\n\nMade with strategy 1 (mix: `{'sports/headline': 1, 'sports/article': 1, 'entertainment/headline': 1, 'entertainment/article': 1, 'current_affairs/headline': 3, 'current_affairs/article': 1}`). Off target: **3**. Pre-round solve-rate Brier score: **0.144**.\n\n**What went wrong:** The sports and entertainment fans scored below their target range due to article-level clues requiring deep context and headline clues being occasionally obscure.\n\n**Changes tried:**\n\n- Changed the word mix: sports/headline 1 to 3, current_affairs/headline 3 to 2, current_affairs/article 1 to 0\n- Changed rule \"Make article-level clues more direct by focusing on the primary subject of the article rather than minor background details.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" because Readers struggled with article-level clues because they relied on obscure background details instead of the primary subject.\n\n**Practice puzzle, same news:** {'sports_fan': 5, 'entertainment_fan': 4, 'current_affairs_fan': 5}, 1 off target (expected off-target 1.45 -> 1.22).\n\n**Result:** Kept: the practice puzzle was 1 off target, against 3 before. The next round uses strategy 2. (30 Gemini calls)\n\n## Round 4: 2026-12-26\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 7 of 8 | no |\n| entertainment_fan | 6 of 8 | no |\n| current_affairs_fan | 7 of 8 | no |\n\nMade with strategy 2 (mix: `{'sports/headline': 3, 'sports/article': 1, 'entertainment/headline': 1, 'entertainment/article': 1, 'current_affairs/headline': 2, 'current_affairs/article': 0}`). Off target: **2**. Pre-round solve-rate Brier score: **0.147**.\n\n**What went wrong:** All readers scored slightly above the target range, solving 6 or 7 out of 8 words, indicating that headline-level clues gave away too much information.\n\n**Changes tried:**\n\n- Changed the word mix: sports/headline 3 to 2, entertainment/headline 1 to 0, entertainment/article 1 to 2, current_affairs/headline 2 to 3\n- Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details so that readers who followed the news can solve them.\" to \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" because Readers solved almost all headline-level clues easily, pushing their scores above the target range of 5 to 6 words.\n\n**Practice puzzle, same news:** {'sports_fan': 6, 'entertainment_fan': 5, 'current_affairs_fan': 5}, 0 off target (expected off-target 1.37 -> 1.25).\n\n**Result:** Kept: the practice puzzle was 0 off target, against 2 before. The next round uses strategy 3. (28 Gemini calls)\n\n## Round 5: 2026-12-27\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 3 of 8 | yes |\n| entertainment_fan | 6 of 8 | no |\n| current_affairs_fan | 4 of 8 | no |\n\nMade with strategy 3 (mix: `{'sports/headline': 2, 'sports/article': 1, 'entertainment/headline': 0, 'entertainment/article': 2, 'current_affairs/headline': 3, 'current_affairs/article': 0}`). Off target: **3**. Pre-round solve-rate Brier score: **0.175**.\n\n**What went wrong:** Sports fan and current affairs fan scored below the target range because headline clues were made too subtle and article clues remained too obscure.\n\n**Changes tried:**\n\n- Changed the word mix: entertainment/headline 0 to 1, entertainment/article 2 to 1\n- Changed rule \"Make article-level clues rely explicitly on the core outcome of the story rather than side details, and make headline-level clues slightly more subtle to reduce easy solves.\" to \"Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves.\" because The previous attempt to make headline clues subtle caused unnecessary misses for non-expert readers, while article clues remained too obscure to solve.\n\n**Practice puzzle, same news:** {'sports_fan': 5, 'entertainment_fan': 4, 'current_affairs_fan': 4}, 2 off target (expected off-target 1.37 -> 1.17).\n\n**Result:** Kept: the practice puzzle was 2 off target, against 3 before. The next round uses strategy 4. (25 Gemini calls)\n"
+  "used_answers": [
+    "LENOVO",
+    "TRIDENTS",
+    "SANANTH",
+    "SUSHIL",
+    "NOKIA",
+    "KAPOOR",
+    "PRANESH",
+    "FARAH"
+  ],
+  "log": "# Improvement log\n\nWritten by the code. Target: each persona solves 5 or 6 of 8. \"Off target\" is how many words the three personas are away from that in total, so 0 is perfect.\nEach round evaluates on a new day before updating (out-of-sample), then tests proposed changes on a same-day practice puzzle. True generalization is measured separately on unseen final days.\n\n## Round 1: 2026-12-23\n\n| Persona | Solved | Gave up |\n|---|---|---|\n| sports_fan | 5 of 8 | no |\n| entertainment_fan | 6 of 8 | no |\n| current_affairs_fan | 5 of 8 | no |\n\nMade with strategy 0 (mix: `{'sports/headline': 1, 'sports/article': 2, 'entertainment/headline': 1, 'entertainment/article': 2, 'current_affairs/headline': 1, 'current_affairs/article': 1}`). Off target: **0**. Pre-round solve-rate Brier score: **0.250**.\n\n**Result:** On target, so nothing was changed. The next round uses strategy 0. (20 Gemini calls)\n"
 }

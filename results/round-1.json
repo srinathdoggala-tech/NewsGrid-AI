@@ -2,28 +2,28 @@
   "puzzle_id": "round-1",
   "news_date": "2026-12-23",
   "grid": [
-    "#SURPASS#",
-    "###A#####",
-    "###J####D",
-    "#B#A##L#H",
-    "#S#SUHANA",
-    "#N#T##T#K",
-    "#LAHORE#A",
-    "###A##N##",
-    "ORANGUTAN"
+    "L#####T##",
+    "E###S#R#S",
+    "NOKIA#I#U",
+    "O#A#N#D#S",
+    "V#PRANESH",
+    "O#O#N#N#I",
+    "##O#T#T#L",
+    "FARAH#S##",
+    "#########"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "SURPASS",
-      "clue": "Action movie unable to beat previous blockbusters at box office.",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "LENOVO",
+      "clue": "Manufacturer of the Yoga Slim 7X laptop model",
+      "topic": "current_affairs",
       "source": {
-        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "title": "Buying a Laptop Above ₹1 Lakh? Here’s How Snapdragon Stands Out",
+        "url": "https://indianexpress.com/article/technology/sponsored/buying-a-laptop-above-%e2%82%b91-lakh-heres-how-snapdragon-stands-out-11018195/",
         "published_date": "2026-12-23"
       }
     },
@@ -31,9 +31,9 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "RAJASTHAN",
-      "clue": "This Indian Premier League franchise was acquired by a sports investment group.",
+      "col": 7,
+      "answer": "TRIDENTS",
+      "clue": "Caribbean team acquired by the new consortium",
       "topic": "sports",
       "source": {
         "title": "Aditya Mittal-led consortium completes Rajasthan Royals acquisition",
@@ -44,24 +44,38 @@
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 9,
-      "answer": "DHAKA",
-      "clue": "Capital city where political tensions simmered over a planned homecoming.",
-      "topic": "current_affairs",
+      "row": 2,
+      "col": 5,
+      "answer": "SANANTH",
+      "clue": "Tamil actor whom a Hindi panelist refused to accommodate",
+      "topic": "entertainment",
       "source": {
-        "title": "Sheikh Hasina’s return: Son accuses Tarique Rahman government of blocking her homecoming",
-        "url": "https://indianexpress.com/article/world/sajeeb-wazed-accuses-tarique-rahman-govt-blocking-sheikh-hasina-return-11018645/",
+        "title": "Chinmayi Sripaada calls out Anil Kapoor for refusing to speak in English amid Tamil guests",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/chinmayi-sripaada-anil-kapoor-refusing-to-speak-english-amid-tamil-guests-11018414/",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 2,
-      "answer": "BSNL",
-      "clue": "State-owned telecom operator that appointed a private-sector chief.",
+      "row": 2,
+      "col": 9,
+      "answer": "SUSHIL",
+      "clue": "Wrestler defeated by Yandro Quintana on the way to gold",
+      "topic": "sports",
+      "source": {
+        "title": "He beat Sushil, won Olympic gold — now he is building India’s next champions",
+        "url": "https://indianexpress.com/article/sports/yandro-quintana-cuba-coach-sushil-kumar-olympics-gold-wrestling-11018541/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "NOKIA",
+      "clue": "Telecom company where the new BSNL chief previously worked",
       "topic": "current_affairs",
       "source": {
         "title": "BSNL gets first private-sector chief in Nokia India’s former head",
@@ -70,58 +84,44 @@
       }
     },
     {
-      "id": "5D",
+      "id": "6D",
       "direction": "down",
-      "row": 4,
-      "col": 7,
-      "answer": "LATENT",
-      "clue": "Controversial online show created by a popular stand-up comedian.",
+      "row": 3,
+      "col": 3,
+      "answer": "KAPOOR",
+      "clue": "Bollywood veteran criticized for refusing to speak English during a roundtable",
       "topic": "entertainment",
       "source": {
-        "title": "Samay Raina yawns during Koffee with Karan’s rapid fire, says he’s never seen the show",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/samay-raina-yawns-koffee-with-karan-rapid-fire-never-seen-the-show-11018580/",
-        "published_date": "2026-12-23"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 4,
-      "answer": "SUHANA",
-      "clue": "Star kid making her big-screen debut alongside her father.",
-      "topic": "entertainment",
-      "source": {
-        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "title": "Chinmayi Sripaada calls out Anil Kapoor for refusing to speak in English amid Tamil guests",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/chinmayi-sripaada-anil-kapoor-refusing-to-speak-english-amid-tamil-guests-11018414/",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "LAHORE",
-      "clue": "This PSL franchise bought the Pakistani pacer for millions.",
+      "row": 5,
+      "col": 3,
+      "answer": "PRANESH",
+      "clue": "Grandmaster who won a chess game at the championship finale",
       "topic": "sports",
       "source": {
-        "title": "‘Give us money as well’: Haris Rauf asks for same money as overseas PSL players",
-        "url": "https://indianexpress.com/article/sports/cricket/haris-rauf-psl-pay-disparity-local-players-international-signings-11018231/",
+        "title": "Why MS Dhoni backs India’s esports potential on the global stage",
+        "url": "https://indianexpress.com/article/sports/ms-dhoni-backs-indian-esports-potential-global-stage-11018397/",
         "published_date": "2026-12-23"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 9,
+      "row": 8,
       "col": 1,
-      "answer": "ORANGUTAN",
-      "clue": "This team was represented by the grandmaster who won the tense chess final.",
-      "topic": "sports",
+      "answer": "FARAH",
+      "clue": "Choreographer and filmmaker who appeared as a guest on a chat show",
+      "topic": "entertainment",
       "source": {
-        "title": "Why MS Dhoni backs India’s esports potential on the global stage",
-        "url": "https://indianexpress.com/article/sports/ms-dhoni-backs-indian-esports-potential-global-stage-11018397/",
+        "title": "‘I will make him live in that court’: Karan Johar explains defamation suit against CarryMinati",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-explains-defamation-suit-carryminati-make-him-live-in-court-11018563/",
         "published_date": "2026-12-23"
       }
     }
@@ -131,36 +131,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "5A",
+          "guess": "NOKIA"
+        },
+        {
           "word": "2D",
-          "guess": "RAJASTHAN"
+          "guess": "BARBADOS"
         },
         {
           "word": "4D",
-          "guess": "BSNL"
+          "guess": "SUSHIL"
         },
         {
           "word": "7A",
-          "guess": "MULTAN"
+          "guess": "PRANESH"
+        },
+        {
+          "word": "6D",
+          "guess": "KAPOOR"
         },
         {
           "word": "8A",
-          "guess": "ORANGUTAN"
+          "guess": "KARAN"
         },
         {
-          "word": "1A",
-          "guess": "KING"
+          "word": "1D",
+          "guess": "LENOVO"
         },
         {
           "word": "3D",
-          "guess": "DHAKA"
-        },
-        {
-          "word": "5D",
-          "guess": "INDIA"
-        },
-        {
-          "word": "6A",
-          "guess": "SUHANA"
+          "guess": "NATARAJ"
         }
       ],
       "gave_up": false,
@@ -170,36 +170,36 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "KING"
+          "word": "1D",
+          "guess": "LENOVO"
         },
         {
           "word": "2D",
-          "guess": "RAJASTHAN"
-        },
-        {
-          "word": "4D",
-          "guess": "BSNL"
-        },
-        {
-          "word": "6A",
-          "guess": "SUHANA"
+          "guess": "BARBADOS"
         },
         {
           "word": "3D",
-          "guess": "DHAKA"
+          "guess": "SANANTH"
         },
         {
-          "word": "5D",
-          "guess": "LATENT"
+          "word": "4D",
+          "guess": "SUSHIL"
         },
         {
-          "word": "7A",
-          "guess": "LAHORE"
+          "word": "5A",
+          "guess": "NOKIA"
+        },
+        {
+          "word": "6D",
+          "guess": "KAPOOR"
         },
         {
           "word": "8A",
-          "guess": "RAJASTHAN"
+          "guess": "FARAH"
+        },
+        {
+          "word": "7A",
+          "guess": "PRAGNYH"
         }
       ],
       "gave_up": false,
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "KING"
-        },
-        {
-          "word": "2D",
-          "guess": "RAJASTHANROYALS"
-        },
-        {
-          "word": "3D",
-          "guess": "DHAKA"
+          "word": "1D",
+          "guess": "LENOVO"
         },
         {
           "word": "4D",
-          "guess": "BSNL"
+          "guess": "SUSHIL"
         },
         {
-          "word": "5D",
-          "guess": ""
+          "word": "5A",
+          "guess": "NOKIA"
         },
         {
-          "word": "6A",
-          "guess": "SUHANA"
-        },
-        {
-          "word": "7A",
-          "guess": "LAHORE"
+          "word": "6D",
+          "guess": "KAPOOR"
         },
         {
           "word": "8A",
-          "guess": ""
+          "guess": "FARAH"
+        },
+        {
+          "word": "2D",
+          "guess": "BARBADOS"
+        },
+        {
+          "word": "3D",
+          "guess": "SATHISH"
+        },
+        {
+          "word": "7A",
+          "guess": "PRAGNAH"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     }
   ]
 }
