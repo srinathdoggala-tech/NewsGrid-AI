@@ -3,6 +3,7 @@
 <img src="assets/hero-banner.svg" alt="NewsGrid AI — Self-Improving News Crossword Agent" width="100%" />
 
 <p>
+  <a href="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml"><img src="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0%20(stdlib%20only)-10b981?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/check__puzzle.py-16%2F16%20PASS-22c55e?style=flat-square" alt="16/16 puzzles pass check_puzzle.py" />
@@ -11,11 +12,12 @@
 </p>
 
 <p>
-  <a href="#-results-at-a-glance"><strong>Results</strong></a> ·
-  <a href="#-play-the-final-puzzles"><strong>Play the Puzzles</strong></a> ·
-  <a href="#-how-it-works"><strong>Architecture</strong></a> ·
-  <a href="#-proof-of-learning"><strong>Proof of Learning</strong></a> ·
-  <a href="#-quick-start"><strong>Quick Start</strong></a> ·
+  <a href="#results"><strong>Results</strong></a> ·
+  <a href="#puzzles"><strong>Play the Puzzles</strong></a> ·
+  <a href="#architecture"><strong>Architecture</strong></a> ·
+  <a href="#learning"><strong>Proof of Learning</strong></a> ·
+  <a href="#limitations"><strong>Limitations</strong></a> ·
+  <a href="#quick-start"><strong>Quick Start</strong></a> ·
   <a href="REPORT.md"><strong>One-Page Report</strong></a>
 </p>
 
@@ -25,10 +27,11 @@
 
 **NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
 
-> **Why it stands out:** Learning separates **counting** (faded hierarchical empirical Bayes + exact give-up dynamic programming) from **language** (evidence-cited clue-rule edits validated against answer leakage). Every claim below comes directly from live runs saved in [`results/`](results/).
+> **Why it stands out:** Learning cleanly separates **counting** (faded hierarchical empirical Bayes + exact give-up dynamic programming) from **language** (evidence-cited clue-rule edits validated against answer leakage). Every number, grid, clue, and chart in this README comes directly from live runs saved in [`results/`](results/).
 
 ---
 
+<a id="results"></a>
 ## 📊 Results at a Glance
 
 Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `2026-12-29`, `2026-12-30` — including the day before `2026-12-31`), comparing the initial strategy (`strategy-0`) against the autonomously learned strategy (`strategy-4`) across **27 paired persona plays each** (3 days × 3 personas × 3 repeats) on a single model (`gemini-3.5-flash-lite`).
@@ -47,6 +50,7 @@ Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `202
 
 ---
 
+<a id="puzzles"></a>
 ## 🧩 Play the Final Puzzles
 
 <p align="center">
@@ -114,6 +118,7 @@ All clues below are grounded verbatim in articles published on each puzzle's exa
 
 ---
 
+<a id="architecture"></a>
 ## ⚙️ How It Works
 
 ```mermaid
@@ -154,8 +159,12 @@ Everything the creator is allowed to learn lives in one auditable, versioned fil
 3. **Every change faces a validation gate:**
    - Tested on a fresh same-day practice puzzle; kept **only** if off-target distance strictly improves (or ties with lower calibrated `expected_mix_cost`).
 
+**Final learned rule (`strategy-after-round-5.json`, `v4-1`):**
+> *"Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves."*
+
 ---
 
+<a id="learning"></a>
 ## 📈 Proof of Learning
 
 ### 1. Autonomous Strategy Shift & Calibration (`2026-12-23` → `2026-12-27`)
@@ -185,10 +194,11 @@ Without any manual intervention, the creator **discovered the economic asymmetry
 | 4 | `2026-12-26` | `v2 → v3` | `7 / 6 / 7` | `2` | `0.147` | `0` | **Kept** |
 | 5 | `2026-12-27` | `v3 → v4` | `3 / 6 / 4` | `3` | `0.175` | `2` | **Kept** |
 
-*Full machine-written log:* [`results/improvement_log.md`](results/improvement_log.md) · *Full comparison:* [`results/comparison.md`](results/comparison.md) · *Metrics JSON:* [`results/metrics.json`](results/metrics.json)
+*Full machine-written log:* [`results/improvement_log.md`](results/improvement_log.md) · *Full comparison:* [`results/comparison.md`](results/comparison.md) · *Metrics JSON:* [`results/metrics.json`](results/metrics.json) · *Persistent memory:* [`results/learning_memory.json`](results/learning_memory.json)
 
 ---
 
+<a id="limitations"></a>
 ## 🔍 Honest Limitations & Where the Player Differs from Humans
 
 Reading the saved JSONs revealed real failure modes worth calling out directly:
@@ -199,6 +209,7 @@ Reading the saved JSONs revealed real failure modes worth calling out directly:
 
 ---
 
+<a id="quick-start"></a>
 ## 🚀 Quick Start
 
 ### 1. Clone & Configure
