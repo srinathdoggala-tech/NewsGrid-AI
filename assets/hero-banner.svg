@@ -1,48 +1,147 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" font-family="Inter, Segoe UI, -apple-system, Arial, sans-serif">
-<defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#0f172a"/>
-    <stop offset="55%" stop-color="#162133"/>
-    <stop offset="100%" stop-color="#102a2e"/>
-  </linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#38bdf8"/>
-    <stop offset="50%" stop-color="#34d399"/>
-    <stop offset="100%" stop-color="#fbbf24"/>
-  </linearGradient>
-</defs>
-<rect width="1120" height="340" rx="16" fill="url(#bg)"/>
-<rect x="0" y="0" width="1120" height="5" rx="2" fill="url(#accent)"/>
-<rect x="52" y="48" width="248" height="26" rx="13" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
-<text x="176" y="65" font-size="11.5" font-weight="600" fill="#6ee7b7" text-anchor="middle" letter-spacing="0.8">SELF-IMPROVING NEWS AGENT</text>
-<text x="52" y="132" font-size="58" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">NewsGrid AI</text>
-<text x="52" y="170" font-size="19" fill="#cbd5e1">Turns real daily Indian news into 9×9 crosswords —</text>
-<text x="52" y="196" font-size="19" fill="#cbd5e1">and calibrates itself autonomously from simulated readers.</text>
-<rect x="52" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-<text x="129" y="260" font-size="22" font-weight="800" fill="#34d399" text-anchor="middle">−56.6%</text>
-<text x="129" y="280" font-size="11" fill="#94a3b8" text-anchor="middle">Off-target error</text>
-<rect x="220" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-<text x="297" y="260" font-size="22" font-weight="800" fill="#38bdf8" text-anchor="middle">48% → 63%</text>
-<text x="297" y="280" font-size="11" fill="#94a3b8" text-anchor="middle">On-target (5–6/8)</text>
-<rect x="388" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-<text x="465" y="260" font-size="22" font-weight="800" fill="#fbbf24" text-anchor="middle">16 / 16</text>
-<text x="465" y="280" font-size="11" fill="#94a3b8" text-anchor="middle">check_puzzle PASS</text>
-<rect x="556" y="232" width="154" height="62" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-<text x="633" y="260" font-size="22" font-weight="800" fill="#c4b5fd" text-anchor="middle">0 Deps</text>
-<text x="633" y="280" font-size="11" fill="#94a3b8" text-anchor="middle">Python 3.11 stdlib</text>
-<!-- Crossword visual -->
-<rect x="774" y="28" width="284" height="284" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
-<rect x="790" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="818" y="44" width="26" height="26" rx="3" fill="#bbf7d0"/>
-<text x="831" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">C</text>
-<rect x="846" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="874" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="902" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="930" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="958" y="44" width="26" height="26" rx="3" fill="#bbf7d0"/>
-<text x="971" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">R</text>
-<rect x="986" y="44" width="26" height="26" rx="3" fill="rgba(15,23,42,0.55)"/>
-<rect x="1014" y="44" width="26" height="26" rx="3" fill="#bfdbfe"/>
-<text x="1027" y="63" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">L</text>
-<text x="916" y="306" font-size="10.5" fill="#94a3b8" text-anchor="middle">final-1 · 2026-12-28 · 0 off target</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 340" width="1120" height="340" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="55%" stop-color="#162133"/><stop offset="100%" stop-color="#102a2e"/></linearGradient><linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#34d399"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>
+<rect x="0.0" y="0.0" width="1120.0" height="340.0" fill="url(#bg)" rx="16"/>
+<rect x="0.0" y="0.0" width="1120.0" height="5.0" fill="url(#accent)" rx="2"/>
+<rect x="52.0" y="48.0" width="260.0" height="26.0" fill="rgba(52,211,153,0.14)" stroke="rgba(52,211,153,0.45)" stroke-width="1" rx="13"/>
+<text x="182.0" y="65.0" font-size="11.5" fill="#6ee7b7" text-anchor="middle" font-weight="600" letter-spacing="0.8">SELF-IMPROVING NEWS AGENT</text>
+<text x="52.0" y="132.0" font-size="58" fill="#f8fafc" text-anchor="start" font-weight="800" letter-spacing="-1.2">NewsGrid AI</text>
+<text x="52.0" y="170.0" font-size="19" fill="#cbd5e1" text-anchor="start" font-weight="normal" >Turns real daily Indian news into 9×9 crosswords —</text>
+<text x="52.0" y="196.0" font-size="19" fill="#cbd5e1" text-anchor="start" font-weight="normal" >and calibrates itself autonomously from constrained readers.</text>
+<rect x="52.0" y="232.0" width="154.0" height="62.0" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1" rx="10"/>
+<text x="66.0" y="260.0" font-size="22" fill="#34d399" text-anchor="start" font-weight="800" >-21.8%</text>
+<text x="66.0" y="280.0" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="normal" >Off-target delta</text>
+<rect x="220.0" y="232.0" width="166.0" height="62.0" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1" rx="10"/>
+<text x="234.0" y="260.0" font-size="21" fill="#38bdf8" text-anchor="start" font-weight="800" >44% → 44%</text>
+<text x="234.0" y="280.0" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="normal" >On-target (5–6/8)</text>
+<rect x="400.0" y="232.0" width="150.0" height="62.0" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1" rx="10"/>
+<text x="414.0" y="260.0" font-size="22" fill="#fbbf24" text-anchor="start" font-weight="800" >0 / 0</text>
+<text x="414.0" y="280.0" font-size="10.5" fill="#94a3b8" text-anchor="start" font-weight="normal" >Cross / len violations</text>
+<rect x="564.0" y="232.0" width="154.0" height="62.0" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)" stroke-width="1" rx="10"/>
+<text x="578.0" y="260.0" font-size="22" fill="#c4b5fd" text-anchor="start" font-weight="800" >0 Deps</text>
+<text x="578.0" y="280.0" font-size="11" fill="#94a3b8" text-anchor="start" font-weight="normal" >Python 3.11 stdlib</text>
+<rect x="774.0" y="28.0" width="284.0" height="284.0" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)" stroke-width="1" rx="12"/>
+<rect x="790.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="44.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="63.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >R</text>
+<rect x="846.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="44.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="887.0" y="63.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >K</text>
+<rect x="902.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="958.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="44.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="790.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="803.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >K</text>
+<rect x="818.0" y="72.0" width="26.0" height="26.0" fill="#fde68a" rx="3"/>
+<text x="831.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >E</text>
+<rect x="846.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="859.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >R</text>
+<rect x="874.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="887.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="902.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="915.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >L</text>
+<rect x="930.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="943.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="958.0" y="72.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="971.0" y="91.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >M</text>
+<rect x="986.0" y="72.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="72.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="790.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="100.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="119.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >N</text>
+<rect x="846.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="100.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="887.0" y="119.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >N</text>
+<rect x="902.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="958.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="100.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="100.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="119.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >H</text>
+<rect x="790.0" y="128.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="803.0" y="147.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >H</text>
+<rect x="818.0" y="128.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="147.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >E</text>
+<rect x="846.0" y="128.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="859.0" y="147.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="874.0" y="128.0" width="26.0" height="26.0" fill="#fde68a" rx="3"/>
+<text x="887.0" y="147.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >D</text>
+<rect x="902.0" y="128.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="128.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="958.0" y="128.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="128.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="128.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="147.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >O</text>
+<rect x="790.0" y="156.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="156.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="175.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >G</text>
+<rect x="846.0" y="156.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="156.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="887.0" y="175.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >L</text>
+<rect x="902.0" y="156.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="156.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="943.0" y="175.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >R</text>
+<rect x="958.0" y="156.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="156.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="156.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="175.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >M</text>
+<rect x="790.0" y="184.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="184.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="203.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="846.0" y="184.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="184.0" width="26.0" height="26.0" fill="#bbf7d0" rx="3"/>
+<text x="887.0" y="203.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="902.0" y="184.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="184.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="943.0" y="203.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="958.0" y="184.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="184.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="184.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="203.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >B</text>
+<rect x="790.0" y="212.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="212.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >D</text>
+<rect x="846.0" y="212.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="212.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="902.0" y="212.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="915.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >S</text>
+<rect x="930.0" y="212.0" width="26.0" height="26.0" fill="#fde68a" rx="3"/>
+<text x="943.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >N</text>
+<rect x="958.0" y="212.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="971.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >E</text>
+<rect x="986.0" y="212.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="999.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >H</text>
+<rect x="1014.0" y="212.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="231.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >A</text>
+<rect x="790.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="240.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="831.0" y="259.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >E</text>
+<rect x="846.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="874.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="902.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="930.0" y="240.0" width="26.0" height="26.0" fill="#bfdbfe" rx="3"/>
+<text x="943.0" y="259.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >J</text>
+<rect x="958.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="986.0" y="240.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="1014.0" y="240.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="259.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >L</text>
+<rect x="790.0" y="268.0" width="26.0" height="26.0" fill="rgba(15,23,42,0.55)" rx="3"/>
+<rect x="818.0" y="268.0" width="26.0" height="26.0" fill="#fde68a" rx="3"/>
+<text x="831.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >S</text>
+<rect x="846.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="859.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >I</text>
+<rect x="874.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="887.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >D</text>
+<rect x="902.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="915.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >D</text>
+<rect x="930.0" y="268.0" width="26.0" height="26.0" fill="#fde68a" rx="3"/>
+<text x="943.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >I</text>
+<rect x="958.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="971.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >Q</text>
+<rect x="986.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="999.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >U</text>
+<rect x="1014.0" y="268.0" width="26.0" height="26.0" fill="#fed7aa" rx="3"/>
+<text x="1027.0" y="287.0" font-size="13" fill="#0f172a" text-anchor="middle" font-weight="800" >E</text>
+<text x="916.0" y="306.0" font-size="10.5" fill="#94a3b8" text-anchor="middle" font-weight="normal" >final-1 · 2026-12-28 · 1 off target</text>
 </svg>

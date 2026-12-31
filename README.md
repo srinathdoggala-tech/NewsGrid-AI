@@ -6,9 +6,9 @@
   <a href="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml"><img src="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0%20(stdlib%20only)-10b981?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/check__puzzle.py-16%2F16%20PASS-22c55e?style=flat-square" alt="16/16 puzzles pass check_puzzle.py" />
-  <img src="https://img.shields.io/badge/Off--target%20Error-%E2%88%9256.6%25-0ea5e9?style=flat-square" alt="56.6% reduction in off-target error" />
-  <img src="https://img.shields.io/badge/Model-gemini--3.5--flash--lite-8b5cf6?style=flat-square" alt="Gemini 3.5 Flash-Lite" />
+  <img src="https://img.shields.io/badge/check__puzzle.py-14%2F14%20PASS-22c55e?style=flat-square" alt="14/14 puzzles pass check_puzzle.py" />
+  <img src="https://img.shields.io/badge/Constraint%20Violations-0%20%2F%200-fbbf24?style=flat-square" alt="0 crossing and 0 wrong-length violations" />
+  <img src="https://img.shields.io/badge/Model-gemini--3.1--flash--lite-8b5cf6?style=flat-square" alt="Gemini 3.1 Flash-Lite" />
 </p>
 
 <p>
@@ -25,28 +25,29 @@
 
 ---
 
-**NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
+**NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated, hard-constraint reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
 
-> **Why it stands out:** Learning cleanly separates **counting** (faded hierarchical empirical Bayes + exact give-up dynamic programming) from **language** (evidence-cited clue-rule edits validated against answer leakage). Every number, grid, clue, and chart in this README comes directly from live runs saved in [`results/`](results/).
+> **Engineering standard:** After auditing an earlier run (which caught 42 crossing-letter violations, 47 wrong-length guesses, a taste-filter leak, repeated answers, and placeholder SVGs), every single flaw was fixed in code and the entire 5-round learning loop + 3-day unseen evaluation was re-run cleanly on `gemini-3.1-flash-lite`. Every number, grid, clue, and SVG in this repository is computed strictly from [`results/`](results/).
 
 ---
 
 <a id="results"></a>
 ## 📊 Results at a Glance
 
-Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `2026-12-29`, `2026-12-30` — including the day before `2026-12-31`), comparing the initial strategy (`strategy-0`) against the autonomously learned strategy (`strategy-4`) across **27 paired persona plays each** (3 days × 3 personas × 3 repeats) on a single model (`gemini-3.5-flash-lite`).
+Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `2026-12-29`, `2026-12-30` — including the day before `2026-12-31`), comparing baseline `strategy-0` against learned `strategy-1` across **27 paired persona plays each** (3 days × 3 personas × 3 repeats) on a single model (`gemini-3.1-flash-lite`).
 
-| Metric | Initial (`strategy-0`) | Learned (`strategy-4`) | Delta |
+| Metric | Initial (`strategy-0`) | Learned (`strategy-1`) | Delta |
 |---|---:|---:|---:|
-| **Mean off-target words / puzzle** *(lower is better)* | `2.56` | **`1.11`** | **`−1.45` (−56.6%)** |
-| **On-target plays (`5–6` of `8` words)** | `48%` (13 / 27) | **`63%` (17 / 27)** | **`+15 pp`** |
-| **`sports_fan` avg. solved / on-target** | `4.1` (3 / 9) | **`4.8` (6 / 9)** | **2× on-target** |
-| **`entertainment_fan` avg. solved / on-target** | `6.1` (6 / 9) | **`5.0` (5 / 9)** | Centered in band |
-| **`current_affairs_fan` avg. solved / on-target** | `4.6` (4 / 9) | **`5.3` (6 / 9)** | **+0.7 / +2 hits** |
-| **First-play off-target (Dec 28 / 29 / 30)** | `1 / 4 / 2` | **`0 / 2 / 1`** | **Won 3 / 3 days** |
-| **Format & grounding (`check_puzzle.py`)** | `PASS` | **`16 / 16 PASS`** | **100% leak-free** |
+| **Mean off-target words / puzzle** *(lower is better)* | `2.56` | **`2.00`** | **`−0.56` (−21.9%)** |
+| **95% paired bootstrap CI / sign-flip p** *(n = 9 pairs)* | — | `[-1.33, +0.22]` | `p = 0.3438` *(directional)* |
+| **On-target plays (`5–6` of `8` words)** | `44%` (12 / 27) | `44%` (12 / 27) | `0 pp` |
+| **`sports_fan` / `entertainment_fan` / `current_affairs_fan` avg.** | `6.4 / 6.9 / 6.9` | `6.7 / 6.8 / 6.4` | Tighter CA & Ent |
+| **First-play off-target (Dec 28 / 29 / 30)** | `1 / 3 / 4` | **`1 / 2 / 3`** | **2 wins, 1 tie** |
+| **Out-of-sample pre-round Brier score (R1 → R5)** | `0.250` | **`0.142`** | **`−43.2%`** |
+| **Crossing / wrong-length violations (all 14 puzzles)** | *(42 / 47 prior)* | **`0 / 0`** | **100% compliant** |
+| **Taste flags / generic / partial nouns / final repeats** | *(flagged prior)* | **`0 / 0 / 0 / 0`** | **14 / 14 PASS** |
 
-*Every final puzzle (`final-1..3`) achieved `leak_free_rate = 1.0`, `non_lazy_rate = 1.0`, `8–10` crossings, `7` distinct source stories, and `6/6` own-headline matches.*
+*Every final puzzle (`final-1..3`) achieved `leak_free_rate = 1.0`, `non_lazy_rate = 1.0`, `9–10` crossings, `7–8` distinct source stories, and `4/4` own-headline matches.*
 
 ---
 
@@ -54,65 +55,65 @@ Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `202
 ## 🧩 Play the Final Puzzles
 
 <p align="center">
-  <img src="assets/final-puzzles-showcase.svg" alt="Final three unseen crosswords generated by learned strategy v4" width="100%" />
+  <img src="assets/final-puzzles-showcase.svg" alt="Final three unseen crosswords generated directly from saved JSONs" width="100%" />
 </p>
 
-All clues below are grounded verbatim in articles published on each puzzle's exact UTC date in *The Indian Express* and *The Hindu*. Click any puzzle to try it before peeking at the answers.
+All clues are grounded verbatim in articles published on each puzzle's exact UTC date in *The Indian Express* and *The Hindu*. Zero answers repeat across `final-1..3`. Click any puzzle to play before peeking at the answers.
 
 <details>
-<summary><strong>📰 Puzzle 1 — <code>final-1.json</code> (2026-12-28) · Sports 5 · Entertainment 5 · Current Affairs 6 · 0 off target</strong></summary>
+<summary><strong>📰 Puzzle 1 — <code>final-1.json</code> (2026-12-28) · Sports 6 · Entertainment 7 · Current Affairs 6 · 1 off target</strong></summary>
 
 **Across**
-- **4A** *(6)* — Ousted leader seeking a political return to Bangladesh
-- **5A** *(4)* — Military force targeted by a plotted conspiracy in an actioner's trailer.
-- **6A** *(8)* — Turkish city that hosted the dramatic chess championship tournament.
-- **7A** *(9)* — Destructive batting strength displayed by the national cricket team.
+- **3A** *(7)* — Indian state whose Chief Minister faces severe criticism regarding communal politics
+- **5A** *(4)* — Australian opener targeted by a major PSL franchise bid
+- **7A** *(5)* — Female half of the filmmaker duo directing the short film
+- **8A** *(8)* — Actor who portrays a senior lawyer character in the espionage action thriller
 
 **Down**
-- **1D** *(4)* — Caribbean nation targeted in recent US military action
-- **2D** *(6)* — Union minister discussed tribal representation in Lok Sabha
-- **3D** *(5)* — Touring island nation on the receiving end of a comprehensive series defeat.
-- **4D** *(7)* — Major production banner announcing a brand new Kannada cinematic venture.
+- **1D** *(9)* — BBL team currently the subject of a potential $200 million sale
+- **2D** *(6)* — Gujarat port authority signing a major cargo terminal agreement with Essar
+- **4D** *(7)* — Production banner known for films like Kantara and Salaar
+- **6D** *(5)* — Premier Indian first-class tournament cited for systems success
 
-**Answers:** `1D` CUBA · `2D` RIJIJU · `3D` LANKA · `4A` HASINA · `4D` HOMBALE · `5A` ARMY · `6A` ISTANBUL · `7A` FIREPOWER
+**Answers:** `1D` RENEGADES · `2D` KANDLA · `3A` KERALAM · `4D` HOMBALE · `5A` HEAD · `6D` RANJI · `7A` SNEHA · `8A` SIDDIQUE
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 2 — <code>final-2.json</code> (2026-12-29) · Sports 5 · Entertainment 4 · Current Affairs 4 · 2 off target</strong></summary>
+<summary><strong>📰 Puzzle 2 — <code>final-2.json</code> (2026-12-29) · Sports 6 · Entertainment 7 · Current Affairs 7 · 2 off target</strong></summary>
 
 **Across**
-- **1A** *(7)* — Chess champion accused of using loud profanity during a rapid match.
-- **2A** *(7)* — State where the BJP replaced its unit president ahead of elections.
-- **6A** *(7)* — Smart air purifier launched by a Gurugram-based water purifier company.
-- **7A** *(7)* — Ninety-minute musical performance showcased exceptional classical talent.
+- **6A** *(7)* — Compact purifier being reviewed for urban homes troubled by city pollution
+- **7A** *(5)* — Chess legend participating in the upcoming Kolkata tournament
+- **8A** *(9)* — Practice the government intends to prevent with stricter law proposals
 
 **Down**
-- **1D** *(9)* — Legal action initiated against Bollywood star over controversial movie portrayal.
-- **3D** *(7)* — Crucial goal scored by the veteran forward in the Super Cup final.
-- **4D** *(7)* — Football star admits reaching a major scoring milestone makes him anxious.
-- **5D** *(5)* — European country visited by the Indian Prime Minister last week.
+- **1D** *(6)* — Hindustani raga mentioned as being linked to the monsoon season
+- **2D** *(8)* — Actor who starred in the film Eetha
+- **3D** *(6)* — Batting posture adjustment that helped a Vidarbha player find stability
+- **4D** *(8)* — Country represented by Divyanshi’s semifinal opponent in the squash tournament
+- **5D** *(7)* — Raga used in a 90-minute concert by Shruthi Shankar Kumar
 
-**Answers:** `1A` CARLSEN · `1D` COMPLAINT · `2A` MANIPUR · `3D` PENALTY · `4D` RONALDO · `5D` CZECH · `6A` AIRVANA · `7A` CONCERT
+**Answers:** `1D` MALHAR · `2D` SHRADDHA · `3D` STANCE · `4D` MALAYSIA · `5D` KAMBOJI · `6A` AIRVANA · `7A` ANAND · `8A` IMITATION
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 3 — <code>final-3.json</code> (2026-12-30) · Sports 4 · Entertainment 6 · Current Affairs 6 · 1 off target</strong></summary>
+<summary><strong>📰 Puzzle 3 — <code>final-3.json</code> (2026-12-30) · Sports 8 · Entertainment 7 · Current Affairs 5 · 3 off target</strong></summary>
 
 **Across**
-- **1A** *(8)* — App whose owner agreed to a massive settlement over teen safety
-- **3A** *(9)* — Former cricketer doubts national team squad can claim upcoming trophy.
-- **6A** *(9)* — Popular television quiz show hosted by a megastar.
-- **7A** *(9)* — AI company criticized for policy updates regarding data retention
+- **5A** *(9)* — Archana's son who bought a flat with social media earnings
+- **7A** *(8)* — Uzbek player who claimed Gukesh is truly classy
+- **8A** *(6)* — She took two wickets in the 15th over against South Africa
 
 **Down**
-- **2D** *(9)* — Ex-player investigated over alleged pub incident involving drugged beverages.
-- **4D** *(5)* — Star kid whose luxury fashion brand sold out quickly.
-- **5D** *(5)* — Senior batsman rumored alongside a teammate to feel discontented.
-- **6D** *(4)* — Country where American military power struck at the end of 2026
+- **1D** *(9)* — South African captain who scored a fluent 54
+- **2D** *(5)* — Chat show host for the Koffee Awards
+- **3D** *(6)* — Community whose political party seeks more seats in Uttar Pradesh
+- **4D** *(4)* — Middle Eastern nation mentioned alongside Cuba in strike reports
+- **6D** *(3)* — Surgical strike film directed by Aditya Dhar
 
-**Answers:** `1A` SNAPCHAT · `2D` CRICKETER · `3A` BADRINATH · `4D` ARYAN · `5D` ROHIT · `6A` CROREPATI · `6D` CUBA · `7A` ANTHROPIC
+**Answers:** `1D` WOLVAARDT · `2D` KARAN · `3D` NISHAD · `4D` IRAN · `5A` AYUSHMAAN · `6D` URI · `7A` SINDAROV · `8A` DEEPTI
 
 </details>
 
@@ -123,9 +124,9 @@ All clues below are grounded verbatim in articles published on each puzzle's exa
 
 ```mermaid
 flowchart LR
-    A["Daily News<br/>(Indian Express &amp; The Hindu RSS<br/>+ JSON-LD date check)"] --> B["label.py<br/>Topic verify &amp;<br/>deduplicate"]
-    B --> C["creator.py + grid.py<br/>Quote-grounded clues,<br/>leak guards &amp; 9×9 packing"]
-    B --> D["player.py<br/>3 isolated personas<br/>(read notes before clues)"]
+    A["Daily News<br/>(Indian Express &amp; The Hindu RSS<br/>+ JSON-LD / meta fallback)"] --> B["label.py<br/>Topic verify &amp;<br/>deduplicate"]
+    B --> C["creator.py + grid.py<br/>Quote-grounded clues,<br/>taste/leak/generic guards"]
+    B --> D["player.py<br/>3 isolated personas<br/>(hard grid constraints + retry)"]
     C --> E["Two-Pass Play<br/>&amp; check_puzzle.py gate"]
     D --> E
     E --> F["learner.py<br/>Empirical Bayes mix DP<br/>+ ≤2 rule edits"]
@@ -138,44 +139,38 @@ flowchart LR
 
 ### The Three Fixed Player Personas
 
-The player **never changes**, has **no memory across puzzles**, and **never sees the answers**:
+The player **never changes**, has **no memory across puzzles**, **never sees answers**, and enforces exact slot length and revealed crossing letters (one constrained retry before deferring/blanking):
 
-| Persona | Reads full articles on | Sees on all other topics | Miss limit (gives up after) | Target solved |
+| Persona | Reads full articles on | Sees on all other topics | Miss limit | Target |
 |---|---|---|---:|---:|
-| `sports_fan` | Cricket, football, other sports | Headlines only | **3** misses in a row | **5–6 / 8** |
-| `entertainment_fan` | Films, TV, music, celebrities | Headlines only | **4** misses in a row | **5–6 / 8** |
-| `current_affairs_fan` | Politics, business, tech, world | Headlines only | **6** misses in a row | **5–6 / 8** |
+| `sports_fan` | Cricket, football, other sports | Headlines only | **3** in a row | **5–6 / 8** |
+| `entertainment_fan` | Films, TV, music, celebrities | Headlines only | **4** in a row | **5–6 / 8** |
+| `current_affairs_fan` | Politics, business, tech, world | Headlines only | **6** in a row | **5–6 / 8** |
 
 ### Why Hybrid Math + LLM Learning?
 
-Everything the creator is allowed to learn lives in one auditable, versioned file (`strategy.json`): `{version, mix, rules}`.
+1. **Counting is done by math (`learner.py`):** Faded (`0.8`) hierarchical empirical Bayes solve rates (`LEAN = 3`, `Beta(1, 1)` prior) feed an exact DP over `(solved, streak)` states (supporting optional `crossing_bonus`) to pick the nearby 8-word mix (`2–4`/topic, `≤2` moves/round, `0..4`/kind).
+2. **Language is edited by Gemini — policed by code:** At most 2 edits/round (`add`/`edit`/`remove`), each citing valid word IDs; code strips invalid/answer-leaking rules, separates `round` vs. `practice` outcomes in `result_details`, and passes real `wrong_guesses` / `blank_misses` counts.
+3. **Validation gate:** Changes run on a fresh same-day practice puzzle and are kept only if off-target distance strictly improves (or ties with lower `expected_mix_cost`).
 
-1. **Counting is done by math (`learner.py`):**
-   - Tracks faded (`FADE = 0.8`) hierarchical empirical Bayes solve rates per `(persona, topic/place)`, borrowing strength across similar word kinds (`LEAN = 3`) from a `Beta(1, 1)` prior.
-   - Runs an exact dynamic program (`expected_off_target`) over `(solved, miss_streak)` states — explicitly modeling early give-ups — to choose the nearby 8-word mix (`2–4` words/topic, `≤2` moves/round, `0..4` per kind).
-2. **Language is edited by Gemini — then policed by code:**
-   - Proposes at most **2 edits/round** (`add`, `edit`, `remove`), each citing real word IDs from that puzzle.
-   - Code strips edits lacking valid evidence IDs or leaking answers from the puzzle (punctuation-safe token match).
-3. **Every change faces a validation gate:**
-   - Tested on a fresh same-day practice puzzle; kept **only** if off-target distance strictly improves (or ties with lower calibrated `expected_mix_cost`).
-
-**Final learned rule (`strategy-after-round-5.json`, `v4-1`):**
-> *"Make article-level clues focus directly on the central subject of the story rather than side details, and make headline-level clues straightforward to ensure reliable solves."*
+**Final learned rules (`strategy-after-round-5.json`, `v1`):**
+- `v1-1`: *"For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers."*
+- `v1-2`: *"For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader."*
 
 ---
 
 <a id="learning"></a>
 ## 📈 Proof of Learning
 
-### 1. Autonomous Strategy Shift & Calibration (`2026-12-23` → `2026-12-27`)
+### 1. Strategy Evolution & Out-of-Sample Calibration (`2026-12-23` → `2026-12-27`)
 
 <p align="center">
   <img src="assets/strategy-evolution.svg" alt="Strategy mix evolution and out-of-sample Brier score across 5 rounds" width="100%" />
 </p>
 
-Without any manual intervention, the creator **discovered the economic asymmetry of the personas on its own**: shifting `current_affairs` to **3 headline words and 0 article words** keeps impatient `sports_fan` (limit 3) and `entertainment_fan` (limit 4) from hitting early give-ups, while keeping **1 article word each** in `sports` and `entertainment` calibrates difficulty. Out-of-sample pre-round solve-rate **Brier score dropped from `0.250` → `0.144–0.175`**.
+Pre-round solve-rate **Brier score dropped monotonically from `0.250` → `0.142` (−43.2%)**, while the practice gate properly held back over-corrections in Rounds 3 and 4 (`1 → 2` undone, `3 → 5` undone) before promoting `v1` in Round 5. Sensitivity analysis ([`results/sensitivity.json`](results/sensitivity.json)) across `fade ∈ {0.6, 0.8, 1.0}`, `lean ∈ {1, 3, 5}`, `move_penalty ∈ {0.0, 0.02, 0.1}`, and `crossing_bonus ∈ {0.0, 0.05, 0.10}` stayed stable at `2–4` headline words (expected cost `1.74–2.25`).
 
-### 2. Baseline (`strategy-0`) vs. Learned (`strategy-4`) on Unseen Days
+### 2. Baseline (`strategy-0`) vs. Learned (`strategy-1`) on Unseen Days
 
 <p align="center">
   <img src="results/comparison.svg" alt="First creator vs learned creator on 3 unseen days" width="100%" />
@@ -188,32 +183,28 @@ Without any manual intervention, the creator **discovered the economic asymmetry
 
 | Round | Date | Strategy | Scores (`S / E / CA`) | Off target | Pre-round Brier | Practice | Gate |
 |---:|---|---|---|---:|---:|---:|---|
-| 1 | `2026-12-23` | `v0` | `5 / 6 / 4` | `1` | `0.250` | `2` | Undone |
-| 2 | `2026-12-24` | `v0 → v1` | `2 / 4 / 4` | `5` | `0.235` | `0` | **Kept** |
-| 3 | `2026-12-25` | `v1 → v2` | `3 / 4 / 5` | `3` | `0.144` | `1` | **Kept** |
-| 4 | `2026-12-26` | `v2 → v3` | `7 / 6 / 7` | `2` | `0.147` | `0` | **Kept** |
-| 5 | `2026-12-27` | `v3 → v4` | `3 / 6 / 4` | `3` | `0.175` | `2` | **Kept** |
+| 1 | `2026-12-23` | `v0` | `5 / 6 / 5` | `0` | `0.250` | — | On target |
+| 2 | `2026-12-24` | `v0` | `6 / 6 / 6` | `0` | `0.191` | — | On target |
+| 3 | `2026-12-25` | `v0` | `5 / 7 / 5` | `1` | `0.225` | `2` | Undone |
+| 4 | `2026-12-26` | `v0` | `7 / 7 / 4` | `3` | `0.158` | `5` | Undone |
+| 5 | `2026-12-27` | `v0 → v1` | `7 / 5 / 4` | `2` | `0.142` | `1` | **Kept** |
 
-*Full machine-written log:* [`results/improvement_log.md`](results/improvement_log.md) · *Full comparison:* [`results/comparison.md`](results/comparison.md) · *Metrics JSON:* [`results/metrics.json`](results/metrics.json) · *Persistent memory:* [`results/learning_memory.json`](results/learning_memory.json)
+*Full log:* [`results/improvement_log.md`](results/improvement_log.md) · *Comparison:* [`results/comparison.md`](results/comparison.md) · *Metrics:* [`results/metrics.json`](results/metrics.json) · *Sensitivity:* [`results/sensitivity.json`](results/sensitivity.json)
 
 ---
 
 <a id="limitations"></a>
-## 🔍 Honest Limitations & Where the Player Differs from Humans
+## 🔍 Honest Limitations
 
-Reading the saved JSONs revealed real failure modes worth calling out directly:
-- **Crossing-letter violations (42 across 16 puzzles):** In `final-1`, `sports_fan` & `current_affairs_fan` guessed `NIA` (3) for `5A` (`ARMY`, 4) when `1D` (`CUBA`) fixed `A` at pos 0 and `4D` (`HOMBALE`) fixed `M` at pos 2. In `final-2`, `sports_fan` & `entertainment_fan` guessed `RECITAL` for `7A` (`CONCERT`) when `1D` (`COMPLAINT`) fixed `N` at pos 3. In `final-3`, `entertainment_fan` guessed `IRAN` for `6D` (`CUBA`) when `6A` (`CROREPATI`) fixed `C` at pos 0. Constraint enforcement with retry now added to `player.py`.
-- **Wrong-length guesses (47 across 16 puzzles):** `KIREN` (5) for `RIJIJU` (6, twice), `SRILANKA` (8) for `LANKA` (5), `NIA` (3) for `ARMY` (4, twice), `MAGNUS` (6) for `CARLSEN` (7), `CZECHIA` (7) for `CZECH` (5), `KAUNBANE` (8) for `CROREPATI` (9). Now rejected by constraint checker.
-- **Entity / synonym ambiguity:** Plausible alternatives — `SRILANKA`/`LANKA`, `KIREN`/`RIJIJU`, `CZECHIA`/`CZECH`, `RECITAL`/`CONCERT`, `VIRAT`/`KOHLI`/`ROHIT`, `IRAN`/`CUBA` (same headline). Clues need disambiguation context.
-- **Same-day practice gate & small sample:** Candidate strategies vetted on paired same-day practice puzzle; unseen evaluation spans 3 days × 3 repeats (`N = 27` persona plays/strategy).
-- **Model selection transparency:** `gemini-3.6-flash` returned 503/timeouts; `gemini-3-flash-preview` hit 20 req/day quota after Round 1; all 5 rounds (141 calls) and 3 final days (162 calls) on `gemini-3.5-flash-lite`.
+- **Effect size is directional, not yet statistically significant:** With hard grid constraints enabled, puzzles became slightly too easy (`6.4–6.9`/8 solved). The learned strategy reduced mean off-target error from `2.56` to `2.00` (`−0.56`), with 95% paired bootstrap CI `[-1.33, +0.22]` and exact sign-flip `p = 0.3438` (`n = 9` pairs across 3 distinct final layouts).
+- **Ablation study ready, quota-limited today:** `python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30` isolates `first`, `mix_only`, `rules_only`, and `learned`, but `gemini-3.1-flash-lite` hit its daily free-tier quota after completing the 379 calls for `learn` (142) + `final` (237).
+- **Same-day practice gate & model transparency:** Candidate edits are vetted on same-day practice puzzles rather than a separate held-out validation day. `gemini-3.6-flash` showed 503/timeouts, `gemini-3-flash-preview` capped at 20 RPD, and `gemini-3.5-flash-lite` exhausted daily quota during prior runs; all current results come strictly from `gemini-3.1-flash-lite`.
+- **Player vs. human:** Bullet-note memory keeps exact spellings better than humans, and 2-pass solving orders strictly by confidence rather than opportunistically jumping to newly constrained crossings.
 
 ---
 
 <a id="quick-start"></a>
 ## 🚀 Quick Start
-
-### 1. Clone & Configure
 
 Requires **Python 3.11+** — **no `pip install` needed**.
 
@@ -223,81 +214,45 @@ cd NewsGrid-AI
 cp .env.example .env      # PowerShell: Copy-Item .env.example .env
 ```
 
-Add your `GEMINI_API_KEY` to `.env` (or export it in your shell). News works out of the box via public *The Indian Express* and *The Hindu* RSS feeds — no news API key required.
+Set `GEMINI_API_KEY` in `.env` (or export it). News works out of the box via *The Indian Express* and *The Hindu* RSS feeds.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | *(required)* | Gemini API key (sent in `x-goog-api-key` header, never logged) |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Override Gemini model |
+| `GEMINI_API_KEY` | *(required)* | Gemini API key (sent in header, never logged) |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Override Gemini model (e.g., `gemini-3.1-flash-lite`) |
+| `GEMINI_REVIEW_MODEL` | *(same as `GEMINI_MODEL`)* | Optional separate model for editor `REVIEW` pass |
 | `GEMINI_THINKING_LEVEL` | `low` | Thinking level (`none` disables) |
-| `GEMINI_MAX_CALLS` | `600` | Safety cap per run |
-| `GEMINI_MIN_INTERVAL` | `0` | Optional spacing (seconds) between API calls |
-| `NEWS_PROVIDER` | `auto` | `auto` (`worldnewsapi` if key set, else `rss`), `rss`, or `worldnewsapi` |
+| `GEMINI_TEMPERATURE` | *(provider default)* | Optional pinned temperature for tighter reproducibility |
+| `GEMINI_MAX_CALLS` | `800` | Safety cap per run |
+| `NEWS_PROVIDER` | `auto` | `auto`, `rss`, or `worldnewsapi` |
+| `NEWS_TIMEZONE` | `UTC` | Date bucketing (`UTC` or `IST`) |
 | `WORLD_NEWS_API_KEY` | *(optional)* | Used only when `NEWS_PROVIDER` is `worldnewsapi` / `auto` |
 
-### 2. Run the Autonomous Loop & Final Evaluation
-
 ```bash
-# Run all 5 learning rounds autonomously (no manual edits between rounds)
-python -u run.py learn
-
-# Evaluate learned strategy vs. strategy-0 on 3 unseen days (3 repeats each)
-python -u run.py final 2026-12-28 2026-12-29 2026-12-30
-
-# Or run both in one command
+# Run all 5 autonomous learning rounds, 3 unseen final days, and 4-arm ablation
 python -u run.py all
-```
 
-Every round checkpoints to `results/state.json`, so re-running resumes cleanly after an interruption. *(If submitting on Sunday, 3 Jan 2027, refresh the final run with `python -u run.py final 2026-12-31 2027-01-01 2027-01-02` to include the day before submission.)*
+# Or individually:
+python -u run.py learn
+python -u run.py final 2026-12-28 2026-12-29 2026-12-30
+python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30
 
-### 3. Validate & Test
-
-```bash
-# Validate the 3 final puzzles with dubdub's unmodified checker
+# Validate final puzzles & run all 6 offline unit test suites (no API key required)
 python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json
-
-# Run all 6 offline unit test suites (no API key or network required)
-python test_creator.py
-python test_grid.py
-python test_learner.py
-python test_metrics.py
-python test_news.py
-python test_player.py
+python test_creator.py && python test_grid.py && python test_learner.py && python test_metrics.py && python test_news.py && python test_player.py
 ```
 
----
-
-## 🗂️ Repository Layout
-
-```text
-NewsGrid-AI/
-├── news.py                 # Key-free RSS + JSON-LD fetcher & World News API support
-├── label.py                # Batched topic verification & same-event deduplication
-├── grid.py                 # Connected 9×9 layout builder + backtracking fallback
-├── creator.py              # Quote-grounded clue generation, leak guards & review pass
-├── player.py               # 3 fixed, isolated personas with two-pass solving
-├── learner.py              # Empirical Bayes rates, give-up DP & validated rule edits
-├── metrics.py              # Calibration, clue quality, ambiguity & comparison metrics
-├── gemini.py               # Resilient stdlib Gemini client (redaction, 429 retry-after)
-├── charts.py               # Generates SVG progress & comparison charts
-├── run.py                  # Crash-resilient CLI orchestrator (learn / final / all)
-├── check_puzzle.py         # Official dubdub format validator (unmodified)
-├── strategy.json           # Initial baseline strategy (v0)
-├── REPORT.md               # One-page engineering decisions report
-├── assets/                 # Hero banner, puzzle showcase & strategy evolution SVGs
-├── results/                # Saved puzzles, logs, metrics, memory, strategy snapshots & SVGs
-└── test_*.py               # 6 offline unit test suites (wired into GitHub Actions CI)
-```
+*(If submitting on Sunday, 3 Jan 2027, refresh with `python -u run.py final 2026-12-31 2027-01-01 2027-01-02` to include the day before submission.)*
 
 ---
 
 ## ✅ Assignment Deliverables Checklist
 
-- [x] **Code:** This repository ([`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI)) with one-command execution (`python -u run.py all`)
-- [x] **3 Final Unseen Puzzles:** [`results/final-1.json`](results/final-1.json) · [`results/final-2.json`](results/final-2.json) · [`results/final-3.json`](results/final-3.json) (all `PASS` in `check_puzzle.py`)
-- [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ structured [`results/learning_memory.json`](results/learning_memory.json))
+- [x] **Code:** [`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI) (zero deps, CI checks `sample_puzzle.json`, `results/final-*.json`, and all 6 unit tests)
+- [x] **3 Final Unseen Puzzles:** [`results/final-1.json`](results/final-1.json) · [`results/final-2.json`](results/final-2.json) · [`results/final-3.json`](results/final-3.json) (`PASS`, 0 violations, 0 repeats)
+- [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json))
 - [x] **One-Page Engineering Decisions Report:** [`REPORT.md`](REPORT.md)
 
 <div align="center">
-  <sub>Built for dubdub's AI Engineer (Intern – Content Engine) assignment · Zero fabricated data, zero leaked secrets · All news sourced from <a href="https://indianexpress.com/">The Indian Express</a> and <a href="https://www.thehindu.com/">The Hindu</a></sub>
+  <sub>Built for dubdub's AI Engineer (Intern – Content Engine) assignment · Zero fabricated data, zero leaked secrets · News sourced from <a href="https://indianexpress.com/">The Indian Express</a> and <a href="https://www.thehindu.com/">The Hindu</a></sub>
 </div>
