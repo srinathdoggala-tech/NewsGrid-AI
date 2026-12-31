@@ -21,14 +21,14 @@
 - **R4 (`2026-12-26`, v0):** `7, 7, 4` (**3**, Brier **0.158**) → practice `8, 7, 8` (**5**) → **undone**.
 - **R5 (`2026-12-27`, v0 → v1):** `7, 5, 4` (**2**, Brier **0.142**) → practice `7, 6, 6` (**1**) → **kept**.
 
-Out-of-sample pre-round solve-rate **Brier score fell from `0.250` → `0.142` (−43.2%)**. The validation gate rejected noisy over-corrections in R3–R4 and promoted a restrained `v1`: shifting `current_affairs/article 1→0` and `current_affairs/headline 1→2` (`4H/4A`) plus two complementary rules linking article answers to central headline entities for generalists while adding supporting full-text details for topic specialists. Hyperparameter sensitivity (`results/sensitivity.json`: `fade ∈ {0.6, 0.8, 1.0}`, `lean ∈ {1, 3, 5}`, `move_penalty ∈ {0.0, 0.02, 0.1}`, `crossing_bonus ∈ {0.0, 0.05, 0.10}`) remained stable at `2–4` headline words (expected cost `1.74–2.25`).
+Out-of-sample pre-round solve-rate **Brier score fell overall from `0.250` → `0.142` (`−43.1%`, rising briefly to `0.225` in R3)**. The validation gate rejected noisy over-corrections in R3–R4 and promoted a restrained `v1`: shifting `current_affairs/article 1→0` and `current_affairs/headline 1→2` (`4H/4A`) plus two complementary rules linking article answers to central headline entities for generalists while adding supporting full-text details for topic specialists. Hyperparameter sensitivity (`results/sensitivity.json`: `fade ∈ {0.6, 0.8, 1.0}`, `lean ∈ {1, 3, 5}`, `move_penalty ∈ {0.0, 0.02, 0.1}`, `crossing_bonus ∈ {0.0, 0.05, 0.10}`) remained stable at `2–4` headline words (expected cost `1.74–2.25`).
 
 ## 4. Did It Really Improve? (`2026-12-28..30`, Unseen Days, 27 Paired Plays Each)
 
 | Strategy | Sports fan (avg / 5–6) | Entertainment fan | Current affairs fan | Mean off-target / puzzle | On-target rate |
 |---|---|---|---|---|---|
 | **First (`strategy-0`)** | 6.4 / 6 of 9 | 6.9 / 3 of 9 | 6.9 / 3 of 9 | **2.56** | **44%** (12/27) |
-| **Learned (`strategy-1`)** | 6.7 / 5 of 9 | 6.8 / 2 of 9 | 6.4 / 5 of 9 | **2.00** (**−0.56, −21.9%**) | **44%** (12/27) |
+| **Learned (`strategy-1`)** | 6.7 / 5 of 9 | 6.8 / 2 of 9 | 6.4 / 5 of 9 | **2.00** (**−0.56, −21.8%**) | **44%** (12/27) |
 
 - **Honest statistical verdict:** Directionally better (`−0.56` off-target/puzzle; first play each day: Dec 28 `1 vs 1`, Dec 29 `2 vs 3`, Dec 30 `3 vs 4`), **but underpowered at `n = 9` pairs** — 95% paired bootstrap CI is `[-1.33, +0.22]`, exact sign-flip **`p = 0.3438`**. Once hard constraints were enforced, puzzles became *slightly too easy* (`6.4–6.9`/8 solved) rather than too hard, showing the next learning loop needs harder clue calibration (and 10+ days).
 - **Puzzle quality audit (all 14 saved puzzles):** **14/14 PASS** `check_puzzle.py`, **0** crossing violations, **0** wrong-length guesses, **0** taste flags, **0** generic answers, **0** partial proper nouns, **0** cross-day repeats in `final-1..3`, **`4/4`** own-headline matches on every final puzzle, **`7–8`** unique stories, and **`9–10`** crossings.

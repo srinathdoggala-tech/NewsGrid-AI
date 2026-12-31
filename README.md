@@ -14,6 +14,7 @@
 <p>
   <a href="#results"><strong>Results</strong></a> ·
   <a href="#puzzles"><strong>Play the Puzzles</strong></a> ·
+  <a href="#dashboard"><strong>Dashboard</strong></a> ·
   <a href="#architecture"><strong>Architecture</strong></a> ·
   <a href="#learning"><strong>Proof of Learning</strong></a> ·
   <a href="#limitations"><strong>Limitations</strong></a> ·
@@ -27,7 +28,7 @@
 
 **NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated, hard-constraint reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
 
-> **Engineering standard:** After auditing an earlier run (which caught 42 crossing-letter violations, 47 wrong-length guesses, a taste-filter leak, repeated answers, and placeholder SVGs), every single flaw was fixed in code and the entire 5-round learning loop + 3-day unseen evaluation was re-run cleanly on `gemini-3.1-flash-lite`. Every number, grid, clue, and SVG in this repository is computed strictly from [`results/`](results/).
+> **Audit note:** An earlier unconstrained run had 42 crossing-letter violations, 47 wrong-length guesses, a taste-filter leak, a repeated answer across final days, and placeholder SVGs. Those defects were fixed in code, and the 5-round learning loop + 3-day unseen evaluation were re-run on `gemini-3.1-flash-lite`. Every number, grid, clue, and SVG below comes directly from [`results/`](results/).
 
 ---
 
@@ -38,16 +39,17 @@ Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `202
 
 | Metric | Initial (`strategy-0`) | Learned (`strategy-1`) | Delta |
 |---|---:|---:|---:|
-| **Mean off-target words / puzzle** *(lower is better)* | `2.56` | **`2.00`** | **`−0.56` (−21.9%)** |
+| **Mean off-target words / puzzle** *(lower is better)* | `2.56` | **`2.00`** | **`−0.56` (−21.8%)** |
 | **95% paired bootstrap CI / sign-flip p** *(n = 9 pairs)* | — | `[-1.33, +0.22]` | `p = 0.3438` *(directional)* |
 | **On-target plays (`5–6` of `8` words)** | `44%` (12 / 27) | `44%` (12 / 27) | `0 pp` |
-| **`sports_fan` / `entertainment_fan` / `current_affairs_fan` avg.** | `6.4 / 6.9 / 6.9` | `6.7 / 6.8 / 6.4` | Tighter CA & Ent |
+| **`sports_fan` / `entertainment_fan` / `current_affairs_fan` avg.** | `6.4 / 6.9 / 6.9` | `6.7 / 6.8 / 6.4` | `+0.3 / −0.1 / −0.5` |
 | **First-play off-target (Dec 28 / 29 / 30)** | `1 / 3 / 4` | **`1 / 2 / 3`** | **2 wins, 1 tie** |
-| **Out-of-sample pre-round Brier score (R1 → R5)** | `0.250` | **`0.142`** | **`−43.2%`** |
 | **Crossing / wrong-length violations (all 14 puzzles)** | *(42 / 47 prior)* | **`0 / 0`** | **100% compliant** |
 | **Taste flags / generic / partial nouns / final repeats** | *(flagged prior)* | **`0 / 0 / 0 / 0`** | **14 / 14 PASS** |
 
-*Every final puzzle (`final-1..3`) achieved `leak_free_rate = 1.0`, `non_lazy_rate = 1.0`, `9–10` crossings, `7–8` distinct source stories, and `4/4` own-headline matches.*
+*Separate pre-round calibration metric (all 5 rounds ran on `v0` before `v1` was promoted after R5): Brier score fell overall from `0.250` in R1 to `0.142` in R5 (`−43.1%`, peaking back to `0.225` in R3).*
+
+*Every final puzzle (`final-1..3`) achieved `leak_free_rate = 1.0`, `non_lazy_rate = 1.0`, `9–10` crossings, `7–8` distinct source stories, and `4/4` own-headline matches. All 14 saved puzzles (`round-1..5`, `practice-3..5`, `baseline-1..3`, `final-1..3`) verified `0` crossing, length, taste, generic, and partial-noun violations.*
 
 ---
 
@@ -58,7 +60,7 @@ Evaluated **strictly forward-in-time** on 3 unseen news days (`2026-12-28`, `202
   <img src="assets/final-puzzles-showcase.svg" alt="Final three unseen crosswords generated directly from saved JSONs" width="100%" />
 </p>
 
-All clues are grounded verbatim in articles published on each puzzle's exact UTC date in *The Indian Express* and *The Hindu*. Zero answers repeat across `final-1..3`. Click any puzzle to play before peeking at the answers.
+All clues paraphrase exact verbatim quotes from articles published on each puzzle's exact UTC date in *The Indian Express* and *The Hindu*, and every answer appears verbatim in its source quote. Zero answers repeat across `final-1..3`. Click any puzzle to play before peeking at the answers.
 
 <details>
 <summary><strong>📰 Puzzle 1 — <code>final-1.json</code> (2026-12-28) · Sports 6 · Entertainment 7 · Current Affairs 6 · 1 off target</strong></summary>
@@ -119,6 +121,28 @@ All clues are grounded verbatim in articles published on each puzzle's exact UTC
 
 ---
 
+<a id="dashboard"></a>
+## 🖥️ Interactive Dashboard
+
+[`dashboard/`](dashboard/) ships a zero-build web workbench (Hallmark Almanac palette in [`tokens.css`](tokens.css)) that reads live JSON straight from [`results/`](results/):
+
+<p align="center">
+  <img src="assets/dashboard-preview.png" alt="NewsGrid AI interactive Almanac dashboard showing the Hairline isometric grid, evaluation ledger, and five-round learning ledger" width="100%" />
+</p>
+
+- **Overview:** Unseen 3-day evaluation, five-round learning ledger, hyperparameter sensitivity table, and constraint/taste audit.
+- **Charts & strategy:** Pre-round Brier chart, off-target bars, First vs. Learned dot plot, word-mix evolution, and active clue rules.
+- **Learning log:** Full round-by-round trace loaded directly from [`results/learning_memory.json`](results/learning_memory.json).
+- **Play puzzles:** Interactive 9×9 keyboard player (`Arrow` / `Space` / `Backspace` / `Tab`) for any saved puzzle with source links, `Check puzzle`, `Reveal`, `Download JSON`, `Print`, and persona `Misses / limit` counts.
+- **Hairline isometric figure:** Interactive single-stroke 9×9 tray of `final-1` ([`dashboard/crossword-figure.js`](dashboard/crossword-figure.js)) built on local [`dashboard/hairline-kernel.js`](dashboard/hairline-kernel.js) — hover lifts a clue run, pressing a crossing toggles Across/Down, and **Play tour** cycles `3A` → `4D` → `6D` → rest.
+
+```bash
+python -m http.server 8765 --bind 127.0.0.1
+# Open http://127.0.0.1:8765/dashboard/
+```
+
+---
+
 <a id="architecture"></a>
 ## ⚙️ How It Works
 
@@ -168,7 +192,7 @@ The player **never changes**, has **no memory across puzzles**, **never sees ans
   <img src="assets/strategy-evolution.svg" alt="Strategy mix evolution and out-of-sample Brier score across 5 rounds" width="100%" />
 </p>
 
-Pre-round solve-rate **Brier score dropped monotonically from `0.250` → `0.142` (−43.2%)**, while the practice gate properly held back over-corrections in Rounds 3 and 4 (`1 → 2` undone, `3 → 5` undone) before promoting `v1` in Round 5. Sensitivity analysis ([`results/sensitivity.json`](results/sensitivity.json)) across `fade ∈ {0.6, 0.8, 1.0}`, `lean ∈ {1, 3, 5}`, `move_penalty ∈ {0.0, 0.02, 0.1}`, and `crossing_bonus ∈ {0.0, 0.05, 0.10}` stayed stable at `2–4` headline words (expected cost `1.74–2.25`).
+Pre-round solve-rate **Brier score fell overall from `0.250` → `0.142` (`−43.1%`)** — non-monotonically, with a mid-run bump from `0.191` to `0.225` in Round 3 — while the practice gate held back over-corrections in Rounds 3 and 4 (`1 → 2` undone, `3 → 5` undone) before promoting `v1` in Round 5. Sensitivity analysis ([`results/sensitivity.json`](results/sensitivity.json)) across `fade ∈ {0.6, 0.8, 1.0}`, `lean ∈ {1, 3, 5}`, `move_penalty ∈ {0.0, 0.02, 0.1}`, and `crossing_bonus ∈ {0.0, 0.05, 0.10}` stayed stable at `2–4` headline words (expected cost `1.74–2.25`).
 
 ### 2. Baseline (`strategy-0`) vs. Learned (`strategy-1`) on Unseen Days
 
@@ -199,6 +223,7 @@ Pre-round solve-rate **Brier score dropped monotonically from `0.250` → `0.142
 - **Effect size is directional, not yet statistically significant:** With hard grid constraints enabled, puzzles became slightly too easy (`6.4–6.9`/8 solved). The learned strategy reduced mean off-target error from `2.56` to `2.00` (`−0.56`), with 95% paired bootstrap CI `[-1.33, +0.22]` and exact sign-flip `p = 0.3438` (`n = 9` pairs across 3 distinct final layouts).
 - **Ablation study ready, quota-limited today:** `python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30` isolates `first`, `mix_only`, `rules_only`, and `learned`, but `gemini-3.1-flash-lite` hit its daily free-tier quota after completing the 379 calls for `learn` (142) + `final` (237).
 - **Same-day practice gate & model transparency:** Candidate edits are vetted on same-day practice puzzles rather than a separate held-out validation day. `gemini-3.6-flash` showed 503/timeouts, `gemini-3-flash-preview` capped at 20 RPD, and `gemini-3.5-flash-lite` exhausted daily quota during prior runs; all current results come strictly from `gemini-3.1-flash-lite`.
+- **Minor clue overlap in `final-2`:** Both `MALHAR` (`1D`) and `KAMBOJI` (`5D`) are ragas from the same music domain.
 - **Player vs. human:** Bullet-note memory keeps exact spellings better than humans, and 2-pass solving orders strictly by confidence rather than opportunistically jumping to newly constrained crossings.
 
 ---
@@ -239,10 +264,32 @@ python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30
 
 # Validate final puzzles & run all 6 offline unit test suites (no API key required)
 python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json
+
+# Bash / macOS / Linux:
 python test_creator.py && python test_grid.py && python test_learner.py && python test_metrics.py && python test_news.py && python test_player.py
+
+# Windows PowerShell 5.1:
+foreach ($t in "test_creator.py","test_grid.py","test_learner.py","test_metrics.py","test_news.py","test_player.py") { python $t; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
 ```
 
 *(If submitting on Sunday, 3 Jan 2027, refresh with `python -u run.py final 2026-12-31 2027-01-01 2027-01-02` to include the day before submission.)*
+
+### Repository Layout
+
+| Path | Responsibility |
+|---|---|
+| `run.py` | Orchestrates `learn`, `final`, `ablate`, and `all` pipelines + writes logs/charts |
+| `news.py` | *The Indian Express* / *The Hindu* RSS + JSON-LD extraction (and optional World News API) |
+| `label.py` | Batched topic verification and article deduplication |
+| `creator.py`, `grid.py` | Quote-grounded clue generation, taste/leak/generic guards, connected 9×9 grid packer |
+| `player.py` | Isolated 3-persona solver with hard length & crossing-letter enforcement + constrained retry |
+| `learner.py` | Empirical Bayes solve rates, `(solved, streak)` DP mix optimizer, ≤2 rule edits, sensitivity |
+| `metrics.py` | Audit metrics, cross-day repeat detection, paired bootstrap CI & sign-flip test |
+| `gemini.py` | Stdlib Gemini client with header auth, redaction, retry/backoff, and quota fail-fast |
+| `charts.py`, `charts_hallmark.py` | Data-driven SVG chart and showcase generators (`results/*.svg`, `assets/*.svg`) |
+| `check_puzzle.py` | dubdub's unmodified puzzle validator |
+| `dashboard/`, `tokens.css` | Almanac interactive workbench, 9×9 player, and Hairline isometric figure |
+| `test_*.py` | 6 offline unit test suites (`creator`, `grid`, `learner`, `metrics`, `news`, `player`) |
 
 ---
 
@@ -252,6 +299,7 @@ python test_creator.py && python test_grid.py && python test_learner.py && pytho
 - [x] **3 Final Unseen Puzzles:** [`results/final-1.json`](results/final-1.json) · [`results/final-2.json`](results/final-2.json) · [`results/final-3.json`](results/final-3.json) (`PASS`, 0 violations, 0 repeats)
 - [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json))
 - [x] **One-Page Engineering Decisions Report:** [`REPORT.md`](REPORT.md)
+- [x] **Interactive Verification Workbench:** [`dashboard/`](dashboard/) (local HTTP server; live `results/` data + playable grids)
 
 <div align="center">
   <sub>Built for dubdub's AI Engineer (Intern – Content Engine) assignment · Zero fabricated data, zero leaked secrets · News sourced from <a href="https://indianexpress.com/">The Indian Express</a> and <a href="https://www.thehindu.com/">The Hindu</a></sub>
