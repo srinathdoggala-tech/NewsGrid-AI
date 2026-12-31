@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-4",
+  "news_date": "2026-12-26",
+  "grid": [
+    "####P###B",
+    "#ARHAAN#U",
+    "##E#K###D",
+    "PONTING#A",
+    "##S#S#AAP",
+    "##H#T#U#E",
+    "#DARAAR#S",
+    "##W#N#I#T",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "PAKISTAN",
+      "clue": "Country that marked the 150th birth anniversary of its founder",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jinnah at 150: Four questions about the man who founded Pakistan",
+        "url": "https://indianexpress.com/article/explained/explained-history/jinnah-150-birth-anniversary-pakistan-founder-facts-myths-11021863/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "BUDAPEST",
+      "clue": "City that hosted the Champions League final",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Arsenal won the Champions League final",
+        "url": "https://indianexpress.com/article/sports/football/arsenal-champions-league-final-psg-what-if-2026-re-imagined-11021427/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "ARHAAN",
+      "clue": "Malaika's son who encouraged his aunt during her wellness journey",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amrita Arora on losing 14 kg in a year, recalls husband’s words: ‘This is not the person I know’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amrita-arora-on-losing-14-kg-in-a-year-recalls-husbands-words-11021688/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "RENSHAW",
+      "clue": "Batter recommended for the middle order in India",
+      "topic": "sports",
+      "source": {
+        "title": "For BGT in India, Ricky Ponting throws up unusual option as opener for Australia",
+        "url": "https://indianexpress.com/article/sports/cricket/india-australia-border-gavaskar-trophy-cameron-green-11021691/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "PONTING",
+      "clue": "Former legend suggesting a new opener for Australia's lineup",
+      "topic": "sports",
+      "source": {
+        "title": "For BGT in India, Ricky Ponting throws up unusual option as opener for Australia",
+        "url": "https://indianexpress.com/article/sports/cricket/india-australia-border-gavaskar-trophy-cameron-green-11021691/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "GAURI",
+      "clue": "Producer who received a legal notice regarding a controversial film scene",
+      "topic": "entertainment",
+      "source": {
+        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 7,
+      "answer": "AAP",
+      "clue": "Party that finished first in 2021 before declining in 2026 civic polls",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How BJP kept its edge in Chandigarh’s 2026 civic polls: Know the 5 reasons",
+        "url": "https://indianexpress.com/article/political-pulse/chandigarh-municipal-corporation-2026-bjp-five-factors-aap-congress-11021861/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "DARAAR",
+      "clue": "Thriller where Arbaaz Khan played an obsessive husband and won an award",
+      "topic": "entertainment",
+      "source": {
+        "title": "Arbaaz Khan says he turned down Akshay Kumar’s role in Khiladi, signed Daraar ‘on the road’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/arbaaz-khan-turned-down-akshay-kumar-role-in-khiladi-signed-daraar-on-the-road-11021764/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "2D",
+          "guess": "BUDAPEST"
+        },
+        {
+          "word": "3A",
+          "guess": "ARHAAN"
+        },
+        {
+          "word": "5A",
+          "guess": "PONTING"
+        },
+        {
+          "word": "6D",
+          "guess": "GAURI"
+        },
+        {
+          "word": "7A",
+          "guess": "AAP"
+        },
+        {
+          "word": "8A",
+          "guess": "DARAAR"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "5A",
+          "guess": "PONTING"
+        },
+        {
+          "word": "6D",
+          "guess": "GAURI"
+        },
+        {
+          "word": "7A",
+          "guess": "AAP"
+        },
+        {
+          "word": "8A",
+          "guess": "DARAAR"
+        },
+        {
+          "word": "2D",
+          "guess": "BUDAPEST"
+        },
+        {
+          "word": "3A",
+          "guess": "ARHAAN"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "5A",
+          "guess": "PONTING"
+        },
+        {
+          "word": "8A",
+          "guess": "DARAAR"
+        },
+        {
+          "word": "3A",
+          "guess": "ARHAAN"
+        },
+        {
+          "word": "7A",
+          "guess": "BJP"
+        },
+        {
+          "word": "4D",
+          "guess": "RANEKAR"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "MUNICHSS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}
