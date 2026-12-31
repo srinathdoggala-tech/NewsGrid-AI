@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "round-5",
+  "news_date": "2026-12-27",
+  "grid": [
+    "##MARSH##",
+    "###S#H###",
+    "KABINI##P",
+    "A##Y#M##A",
+    "P#CARLSEN",
+    "I####A##A",
+    "L#######J",
+    "####SHAMI",
+    "#########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "MARSH",
+      "clue": "Australian cricketer who signed a massive deal with a franchise",
+      "topic": "sports",
+      "source": {
+        "title": "‘No idea how Pakistan is funding that’: ECB chief on PSL’s spending spree",
+        "url": "https://indianexpress.com/article/sports/cricket/psl-spending-spree-ecb-chief-richard-gould-ipl-pakistan-india-11022843/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "ASIYA",
+      "clue": "Contestant who emerged as the first runner-up in season 13",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss Kannada 13 winner: Dhanush lifts the trophy; Asiya is runner-up",
+        "url": "https://indianexpress.com/article/entertainment/regional/bigg-boss-kannada-season-13-winner-is-dhanush-manjunath-11023002/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "SHIMLA",
+      "clue": "Capital city where the writer hopes to establish an academy",
+      "topic": "sports",
+      "source": {
+        "title": "I had to become an influencer to afford being a fencer. Now, I’m calling it quits",
+        "url": "https://indianexpress.com/article/sports/jyotika-dutta-retirement-fencing-epee-instagram-influencer-olympics-11022428/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "KABINI",
+      "clue": "Backwaters where the cricketer vacationed with his family",
+      "topic": "entertainment",
+      "source": {
+        "title": "Virat Kohli & family mobbed in Mysuru, SP says ‘police security was declined’",
+        "url": "https://indianexpress.com/article/sports/virat-kohli-children-scared-confused-fans-mob-car-anushka-sharma-11022511/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "KAPIL",
+      "clue": "Comedian who hosted stars on his popular show",
+      "topic": "entertainment",
+      "source": {
+        "title": "Piyush Mishra on why he quit theatre after 20 years: ‘Left ideology ruined my mind’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/the-great-indian-kapil-show-piyush-mishra-on-why-he-quit-theatre-after-20-years-11022627/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "PANAJI",
+      "clue": "Capital city where the Congress party held its alliance meeting",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Congress finalises tie-up with two regional parties as Shivakumar flies down to Goa",
+        "url": "https://indianexpress.com/article/india/congress-finalises-tie-up-with-two-regional-parties-as-shivakumar-flies-down-to-goa-11023303/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "CARLSEN",
+      "clue": "Norwegian grandmaster pursuing his seventh rapid championship",
+      "topic": "sports",
+      "source": {
+        "title": "Carlsen, Caruana, Arjun, Pragg… and a 15-year-old IM rated 300 points lower: A 6-way tie at top",
+        "url": "https://indianexpress.com/article/sports/chess/magnus-carlsen-arjun-erigaisi-praggnanandhaa-6-way-tie-world-rapid-11023241/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "SHAMI",
+      "clue": "Indian cricketer who recently began a new career in political service",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
+        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "MARSH"
+        },
+        {
+          "word": "2D",
+          "guess": "ASIYA"
+        },
+        {
+          "word": "3D",
+          "guess": "SHIMLA"
+        },
+        {
+          "word": "5D",
+          "guess": "PANAJI"
+        },
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "KAPIL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ASIYA"
+        },
+        {
+          "word": "4D",
+          "guess": "KAPIL"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "5D",
+          "guess": "PANAJI"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "KERALA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "PANAJI"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "2D",
+          "guess": "ASIYA"
+        },
+        {
+          "word": "6A",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

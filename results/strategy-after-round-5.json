@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "mix": {
+    "sports/headline": 1,
+    "sports/article": 2,
+    "entertainment/headline": 1,
+    "entertainment/article": 2,
+    "current_affairs/headline": 2,
+    "current_affairs/article": 0
+  },
+  "rules": [
+    {
+      "id": "v1-1",
+      "text": "For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers.",
+      "results": [
+        1
+      ],
+      "result_details": [
+        {
+          "puzzle_id": "practice-5",
+          "stage": "practice",
+          "off_target": 1
+        }
+      ]
+    },
+    {
+      "id": "v1-2",
+      "text": "For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader.",
+      "results": [
+        1
+      ],
+      "result_details": [
+        {
+          "puzzle_id": "practice-5",
+          "stage": "practice",
+          "off_target": 1
+        }
+      ]
+    }
+  ]
+}

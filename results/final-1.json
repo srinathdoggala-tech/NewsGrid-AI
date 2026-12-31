@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-28",
+  "grid": [
+    "#R#K#####",
+    "KERALAM##",
+    "#N#N####H",
+    "HEAD####O",
+    "#G#L#R##M",
+    "#A#A#A##B",
+    "#D##SNEHA",
+    "#E###J##L",
+    "#SIDDIQUE"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "RENEGADES",
+      "clue": "BBL team currently the subject of a potential $200 million sale",
+      "topic": "sports",
+      "source": {
+        "title": "IPL franchise among six in fray to buy Melbourne Renegades for $200 million",
+        "url": "https://indianexpress.com/article/sports/cricket/ipl-franchise-in-fray-buy-melbourne-renegades-bbl-11024500/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "KANDLA",
+      "clue": "Gujarat port authority signing a major cargo terminal agreement with Essar",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Kandla port signs 30-year pact with Essar for ₹2,276-crore cargo terminal",
+        "url": "https://www.thehindu.com/business/kandla-port-signs-30-year-pact-with-essar-for-2276-crore-cargo-terminal/article71865771.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "KERALAM",
+      "clue": "Indian state whose Chief Minister faces severe criticism regarding communal politics",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Keralam CM in hot water again with own party, ally over ‘crossing’ communal lines",
+        "url": "https://indianexpress.com/article/political-pulse/vd-satheesan-kerala-wedding-row-sonia-rahul-gandhi-remarks-11024760/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "HOMBALE",
+      "clue": "Production banner known for films like Kantara and Salaar",
+      "topic": "entertainment",
+      "source": {
+        "title": "Hombale Films announces new Kannada film with Ganesh",
+        "url": "https://www.thehindu.com/entertainment/movies/hombale-films-announces-new-kannada-film-with-ganesh/article71865033.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "HEAD",
+      "clue": "Australian opener targeted by a major PSL franchise bid",
+      "topic": "sports",
+      "source": {
+        "title": "PSL and IPL can co-exist, says Multan Sultans owner",
+        "url": "https://indianexpress.com/article/sports/cricket/psl-ipl-co-exist-multan-sultans-owner-gohar-shah-11024540/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "RANJI",
+      "clue": "Premier Indian first-class tournament cited for systems success",
+      "topic": "sports",
+      "source": {
+        "title": "Wasim Akram: ‘Pakistan fans don’t watch India games anymore, it ruins their mood’",
+        "url": "https://indianexpress.com/article/sports/cricket/wasim-akram-pakistan-fans-dont-watch-india-ruins-mood-11024488/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "SNEHA",
+      "clue": "Female half of the filmmaker duo directing the short film",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shashank Arora: ‘Cinema is not a means of sustenance for me’",
+        "url": "https://www.thehindu.com/entertainment/movies/shashank-arora-oscars-2027-getar-hero-superboys-of-malegaon-titli-dibakar-banerjee-tees/article71864728.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "SIDDIQUE",
+      "clue": "Actor who portrays a senior lawyer character in the espionage action thriller",
+      "topic": "entertainment",
+      "source": {
+        "title": "Operation Tral trailer: Jayasurya, Ritika Singh go off-book as NIA officers in new actioner",
+        "url": "https://indianexpress.com/article/entertainment/malayalam/operation-tral-trailer-jayasurya-ritika-singh-go-off-book-as-nia-officers-in-new-actioner-11024555/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "RENEGADES"
+        },
+        {
+          "word": "2D",
+          "guess": "KANDLA"
+        },
+        {
+          "word": "3A",
+          "guess": "KERALAM"
+        },
+        {
+          "word": "5A",
+          "guess": "HEAD"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "6D",
+          "guess": "RANJI"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "RENEGADES"
+        },
+        {
+          "word": "2D",
+          "guess": "KANDLA"
+        },
+        {
+          "word": "3A",
+          "guess": "KERALAM"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "7A",
+          "guess": "SNEHA"
+        },
+        {
+          "word": "5A",
+          "guess": "HEAD"
+        },
+        {
+          "word": "6D",
+          "guess": "RANJI"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KANDLA"
+        },
+        {
+          "word": "3A",
+          "guess": "KERALAM"
+        },
+        {
+          "word": "4D",
+          "guess": "HOMBALE"
+        },
+        {
+          "word": "1D",
+          "guess": "RENEGADES"
+        },
+        {
+          "word": "5A",
+          "guess": "HEAD"
+        },
+        {
+          "word": "6D",
+          "guess": "RANJI"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

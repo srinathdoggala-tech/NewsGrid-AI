@@ -7,36 +7,65 @@
     "2026-12-27"
   ],
   "current_strategy": {
-    "version": 0,
+    "version": 1,
     "mix": {
       "sports/headline": 1,
       "sports/article": 2,
       "entertainment/headline": 1,
       "entertainment/article": 2,
-      "current_affairs/headline": 1,
-      "current_affairs/article": 1
+      "current_affairs/headline": 2,
+      "current_affairs/article": 0
     },
-    "rules": []
+    "rules": [
+      {
+        "id": "v1-1",
+        "text": "For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers.",
+        "results": [
+          1
+        ],
+        "result_details": [
+          {
+            "puzzle_id": "practice-5",
+            "stage": "practice",
+            "off_target": 1
+          }
+        ]
+      },
+      {
+        "id": "v1-2",
+        "text": "For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader.",
+        "results": [
+          1
+        ],
+        "result_details": [
+          {
+            "puzzle_id": "practice-5",
+            "stage": "practice",
+            "off_target": 1
+          }
+        ]
+      }
+    ]
   },
   "solve_rates": {
-    "sports_fan|sports/headline": 0.8982,
-    "sports_fan|sports/article": 0.7789,
-    "sports_fan|entertainment/headline": 0.7637,
-    "sports_fan|entertainment/article": 0.4228,
-    "sports_fan|current_affairs/headline": 0.9128,
-    "sports_fan|current_affairs/article": 0.7819,
-    "entertainment_fan|sports/headline": 0.8868,
-    "entertainment_fan|sports/article": 0.5871,
-    "entertainment_fan|entertainment/headline": 0.6824,
-    "entertainment_fan|entertainment/article": 0.8289,
-    "entertainment_fan|current_affairs/headline": 0.7592,
-    "entertainment_fan|current_affairs/article": 0.8299,
-    "current_affairs_fan|sports/headline": 0.8852,
-    "current_affairs_fan|sports/article": 0.3036,
-    "current_affairs_fan|entertainment/headline": 0.7508,
-    "current_affairs_fan|entertainment/article": 0.5333,
-    "current_affairs_fan|current_affairs/headline": 0.9275,
-    "current_affairs_fan|current_affairs/article": 0.8982
+    "sports_fan|sports/headline": 0.932,
+    "sports_fan|sports/article": 0.7482,
+    "sports_fan|entertainment/headline": 0.9188,
+    "sports_fan|entertainment/article": 0.7143,
+    "sports_fan|current_affairs/headline": 0.9668,
+    "sports_fan|current_affairs/article": 0.8555,
+    "entertainment_fan|sports/headline": 0.9523,
+    "entertainment_fan|sports/article": 0.4517,
+    "entertainment_fan|entertainment/headline": 0.8829,
+    "entertainment_fan|entertainment/article": 0.7028,
+    "entertainment_fan|current_affairs/headline": 0.9184,
+    "entertainment_fan|current_affairs/article": 0.7528,
+    "current_affairs_fan|sports/headline": 0.9493,
+    "current_affairs_fan|sports/article": 0.4657,
+    "current_affairs_fan|entertainment/headline": 0.9114,
+    "current_affairs_fan|entertainment/article": 0.4638,
+    "current_affairs_fan|current_affairs/headline": 0.8121,
+    "current_affairs_fan|current_affairs/article": 0.7255
   },
   "rounds": [
     {
@@ -249,112 +278,268 @@
       "expected_off_target_after": 1.6647,
       "strategy_version_after": 0,
       "gemini_calls_round": 29
+    },
+    {
+      "round": 4,
+      "day": "2026-12-26",
+      "strategy_version_before": 0,
+      "scores_before": {
+        "sports_fan": 7,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 4
+      },
+      "off_target_before": 3,
+      "pre_round_brier": 0.158,
+      "metrics": {
+        "puzzle_id": "round-4",
+        "news_date": "2026-12-26",
+        "scores": {
+          "sports_fan": 7,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 4
+        },
+        "off_target": 3,
+        "target_hits": 0,
+        "total_personas": 3,
+        "give_ups": 0,
+        "midpoint_mae": 1.5,
+        "solve_accuracy": 0.75,
+        "ambiguity_proxy_wrong_guess_rate": 0.5,
+        "wrong_nonempty_guesses": 3,
+        "wrong_empty_guesses": 3,
+        "crossing_violations": 0,
+        "crossing_violation_rate": 0.0,
+        "wrong_length_guesses": 0,
+        "wrong_length_rate": 0.0,
+        "crossings": 10,
+        "grid_fill_ratio": 0.4938,
+        "avg_clue_words": 9.88,
+        "max_clue_words": 12,
+        "leak_free_rate": 1.0,
+        "non_lazy_rate": 1.0,
+        "generic_answer_count": 0,
+        "partial_noun_count": 0,
+        "taste_flag_count": 0,
+        "unique_sources": 7,
+        "topic_counts": {
+          "current_affairs": 2,
+          "sports": 3,
+          "entertainment": 3
+        },
+        "creator_stats": {
+          "raw_candidates": 84,
+          "code_rejected": 16,
+          "editor_checked": 68,
+          "editor_rejected": 13,
+          "editor_rejection_rate": 0.191,
+          "pool_size": 47,
+          "mix_changed": false,
+          "own_headline_matches": 3,
+          "headline_words": 3
+        }
+      },
+      "diagnosis": "The puzzle is currently too easy for general readers and too difficult for the current_affairs specialist, suggesting clues need to be tightened for general interest and clarified for specialized knowledge.",
+      "changes": [
+        "Changed the word mix: entertainment/headline 1 to 2, entertainment/article 2 to 1, current_affairs/headline 1 to 2, current_affairs/article 1 to 0",
+        "Added rule \"Clues derived from article-level text for topics outside a reader's primary interest must reference only the primary subject or headline-confirmed outcomes of the story to ensure solvability for non-specialists.\" because General readers are guessing wildly on article-level details outside their main interest; restricting clues to primary story elements ensures these remain within reach rather than being luck-based coin flips.",
+        "Added rule \"Clues for article-level words within a reader's primary topic must focus on specific narrative details or key participants mentioned in the full text to differentiate the specialist experience from general headline reading.\" because Current_affairs_fan struggled with article-level concepts, implying that the clues were either too vague or required external knowledge rather than testing engagement with the actual full-text content."
+      ],
+      "practice_scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 8
+      },
+      "practice_off_target": 5,
+      "kept": false,
+      "expected_off_target_before": 1.9101,
+      "expected_off_target_after": 1.7167,
+      "strategy_version_after": 0,
+      "gemini_calls_round": 38
+    },
+    {
+      "round": 5,
+      "day": "2026-12-27",
+      "strategy_version_before": 0,
+      "scores_before": {
+        "sports_fan": 7,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 4
+      },
+      "off_target_before": 2,
+      "pre_round_brier": 0.1423,
+      "metrics": {
+        "puzzle_id": "round-5",
+        "news_date": "2026-12-27",
+        "scores": {
+          "sports_fan": 7,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 4
+        },
+        "off_target": 2,
+        "target_hits": 1,
+        "total_personas": 3,
+        "give_ups": 0,
+        "midpoint_mae": 1.167,
+        "solve_accuracy": 0.667,
+        "ambiguity_proxy_wrong_guess_rate": 0.125,
+        "wrong_nonempty_guesses": 1,
+        "wrong_empty_guesses": 7,
+        "crossing_violations": 0,
+        "crossing_violation_rate": 0.0,
+        "wrong_length_guesses": 0,
+        "wrong_length_rate": 0.0,
+        "crossings": 9,
+        "grid_fill_ratio": 0.4444,
+        "avg_clue_words": 9.25,
+        "max_clue_words": 11,
+        "leak_free_rate": 1.0,
+        "non_lazy_rate": 1.0,
+        "generic_answer_count": 0,
+        "partial_noun_count": 0,
+        "taste_flag_count": 0,
+        "unique_sources": 8,
+        "topic_counts": {
+          "sports": 3,
+          "entertainment": 3,
+          "current_affairs": 2
+        },
+        "creator_stats": {
+          "raw_candidates": 84,
+          "code_rejected": 13,
+          "editor_checked": 71,
+          "editor_rejected": 8,
+          "editor_rejection_rate": 0.113,
+          "pool_size": 45,
+          "mix_changed": false,
+          "own_headline_matches": 3,
+          "headline_words": 3
+        }
+      },
+      "diagnosis": "The puzzle is currently too easy for the sports fan and too difficult for the current affairs fan, suggesting that article-level clues need to be better calibrated to specific reader interest levels rather than using a uniform difficulty.",
+      "changes": [
+        "Changed the word mix: current_affairs/headline 1 to 2, current_affairs/article 1 to 0",
+        "Added rule \"For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers.\" because Generalists are failing at article-level clues like 4A and 4D because the facts are too deep in the text; restricting these to headline-linked outcomes helps general readers without punishing specialists who know the core story.",
+        "Added rule \"For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader.\" because The sports fan is solving too many, likely because current article-level clues are too broad; forcing these clues to require specific narrative details from the full text will sharpen the challenge for the sports fan while remaining solvable for those who actually read the article."
+      ],
+      "practice_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
+      },
+      "practice_off_target": 1,
+      "kept": true,
+      "expected_off_target_before": 1.8213,
+      "expected_off_target_after": 1.7809,
+      "strategy_version_after": 1,
+      "gemini_calls_round": 36
     }
   ],
   "history": [
-    "Round 3: Changed the word mix: entertainment/article 2 to 1, current_affairs/headline 1 to 2; Added rule \"Clues for entertainment-based article words must rely solely on the headline-level facts or widely reported main events within the story to prevent excessive difficulty for non-specialists.\" because The entertainment_fan solved 7/8 words, making it too easy; adding this constraint ensures that entertainment answers are more accessible as headlines, reducing reliance on obscure film trivia while maintaining fairness.; Added rule \"For article-level clues across all topics, ensure the clue implies a specific detail directly confirmed by the article's main narrative arc rather than secondary context or external historical facts.\" because Current article-level clues like 2D led to guessing errors because they relied on specific background details (Mehmood's farmhouse) rather than the main focus of the article, causing unnecessary ambiguity for readers who read the full text.. Undone: the practice puzzle was 2 off target, against 1 before."
+    "Round 3: Changed the word mix: entertainment/article 2 to 1, current_affairs/headline 1 to 2; Added rule \"Clues for entertainment-based article words must rely solely on the headline-level facts or widely reported main events within the story to prevent excessive difficulty for non-specialists.\" because The entertainment_fan solved 7/8 words, making it too easy; adding this constraint ensures that entertainment answers are more accessible as headlines, reducing reliance on obscure film trivia while maintaining fairness.; Added rule \"For article-level clues across all topics, ensure the clue implies a specific detail directly confirmed by the article's main narrative arc rather than secondary context or external historical facts.\" because Current article-level clues like 2D led to guessing errors because they relied on specific background details (Mehmood's farmhouse) rather than the main focus of the article, causing unnecessary ambiguity for readers who read the full text.. Undone: the practice puzzle was 2 off target, against 1 before.",
+    "Round 4: Changed the word mix: entertainment/headline 1 to 2, entertainment/article 2 to 1, current_affairs/headline 1 to 2, current_affairs/article 1 to 0; Added rule \"Clues derived from article-level text for topics outside a reader's primary interest must reference only the primary subject or headline-confirmed outcomes of the story to ensure solvability for non-specialists.\" because General readers are guessing wildly on article-level details outside their main interest; restricting clues to primary story elements ensures these remain within reach rather than being luck-based coin flips.; Added rule \"Clues for article-level words within a reader's primary topic must focus on specific narrative details or key participants mentioned in the full text to differentiate the specialist experience from general headline reading.\" because Current_affairs_fan struggled with article-level concepts, implying that the clues were either too vague or required external knowledge rather than testing engagement with the actual full-text content.. Undone: the practice puzzle was 5 off target, against 3 before.",
+    "Round 5: Changed the word mix: current_affairs/headline 1 to 2, current_affairs/article 1 to 0; Added rule \"For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers.\" because Generalists are failing at article-level clues like 4A and 4D because the facts are too deep in the text; restricting these to headline-linked outcomes helps general readers without punishing specialists who know the core story.; Added rule \"For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader.\" because The sports fan is solving too many, likely because current article-level clues are too broad; forcing these clues to require specific narrative details from the full text will sharpen the challenge for the sports fan while remaining solvable for those who actually read the article.. Kept: the practice puzzle was 1 off target, against 2 before."
   ],
   "sensitivity": {
     "fade": {
       "0.6": {
         "mix": {
-          "sports/headline": 1,
-          "sports/article": 1,
+          "sports/headline": 2,
+          "sports/article": 2,
           "entertainment/headline": 1,
-          "entertainment/article": 2,
-          "current_affairs/headline": 2,
+          "entertainment/article": 1,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 4,
-        "expected_cost": 1.6607
+        "expected_cost": 1.8412
       },
       "0.8": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.5403
+        "expected_cost": 1.8695
       },
       "1.0": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.4498
+        "expected_cost": 1.7365
       }
     },
     "lean": {
       "1": {
         "mix": {
-          "sports/headline": 0,
-          "sports/article": 2,
-          "entertainment/headline": 0,
-          "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "sports/headline": 1,
+          "sports/article": 3,
+          "entertainment/headline": 1,
+          "entertainment/article": 1,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.4363
+        "expected_cost": 1.8725
       },
       "3": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.5403
+        "expected_cost": 1.8695
       },
       "5": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.6094
+        "expected_cost": 1.8659
       }
     },
     "move_penalty": {
       "0.0": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 2,
           "sports/article": 2,
           "entertainment/headline": 0,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
-          "current_affairs/article": 1
+          "current_affairs/headline": 0,
+          "current_affairs/article": 2
         },
-        "headline_words": 3,
-        "expected_cost": 1.5403
+        "headline_words": 2,
+        "expected_cost": 1.8454
       },
       "0.02": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.5403
+        "expected_cost": 1.8695
       },
       "0.1": {
         "mix": {
@@ -366,45 +551,45 @@
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.64
+        "expected_cost": 1.8695
       }
     },
     "crossing_bonus": {
       "0.0": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
-          "entertainment/headline": 0,
+          "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 3,
+          "current_affairs/headline": 1,
           "current_affairs/article": 1
         },
         "headline_words": 3,
-        "expected_cost": 1.5403
+        "expected_cost": 1.8695
       },
       "0.05": {
         "mix": {
-          "sports/headline": 0,
+          "sports/headline": 1,
           "sports/article": 2,
           "entertainment/headline": 1,
           "entertainment/article": 2,
-          "current_affairs/headline": 2,
-          "current_affairs/article": 1
+          "current_affairs/headline": 0,
+          "current_affairs/article": 2
         },
-        "headline_words": 3,
-        "expected_cost": 1.7031
+        "headline_words": 2,
+        "expected_cost": 2.0324
       },
       "0.1": {
         "mix": {
-          "sports/headline": 0,
-          "sports/article": 2,
-          "entertainment/headline": 1,
-          "entertainment/article": 3,
-          "current_affairs/headline": 2,
-          "current_affairs/article": 0
+          "sports/headline": 1,
+          "sports/article": 3,
+          "entertainment/headline": 0,
+          "entertainment/article": 2,
+          "current_affairs/headline": 1,
+          "current_affairs/article": 1
         },
-        "headline_words": 3,
-        "expected_cost": 1.8804
+        "headline_words": 2,
+        "expected_cost": 2.2546
       }
     }
   }

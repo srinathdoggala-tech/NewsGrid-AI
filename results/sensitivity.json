@@ -1,0 +1,154 @@
+{
+  "fade": {
+    "0.6": {
+      "mix": {
+        "sports/headline": 2,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 1,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 4,
+      "expected_cost": 1.8412
+    },
+    "0.8": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8695
+    },
+    "1.0": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.7365
+    }
+  },
+  "lean": {
+    "1": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 3,
+        "entertainment/headline": 1,
+        "entertainment/article": 1,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8725
+    },
+    "3": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8695
+    },
+    "5": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8659
+    }
+  },
+  "move_penalty": {
+    "0.0": {
+      "mix": {
+        "sports/headline": 2,
+        "sports/article": 2,
+        "entertainment/headline": 0,
+        "entertainment/article": 2,
+        "current_affairs/headline": 0,
+        "current_affairs/article": 2
+      },
+      "headline_words": 2,
+      "expected_cost": 1.8454
+    },
+    "0.02": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8695
+    },
+    "0.1": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8695
+    }
+  },
+  "crossing_bonus": {
+    "0.0": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 3,
+      "expected_cost": 1.8695
+    },
+    "0.05": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 2,
+        "entertainment/headline": 1,
+        "entertainment/article": 2,
+        "current_affairs/headline": 0,
+        "current_affairs/article": 2
+      },
+      "headline_words": 2,
+      "expected_cost": 2.0324
+    },
+    "0.1": {
+      "mix": {
+        "sports/headline": 1,
+        "sports/article": 3,
+        "entertainment/headline": 0,
+        "entertainment/article": 2,
+        "current_affairs/headline": 1,
+        "current_affairs/article": 1
+      },
+      "headline_words": 2,
+      "expected_cost": 2.2546
+    }
+  }
+}

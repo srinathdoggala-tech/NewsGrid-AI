@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-5",
+  "news_date": "2026-12-27",
+  "grid": [
+    "VAIBHAV#M",
+    "###A####E",
+    "##PRASOON",
+    "#E#O#N##D",
+    "#P#D#U##I",
+    "#SCABBERS",
+    "#O###B###",
+    "#N##DEVEN",
+    "#####D###"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "VAIBHAV",
+      "clue": "Fifteen-year-old batting prodigy who hit seven sixes against Sri Lanka",
+      "topic": "sports",
+      "source": {
+        "title": "Vaibhav Sooryavanshi has the shots, but the real deal is his temperament",
+        "url": "https://indianexpress.com/article/sports/cricket/vaibhav-sooryavanshi-shots-but-real-deal-temperament-11023133/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "BARODA",
+      "clue": "Syed Mushtaq Ali champions that won a thrilling contest against Tamil Nadu",
+      "topic": "sports",
+      "source": {
+        "title": "Vijay Hazare: Nikin slams 4th straight hundred; Super Over spoils for Hyderabad",
+        "url": "https://indianexpress.com/article/sports/cricket/vijay-hazare-nikin-4th-straight-hundred-super-over-hyderabad-11023206/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "MENDIS",
+      "clue": "Sri Lankan captain who struggled to contain Vaibhav Sooryavanshi in the third T20I",
+      "topic": "sports",
+      "source": {
+        "title": "Vaibhav Sooryavanshi has the shots, but the real deal is his temperament",
+        "url": "https://indianexpress.com/article/sports/cricket/vaibhav-sooryavanshi-shots-but-real-deal-temperament-11023133/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "PRASOON",
+      "clue": "Former CBFC chairperson who held the office for nine years since 2017",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Nearly 20% films undergo post-certification modifications’: CBFC chief after King row",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/nearly-20-films-undergo-post-certification-modifications-cbfc-chief-after-king-row-11022738/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "SNUBBED",
+      "clue": "Action taken by city ministers to skip the development foundation-laying government event",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Bengaluru’s ministers snubbed CM Shivakumar ahead of civic polls",
+        "url": "https://indianexpress.com/article/political-pulse/bengaluru-ministers-snub-shivakumar-civic-polls-11022881/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "EPSON",
+      "clue": "Brand of printer which offers scanning, copying, and faxing in one machine",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Asus Nvidia laptop, Logitech MX Keypad, Epson printer and Ledger Nano: 4 devices to boost productivity",
+        "url": "https://indianexpress.com/article/technology/gadgets/nvidia-laptop-logitech-mx-keypad-epson-printer-and-ledger-nano-4-devices-to-boost-productivity-11022818/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "SCABBERS",
+      "clue": "Pet rat spotted in a scene recalling the dark events at Godric’s Hollow",
+      "topic": "entertainment",
+      "source": {
+        "title": "Harry Potter Easter eggs: Scabbers at Godric’s Hollow, tribute to JK Rowling’s first book",
+        "url": "https://indianexpress.com/article/entertainment/web-series/harry-potter-easter-eggs-scabbers-godrics-hollow-jk-rowlings-first-book-11022423/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 5,
+      "answer": "DEVEN",
+      "clue": "Actor who joined Kapil Sharma on his show alongside Rajpal and Manav",
+      "topic": "entertainment",
+      "source": {
+        "title": "Piyush Mishra on why he quit theatre after 20 years: ‘Left ideology ruined my mind’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/the-great-indian-kapil-show-piyush-mishra-on-why-he-quit-theatre-after-20-years-11022627/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "VAIBHAV"
+        },
+        {
+          "word": "2D",
+          "guess": "BARODA"
+        },
+        {
+          "word": "3D",
+          "guess": "DASUNS"
+        },
+        {
+          "word": "6D",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "SCABBERS"
+        },
+        {
+          "word": "4A",
+          "guess": "PRASOON"
+        },
+        {
+          "word": "5D",
+          "guess": "SNUBBED"
+        },
+        {
+          "word": "8A",
+          "guess": "DEVEN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "VAIBHAV"
+        },
+        {
+          "word": "4A",
+          "guess": "VEMPATI"
+        },
+        {
+          "word": "5D",
+          "guess": "SNUBBED"
+        },
+        {
+          "word": "6D",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "SCABBERS"
+        },
+        {
+          "word": "8A",
+          "guess": "DEVEN"
+        },
+        {
+          "word": "2D",
+          "guess": "BARODA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "VAIBHAV"
+        },
+        {
+          "word": "5D",
+          "guess": "BOYCOTT"
+        },
+        {
+          "word": "6D",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "SCABBERS"
+        },
+        {
+          "word": "2D",
+          "guess": "BARODA"
+        },
+        {
+          "word": "3D",
+          "guess": "MENDIS"
+        },
+        {
+          "word": "4A",
+          "guess": "PRASOON"
+        },
+        {
+          "word": "8A",
+          "guess": "SUNIL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-1",
+  "news_date": "2026-12-28",
+  "grid": [
+    "ATANA####",
+    "N#####K##",
+    "T#PRANAV#",
+    "H#I#N#R##",
+    "RATNAYAKE",
+    "O#T#N#C##",
+    "P###Y#H##",
+    "I##HASINA",
+    "C########"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "ATANA",
+      "clue": "Raga that features prominently in the concert performance",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mylai Karthikeyan’s nagaswaram shines in an experimental musical setting",
+        "url": "https://www.thehindu.com/entertainment/music/mylai-karthikeyan-nagaswaram-experimental-chamber-concert-madhuradhwani/article71864873.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "ANTHROPIC",
+      "clue": "Company behind Claude, focused on AI safety and regulation",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI takeover in 2027? Geoffrey Hinton warns of ‘very bleak future’ if risks go unchecked",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/ai-takeover-2027-geoffrey-hinton-bleak-future-11024243/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "KARACHI",
+      "clue": "City based team in the PSL that employed Wasim Akram as mentor",
+      "topic": "sports",
+      "source": {
+        "title": "Wasim Akram: ‘Pakistan fans don’t watch India games anymore, it ruins their mood’",
+        "url": "https://indianexpress.com/article/sports/cricket/wasim-akram-pakistan-fans-dont-watch-india-ruins-mood-11024488/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "PRANAV",
+      "clue": "Young chess player who defeated Magnus Carlsen for the rapid title",
+      "topic": "sports",
+      "source": {
+        "title": "Miracle of Istanbul: 45th seed Pranav beats Pragg, ends Magnus Carlsen’s reign to become World Rapid Champion",
+        "url": "https://indianexpress.com/article/sports/chess/pranav-praggnanandhaa-magnus-carlsen-world-rapid-champion-11024700/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "PITT",
+      "clue": "Hollywood star who plays a stuntman in a Fincher film",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘The Further Mis-Adventures of Cliff Booth’ movie review: Brad Pitt coasts on a tide of sunshine, stellar sound and sparkling dialogue",
+        "url": "https://www.thehindu.com/entertainment/movies/the-further-mis-adventures-of-cliff-booth-movie-review-brad-pitt-quentin-tarantino-david-fincher-once-upon-a-time-in-hollywood/article71864757.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "ANANYA",
+      "clue": "Star who successfully called all her exes on the show",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Best Koffee episode was with Kangana Ranaut’: Karan Johar reacts to Rannvijay’s choice",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/best-koffee-episode-was-with-kangana-ranaut-karan-johar-reacts-to-rannvijays-choice-11024053/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "RATNAYAKE",
+      "clue": "Sri Lankan spinner who tied for the most wickets in the series",
+      "topic": "sports",
+      "source": {
+        "title": "Team India showcases its firepower in whitewash",
+        "url": "https://www.thehindu.com/sport/cricket/team-india-showcases-its-firepower-in-whitewash/article71866048.ece",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 8,
+      "col": 4,
+      "answer": "HASINA",
+      "clue": "Ousted Prime Minister seeking political relevance after fleeing",
+      "topic": "current_affairs",
+      "source": {
+        "title": "For Sheikh Hasina, a political win, but not much ground mobilisation",
+        "url": "https://indianexpress.com/article/explained/sheikh-hasina-bangladesh-return-attempt-analysis-tarique-rahman-government-11024771/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "2D",
+          "guess": "KARACHI"
+        },
+        {
+          "word": "3D",
+          "guess": "PITT"
+        },
+        {
+          "word": "6A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "4D",
+          "guess": "ANANYA"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "MAYAM"
+        },
+        {
+          "word": "1D",
+          "guess": "ANTHROPIC"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "PITT"
+        },
+        {
+          "word": "1D",
+          "guess": "ANTHROPIC"
+        },
+        {
+          "word": "3A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "6A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "1A",
+          "guess": "ARABI"
+        },
+        {
+          "word": "2D",
+          "guess": "KARACHI"
+        },
+        {
+          "word": "4D",
+          "guess": "ANUSHA"
+        },
+        {
+          "word": "5A",
+          "guess": "RATNAYAKE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "PRANAV"
+        },
+        {
+          "word": "1D",
+          "guess": "ANTHROPIC"
+        },
+        {
+          "word": "6A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "3D",
+          "guess": "PITT"
+        },
+        {
+          "word": "1A",
+          "guess": "ABHOG"
+        },
+        {
+          "word": "2D",
+          "guess": "KARACHI"
+        },
+        {
+          "word": "4D",
+          "guess": "ANANYA"
+        },
+        {
+          "word": "5A",
+          "guess": "RATNAYAKE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

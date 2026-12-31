@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "practice-4",
+  "news_date": "2026-12-26",
+  "grid": [
+    "B########",
+    "U###P#BJP",
+    "DURGA#A##",
+    "A#I#K#L##",
+    "P#SRIDEVI",
+    "E#H#S#W##",
+    "S#I#T#A##",
+    "T###A#D##",
+    "##PONTING"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "BUDAPEST",
+      "clue": "City that hosted the Champions League final Arsenal lost",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Arsenal won the Champions League final",
+        "url": "https://indianexpress.com/article/sports/football/arsenal-champions-league-final-psg-what-if-2026-re-imagined-11021427/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "PAKISTAN",
+      "clue": "Nation that issued a commemorative coin for its founder's 150th anniversary",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Jinnah at 150: Four questions about the man who founded Pakistan",
+        "url": "https://indianexpress.com/article/explained/explained-history/jinnah-150-birth-anniversary-pakistan-founder-facts-myths-11021863/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 7,
+      "answer": "BJP",
+      "clue": "Party that overcame the 2021 electoral setback in a Union Territory",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How BJP kept its edge in Chandigarh’s 2026 civic polls: Know the 5 reasons",
+        "url": "https://indianexpress.com/article/political-pulse/chandigarh-municipal-corporation-2026-bjp-five-factors-aap-congress-11021861/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "BALEWADI",
+      "clue": "Pune location where Meghana secured her recent national shooting title",
+      "topic": "sports",
+      "source": {
+        "title": "Meghana Sajjanar won Asian bronze when 8 months pregnant. Now she’s a National champ 9 months after delivering babygirl",
+        "url": "https://indianexpress.com/article/sports/meghana-sajjanar-national-air-rifle-title-pregnant-comeback-11022102/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "DURGA",
+      "clue": "Goddess honoured at a Bengali festival often featuring a large temporary structure",
+      "topic": "entertainment",
+      "source": {
+        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "RISHI",
+      "clue": "Late actor who once fell asleep at a gaming table",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rishi Kapoor passed out in casino after placing a bet, won 4 times: ‘Is this mine?’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/rishi-kapoor-passed-out-casino-after-placing-bet-won-4-times-11021852/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "SRIDEVI",
+      "clue": "Star of 16 Vayathinile alongside Kamal Haasan",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘A mix of Kamal Haasan and Rajinikanth’: How K Balachander described Chiranjeevi",
+        "url": "https://indianexpress.com/article/entertainment/telugu/how-k-balachander-described-chiranjeevi-mix-of-kamal-haasan-and-rajinikanth-11021696/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "PONTING",
+      "clue": "Legend suggesting a tactical shuffle to include Cameron Green in Australia's squad",
+      "topic": "sports",
+      "source": {
+        "title": "For BGT in India, Ricky Ponting throws up unusual option as opener for Australia",
+        "url": "https://indianexpress.com/article/sports/cricket/india-australia-border-gavaskar-trophy-cameron-green-11021691/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "BUDAPEST"
+        },
+        {
+          "word": "2D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "3A",
+          "guess": "BJP"
+        },
+        {
+          "word": "3D",
+          "guess": "BALEWADI"
+        },
+        {
+          "word": "4A",
+          "guess": "DURGA"
+        },
+        {
+          "word": "5D",
+          "guess": "RISHI"
+        },
+        {
+          "word": "6A",
+          "guess": "SRIDEVI"
+        },
+        {
+          "word": "7A",
+          "guess": "PONTING"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "3A",
+          "guess": "BJP"
+        },
+        {
+          "word": "3D",
+          "guess": "BALEWADI"
+        },
+        {
+          "word": "4A",
+          "guess": "DURGA"
+        },
+        {
+          "word": "5D",
+          "guess": "RISHI"
+        },
+        {
+          "word": "6A",
+          "guess": "SRIDEVI"
+        },
+        {
+          "word": "7A",
+          "guess": "PONTING"
+        },
+        {
+          "word": "1D",
+          "guess": "MADRIDXX"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "BJP"
+        },
+        {
+          "word": "4A",
+          "guess": "DURGA"
+        },
+        {
+          "word": "2D",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "5D",
+          "guess": "RISHI"
+        },
+        {
+          "word": "6A",
+          "guess": "SRIDEVI"
+        },
+        {
+          "word": "7A",
+          "guess": "PONTING"
+        },
+        {
+          "word": "1D",
+          "guess": "BUDAPEST"
+        },
+        {
+          "word": "3D",
+          "guess": "BALEWADI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}
