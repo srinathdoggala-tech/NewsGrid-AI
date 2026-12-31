@@ -14,4 +14,8 @@ jobs:
         with:
           python-version: "3.11"
       - run: python check_puzzle.py sample_puzzle.json
+      - run: |
+          if ls results/final-*.json >/dev/null 2>&1; then
+            python check_puzzle.py results/final-*.json
+          fi
       - run: for t in test_*.py; do python "$t" || exit 1; done

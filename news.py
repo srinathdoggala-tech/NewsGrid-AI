@@ -5,6 +5,7 @@ Try it:
 
 Env vars:
     NEWS_PROVIDER: "auto" (default), "rss", or "worldnewsapi"
+    NEWS_TIMEZONE: "UTC" (default) or "IST" (UTC+05:30)
     WORLD_NEWS_API_KEY: used when NEWS_PROVIDER is "worldnewsapi" or "auto" with a key set.
 """
 import html
@@ -18,7 +19,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -27,7 +28,8 @@ TOPICS = {"sports": "sports", "entertainment": "entertainment", "current_affairs
 PER_TOPIC = 30
 PER_TOPIC_RSS = {"sports": 12, "entertainment": 12, "current_affairs": 16}
 MIN_CHARS = 700
-USER_AGENT = "Mozilla/5.0 (compatible; CrossyNewsCrossword/2.0)"
+USER_AGENT = "Mozilla/5.0 (compatible; NewsGridAI/2.1)"
+IST = timezone(timedelta(hours=5, minutes=30))
 
 RSS_FEEDS = {
     "sports": [
@@ -65,6 +67,12 @@ def load_env():
             os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
+def get_target_timezone():
+    load_env()
+    tz = os.environ.get("NEWS_TIMEZONE", "UTC").strip().upper()
+    return IST if tz == "IST" else timezone.utc
+
+
 def _get(params):
     load_env()
     key = os.environ.get("WORLD_NEWS_API_KEY")
@@ -94,9 +102,10 @@ def _is_english(text):
     return text.lower().count(" the ") >= 3
 
 
-def _parse_iso_utc_date(value):
+def _parse_iso_date(value, tz=None):
     if not value:
         return None
+    target_tz = tz or get_target_timezone()
     raw = str(value).strip()
     try:
         if raw.endswith("Z"):
@@ -104,18 +113,23 @@ def _parse_iso_utc_date(value):
         dt = datetime.fromisoformat(raw)
         if dt.tzinfo is None:
             return dt.date().isoformat()
-        return dt.astimezone(timezone.utc).date().isoformat()
+        return dt.astimezone(target_tz).date().isoformat()
     except ValueError:
         return raw[:10] if re.match(r"^\d{4}-\d{2}-\d{2}", raw) else None
 
 
-def _parse_rss_utc_date(raw):
+def _parse_iso_utc_date(value):
+    return _parse_iso_date(value, tz=timezone.utc)
+
+
+def _parse_rss_date(raw, tz=None):
     if not raw:
         return None
+    target_tz = tz or get_target_timezone()
     try:
-        return parsedate_to_datetime(raw.strip()).astimezone(timezone.utc).date().isoformat()
+        return parsedate_to_datetime(raw.strip()).astimezone(target_tz).date().isoformat()
     except Exception:
-        return _parse_iso_utc_date(raw)
+        return _parse_iso_date(raw, tz=target_tz)
 
 
 def _walk_jsonld(obj):
@@ -128,8 +142,8 @@ def _walk_jsonld(obj):
             yield from _walk_jsonld(obj["@graph"])
 
 
-def extract_jsonld_article(page_html):
-    """Extract (headline, article_body, published_utc_date) from Schema.org JSON-LD."""
+def extract_jsonld_article(page_html, tz=None):
+    """Extract (headline, article_body, published_date) from Schema.org JSON-LD."""
     best = (None, None, None)
     for match in re.finditer(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, re.S | re.I):
         raw = match.group(1).strip()
@@ -149,32 +163,63 @@ def extract_jsonld_article(page_html):
             cleaned = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body))).strip()
             if len(cleaned) > len(best[1] or ""):
                 headline = html.unescape(str(node.get("headline") or "")).strip() or None
-                pub_date = _parse_iso_utc_date(node.get("datePublished"))
+                pub_date = _parse_iso_date(node.get("datePublished"), tz=tz)
                 best = (headline, cleaned, pub_date)
     return best
 
 
-def _fetch_url(url, timeout=15):
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-IN,en;q=0.9"})
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        return response.read()
+def extract_meta_fallback(page_html, tz=None):
+    """Fallback if JSON-LD articleBody is missing: require article:published_time meta tag + body paragraphs."""
+    meta_pub = re.search(r'<meta[^>]+(?:property|name)=["\']article:published_time["\'][^>]+content=["\']([^"\']+)["\']', page_html, re.I)
+    if not meta_pub:
+        meta_pub = re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']article:published_time["\']', page_html, re.I)
+    pub_date = _parse_iso_date(meta_pub.group(1), tz=tz) if meta_pub else None
+    paras = [html.unescape(re.sub(r"<[^>]+>", " ", p)).strip() for p in re.findall(r"<p[^>]*>(.*?)</p>", page_html, re.S | re.I)]
+    long_paras = [" ".join(p.split()) for p in paras if len(p) >= 80]
+    body = " ".join(long_paras) if long_paras else None
+    return None, body, pub_date
 
 
-def _parse_feed_items(feed_xml, topic, source_name, day):
+def _fetch_url(url, timeout=15, retries=2):
+    last_err = None
+    for attempt in range(retries):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-IN,en;q=0.9"})
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                return response.read()
+        except urllib.error.HTTPError as err:
+            last_err = err
+            if err.code < 500 or attempt + 1 >= retries:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+        except Exception as err:
+            last_err = err
+            if attempt + 1 >= retries:
+                raise
+            time.sleep(1.5 * (attempt + 1))
+    raise last_err
+
+
+def _parse_feed_items(feed_xml, topic, source_name, day, tz=None):
     root = ET.fromstring(feed_xml)
     items = []
     for item in root.findall(".//item"):
         title = html.unescape((item.findtext("title") or "")).strip()
         link = (item.findtext("link") or "").strip()
-        pub_day = _parse_rss_utc_date(item.findtext("pubDate") or "")
+        pub_day = _parse_rss_date(item.findtext("pubDate") or "", tz=tz)
         if pub_day == day and title and link.startswith("http"):
             items.append({"topic": topic, "source_name": source_name, "title": title, "url": link, "published_date": day})
     return items
 
 
 def _fetch_article_text(candidate):
-    page = _fetch_url(candidate["url"], timeout=15).decode("utf-8", "replace")
-    headline, body, pub_date = extract_jsonld_article(page)
+    tz = get_target_timezone()
+    page = _fetch_url(candidate["url"], timeout=15, retries=2).decode("utf-8", "replace")
+    headline, body, pub_date = extract_jsonld_article(page, tz=tz)
+    if not body or len(body) < MIN_CHARS:
+        _, fb_body, fb_date = extract_meta_fallback(page, tz=tz)
+        if fb_body and len(fb_body) >= MIN_CHARS and fb_date == candidate["published_date"]:
+            body, pub_date = fb_body, fb_date
     if not body or len(body) < MIN_CHARS:
         return None
     if pub_date is not None and pub_date != candidate["published_date"]:
@@ -194,7 +239,6 @@ def _fetch_article_text(candidate):
 
 
 def _round_robin(buckets):
-    """Interleave candidates across feeds so no single section crowds out the topic."""
     queues = [list(b) for b in buckets if b]
     out = []
     while any(queues):
@@ -209,7 +253,7 @@ def _fetch_worldnewsapi(day):
     for topic, categories in TOPICS.items():
         found = _get({"categories": categories, "source-country": "in", "language": "en", "number": PER_TOPIC,
                       "earliest-publish-date": f"{day} 00:00:00", "latest-publish-date": f"{day} 23:59:59"})["news"]
-        time.sleep(1.1)  # free plan: 1 request a second
+        time.sleep(1.1)
         kept = 0
         for item in found:
             title, text = html.unescape(item["title"]), html.unescape(item.get("text") or "")
@@ -226,13 +270,14 @@ def _fetch_worldnewsapi(day):
 
 def _fetch_rss(day):
     articles, seen_titles, seen_urls = [], set(), set()
+    tz = get_target_timezone()
     for topic, feeds in RSS_FEEDS.items():
         limit = PER_TOPIC_RSS[topic]
         buckets = []
         for source_name, feed_url in feeds:
             try:
-                raw = _fetch_url(feed_url, timeout=15)
-                buckets.append(_parse_feed_items(raw, topic, source_name, day))
+                raw = _fetch_url(feed_url, timeout=15, retries=2)
+                buckets.append(_parse_feed_items(raw, topic, source_name, day, tz=tz))
             except Exception as error:
                 print(f"Warning: skipped RSS feed {feed_url} ({type(error).__name__}: {error})", file=sys.stderr)
         candidates = []
@@ -264,7 +309,10 @@ def _fetch_rss(day):
                 if len(kept) >= limit:
                     break
         if not kept:
-            raise SystemExit(f"No usable {topic} articles for {day} from RSS feeds.")
+            raise SystemExit(
+                f"No usable {topic} articles for {day} ({'IST' if tz == IST else 'UTC'}) from RSS feeds. "
+                "Try a more recent completed date or set WORLD_NEWS_API_KEY."
+            )
         articles.extend(kept)
     return articles
 
@@ -282,9 +330,11 @@ def active_provider():
 
 
 def fetch_day(day):
-    """Articles published on `day` (UTC). Kept in memory only."""
-    if date.fromisoformat(day) >= datetime.now(timezone.utc).date():
-        raise SystemExit(f"{day} isn't over yet (UTC), so its news is incomplete.")
+    """Articles published on `day` (in NEWS_TIMEZONE, default UTC). Kept in memory only."""
+    tz = get_target_timezone()
+    if date.fromisoformat(day) >= datetime.now(tz).date():
+        tz_label = "IST" if tz == IST else "UTC"
+        raise SystemExit(f"{day} isn't over yet ({tz_label}), so its news is incomplete.")
     if active_provider() == "worldnewsapi":
         return _fetch_worldnewsapi(day)
     return _fetch_rss(day)
@@ -294,6 +344,6 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     provider = active_provider()
     arts = fetch_day(sys.argv[1])
-    print(f"Provider: {provider} | Total articles: {len(arts)}", file=sys.stderr)
+    print(f"Provider: {provider} | Timezone: {'IST' if get_target_timezone() == IST else 'UTC'} | Total articles: {len(arts)}", file=sys.stderr)
     for a in arts:
         print(f"{a['topic']:16}{len(a['text']):6} chars  {a['title']}")

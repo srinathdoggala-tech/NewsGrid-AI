@@ -1,9 +1,16 @@
-"""Quantitative evaluation metrics for puzzles, calibration, ambiguity, clue quality, and learning progress."""
+"""Quantitative evaluation metrics for puzzles, calibration, constraints, ambiguity, clue quality, and significance."""
+import random
+from collections import Counter
 from statistics import mean
 
 from check_puzzle import LIMIT
-from creator import LAZY, _leaks
+from creator import LAZY, _is_generic_answer, _is_partial_proper_noun, _is_poor_taste, _leaks
 from learner import HIGH, LOW, off_target, scores
+
+
+def _word_cells(word):
+    down = word["direction"] == "down"
+    return [(word["row"] + i * down, word["col"] + i * (not down)) for i in range(len(word["answer"]))]
 
 
 def _crossings(puzzle):
@@ -18,25 +25,40 @@ def _grid_fill(puzzle):
 
 
 def puzzle_metrics(puzzle, creator_stats=None):
-    """Measure quality, difficulty, ambiguity proxy, and structural properties of one played puzzle."""
+    """Measure quality, constraint compliance, difficulty, ambiguity proxy, and structure of one played puzzle."""
     words = {w["id"]: w for w in puzzle["words"]}
     clue_lens = [len(w["clue"].split()) for w in puzzle["words"]]
     leak_free = sum(1 for w in puzzle["words"] if not _leaks(w["answer"], w["clue"]))
     non_lazy = sum(1 for w in puzzle["words"] if not LAZY.search(w["clue"]))
+    generic_count = sum(1 for w in puzzle["words"] if _is_generic_answer(w["answer"]))
+    partial_count = sum(1 for w in puzzle["words"] if _is_partial_proper_noun(w["answer"]))
+    taste_flags = sum(1 for w in puzzle["words"] if _is_poor_taste(w["answer"], w["clue"], title=w["source"].get("title", "")))
     unique_sources = len({w["source"]["url"] for w in puzzle["words"]})
     topic_counts = {}
     for w in puzzle["words"]:
         topic_counts[w["topic"]] = topic_counts.get(w["topic"], 0) + 1
 
     total_attempts, total_correct, wrong_nonempty, wrong_empty, give_ups = 0, 0, 0, 0, 0
+    nonempty_guesses, crossing_violations, wrong_length_guesses = 0, 0, 0
     for play in puzzle.get("plays", []):
         if play.get("gave_up"):
             give_ups += 1
+        known = {}
         for a in play.get("attempts", []):
             total_attempts += 1
-            if a["guess"] == words[a["word"]]["answer"]:
+            w = words[a["word"]]
+            g = a["guess"]
+            if g:
+                nonempty_guesses += 1
+                if len(g) != len(w["answer"]):
+                    wrong_length_guesses += 1
+                if any(cell in known and (idx >= len(g) or g[idx] != known[cell]) for idx, cell in enumerate(_word_cells(w))):
+                    crossing_violations += 1
+            if g == w["answer"]:
                 total_correct += 1
-            elif a["guess"]:
+                for idx, cell in enumerate(_word_cells(w)):
+                    known[cell] = g[idx]
+            elif g:
                 wrong_nonempty += 1
             else:
                 wrong_empty += 1
@@ -59,12 +81,19 @@ def puzzle_metrics(puzzle, creator_stats=None):
         "ambiguity_proxy_wrong_guess_rate": round(wrong_nonempty / misses, 3) if misses else 0.0,
         "wrong_nonempty_guesses": wrong_nonempty,
         "wrong_empty_guesses": wrong_empty,
+        "crossing_violations": crossing_violations,
+        "crossing_violation_rate": round(crossing_violations / nonempty_guesses, 4) if nonempty_guesses else 0.0,
+        "wrong_length_guesses": wrong_length_guesses,
+        "wrong_length_rate": round(wrong_length_guesses / nonempty_guesses, 4) if nonempty_guesses else 0.0,
         "crossings": _crossings(puzzle),
         "grid_fill_ratio": _grid_fill(puzzle),
         "avg_clue_words": round(mean(clue_lens), 2) if clue_lens else 0.0,
         "max_clue_words": max(clue_lens) if clue_lens else 0,
         "leak_free_rate": round(leak_free / len(puzzle["words"]), 3) if puzzle["words"] else 1.0,
         "non_lazy_rate": round(non_lazy / len(puzzle["words"]), 3) if puzzle["words"] else 1.0,
+        "generic_answer_count": generic_count,
+        "partial_noun_count": partial_count,
+        "taste_flag_count": taste_flags,
         "unique_sources": unique_sources,
         "topic_counts": topic_counts,
     }
@@ -85,9 +114,50 @@ def puzzle_metrics(puzzle, creator_stats=None):
     return out
 
 
+def cross_day_repeats(puzzles):
+    """Return {answer: [puzzle_ids]} for answers appearing in more than one puzzle."""
+    seen = {}
+    for p in puzzles:
+        for w in p.get("words", []):
+            seen.setdefault(w["answer"], []).append(p["puzzle_id"])
+    return {ans: ids for ans, ids in sorted(seen.items()) if len(ids) > 1}
+
+
+def paired_bootstrap_ci(diffs, n_boot=2000, seed=0):
+    """Deterministic paired bootstrap 95% confidence interval and sign-flip permutation p-value."""
+    if not diffs:
+        return {"mean_diff": 0.0, "ci95_low": 0.0, "ci95_high": 0.0, "permutation_p": 1.0, "n_pairs": 0}
+    rng = random.Random(seed)
+    n = len(diffs)
+    observed = mean(diffs)
+    boots = sorted(mean(rng.choice(diffs) for _ in range(n)) for _ in range(n_boot))
+    lo = boots[int(0.025 * (n_boot - 1))]
+    hi = boots[int(0.975 * (n_boot - 1))]
+    # Exact sign-flip test when n <= 12, otherwise Monte Carlo
+    if n <= 12:
+        total = 1 << n
+        extreme = 0
+        for mask in range(total):
+            flipped = sum((-d if (mask >> i) & 1 else d) for i, d in enumerate(diffs)) / n
+            if abs(flipped) >= abs(observed) - 1e-12:
+                extreme += 1
+        p_val = extreme / total
+    else:
+        extreme = sum(1 for _ in range(n_boot) if abs(mean(d if rng.random() < 0.5 else -d for d in diffs)) >= abs(observed) - 1e-12)
+        p_val = (extreme + 1) / (n_boot + 1)
+    return {
+        "mean_diff": round(observed, 3),
+        "ci95_low": round(lo, 3),
+        "ci95_high": round(hi, 3),
+        "permutation_p": round(p_val, 4),
+        "n_pairs": n,
+    }
+
+
 def summarize_comparison(compare_entries):
-    """Aggregate paired first-vs-learned play scores across unseen days."""
+    """Aggregate paired first-vs-learned play scores across unseen days with bootstrap CI + permutation p-value."""
     summary = {}
+    paired_diffs = []
     for strategy in ("first", "learned"):
         all_off, all_hits, all_scores, by_persona = [], 0, [], {}
         total_plays = 0
@@ -116,8 +186,14 @@ def summarize_comparison(compare_entries):
             "mean_off_target_per_puzzle": round(mean(all_off), 3) if all_off else 0.0,
             "mean_words_solved": round(mean(all_scores), 3) if all_scores else 0.0,
         }
+    for day in compare_entries:
+        for f_run, l_run in zip(day["first"], day["learned"]):
+            f_ot = sum(max(LOW - f_run[p], f_run[p] - HIGH, 0) for p in LIMIT)
+            l_ot = sum(max(LOW - l_run[p], l_run[p] - HIGH, 0) for p in LIMIT)
+            paired_diffs.append(l_ot - f_ot)
     summary["delta"] = {
         "off_target_per_puzzle": round(summary["learned"]["mean_off_target_per_puzzle"] - summary["first"]["mean_off_target_per_puzzle"], 3),
         "target_hit_rate": round(summary["learned"]["target_hit_rate"] - summary["first"]["target_hit_rate"], 3),
+        "significance": paired_bootstrap_ci(paired_diffs),
     }
     return summary

@@ -11,7 +11,7 @@ from news import load_env
 
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 MODEL = DEFAULT_MODEL
-MAX_CALLS = 600  # per run, configurable via GEMINI_MAX_CALLS
+MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
 REQUEST_TIMEOUT = 60
 used = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
 _current_role = "general"
@@ -23,9 +23,25 @@ def get_model():
     return os.environ.get("GEMINI_MODEL", MODEL).strip() or DEFAULT_MODEL
 
 
+def get_review_model():
+    load_env()
+    return os.environ.get("GEMINI_REVIEW_MODEL", "").strip() or get_model()
+
+
 def get_thinking_level():
     load_env()
     return os.environ.get("GEMINI_THINKING_LEVEL", "low").strip().lower()
+
+
+def get_temperature():
+    load_env()
+    raw = os.environ.get("GEMINI_TEMPERATURE", "").strip()
+    if not raw:
+        return None
+    try:
+        return float(raw)
+    except ValueError:
+        return None
 
 
 def get_max_calls():
@@ -53,14 +69,14 @@ def _redact(text, key):
     return text.replace(key, "***") if key else text
 
 
-def _post(body):
+def _post(body, model=None):
     load_env()
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise SystemExit("Add GEMINI_API_KEY to your environment or .env file first.")
-    model = get_model()
+    chosen_model = model or get_model()
     request = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        f"https://generativelanguage.googleapis.com/v1beta/models/{chosen_model}:generateContent",
         data=json.dumps(body).encode(), headers={"x-goog-api-key": key, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
@@ -68,13 +84,12 @@ def _post(body):
     except urllib.error.HTTPError as error:
         message = _redact(error.read().decode("utf-8", "replace")[:600], key)
         if error.code == 400 and "thinking" in message.lower() and "thinkingConfig" in body.get("generationConfig", {}):
-            # Model does not support thinkingConfig; retry once without it.
             body = json.loads(json.dumps(body))
             body["generationConfig"].pop("thinkingConfig", None)
-            return _post(body)
+            return _post(body, model=chosen_model)
         if error.code == 429:
             if "per day" in message.lower() or "perday" in message.lower():
-                raise SystemExit(f"Gemini daily quota exhausted for {model}: {message[:260]}") from None
+                raise SystemExit(f"Gemini daily quota exhausted for {chosen_model}: {message[:260]}") from None
             raise ConnectionError(f"429 {message}") from None
         if error.code >= 500:
             raise ConnectionError(f"{error.code} {message[:300]}") from None
@@ -88,18 +103,19 @@ def _retry_after_seconds(error_text, default_wait):
     return default_wait
 
 
-def ask(prompt, schema, thinking=None, temperature=None):
+def ask(prompt, schema, thinking=None, temperature=None, model=None):
     """Gemini's answer as data matching the JSON schema."""
     level = get_thinking_level() if thinking is None else thinking
+    temp = get_temperature() if temperature is None else temperature
+    chosen_model = model or get_model()
     gen_cfg = {"responseMimeType": "application/json", "responseJsonSchema": schema}
     if level and level not in ("none", "off"):
         gen_cfg["thinkingConfig"] = {"thinkingLevel": level}
-    if temperature is not None:
-        gen_cfg["temperature"] = temperature
+    if temp is not None:
+        gen_cfg["temperature"] = temp
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
     limit = get_max_calls()
     role = _current_role
-    model = get_model()
     min_interval = get_min_interval()
     global _last_call_ts
     for wait in (2, 8, 25, None):
@@ -113,9 +129,9 @@ def ask(prompt, schema, thinking=None, temperature=None):
         used["calls"] += 1
         role_stats = used["by_role"].setdefault(role, {"calls": 0, "input_tokens": 0, "output_tokens": 0})
         role_stats["calls"] += 1
-        used["by_model"][model] = used["by_model"].get(model, 0) + 1
+        used["by_model"][chosen_model] = used["by_model"].get(chosen_model, 0) + 1
         try:
-            reply = _post(body)
+            reply = _post(body) if model is None else _post(body, model=chosen_model)
             usage = reply.get("usageMetadata", {})
             in_tok = usage.get("promptTokenCount", 0)
             out_tok = usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
@@ -125,7 +141,7 @@ def ask(prompt, schema, thinking=None, temperature=None):
             role_stats["output_tokens"] += out_tok
             text = "".join(p.get("text", "") for p in reply["candidates"][0]["content"]["parts"])
             return json.loads(text)
-        except (OSError, KeyError, IndexError, ValueError) as error:  # busy, timed out, or malformed/cut-off reply
+        except (OSError, KeyError, IndexError, ValueError) as error:
             used["errors"] += 1
             if wait is None:
                 raise SystemExit(f"Gemini failed 4 times. Last problem: {type(error).__name__}: {error}")

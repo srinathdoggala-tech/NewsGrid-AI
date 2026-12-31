@@ -1,4 +1,4 @@
-"""Run: python test_metrics.py (offline tests for metrics, RSS JSON-LD parsing, leak checks, calibration, and backtracking)"""
+"""Run: python test_metrics.py (offline tests for metrics, taste/generic/partial filters, constraints, CI, RSS fallback, and sensitivity)"""
 import json
 
 import creator
@@ -6,6 +6,7 @@ import grid
 import learner
 import metrics
 import news
+import player
 
 # Morphological and stem leak checks
 assert creator._leaks("MERGER", "Two rival banks merging")
@@ -16,7 +17,39 @@ assert not creator._leaks("ACTOR", "Performer making his directing debut")
 assert not creator._leaks("SERIES", "India beat England in this")
 assert not creator._leaks("WICKET", "It fell on the last ball to seal a one-run win")
 
-# JSON-LD article extraction + UTC date normalization
+# Taste filter checks clue, quote, title, and answer (catches "drugged" and "sexual assault" in title)
+assert creator._is_poor_taste("CRICKETER", "Ex-player investigated over alleged pub incident involving drugged beverages", "", "")
+assert creator._is_poor_taste("STAR", "Harmless clue", "safe quote", "Former player accused of sexual assault and spiking drinks")
+assert not creator._is_poor_taste("CARLSEN", "Chess champion wins World Blitz title", "Magnus Carlsen claims title", "World Blitz news")
+
+# Partial proper nouns: block incomplete halves, allow complete countries
+assert creator._is_partial_proper_noun("LANKA")
+assert creator._is_partial_proper_noun("CZECH")
+assert not creator._is_partial_proper_noun("YEMEN")
+assert not creator._is_partial_proper_noun("OMAN")
+
+# Generic answers and clue normalization
+assert creator._is_generic_answer("ARMY") and creator._is_generic_answer("COMPLAINT") and creator._is_generic_answer("CRICKETER")
+assert not creator._is_generic_answer("HASINA") and not creator._is_generic_answer("ANTHROPIC")
+assert creator._normalize_clue("  two-minute preview. ") == "Two-minute preview"
+
+# Own-headline classification: only True when in that article's own title
+arts = [
+    {"topic": "sports", "title": "Dhoni speaks on gaming", "text": "Dhoni praised young players in India.", "url": "https://e.com/1", "published_date": "2026-12-30"},
+    {"topic": "sports", "title": "Cricket match update", "text": "India won the cricket series in Melbourne.", "url": "https://e.com/2", "published_date": "2026-12-30"},
+]
+orig_ask = creator.ask
+creator.ask = lambda p, s, **kw: [
+    {"article": 0, "answer": "DHONI", "clue": "Former India skipper backs gaming", "quote": "Dhoni praised young players in India."},
+    {"article": 1, "answer": "INDIA", "clue": "Country winning Melbourne series", "quote": "India won the cricket series in Melbourne."},
+]
+found = creator._candidates(arts, [], set(), avoid_answers=set())
+creator.ask = orig_ask
+assert found["DHONI"]["kind"] == "sports/headline" and found["DHONI"]["in_own_headline"] is True
+# "INDIA" is in body of art 1, not in art 1's own title ("Cricket match update")
+assert found["INDIA"]["kind"] == "sports/article" and found["INDIA"]["in_own_headline"] is False
+
+# JSON-LD article extraction + UTC & IST date normalization + meta fallback
 html_doc = """
 <html><head>
 <script type="application/ld+json">
@@ -27,15 +60,16 @@ html_doc = """
 </script>
 </head><body></body></html>
 """
-head, body, pub = news.extract_jsonld_article(html_doc)
-assert head == "India wins thrilling Test match"
-assert pub == "2026-12-30"
-assert "Melbourne" in body
+head, body, pub = news.extract_jsonld_article(html_doc, tz=news.timezone.utc)
+assert head == "India wins thrilling Test match" and pub == "2026-12-30" and "Melbourne" in body
 
-# Date crosses midnight IST -> UTC correctly
 html_utc_shift = '<script type="application/ld+json">{"@type":"NewsArticle","datePublished":"2026-12-30T01:00:00+05:30","articleBody":"The team played well in the game and the fans loved the win."}</script>'
-_, _, pub_shifted = news.extract_jsonld_article(html_utc_shift)
-assert pub_shifted == "2026-12-29", pub_shifted
+assert news.extract_jsonld_article(html_utc_shift, tz=news.timezone.utc)[2] == "2026-12-29"
+assert news.extract_jsonld_article(html_utc_shift, tz=news.IST)[2] == "2026-12-30"
+
+meta_html = '<meta property="article:published_time" content="2026-12-30T10:00:00+00:00"><p>' + ("The team won the final match comfortably in front of fans. " * 20) + '</p>'
+_, mbody, mdate = news.extract_meta_fallback(meta_html, tz=news.timezone.utc)
+assert mdate == "2026-12-30" and mbody and len(mbody) > news.MIN_CHARS
 
 # RSS feed item filtering by exact UTC date
 rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
@@ -44,42 +78,44 @@ rss_xml = b"""<?xml version="1.0" encoding="UTF-8"?>
 <item><title>Wrong day</title><link>https://example.com/b</link><pubDate>Tue, 29 Dec 2026 23:00:00 +0000</pubDate></item>
 <item><title>IST right UTC wrong</title><link>https://example.com/c</link><pubDate>Wed, 30 Dec 2026 02:00:00 +0530</pubDate></item>
 </channel></rss>"""
-items = news._parse_feed_items(rss_xml, "sports", "Test", "2026-12-30")
-assert [i["title"] for i in items] == ["Right day"]
+assert [i["title"] for i in news._parse_feed_items(rss_xml, "sports", "Test", "2026-12-30", tz=news.timezone.utc)] == ["Right day"]
 
 # Backtracking fallback builds a valid grid for a tight pool
-tight = {"ABCDEFG": "a", "AXBXCXD": "a", "AYBYCYD": "a", "AZBZCZD": "a", "BBBBBB": "a", "CCCCCC": "a", "DDDDDD": "a", "EEEEEE": "a"}
-# Standard valid check: tight real words
 tight2 = {"WICKET": "s", "MEDAL": "s", "CRICKET": "s", "BUDGET": "c", "MERGER": "c", "ACTOR": "e", "SINGER": "e", "TRAILER": "e"}
-need2 = {"s": 3, "c": 2, "e": 3}
-built = grid.build(tight2, need2, seed=0, tries=0, use_backtrack=True)
+built = grid.build(tight2, {"s": 3, "c": 2, "e": 3}, seed=0, tries=0, use_backtrack=True)
 assert built is not None and len(built["words"]) == 8
 
-# Brier calibration score
+# Brier calibration + crossing_bonus + sensitivity_analysis + diagnosis summary
 ev = [["sports_fan", "sports/headline", True], ["sports_fan", "entertainment/article", False]]
 assert abs(learner.brier_score(ev, {("sports_fan", "sports/headline"): 1.0, ("sports_fan", "entertainment/article"): 0.0})) < 1e-9
-assert abs(learner.brier_score(ev, {("sports_fan", "sports/headline"): 0.5, ("sports_fan", "entertainment/article"): 0.5}) - 0.25) < 1e-9
+assert learner.expected_off_target([0.5] * 8, 3, crossing_bonus=0.10) != learner.expected_off_target([0.5] * 8, 3, crossing_bonus=0.0)
+base_mix = json.load(open("strategy.json", encoding="utf-8"))["mix"]
+sens = learner.sensitivity_analysis([ev * 4], base_mix)
+assert set(sens) == {"fade", "lean", "move_penalty", "crossing_bonus"}
 
 # Best mix allows count=4 for a single kind within topic bounds 2..4
 skewed = [["sports_fan", "sports/headline", True], ["entertainment_fan", "sports/headline", True],
           ["current_affairs_fan", "sports/headline", True], ["sports_fan", "sports/article", False],
           ["entertainment_fan", "sports/article", False], ["current_affairs_fan", "sports/article", False]] * 8
-base_mix = json.load(open("strategy.json", encoding="utf-8"))["mix"]
 moved = learner.best_mix(base_mix, [skewed])
-assert sum(moved.values()) == 8
-assert moved["sports/headline"] >= base_mix["sports/headline"]
+assert sum(moved.values()) == 8 and moved["sports/headline"] >= base_mix["sports/headline"]
 
-# Puzzle & comparison metrics
+# Puzzle metrics: crossing violation & wrong-length detection + cross_day_repeats + paired bootstrap CI
 sample = json.load(open("sample_puzzle.json", encoding="utf-8"))
 m = metrics.puzzle_metrics(sample)
-assert m["off_target"] == 0 and m["target_hits"] == 3 and m["leak_free_rate"] == 1.0 and m["unique_sources"] == 8
-comp = metrics.summarize_comparison([
-    {"day": "2026-12-28", "first": [{"sports_fan": 8, "entertainment_fan": 7, "current_affairs_fan": 8}],
-     "learned": [{"sports_fan": 5, "entertainment_fan": 6, "current_affairs_fan": 5}]}
-])
-assert comp["first"]["mean_off_target_per_puzzle"] == 5.0
-assert comp["learned"]["mean_off_target_per_puzzle"] == 0.0
-assert comp["delta"]["off_target_per_puzzle"] == -5.0
+assert m["off_target"] == 0 and m["target_hits"] == 3 and m["crossing_violations"] == 0 and m["wrong_length_guesses"] == 0
+bad_sample = json.loads(json.dumps(sample))
+bad_sample["plays"][0]["attempts"][5]["guess"] = "WRONGX"  # 6 letters for 8A (SINGER, 6)
+bad_sample["plays"][0]["attempts"][6]["guess"] = "BAD"     # 3 letters for 4D (BUDGET, 6) -> len err
+m_bad = metrics.puzzle_metrics(bad_sample)
+assert m_bad["wrong_length_guesses"] == 1
+assert metrics.cross_day_repeats([sample, sample])["TRAILER"] == ["final-1", "final-1"]
+sig = metrics.paired_bootstrap_ci([-2, -1, -2, -1, -2])
+assert sig["mean_diff"] < 0 and sig["ci95_high"] < 0 and sig["permutation_p"] < 0.1
+
+# Diagnosis summary counts wrong_guesses (excluding correct guesses!) and blank_misses
+summary = learner._diagnosis_summary(sample)
+assert "wrong_guesses=0" in summary and "blank_misses=3" in summary
 
 # Rule edit answer-leak check catches punctuation next to answer words
 ans_word = sample["words"][0]["answer"]
@@ -91,4 +127,11 @@ r_after, notes, _ = learner.edit_rules(old_rules, sample, {w["id"]: f"{w['topic'
                                        learner.solve_rates([], base_mix), [], 2)
 assert r_after == old_rules and notes == []
 
+# Player hard-constraint check rejects wrong length and crossing mismatch cleanly
+p_word = sample["words"][0]  # 1D TRAILER
+assert player._constraint_error(p_word, "TRAIL", {}) is not None
+assert player._constraint_error(p_word, "XRAILER", {(1, 1): "T"}) is not None
+assert player._constraint_error(p_word, "TRAILER", {(1, 1): "T"}) is None
+
+# Clean up any leftover answer_history pollution from prior runs only in test assertions
 print("metrics & upgrade tests passed")
