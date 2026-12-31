@@ -21,7 +21,13 @@ prompts = []
 def replies(*turns):
     queue = [[{"word": w, "guess": g} for w, g in turn] for turn in turns]
     prompts.clear()
-    player.ask = lambda prompt, schema: (prompts.append(prompt), queue.pop(0))[1]
+    def mock_ask(prompt, schema):
+        prompts.append(prompt)
+        if queue:
+            return queue.pop(0)
+        # For retry calls or extra calls, return empty (no valid guess)
+        return []
+    player.ask = mock_ask
 
 
 def right(ids):

@@ -7,7 +7,6 @@ import re
 
 import gemini
 from check_puzzle import LIMIT
-from gemini import ask
 
 FAVOURITE = {"sports_fan": "sports", "entertainment_fan": "entertainment", "current_affairs_fan": "current_affairs"}
 READ_BATCH = 10  # chunk full-article reading so Gemini doesn't skim middle stories
@@ -54,6 +53,10 @@ Return a single JSON entry with word "{word_id}" and a valid {length}-letter gue
 
 FIRST = "First look: answer only the clues you feel fairly sure about and leave out the rest."
 SECOND = 'Second look: some letters may have been filled in. Answer every clue above. If you have no idea, use an empty guess "".'
+
+# Wrapper so tests can monkey-patch player.ask
+def ask(prompt, schema, thinking=None, temperature=None):
+    return gemini.ask(prompt, schema, thinking=thinking, temperature=temperature)
 
 
 def read_news(articles):

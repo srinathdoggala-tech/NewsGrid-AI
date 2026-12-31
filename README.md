@@ -202,10 +202,11 @@ Without any manual intervention, the creator **discovered the economic asymmetry
 ## 🔍 Honest Limitations & Where the Player Differs from Humans
 
 Reading the saved JSONs revealed real failure modes worth calling out directly:
-- **Crossing-letter violations:** In `final-3`, `current_affairs_fan` guessed `VIRAT` for `5D` (`ROHIT`) even after `6A` (`CROREPATI`) filled `O` into letter 2 (`_ O _ _ _`), and `sports_fan` produced a truncated 9-letter guess (`KAUNBANEY`). Humans treat confirmed letters as hard constraints.
-- **Entity / synonym ambiguity:** Several misses were plausible alternatives rather than missing knowledge — `SRILANKA` for `LANKA`, `KIREN` for `RIJIJU`, `CZECHIA` for `CZECH`, `RECITAL` for `CONCERT`, `VIRAT`/`KOHLI` for `ROHIT`, and `IRAN` for `CUBA` (both named in the same headline).
-- **Same-day practice gate & small sample:** Candidate strategies are vetted on a paired same-day practice puzzle, and unseen evaluation spans 3 days × 3 repeats (`N = 27` persona plays/strategy).
-- **Model selection transparency:** `gemini-3.6-flash` returned 503/timeouts during probing and `gemini-3-flash-preview` hit its free-tier 20 req/day quota after Round 1; that partial run was discarded so all 5 rounds (141 calls) and all 3 final days (162 calls) ran cleanly on `gemini-3.5-flash-lite`.
+- **Crossing-letter violations (42 across 16 puzzles):** In `final-1`, `sports_fan` & `current_affairs_fan` guessed `NIA` (3) for `5A` (`ARMY`, 4) when `1D` (`CUBA`) fixed `A` at pos 0 and `4D` (`HOMBALE`) fixed `M` at pos 2. In `final-2`, `sports_fan` & `entertainment_fan` guessed `RECITAL` for `7A` (`CONCERT`) when `1D` (`COMPLAINT`) fixed `N` at pos 3. In `final-3`, `entertainment_fan` guessed `IRAN` for `6D` (`CUBA`) when `6A` (`CROREPATI`) fixed `C` at pos 0. Constraint enforcement with retry now added to `player.py`.
+- **Wrong-length guesses (47 across 16 puzzles):** `KIREN` (5) for `RIJIJU` (6, twice), `SRILANKA` (8) for `LANKA` (5), `NIA` (3) for `ARMY` (4, twice), `MAGNUS` (6) for `CARLSEN` (7), `CZECHIA` (7) for `CZECH` (5), `KAUNBANE` (8) for `CROREPATI` (9). Now rejected by constraint checker.
+- **Entity / synonym ambiguity:** Plausible alternatives — `SRILANKA`/`LANKA`, `KIREN`/`RIJIJU`, `CZECHIA`/`CZECH`, `RECITAL`/`CONCERT`, `VIRAT`/`KOHLI`/`ROHIT`, `IRAN`/`CUBA` (same headline). Clues need disambiguation context.
+- **Same-day practice gate & small sample:** Candidate strategies vetted on paired same-day practice puzzle; unseen evaluation spans 3 days × 3 repeats (`N = 27` persona plays/strategy).
+- **Model selection transparency:** `gemini-3.6-flash` returned 503/timeouts; `gemini-3-flash-preview` hit 20 req/day quota after Round 1; all 5 rounds (141 calls) and 3 final days (162 calls) on `gemini-3.5-flash-lite`.
 
 ---
 
