@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-2",
+  "news_date": "2026-12-29",
+  "grid": [
+    "M###S###S",
+    "A#M#H#K#T",
+    "L#AIRVANA",
+    "H#L#A#M#N",
+    "ANAND#B#C",
+    "R#Y#D#O#E",
+    "##S#H#J##",
+    "IMITATION",
+    "##A######"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "MALHAR",
+      "clue": "Hindustani raga mentioned as being linked to the monsoon season",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bengaluru’s Rithu is where seasons find their voice in ragas",
+        "url": "https://www.thehindu.com/entertainment/music/bengalurus-rithu-is-where-seasons-find-their-voice-in-ragas/article71865625.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "SHRADDHA",
+      "clue": "Actor who starred in the film Eetha",
+      "topic": "entertainment",
+      "source": {
+        "title": "Padmini Kolhapure, Nora Fathehi praise Shraddha Kapoor’s Eetha: ‘You have outdone yourself’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/padmini-kolhapure-and-nora-fathehi-praise-shraddha-kapoor-film-eetha-11025731/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "STANCE",
+      "clue": "Batting posture adjustment that helped a Vidarbha player find stability",
+      "topic": "sports",
+      "source": {
+        "title": "Staying stable, tweak in stance: How Yash Rathod cracked white-ball code",
+        "url": "https://indianexpress.com/article/sports/cricket/yash-rathod-cracks-white-ball-code-stable-tweak-stance-vidarbha-11026027/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "MALAYSIA",
+      "clue": "Country represented by Divyanshi’s semifinal opponent in the squash tournament",
+      "topic": "sports",
+      "source": {
+        "title": "Divyanshi Jain wins girls' U-15 title in Hong Kong squash",
+        "url": "https://www.thehindu.com/sport/other-sports/divyanshi-jain-wins-girls-u-15-title-in-hong-kong-squash/article71870097.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "KAMBOJI",
+      "clue": "Raga used in a 90-minute concert by Shruthi Shankar Kumar",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shruthi Shankar Kumar sets high expectations with her aesthetic recital",
+        "url": "https://www.thehindu.com/entertainment/music/shruthi-shankar-kumar-sets-high-expectations-with-her-aesthetic-recital/article71868076.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "AIRVANA",
+      "clue": "Compact purifier being reviewed for urban homes troubled by city pollution",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Boon Airvana review: A ‘smart’ air purifier for compact urban homes",
+        "url": "https://indianexpress.com/article/technology/tech-reviews/boon-airvana-review-11025543/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "ANAND",
+      "clue": "Chess legend participating in the upcoming Kolkata tournament",
+      "topic": "sports",
+      "source": {
+        "title": "Tata Steel Chess India earns place in FIDE Circuit 2026–27",
+        "url": "https://indianexpress.com/article/sports/chess/tata-steel-chess-india-fide-circuit-2026-27-viswanathan-anand-11026086/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "IMITATION",
+      "clue": "Practice the government intends to prevent with stricter law proposals",
+      "topic": "current_affairs",
+      "source": {
+        "title": "To close EU deal, Government proposes stricter law to prevent imitation of goods",
+        "url": "https://indianexpress.com/article/business/to-close-eu-deal-government-proposes-sweeping-changes-in-gi-bill-11026215/",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "AIRVANA"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "3D",
+          "guess": "STANCE"
+        },
+        {
+          "word": "8A",
+          "guess": "IMITATION"
+        },
+        {
+          "word": "2D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "1D",
+          "guess": "MALHAR"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "RAGANAI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "AIRVANA"
+        },
+        {
+          "word": "2D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "3D",
+          "guess": "STANCE"
+        },
+        {
+          "word": "1D",
+          "guess": "MALHAR"
+        },
+        {
+          "word": "5D",
+          "guess": "KALANID"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "4D",
+          "guess": "MALAYSIA"
+        },
+        {
+          "word": "8A",
+          "guess": "IMITATION"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "AIRVANA"
+        },
+        {
+          "word": "8A",
+          "guess": "IMITATION"
+        },
+        {
+          "word": "1D",
+          "guess": "MALHAR"
+        },
+        {
+          "word": "3D",
+          "guess": "STANCE"
+        },
+        {
+          "word": "2D",
+          "guess": "SHRADDHA"
+        },
+        {
+          "word": "4D",
+          "guess": "MALAYSIA"
+        },
+        {
+          "word": "5D",
+          "guess": "KALYANI"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAND"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-2",
+  "news_date": "2026-12-29",
+  "grid": [
+    "####C####",
+    "##M#RAHUL",
+    "GAURI####",
+    "##M#S###R",
+    "##BATHTHA",
+    "##A#I###B",
+    "#VIDARBHA",
+    "####N###D",
+    "MADDOCK#A"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "CRISTIANO",
+      "clue": "Footballer seeking a historic 1,000-goal milestone as he nears age forty-two",
+      "topic": "sports",
+      "source": {
+        "title": "‘I feel anxious’: Cristiano Ronaldo says 1,000 goals tops first Ballon d’Or win",
+        "url": "https://indianexpress.com/article/sports/football/cristiano-ronaldo-anxious-1000-goals-milestone-ballon-d-or-win-11024992/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "MUMBAI",
+      "clue": "City where the Reserve Bank of India issued amended digital banking directions",
+      "topic": "current_affairs",
+      "source": {
+        "title": "RBI issues issues amended directions to curb digital frauds",
+        "url": "https://www.thehindu.com/business/rbi-issues-issues-amended-directions-to-curb-digital-frauds/article71870174.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 5,
+      "answer": "RAHUL",
+      "clue": "Opposition leader pulled up by Speaker Birla for making unsubstantiated allegations",
+      "topic": "current_affairs",
+      "source": {
+        "title": "OM Birla pulls up Rahul Gandhi, Congress stages walkout",
+        "url": "https://indianexpress.com/article/india/om-birla-pulls-up-rahul-gandhi-congress-stages-walkout-11026317/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "GAURI",
+      "clue": "Producer named in the complaint alongside her husband",
+      "topic": "entertainment",
+      "source": {
+        "title": "Complaint filed against Shah Rukh Khan, producers over portrayal of burqa-clad woman in King",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/complaint-filed-against-shah-rukh-khan-over-portrayal-of-burqa-clad-woman-in-king-11025948/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "RABADA",
+      "clue": "Proteas fast bowler who claimed matching figures with his pace partner",
+      "topic": "sports",
+      "source": {
+        "title": "Updated WTC Points Table after South Africa beat England in 2nd Test: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-england-south-africa-india-scenario-11025912/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "BATHTHA",
+      "clue": "Balaji Tharaneetharan film about a gangster and schoolboy",
+      "topic": "entertainment",
+      "source": {
+        "title": "Top 10 Tamil films of 2026: ‘Dorothy,’ ‘Baththa,’ ‘Irandu Vaanam’ and more",
+        "url": "https://www.thehindu.com/entertainment/movies/top-10-best-tamil-films-2026-dorothy-baththa-irandu-vaanam-makkal-kaavalan/article71864573.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "VIDARBHA",
+      "clue": "Cricket team for which a certain batter excelled in the Ranji Trophy",
+      "topic": "sports",
+      "source": {
+        "title": "Staying stable, tweak in stance: How Yash Rathod cracked white-ball code",
+        "url": "https://indianexpress.com/article/sports/cricket/yash-rathod-cracks-white-ball-code-stable-tweak-stance-vidarbha-11026027/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MADDOCK",
+      "clue": "Production company behind the film Eetha",
+      "topic": "entertainment",
+      "source": {
+        "title": "Padmini Kolhapure, Nora Fathehi praise Shraddha Kapoor’s Eetha: ‘You have outdone yourself’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/padmini-kolhapure-and-nora-fathehi-praise-shraddha-kapoor-film-eetha-11025731/",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CRISTIANO"
+        },
+        {
+          "word": "2D",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "3A",
+          "guess": "RAHUL"
+        },
+        {
+          "word": "4A",
+          "guess": "GAURI"
+        },
+        {
+          "word": "5D",
+          "guess": "RABADA"
+        },
+        {
+          "word": "7A",
+          "guess": "VIDARBHA"
+        },
+        {
+          "word": "6A",
+          "guess": "BATHTHA"
+        },
+        {
+          "word": "8A",
+          "guess": "MADDOCK"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CRISTIANO"
+        },
+        {
+          "word": "2D",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "3A",
+          "guess": "RAHUL"
+        },
+        {
+          "word": "4A",
+          "guess": "GAURI"
+        },
+        {
+          "word": "5D",
+          "guess": "RABADA"
+        },
+        {
+          "word": "7A",
+          "guess": "VIDARBHA"
+        },
+        {
+          "word": "8A",
+          "guess": "MADDOCK"
+        },
+        {
+          "word": "6A",
+          "guess": "BATHTAA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "RAHUL"
+        },
+        {
+          "word": "1D",
+          "guess": "CRISTIANO"
+        },
+        {
+          "word": "2D",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "4A",
+          "guess": "GAURI"
+        },
+        {
+          "word": "5D",
+          "guess": "TRYONS"
+        },
+        {
+          "word": "6A",
+          "guess": "BETTHAI"
+        },
+        {
+          "word": "7A",
+          "guess": "VIDARBHA"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
