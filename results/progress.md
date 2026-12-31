@@ -21,3 +21,11 @@ Drawn by the code from the saved results. The full story is in [improvement_log.
 - Round 5: Changed the word mix: current_affairs/headline 1 to 2, current_affairs/article 1 to 0; Added rule "For article-level clues, ensure the answer is a central entity or major outcome directly linked to the headline to prevent random guessing by non-specialist readers." because Generalists are failing at article-level clues like 4A and 4D because the facts are too deep in the text; restricting these to headline-linked outcomes helps general readers without punishing specialists who know the core story.; Added rule "For readers in their primary topic, article-level clues must include a specific supporting detail or secondary participant mentioned in the full text to increase difficulty for the expert reader." because The sports fan is solving too many, likely because current article-level clues are too broad; forcing these clues to require specific narrative details from the full text will sharpen the challenge for the sports fan while remaining solvable for those who actually read the article.. Kept: the practice puzzle was 1 off target, against 2 before.
 
 A round that isn't listed changed nothing.
+
+## Did it really improve?
+
+Rounds use different news, so a score can move because a day was easier. Here both creators get the same days.
+
+![First creator against learned creator](comparison.svg)
+
+The numbers are in [comparison.md](comparison.md).

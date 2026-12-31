@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "######W#K",
+    "####N#O#A",
+    "I###I#L#R",
+    "R###S#V#A",
+    "AYUSHMAAN",
+    "N#R#A#A##",
+    "#SINDAROV",
+    "######D##",
+    "##DEEPTI#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "WOLVAARDT",
+      "clue": "South African captain who scored a fluent 54",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa crush India by 7 wickets to take women’s T20I series 2-1",
+        "url": "https://www.thehindu.com/sport/cricket/south-africa-crush-india-by-7-wickets-to-take-womens-t20i-series-2-1/article71874115.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "KARAN",
+      "clue": "Chat show host for the Koffee Awards",
+      "topic": "entertainment",
+      "source": {
+        "title": "Koffee With Karan’s Koffee Awards: Shah Rukh Khan wins despite being a no-show",
+        "url": "https://indianexpress.com/article/entertainment/web-series/koffee-with-karan-koffee-awards-winners-list-shah-rukh-khan-ravi-kishan-ibrahim-ali-khan-kareena-kapoor-11027359/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 5,
+      "answer": "NISHAD",
+      "clue": "Community whose political party seeks more seats in Uttar Pradesh",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UP polls: Are Nishad Party’s seat ambitions driving it to fish in troubled waters?",
+        "url": "https://indianexpress.com/article/political-pulse/up-assembly-polls-nishad-party-seat-demand-nda-11027477/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "IRAN",
+      "clue": "Middle Eastern nation mentioned alongside Cuba in strike reports",
+      "topic": "current_affairs",
+      "source": {
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "AYUSHMAAN",
+      "clue": "Archana's son who bought a flat with social media earnings",
+      "topic": "entertainment",
+      "source": {
+        "title": "Archana Puran Singh’s holiday home is a 40-acre heritage property, had a view of Mt Everest",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/archana-puran-singh-holiday-home-40-acre-heritage-property-view-of-mt-everest-11027002/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "URI",
+      "clue": "Surgical strike film directed by Aditya Dhar",
+      "topic": "entertainment",
+      "source": {
+        "title": "Aditya Dhar’s B62 Studios lease three Mumbai properties for Rs 15.79 cr",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/aditya-dhars-studio-leases-three-mumbai-properties-for-rs-15-79-cr-11026768/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 2,
+      "answer": "SINDAROV",
+      "clue": "Uzbek player who claimed Gukesh is truly classy",
+      "topic": "sports",
+      "source": {
+        "title": "Javokhir Sindarov: ‘Gukesh is truly classy… Magnus often looked down on lot of people’",
+        "url": "https://indianexpress.com/article/sports/chess/javokhir-sindarov-gukesh-truly-classy-magnus-looked-down-people-11027427/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "DEEPTI",
+      "clue": "She took two wickets in the 15th over against South Africa",
+      "topic": "sports",
+      "source": {
+        "title": "South Africa crush India by 7 wickets to take women’s T20I series 2-1",
+        "url": "https://www.thehindu.com/sport/cricket/south-africa-crush-india-by-7-wickets-to-take-womens-t20i-series-2-1/article71874115.ece",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "3D",
+          "guess": "NISHAD"
+        },
+        {
+          "word": "4D",
+          "guess": "IRAN"
+        },
+        {
+          "word": "6D",
+          "guess": "URI"
+        },
+        {
+          "word": "7A",
+          "guess": "SINDAROV"
+        },
+        {
+          "word": "1D",
+          "guess": "WOLVAARDT"
+        },
+        {
+          "word": "5A",
+          "guess": "AYUSHMAAN"
+        },
+        {
+          "word": "8A",
+          "guess": "DEEPTI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "6D",
+          "guess": "URI"
+        },
+        {
+          "word": "7A",
+          "guess": "SINDAROV"
+        },
+        {
+          "word": "4D",
+          "guess": "IRAN"
+        },
+        {
+          "word": "3D",
+          "guess": "NISHAD"
+        },
+        {
+          "word": "1D",
+          "guess": "WOLVAARDT"
+        },
+        {
+          "word": "5A",
+          "guess": "AYUSHMANN"
+        },
+        {
+          "word": "8A",
+          "guess": "DEEPTI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "KARAN"
+        },
+        {
+          "word": "3D",
+          "guess": "NISHAD"
+        },
+        {
+          "word": "4D",
+          "guess": "IRAN"
+        },
+        {
+          "word": "6D",
+          "guess": "URI"
+        },
+        {
+          "word": "7A",
+          "guess": "SINDAROV"
+        },
+        {
+          "word": "8A",
+          "guess": "RENUKA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "AYUSHMANN"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

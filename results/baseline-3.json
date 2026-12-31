@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "baseline-3",
+  "news_date": "2026-12-30",
+  "grid": [
+    "#C#####M#",
+    "#ANAND#U#",
+    "#R#M###S#",
+    "ILLINOIS#",
+    "#S#T###O#",
+    "META###O#",
+    "#N#BANDRA",
+    "###H###I#",
+    "####UZBEK"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "CARLSEN",
+      "clue": "Champion who claimed a tenth blitz title in Istanbul",
+      "topic": "sports",
+      "source": {
+        "title": "After controversy in semis, Magnus Carlsen claims 10th World Blitz title",
+        "url": "https://indianexpress.com/article/sports/chess/controversy-magnus-carlsen-10th-world-blitz-championship-11027524/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "MUSSOORIE",
+      "clue": "Hill station where the childhood holiday home is located",
+      "topic": "entertainment",
+      "source": {
+        "title": "Archana Puran Singh’s holiday home is a 40-acre heritage property, had a view of Mt Everest",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/archana-puran-singh-holiday-home-40-acre-heritage-property-view-of-mt-everest-11027002/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "ANAND",
+      "clue": "Indian chess great who commented on the young prodigy's skill",
+      "topic": "sports",
+      "source": {
+        "title": "Bodhana Sivanandan, 11, defeats 4 world champs to claim World Blitz silver",
+        "url": "https://indianexpress.com/article/sports/chess/bodhana-sivanandan11-defeats-4-world-champs-to-claim-world-blitz-silver-11027492/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "AMITABH",
+      "clue": "Legendary actor known as a reserved figure in Hindi cinema",
+      "topic": "entertainment",
+      "source": {
+        "title": "When Amitabh Bachchan pushed Tinnu Anand in pool, then gifted him a watch",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/when-amitabh-bachchan-pushed-tinnu-anand-in-pool-then-gifted-him-a-watch-11026545/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "ILLINOIS",
+      "clue": "US state whose Attorney General commented on the company's abusive practices",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Snap to pay U.S. States $350 million, strengthen teen safety measures on Snapchat",
+        "url": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "META",
+      "clue": "Tech company whose executive apologized for disparaging comments about human intelligence",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Meta’s Alexandr Wang apologises after warning AI giants could ‘hollow out’ economy",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/meta-alexandr-wang-apology-controversial-ai-remarks-11027303/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "BANDRA",
+      "clue": "Mumbai suburb where commercial units were leased by B62 Studios",
+      "topic": "entertainment",
+      "source": {
+        "title": "Aditya Dhar’s B62 Studios lease three Mumbai properties for Rs 15.79 cr",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/aditya-dhars-studio-leases-three-mumbai-properties-for-rs-15-79-cr-11026768/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "UZBEK",
+      "clue": "Nationality of the player who was surprised by Gukesh’s decency",
+      "topic": "sports",
+      "source": {
+        "title": "Javokhir Sindarov: ‘Gukesh is truly classy… Magnus often looked down on lot of people’",
+        "url": "https://indianexpress.com/article/sports/chess/javokhir-sindarov-gukesh-truly-classy-magnus-looked-down-people-11027427/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "8A",
+          "guess": "UZBEK"
+        },
+        {
+          "word": "6A",
+          "guess": "META"
+        },
+        {
+          "word": "3A",
+          "guess": "ARJUN"
+        },
+        {
+          "word": "7A",
+          "guess": "BANDRA"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "5A",
+          "guess": "ILLINOIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "2D",
+          "guess": "MUSSOORIE"
+        },
+        {
+          "word": "7A",
+          "guess": "BANDRA"
+        },
+        {
+          "word": "8A",
+          "guess": "UZBEK"
+        },
+        {
+          "word": "6A",
+          "guess": "META"
+        },
+        {
+          "word": "3A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "4D",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "5A",
+          "guess": "ILLINOIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "CARLSEN"
+        },
+        {
+          "word": "2D",
+          "guess": "MUSSOORIE"
+        },
+        {
+          "word": "3A",
+          "guess": "ANAND"
+        },
+        {
+          "word": "6A",
+          "guess": "META"
+        },
+        {
+          "word": "7A",
+          "guess": "BANDRA"
+        },
+        {
+          "word": "8A",
+          "guess": "UZBEK"
+        },
+        {
+          "word": "4D",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "5A",
+          "guess": "ILLINOIS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

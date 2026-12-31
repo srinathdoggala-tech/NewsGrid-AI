@@ -1,0 +1,136 @@
+{
+  "day": "2026-12-30",
+  "learned_version": 1,
+  "first": [
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 8
+    },
+    {
+      "sports_fan": 8,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 8
+    },
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 8
+    }
+  ],
+  "learned": [
+    {
+      "sports_fan": 8,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 5
+    },
+    {
+      "sports_fan": 8,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 6
+    },
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 8
+    }
+  ],
+  "metrics": {
+    "learned": {
+      "puzzle_id": "final-3",
+      "news_date": "2026-12-30",
+      "scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 5
+      },
+      "off_target": 3,
+      "target_hits": 1,
+      "total_personas": 3,
+      "give_ups": 0,
+      "midpoint_mae": 1.5,
+      "solve_accuracy": 0.833,
+      "ambiguity_proxy_wrong_guess_rate": 0.75,
+      "wrong_nonempty_guesses": 3,
+      "wrong_empty_guesses": 1,
+      "crossing_violations": 0,
+      "crossing_violation_rate": 0.0,
+      "wrong_length_guesses": 0,
+      "wrong_length_rate": 0.0,
+      "crossings": 9,
+      "grid_fill_ratio": 0.5062,
+      "avg_clue_words": 8.75,
+      "max_clue_words": 11,
+      "leak_free_rate": 1.0,
+      "non_lazy_rate": 1.0,
+      "generic_answer_count": 0,
+      "partial_noun_count": 0,
+      "taste_flag_count": 0,
+      "unique_sources": 7,
+      "topic_counts": {
+        "sports": 3,
+        "entertainment": 3,
+        "current_affairs": 2
+      },
+      "creator_stats": {
+        "raw_candidates": 84,
+        "code_rejected": 12,
+        "editor_checked": 72,
+        "editor_rejected": 6,
+        "editor_rejection_rate": 0.083,
+        "pool_size": 56,
+        "mix_changed": false,
+        "own_headline_matches": 4,
+        "headline_words": 4
+      }
+    },
+    "first": {
+      "puzzle_id": "baseline-3",
+      "news_date": "2026-12-30",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 8
+      },
+      "off_target": 4,
+      "target_hits": 1,
+      "total_personas": 3,
+      "give_ups": 0,
+      "midpoint_mae": 1.833,
+      "solve_accuracy": 0.917,
+      "ambiguity_proxy_wrong_guess_rate": 0.5,
+      "wrong_nonempty_guesses": 1,
+      "wrong_empty_guesses": 1,
+      "crossing_violations": 0,
+      "crossing_violation_rate": 0.0,
+      "wrong_length_guesses": 0,
+      "wrong_length_rate": 0.0,
+      "crossings": 10,
+      "grid_fill_ratio": 0.5062,
+      "avg_clue_words": 10,
+      "max_clue_words": 11,
+      "leak_free_rate": 1.0,
+      "non_lazy_rate": 1.0,
+      "generic_answer_count": 0,
+      "partial_noun_count": 0,
+      "taste_flag_count": 0,
+      "unique_sources": 8,
+      "topic_counts": {
+        "sports": 3,
+        "entertainment": 3,
+        "current_affairs": 2
+      },
+      "creator_stats": {
+        "raw_candidates": 84,
+        "code_rejected": 13,
+        "editor_checked": 71,
+        "editor_rejected": 10,
+        "editor_rejection_rate": 0.141,
+        "pool_size": 53,
+        "mix_changed": false,
+        "own_headline_matches": 3,
+        "headline_words": 3
+      }
+    }
+  }
+}
