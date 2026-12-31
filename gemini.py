@@ -9,10 +9,11 @@ import urllib.request
 
 from news import load_env
 
-DEFAULT_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 MODEL = DEFAULT_MODEL
 MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
 REQUEST_TIMEOUT = 60
+# Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors`).
 used = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
 _current_role = "general"
 _last_call_ts = 0.0

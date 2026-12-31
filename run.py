@@ -248,7 +248,9 @@ def final(days):
     learned_version = state["strategy"]["version"]
     results, final_metrics, baseline_metrics = [], [], []
     final_puzzles, baseline_puzzles = [], []
-    learned_used, base_used = set(), set()
+    # Seed avoidance with learning-round answers so final/baseline puzzles stay disjoint from training rounds.
+    learned_used = set(state.get("used_answers", []))
+    base_used = set(state.get("used_answers", []))
 
     for number, day in enumerate(days, 1):
         path = OUT / f"compare-{number}.json"
@@ -291,6 +293,7 @@ def final(days):
 
     comp_summary = metrics.summarize_comparison(results)
     sig = comp_summary["delta"]["significance"]
+    day_level = comp_summary["day_level"]
     repeats_final = metrics.cross_day_repeats(final_puzzles)
     repeats_base = metrics.cross_day_repeats(baseline_puzzles)
     lines = [
@@ -316,8 +319,10 @@ def final(days):
         f"({comp_summary['learned']['total_target_hits']}/{comp_summary['learned']['total_persona_plays']})",
         f"- Delta (learned - first): off-target/puzzle = **{comp_summary['delta']['off_target_per_puzzle']:+.2f}** "
         f"(95% paired bootstrap CI: `[{sig['ci95_low']:+.2f}, {sig['ci95_high']:+.2f}]`, "
-        f"sign-flip p = **{sig['permutation_p']:.4f}**, n = {sig['n_pairs']} pairs), "
+        f"sign-flip p = **{sig['permutation_p']:.4f}**, n = {sig['n_pairs']} replay pairs across {day_level['n_days']} days), "
         f"on-target rate = **{comp_summary['delta']['target_hit_rate']:+.0%}**",
+        f"- Day-level mean off-target (`n = {day_level['n_days']}` distinct puzzles): "
+        + "; ".join(f"{d['day']}: {d['first_mean']:.2f} vs {d['learned_mean']:.2f} ({d['diff']:+.2f})" for d in day_level["by_day"]),
         f"- Cross-day repeated answers in final puzzles: **{len(repeats_final)}**"
         + (f" ({repeats_final})" if repeats_final else ""),
         "",
@@ -354,6 +359,7 @@ def ablate(days):
     mix_only = {"version": learned["version"], "mix": learned["mix"], "rules": []}
     rules_only = {"version": learned["version"], "mix": first["mix"], "rules": learned["rules"]}
     arms = {"mix_only": mix_only, "rules_only": rules_only}
+    arm_used = {name: set(state.get("used_answers", [])) for name in arms}
     out_rows = []
     for number, day in enumerate(days, 1):
         comp_path = OUT / f"compare-{number}.json"
@@ -367,11 +373,17 @@ def ablate(days):
             memory = read_news(articles)
             row = {"day": day, "first": comp["first"], "learned": comp["learned"]}
             for arm_name, strat in arms.items():
-                puz, _ = make_and_play(articles, memory, strat, f"{arm_name}-{number}")
+                puz, _ = make_and_play(articles, memory, strat, f"{arm_name}-{number}", avoid_answers=arm_used[arm_name])
+                arm_used[arm_name].update(w["answer"] for w in puz["words"])
                 save(f"{arm_name}-{number}.json", puz)
                 runs = [puz["plays"]] + [play_all(puz, memory) for _ in range(REPEATS - 1)]
                 row[arm_name] = [scores(p) for p in runs]
             save(ab_path.name, row)
+        else:
+            for arm_name in arms:
+                ap = OUT / f"{arm_name}-{number}.json"
+                if ap.exists():
+                    arm_used[arm_name].update(w["answer"] for w in load(ap)["words"])
         out_rows.append(load(ab_path))
 
     def arm_stats(name):

@@ -186,7 +186,18 @@ def summarize_comparison(compare_entries):
             "mean_off_target_per_puzzle": round(mean(all_off), 3) if all_off else 0.0,
             "mean_words_solved": round(mean(all_scores), 3) if all_scores else 0.0,
         }
+    day_rows = []
     for day in compare_entries:
+        f_ots = [sum(max(LOW - run[p], run[p] - HIGH, 0) for p in LIMIT) for run in day["first"]]
+        l_ots = [sum(max(LOW - run[p], run[p] - HIGH, 0) for p in LIMIT) for run in day["learned"]]
+        f_mean = mean(f_ots) if f_ots else 0.0
+        l_mean = mean(l_ots) if l_ots else 0.0
+        day_rows.append({
+            "day": day.get("day", ""),
+            "first_mean": round(f_mean, 3),
+            "learned_mean": round(l_mean, 3),
+            "diff": round(l_mean - f_mean, 3),
+        })
         for f_run, l_run in zip(day["first"], day["learned"]):
             f_ot = sum(max(LOW - f_run[p], f_run[p] - HIGH, 0) for p in LIMIT)
             l_ot = sum(max(LOW - l_run[p], l_run[p] - HIGH, 0) for p in LIMIT)
@@ -195,5 +206,10 @@ def summarize_comparison(compare_entries):
         "off_target_per_puzzle": round(summary["learned"]["mean_off_target_per_puzzle"] - summary["first"]["mean_off_target_per_puzzle"], 3),
         "target_hit_rate": round(summary["learned"]["target_hit_rate"] - summary["first"]["target_hit_rate"], 3),
         "significance": paired_bootstrap_ci(paired_diffs),
+    }
+    summary["day_level"] = {
+        "n_days": len(day_rows),
+        "by_day": day_rows,
+        "mean_day_diff": round(mean(d["diff"] for d in day_rows), 3) if day_rows else 0.0,
     }
     return summary

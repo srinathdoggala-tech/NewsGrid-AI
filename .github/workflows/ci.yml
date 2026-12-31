@@ -15,7 +15,15 @@ jobs:
           python-version: "3.11"
       - run: python check_puzzle.py sample_puzzle.json
       - run: |
-          if ls results/final-*.json >/dev/null 2>&1; then
-            python check_puzzle.py results/final-*.json
+          shopt -s nullglob
+          puzzles=(results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json)
+          if [ "${#puzzles[@]}" -gt 0 ]; then
+            python check_puzzle.py "${puzzles[@]}"
           fi
       - run: for t in test_*.py; do python "$t" || exit 1; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: |
+          node --check dashboard/dashboard.js
+          node --check dashboard/crossword-figure.js

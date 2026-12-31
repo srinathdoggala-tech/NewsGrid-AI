@@ -54,7 +54,9 @@ The number of words of each kind is handled separately, so don't write rules abo
 "add" a rule (rule_id ""), "edit" a rule's text, or "remove" a rule that isn't helping (text ""). For each, list the word
 ids that show the need, and why. A good rule is one sentence, says what to do in the clue, works on any day's news, and
 names no person, place or story from this puzzle. Avoid reversing a rule edited on the immediately preceding round unless
-multiple words across topics show clear evidence of over-correction. If the scores are too high, clues should give away less;
+multiple words across topics show clear evidence of over-correction. Every word has ONE clue shown identically to all
+three readers, so your rules must be mutually consistent — never ask for conflicting goals (for example, requiring
+article answers to be headline-linked central entities while also asking for deep secondary details). If the scores are too high, clues should give away less;
 if too low, more; if the readers differ, say which topic's clues to change. Every clue must stay fair and fun. Make one
 harder by relying on what happened in the story, so a reader who followed it still gets it, and never by being vague or
 obscure or by asking about a side detail. Scores are steadiest when each word is clearly within a reader's reach or clearly

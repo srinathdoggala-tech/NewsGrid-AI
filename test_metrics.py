@@ -118,14 +118,31 @@ summary = learner._diagnosis_summary(sample)
 assert "wrong_guesses=0" in summary and "blank_misses=3" in summary
 
 # Rule edit answer-leak check catches punctuation next to answer words
+import gemini
+
 ans_word = sample["words"][0]["answer"]
+orig_learner_ask = learner.ask
 learner.ask = lambda p, s: {"diagnosis": "d", "edits": [
     {"action": "add", "rule_id": "", "text": f'Avoid clues about "{ans_word}!" in news.', "evidence": [sample["words"][0]["id"]], "why": "w"}
 ]}
 old_rules = [{"id": "v1-1", "text": "Keep clues crisp.", "results": []}]
-r_after, notes, _ = learner.edit_rules(old_rules, sample, {w["id"]: f"{w['topic']}/article" for w in sample["words"]},
-                                       learner.solve_rates([], base_mix), [], 2)
+try:
+    r_after, notes, _ = learner.edit_rules(old_rules, sample, {w["id"]: f"{w['topic']}/article" for w in sample["words"]},
+                                           learner.solve_rates([], base_mix), [], 2)
+finally:
+    learner.ask = orig_learner_ask
 assert r_after == old_rules and notes == []
+
+# Day-level cluster summary in summarize_comparison + default model alignment
+comp_sample = [
+    {"day": "2026-12-28", "first": [{"sports_fan": 6, "entertainment_fan": 6, "current_affairs_fan": 7}],
+     "learned": [{"sports_fan": 6, "entertainment_fan": 6, "current_affairs_fan": 6}]},
+    {"day": "2026-12-29", "first": [{"sports_fan": 8, "entertainment_fan": 7, "current_affairs_fan": 5}],
+     "learned": [{"sports_fan": 7, "entertainment_fan": 7, "current_affairs_fan": 6}]},
+]
+cs = metrics.summarize_comparison(comp_sample)
+assert cs["day_level"]["n_days"] == 2 and cs["day_level"]["by_day"][0]["diff"] == -1.0 and cs["day_level"]["mean_day_diff"] == -1.0
+assert gemini.DEFAULT_MODEL == "gemini-3.1-flash-lite"
 
 # Player hard-constraint check rejects wrong length and crossing mismatch cleanly
 p_word = sample["words"][0]  # 1D TRAILER

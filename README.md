@@ -220,11 +220,12 @@ Pre-round solve-rate **Brier score fell overall from `0.250` → `0.142` (`−43
 <a id="limitations"></a>
 ## 🔍 Honest Limitations
 
-- **Effect size is directional, not yet statistically significant:** With hard grid constraints enabled, puzzles became slightly too easy (`6.4–6.9`/8 solved). The learned strategy reduced mean off-target error from `2.56` to `2.00` (`−0.56`), with 95% paired bootstrap CI `[-1.33, +0.22]` and exact sign-flip `p = 0.3438` (`n = 9` pairs across 3 distinct final layouts).
-- **Ablation study ready, quota-limited today:** `python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30` isolates `first`, `mix_only`, `rules_only`, and `learned`, but `gemini-3.1-flash-lite` hit its daily free-tier quota after completing the 379 calls for `learn` (142) + `final` (237).
+- **Effect size is directional and cluster-correlated:** `n = 9` pairs are **3 replays of the same 3 puzzles**, not 9 independent days. Day-level means (`n = 3`): Dec 28 `1.00 → 0.67` (`−0.33`), Dec 29 `1.67 → 2.00` (`+0.33`, regression), Dec 30 `5.00 → 3.33` (`−1.67`, most of the gain). With hard constraints enabled, **0 / 42** persona plays gave up across all 14 puzzles (`6.4–6.9`/8 solved on finals).
+- **Rule tension in the committed `v1` strategy:** `v1-1` (headline-linked central entity) and `v1-2` (supporting full-text detail) pull in slightly opposite directions while the creator writes one shared clue per word. `learner.py` `REFLECT` now explicitly forbids mutually conflicting rules on future runs.
+- **Ablation study ready, quota-limited today:** `python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30` isolates `first`, `mix_only`, `rules_only`, and `learned`, but `gemini-3.1-flash-lite` hit its daily free-tier quota after `learn` (`142` HTTP attempts) + `final` (`237` HTTP attempts, including `20` transient retries).
+- **Committed puzzle quirks (left untouched in `results/`):** `SHRADDHA` repeated once between `round-2` and `final-2` (`run.py` now seeds `final()`/`ablate()` avoidance with `state["used_answers"]` for future runs); `final-2` has two ragas (`MALHAR`, `KAMBOJI`) and `5D` (`KAMBOJI`) went `0/3`; `final-1` `7A`/`8A` omit the interview subject / movie title; `final-3` draws `1D`/`8A` from the same cricket match report and `5A` (`AYUSHMAAN`) saw 2/3 single-letter misses (`AYUSHMANN`).
 - **Same-day practice gate & model transparency:** Candidate edits are vetted on same-day practice puzzles rather than a separate held-out validation day. `gemini-3.6-flash` showed 503/timeouts, `gemini-3-flash-preview` capped at 20 RPD, and `gemini-3.5-flash-lite` exhausted daily quota during prior runs; all current results come strictly from `gemini-3.1-flash-lite`.
-- **Minor clue overlap in `final-2`:** Both `MALHAR` (`1D`) and `KAMBOJI` (`5D`) are ragas from the same music domain.
-- **Player vs. human:** Bullet-note memory keeps exact spellings better than humans, and 2-pass solving orders strictly by confidence rather than opportunistically jumping to newly constrained crossings.
+- **Player vs. human:** Bullet-note memory keeps exact spellings better than humans, 2-pass solving orders strictly by confidence rather than opportunistically jumping to newly constrained crossings, and only *correct* guesses lock crossing letters into the grid.
 
 ---
 
@@ -244,7 +245,7 @@ Set `GEMINI_API_KEY` in `.env` (or export it). News works out of the box via *Th
 | Variable | Default | Purpose |
 |---|---|---|
 | `GEMINI_API_KEY` | *(required)* | Gemini API key (sent in header, never logged) |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Override Gemini model (e.g., `gemini-3.1-flash-lite`) |
+| `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Gemini model (matches committed `results/`) |
 | `GEMINI_REVIEW_MODEL` | *(same as `GEMINI_MODEL`)* | Optional separate model for editor `REVIEW` pass |
 | `GEMINI_THINKING_LEVEL` | `low` | Thinking level (`none` disables) |
 | `GEMINI_TEMPERATURE` | *(provider default)* | Optional pinned temperature for tighter reproducibility |
