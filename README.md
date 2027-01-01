@@ -29,7 +29,7 @@
 
 **NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated, hard-constraint reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
 
-> **Two headline findings — zero cherry-picking, zero third-party Python packages:**
+> **Two headline findings — zero cherry-picking:**
 > 1. **Primary upgraded system — Pure-stdlib 9-feature Bayesian logistic regression + Thompson sampling + crossing-aware MC + clue tiers (`surrogate_run.py`, `gemini-3.5-flash-lite`, `temp=0.2`, frozen player lock `fed14288786c9bad...`, `224` cached LLM responses):** Across 3 unseen days (`2026-12-30` to `2027-01-01` IST), mean off-target dropped **`2.33 → 0.67` (`−71.4%`)**, on-target jumped **`44% → 78%` (`4/9 → 7/9`, `sfinal-3 = 5/6/5`, `0` off target)**, mean solved centered **`6.22 → 5.67`**, and held-out Brier fell **`0.2500 → 0.1080` (`−56.8%`)** — `2` wins, `1` tie, `0` losses.
 > 2. **Earlier 4-arm ablation on free-text rules (`run.py`, `gemini-3.1-flash-lite`):** Exposing *why* we replaced free-text rules with Bayesian clue tiers — once `PER_ARTICLE = 1` and the blind ambiguity gate were enabled, stale free-text rules regressed `0.44 → 2.67` (`rules_only`), while `mix_only` was `1.56`. Every number, grid, clue, and SVG comes directly from [`results/`](results/).
 
@@ -87,68 +87,68 @@ Running all four arms on the exact same 3 unseen days (`2026-12-30`, `2026-12-31
 ---
 
 <a id="puzzles"></a>
-## 🧩 Play the Final Puzzles (`2026-12-30` to `2027-01-01` IST)
+## 🧩 Play the Final Surrogate Puzzles (`2026-12-30` to `2027-01-01` IST)
 
 <p align="center">
-  <img src="assets/final-puzzles-showcase.svg" alt="Final three unseen crosswords generated directly from saved JSONs" width="100%" />
+  <img src="assets/final-puzzles-showcase.svg" alt="Final three unseen crosswords generated directly from saved sfinal-*.json files" width="100%" />
 </p>
 
-All clues paraphrase exact verbatim quotes from articles published on each puzzle's exact **IST** date in *The Indian Express* and *The Hindu*, and every answer appears verbatim in its source quote. **8/8 distinct source stories** per puzzle, **0** repeats across `final-1..3`, and **0** overlap with `round-1..5`.
+All clues paraphrase exact verbatim quotes from articles published on each puzzle's exact **IST** date in *The Indian Express* and *The Hindu*, and every answer appears verbatim in its source quote. **8/8 distinct source stories** per puzzle, **0** repeats across `sfinal-1..3`, and **0** overlap with `sround-1..5`. *(Earlier rule-system puzzles remain inspectable in [`results/final-1.json`](results/final-1.json)–[`final-3.json`](results/final-3.json) and in `deliverables/play.html`.)*
 
 <details>
-<summary><strong>📰 Puzzle 1 — <code>final-1.json</code> (2026-12-30 IST) · Sports 7 · Entertainment 6 · Current Affairs 7 · 2 off target</strong></summary>
+<summary><strong>📰 Puzzle 1 — <code>sfinal-1.json</code> (2026-12-30 IST) · Sports 7 · Entertainment 5 · Current Affairs 5 · 1 off target (vs 5)</strong></summary>
 
 **Across**
-- **1A** *(6)* — Location where the Vijay Hazare trophy campaign began with five consecutive victories
-- **4A** *(9)* — City where a legendary actor and a cricketer once crossed paths
-- **6A** *(6)* — First celebrity guest to appear on the ninth season of a popular chat show
-- **7A** *(6)* — Upscale neighborhood where a filmmaker's new studio space is located
+- **4A** *(8)* — Uttarakhand Assembly Speaker appointed as the chairperson of the BJP campaign committee
+- **7A** *(7)* — Ranaut who made the iconic nepotism remark
+- **8A** *(5)* — Kohli whose spiritual side was recalled by the host
 
 **Down**
-- **2D** *(9)* — Cricket nation whose draw against New Zealand left India in a tight spot
-- **3D** *(6)* — Former opener calculating if remaining matches are enough for a legend to reach century
-- **4D** *(3)* — Central bank that flagged cyber threats and AI risks in 2026
-- **5D** *(5)* — Veteran leader whose biopic is being made on his political journey
+- **1D** *(7)* — Trustee alongside Noel Tata and Neville Tata directed to submit meeting records
+- **2D** *(8)* — Adjective used for the root and expressions in the display
+- **3D** *(9)* — Tamil Nadu captain ruled out for the final two matches
+- **5D** *(6)* — Artist behind 'When God First Made Animals'
+- **6D** *(6)* — Cape Verdean footballer who shocked the defending champions
 
-**Answers:** `1A` RAJKOT · `2D` AUSTRALIA · `3D` CHOPRA · `4A` RISHIKESH · `4D` RBI · `5D` PAWAR · `6A` SALMAN · `7A` BANDRA
+**Answers:** `1D` BHASKAR · `2D` INFINITE · `3D` SUDHARSAN · `4A` KHANDURI · `5D` MADHVI · `6D` CABRAL · `7A` KANGANA · `8A` VIRAT
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 2 — <code>final-2.json</code> (2026-12-31 IST) · Sports 6 · Entertainment 8 · Current Affairs 7 · 3 off target</strong></summary>
+<summary><strong>📰 Puzzle 2 — <code>sfinal-2.json</code> (2026-12-31 IST) · Sports 5 · Entertainment 7 · Current Affairs 6 · 1 off target (vs 1)</strong></summary>
 
 **Across**
-- **3A** *(4)* — Regulatory body governing digital payment systems and transaction limits
-- **5A** *(8)* — A youthful athlete who surprised a multiple-time world champion in the semi-finals
-- **7A** *(8)* — Major river essential for irrigation and power generation in the region
-- **8A** *(5)* — South Asian nation whose team leadership transition was recently analyzed by Agarkar
+- **1A** *(6)* — Director Jake helming the movie Jumanji: Open World
+- **4A** *(6)* — Former Indian cricketer who debated Pant's batting approach alongside Ashwin
+- **6A** *(5)* — Former Australian captain urged by his coach not to end his Test career
+- **7A** *(7)* — Walmart-backed dominant digital payments app granted an extension by NPCI
 
 **Down**
-- **1D** *(4)* — International organization whose official handbook contains chess move and claim regulations
-- **2D** *(9)* — Keyword in the title of a period political spy thriller set in Gyeongseong
-- **4D** *(6)* — Aamir Khan sports drama that remains a box office benchmark
-- **6D** *(4)* — Game show where Amitabh recounts the whipping incident on set
+- **1D** *(4)* — New Zealand Order of Merit honor bestowed upon Kane Williamson
+- **2D** *(9)* — Noun featured in the K-Drama title 100 Days Of
+- **3D** *(6)* — Assembly segment where Krishan Pal Malik won by 315 votes before becoming a minister
+- **5D** *(5)* — Family name of the background musician who worked on 1,600 movies
 
-**Answers:** `1D` FIDE · `2D` DECEPTION · `3A` NPCI · `4D` DANGAL · `5A` TEENAGER · `6D` KAUN · `7A` MAHANADI · `8A` INDIA
+**Answers:** `1A` KASDAN · `1D` KNZM · `2D` DECEPTION · `3D` BARAUT · `4A` CHOPRA · `5D` SURVE · `6A` SMITH · `7A` PHONEPE
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 3 — <code>final-3.json</code> (2027-01-01 IST) · Sports 8 · Entertainment 7 · Current Affairs 8 · 5 off target</strong></summary>
+<summary><strong>📰 Puzzle 3 — <code>sfinal-3.json</code> (2027-01-01 IST) · Sports 5 · Entertainment 6 · Current Affairs 5 · 0 off target (vs 1)</strong></summary>
 
 **Across**
-- **1A** *(8)* — Winter phenomenon expected to affect the valley in early January
-- **5A** *(3)* — Premier cricket league whose stakeholders were invited by a government ministry
-- **6A** *(7)* — Fictional desert planet central to the director's previous trilogy
-- **7A** *(8)* — Mahesh Babu stars in this upcoming globe-trotting adventure film
-- **8A** *(6)* — Romanian singer seen hugging Salman Khan in a recent social media photo
+- **1A** *(9)* — Paper material used for printing specific denomination banknotes
+- **3A** *(9)* — Rebel MPs from this party voted with BJP and pushed for a ministry
+- **7A** *(5)* — What the batting coach said is always there about batters
+- **8A** *(9)* — Festive date associated with Tribe's eye surgery
 
 **Down**
-- **2D** *(9)* — South African batter whose dismissal pattern was studied by India
-- **3D** *(7)* — Event where SRH acquired Shai Hope and other players
-- **4D** *(7)* — Violations related to road flow that could increase your insurance cost
+- **2D** *(9)* — Festive timeframe hosting four specific film outings
+- **4D** *(5)* — The Hitman playing his 300th ODI game
+- **5D** *(5)* — Television performer formerly married to Jay Bhanushali
+- **6D** *(5)* — Bodyguard whose social media comment drew public attention
 
-**Answers:** `1A` SNOWFALL · `2D` WOLVAARDT · `3D` AUCTION · `4D` TRAFFIC · `5A` IPL · `6A` ARRAKIS · `7A` VARANASI · `8A` VANTUR
+**Answers:** `1A` SUBSTRATE · `2D` SANKRANTI · `3A` TRINAMOOL · `4D` ROHIT · `5D` MAHHI · `6D` SHERA · `7A` NOISE · `8A` CHRISTMAS
 
 </details>
 
@@ -157,18 +157,18 @@ All clues paraphrase exact verbatim quotes from articles published on each puzzl
 <a id="dashboard"></a>
 ## 🖥️ Interactive Dashboard & Standalone `play.html`
 
-- **Zero-server standalone bundle:** Double-click [`deliverables/play.html`](deliverables/play.html) directly in any browser (no HTTP server, no API key — all 38 JSON datasets inlined!).
+- **Zero-server standalone bundle:** Double-click [`deliverables/play.html`](deliverables/play.html) directly in any browser (no HTTP server, no API key — all **51** JSON datasets inlined!).
 - **Local HTTP dashboard:** [`dashboard/`](dashboard/) reads live JSON straight from [`results/`](results/) (Hallmark Almanac palette in [`tokens.css`](tokens.css)).
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="NewsGrid AI interactive Almanac dashboard showing the Hairline isometric grid, evaluation ledger, and five-round learning ledger" width="100%" />
+  <img src="assets/dashboard-preview.png" alt="NewsGrid AI interactive Almanac dashboard showing the Hairline isometric grid, Bayesian surrogate evaluation, 4-arm ablation, and learning ledger" width="100%" />
 </p>
 
-- **Overview:** Unseen 3-day evaluation (with day-level breakdown), 5-round learning ledger, sensitivity table, ablation summary, and audit table.
+- **Overview:** Primary Bayesian surrogate evaluation (`2.33 → 0.67`, `44% → 78%`, `w_map`), 4-arm causal ablation table, earlier rule-system evaluation (with day-level breakdown), 5-round learning ledger, sensitivity table, and audit table (`31 / 31 PASS`).
 - **Charts & strategy:** Pre-round Brier chart, off-target bars, First vs. Learned dot plot, word-mix evolution, and active clue rules.
 - **Learning log:** Full round-by-round trace from [`results/learning_memory.json`](results/learning_memory.json).
-- **Play puzzles:** Interactive 9×9 keyboard player (`Arrow` / `Space` / `Backspace` / `Tab`) covering all **20** saved puzzles (`final`, `baseline`, `mix_only`, `rules_only`, `round`, `practice`) with safe-URL source links, `Check puzzle`, `Reveal`, `Download JSON`, `Print`, and `Misses / limit`.
-- **Hairline isometric figure:** Single-stroke 9×9 tray of `final-1` (`2026-12-30`, [`dashboard/crossword-figure.js`](dashboard/crossword-figure.js)) built on local [`dashboard/hairline-kernel.js`](dashboard/hairline-kernel.js) — **Play tour** cycles `4A` → `2D` → `7A` → rest.
+- **Play puzzles:** Interactive 9×9 keyboard player (`Arrow` / `Space` / `Backspace` / `Tab`) defaulting to **`sfinal-3`** (`2027-01-01`, `5/6/5`, `0` off target) and covering all **31** saved puzzles (`sfinal`, `sbase`, `sround`, `final`, `baseline`, `mix_only`, `rules_only`, `round`, `practice`) with safe-URL source links, `Check puzzle`, `Reveal`, `Download JSON`, `Print`, and `Misses / limit`.
+- **Hairline isometric figure:** Single-stroke 9×9 tray of `sfinal-3` (`2027-01-01`, [`dashboard/crossword-figure.js`](dashboard/crossword-figure.js)) built on local [`dashboard/hairline-kernel.js`](dashboard/hairline-kernel.js) — **Play tour** cycles `1A` → `4D` → `8A` → rest.
 
 ```bash
 python -m http.server 8765 --bind 127.0.0.1
@@ -183,16 +183,13 @@ python -m http.server 8765 --bind 127.0.0.1
 ```mermaid
 flowchart LR
     A["Daily News<br/>(Indian Express &amp; The Hindu RSS<br/>+ JSON-LD / meta fallback)"] --> B["label.py<br/>Topic verify &amp;<br/>deduplicate"]
-    B --> C["creator.py + grid.py<br/>Quote-grounded clues, PER_ARTICLE=1,<br/>taste/leak + blind ambiguity gate"]
-    B --> D["player.py<br/>3 isolated personas<br/>(hard grid constraints + retry)"]
+    B --> C["creator.py + grid.py<br/>3 clue tiers, PER_ARTICLE=1,<br/>taste/leak + blind ambiguity gate"]
+    B --> D["player.py<br/>3 isolated SHA-256-locked personas<br/>(hard grid constraints + retry)"]
     C --> E["Two-Pass Play<br/>&amp; check_puzzle.py gate"]
     D --> E
-    E --> F["learner.py<br/>Empirical Bayes mix DP<br/>+ ≤2 consistent rule edits"]
-    F --> G["Same-Day Practice<br/>Validation Gate"]
-    G -- "Better (or tie + lower<br/>expected off-target)" --> H["Promote strategy vN+1"]
-    G -- "Worse" --> I["Undo &amp; keep vN"]
-    H --> C
-    I --> C
+    E --> F["surrogate.py / learner.py<br/>9-feature Bayes LR + Thompson<br/>+ crossing-aware MC tier picker"]
+    F --> G["data/llm_cache/<br/>Content-addressed replay cache"]
+    F --> C
 ```
 
 ### The Three Fixed Player Personas
@@ -249,7 +246,7 @@ flowchart LR
 - **Cluster-correlated sample & temperature:** `n = 9` pairs are 3 replays of 3 puzzles per arm (`n = 3` distinct days, all 3 trending the same way in `ablate`); `temperature` was left at provider default (`null`).
 - **Same-day practice gate & RSS retention:** Candidate edits are vetted on same-day articles rather than a held-out day; old explicit dates may roll off RSS feeds after several days (default `run.py all` now uses rolling completed dates).
 - **Player vs. human:** Bullet notes keep exact spellings better than human gist memory, confidence-ordered passes ignore newly unlocked crossings mid-pass, and only *correct* guesses lock letters.
-- **Submission-day note:** `final-3.json` covers `2027-01-01` IST (valid for submitting **Jan 2, 2027**). If submitting on **Sunday, Jan 3, 2027**, refresh once with `NEWS_TIMEZONE=IST python -u run.py final 2026-12-31 2027-01-01 2027-01-02`.
+- **Submission-day note:** `sfinal-3.json` covers `2027-01-01` IST (valid for submitting **Jan 2, 2027**). Before emailing, export copies with `"puzzle_id": "final-1..3"` to match the brief's exact table field. If submitting on **Sunday, Jan 3, 2027**, refresh forward to include `2027-01-02`.
 
 ---
 
@@ -295,9 +292,9 @@ foreach ($t in "test_creator.py","test_grid.py","test_learner.py","test_metrics.
 python bench.py
 
 # Run upgraded Bayesian surrogate + clue-tier + Thompson sampling loop (records LLM cache in data/llm_cache/)
-NEWS_TIMEZONE=IST GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=auto python -u surrogate_run.py
-# Replay any cached run offline at $0 cost:
-LLM_CACHE_MODE=replay python -u surrogate_run.py
+NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=auto python -u surrogate_run.py
+# Replay the committed 224-file run offline at $0 cost (exact model + temp required for cache key match):
+NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=replay python -u surrogate_run.py
 
 # Rebuild standalone deliverables/play.html, REPORT.pdf, and results/SHA256SUMS.json
 python build_pdf.py && python build_site.py
@@ -317,7 +314,7 @@ python build_pdf.py && python build_site.py
 | `gemini.py` | Stdlib Gemini client (header auth, redaction, 2 MB cap, retry/backoff, quota fail-fast) |
 | `charts.py`, `charts_hallmark.py` | Data-driven SVG generators (`results/*.svg`, `assets/*.svg`) |
 | `check_puzzle.py` | dubdub's unmodified puzzle validator |
-| `dashboard/`, `tokens.css` | Almanac interactive workbench, 20-puzzle player (`safeUrl`), and Hairline figure |
+| `dashboard/`, `tokens.css` | Almanac interactive workbench, 31-puzzle player (`safeUrl`), and Hairline figure |
 | `test_*.py` | 9 offline suites (`creator`, `grid`, `learner`, `metrics`, `news`, `player`, `run_e2e`, `leakage`, `surrogate`) |
 | `surrogate.py`, `surrogate_run.py` | Pure-stdlib 9-feature Bayesian logistic regression (Newton MAP + Laplace + Thompson + crossing MC) & clue-tier runner |
 | `bench.py` | 100-reader × 5-seed synthetic convergence benchmark (`results/bench_report.json`) |

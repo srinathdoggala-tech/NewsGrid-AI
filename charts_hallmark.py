@@ -50,15 +50,28 @@ def _cell_topics_and_nums(puzzle):
     return topics, nums
 
 
-def hero_banner_svg(final_puzzles, metrics_data=None):
+def hero_banner_svg(final_puzzles, metrics_data=None, surrogate_data=None):
     delta_label = "—"
+    delta_sub = "Off-target"
     delta_color = "#34d399"
     on_target_str = "—"
-    if metrics_data and "final_comparison" in metrics_data:
+    hero_p = final_puzzles[0] if final_puzzles else None
+    if surrogate_data and "comparison" in surrogate_data:
+        fc = surrogate_data["comparison"]
+        f_ot = fc["first"]["mean_off_target_per_puzzle"]
+        l_ot = fc["learned"]["mean_off_target_per_puzzle"]
+        delta_label = f"{f_ot:.2f} → {l_ot:.2f}"
+        delta_sub = "Off-target (base → surr)"
+        delta_color = "#34d399" if l_ot <= f_ot else "#fbbf24"
+        on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
+        if len(final_puzzles) >= 3:
+            hero_p = final_puzzles[2]
+    elif metrics_data and "final_comparison" in metrics_data:
         fc = metrics_data["final_comparison"]
         f_ot = fc["first"]["mean_off_target_per_puzzle"]
         l_ot = fc["learned"]["mean_off_target_per_puzzle"]
         delta_label = f"{f_ot:.2f} → {l_ot:.2f}"
+        delta_sub = "Off-target (v0 → v1)"
         delta_color = "#34d399" if l_ot <= f_ot else "#fbbf24"
         on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
 
@@ -79,21 +92,21 @@ def hero_banner_svg(final_puzzles, metrics_data=None):
         _t(52, 132, "NewsGrid AI", 58, "#f8fafc", "start", "800", 'letter-spacing="-1.2"'),
         _t(52, 170, "Turns real daily Indian news into 9×9 crosswords —", 19, "#cbd5e1"),
         _t(52, 196, "and calibrates itself autonomously from constrained readers.", 19, "#cbd5e1"),
-        _r(52, 232, 162, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _r(52, 232, 166, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
         _t(66, 260, delta_label, 20, delta_color, "start", "800"),
-        _t(66, 280, "Off-target (v0 → v1)", 10.5, "#94a3b8"),
-        _r(228, 232, 162, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(242, 260, on_target_str, 20, "#38bdf8", "start", "800"),
-        _t(242, 280, "On-target (5–6/8)", 10.5, "#94a3b8"),
-        _r(404, 232, 150, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(418, 260, "0 / 0", 22, "#fbbf24", "start", "800"),
-        _t(418, 280, "Cross / len violations", 10.5, "#94a3b8"),
+        _t(66, 280, delta_sub, 10.5, "#94a3b8"),
+        _r(232, 232, 162, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(246, 260, on_target_str, 20, "#38bdf8", "start", "800"),
+        _t(246, 280, "On-target (5–6/8)", 10.5, "#94a3b8"),
+        _r(408, 232, 146, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(422, 260, "0 / 0", 22, "#fbbf24", "start", "800"),
+        _t(422, 280, "Cross / len violations", 10.5, "#94a3b8"),
         _r(568, 232, 150, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
         _t(582, 260, "0 Deps", 22, "#c4b5fd", "start", "800"),
         _t(582, 280, "Python 3.11 stdlib", 10.5, "#94a3b8"),
     ]
-    if final_puzzles:
-        p = final_puzzles[0]
+    if hero_p:
+        p = hero_p
         topics, _ = _cell_topics_and_nums(p)
         parts.append(_r(774, 28, 284, 284, "rgba(255,255,255,0.05)", "rgba(255,255,255,0.14)", 1, 12))
         hero_fill = {"sports": "#bfdbfe", "entertainment": "#fed7aa", "current_affairs": "#bbf7d0", "other": "#e2e8f0"}
@@ -119,8 +132,8 @@ def final_puzzles_showcase_svg(final_puzzles, baseline_puzzles=None):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" font-family="Segoe UI, Inter, Arial, sans-serif">',
         _r(0, 0, w, h, "#f8fafc", BORDER, 1.2, 12),
-        _t(32, 34, "Final Unseen Puzzles (Learned Strategy)", 18, DARK, "start", "800"),
-        _t(32, 54, "Real news from The Indian Express & The Hindu · All grids computed directly from saved final-*.json files", 12, MUTED),
+        _t(32, 34, "Final Unseen Puzzles (Bayesian Surrogate + Clue Tiers)", 18, DARK, "start", "800"),
+        _t(32, 54, "Real news from The Indian Express & The Hindu · Computed directly from saved sfinal-*.json files", 12, MUTED),
         _r(690, 22, 14, 14, TOPIC_FILL["sports"], "#1d5fa7", 1, 3), _t(710, 33, "Sports", 11, MUTED),
         _r(766, 22, 14, 14, TOPIC_FILL["entertainment"], "#b84e18", 1, 3), _t(786, 33, "Entertainment", 11, MUTED),
         _r(878, 22, 14, 14, TOPIC_FILL["current_affairs"], "#1f6f3f", 1, 3), _t(898, 33, "Current Affairs", 11, MUTED),
@@ -237,14 +250,17 @@ def strategy_evolution_svg(out):
 
 def draw_extras(out):
     out = Path(out)
-    final_puzzles = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("final-*.json"))]
-    baseline_puzzles = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("baseline-*.json"))]
+    sfinal = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("sfinal-*.json"))]
+    sbase = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("sbase-*.json"))]
+    final_puzzles = sfinal if sfinal else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("final-*.json"))]
+    baseline_puzzles = sbase if sbase else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("baseline-*.json"))]
     metrics_data = json.loads((out / "metrics.json").read_text(encoding="utf-8")) if (out / "metrics.json").exists() else None
+    surr_data = json.loads((out / "surrogate_eval.json").read_text(encoding="utf-8")) if (out / "surrogate_eval.json").exists() else None
     if (out / "strategy-0.json").exists():
         (out / "strategy-evolution.svg").write_text(strategy_evolution_svg(out), encoding="utf-8")
     if final_puzzles:
         (out / "final-puzzles-showcase.svg").write_text(final_puzzles_showcase_svg(final_puzzles, baseline_puzzles), encoding="utf-8")
-        (out / "hero-banner.svg").write_text(hero_banner_svg(final_puzzles, metrics_data), encoding="utf-8")
+        (out / "hero-banner.svg").write_text(hero_banner_svg(final_puzzles, metrics_data, surr_data), encoding="utf-8")
 
 
 if __name__ == "__main__":

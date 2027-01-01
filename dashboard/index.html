@@ -33,32 +33,32 @@
           <h1 id="hero-title">Daily news crosswords that calibrate themselves.</h1>
           <p class="stage-lead">Eight connected words from verified Indian journalism, tested against three isolated reader personas and tuned automatically across five rounds.</p>
           <div class="stage-actions">
-            <button class="btn btn-primary" id="btn-play-latest" type="button">Play final-1</button>
+            <button class="btn btn-primary" id="btn-play-latest" type="button">Play sfinal-3</button>
             <button class="btn" id="btn-copy-cli" type="button">Copy run command</button>
           </div>
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
-              <div class="stat-val stat-val--accent" id="hero-off-target">3.11</div>
-              <div class="stat-label" id="hero-off-target-label">v1 off-target (v0: 0.44)</div>
+              <div class="stat-val stat-val--accent" id="hero-off-target">0.67</div>
+              <div class="stat-label" id="hero-off-target-label">Surrogate off-target (base: 2.33)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-brier">0.142</div>
-              <div class="stat-label">R5 Brier (from 0.250)</div>
+              <div class="stat-val" id="hero-brier">0.108</div>
+              <div class="stat-label" id="hero-brier-label">Held-out Brier (from 0.250)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-violations">0 / 0</div>
               <div class="stat-label">Crossing / length errors</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-pass">20 / 20</div>
+              <div class="stat-val" id="hero-pass">31 / 31</div>
               <div class="stat-label">check_puzzle.py pass</div>
             </div>
           </div>
         </div>
 
-        <figure class="plate" aria-label="Interactive isometric crossword grid of final-1">
+        <figure class="plate" aria-label="Interactive isometric crossword grid of sfinal-3">
           <div class="plate-head">
-            <span class="plate-name">final-1, 30 Dec 2026</span>
+            <span class="plate-name">sfinal-3, 01 Jan 2027 (5 / 6 / 5)</span>
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
@@ -77,9 +77,58 @@
         <!-- View 1: Overview & Evaluation Ledger -->
         <section class="view-panel is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
           <div class="stack-6">
+            <article class="sheet" id="surrogate-sheet">
+              <div class="sheet-head">
+                <h2>Bayesian surrogate + clue-tier evaluation</h2>
+                <span class="caption" id="surrogate-meta">30 Dec 2026 to 01 Jan 2027, gemini-3.5-flash-lite, temp 0.2</span>
+              </div>
+              <div class="table-wrap">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Arm</th>
+                      <th class="num">Mean off-target</th>
+                      <th class="num">On 5 to 6</th>
+                      <th class="num">Mean solved</th>
+                      <th class="num">Held-out Brier</th>
+                      <th>By day (Dec 30 / 31 / Jan 1)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="surrogate-body">
+                    <tr><td colspan="6" class="caption">Loading surrogate evaluation…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption" id="surrogate-weights" style="margin-top: var(--space-4);"></p>
+            </article>
+
             <article class="sheet">
               <div class="sheet-head">
-                <h2>Unseen 3-day evaluation</h2>
+                <h2>Four-arm causal ablation (earlier rule system)</h2>
+                <span class="caption">Isolating mix shift vs. free-text rules on 30 Dec 2026 to 01 Jan 2027</span>
+              </div>
+              <div class="table-wrap">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Arm</th>
+                      <th>Mix</th>
+                      <th>Rules</th>
+                      <th class="num">Mean off-target</th>
+                      <th class="num">On 5 to 6</th>
+                      <th class="num">Mean solved</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ablation-body">
+                    <tr><td colspan="6" class="caption">Loading ablation summary…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Earlier rule-system evaluation (27 replays per arm)</h2>
                 <span class="caption" id="eval-meta">30 Dec 2026 to 01 Jan 2027, 3 repeats per puzzle</span>
               </div>
               <div class="table-wrap">
@@ -333,9 +382,8 @@
         </div>
         <pre class="code-sample"><span class="code-head">command</span>
 python -u run.py learn
-python -u run.py final 2026-12-30 2026-12-31 2027-01-01
-python -u run.py ablate 2026-12-30 2026-12-31 2027-01-01
-python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json</pre>
+NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=replay python -u surrogate_run.py
+python check_puzzle.py results/sfinal-1.json results/sfinal-2.json results/sfinal-3.json</pre>
       </div>
     </section>
   </main>

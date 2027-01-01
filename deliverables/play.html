@@ -1163,32 +1163,32 @@ table.ledger tbody tr.is-highlight td {
           <h1 id="hero-title">Daily news crosswords that calibrate themselves.</h1>
           <p class="stage-lead">Eight connected words from verified Indian journalism, tested against three isolated reader personas and tuned automatically across five rounds.</p>
           <div class="stage-actions">
-            <button class="btn btn-primary" id="btn-play-latest" type="button">Play final-1</button>
+            <button class="btn btn-primary" id="btn-play-latest" type="button">Play sfinal-3</button>
             <button class="btn" id="btn-copy-cli" type="button">Copy run command</button>
           </div>
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
-              <div class="stat-val stat-val--accent" id="hero-off-target">3.11</div>
-              <div class="stat-label" id="hero-off-target-label">v1 off-target (v0: 0.44)</div>
+              <div class="stat-val stat-val--accent" id="hero-off-target">0.67</div>
+              <div class="stat-label" id="hero-off-target-label">Surrogate off-target (base: 2.33)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-brier">0.142</div>
-              <div class="stat-label">R5 Brier (from 0.250)</div>
+              <div class="stat-val" id="hero-brier">0.108</div>
+              <div class="stat-label" id="hero-brier-label">Held-out Brier (from 0.250)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-violations">0 / 0</div>
               <div class="stat-label">Crossing / length errors</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-pass">20 / 20</div>
+              <div class="stat-val" id="hero-pass">31 / 31</div>
               <div class="stat-label">check_puzzle.py pass</div>
             </div>
           </div>
         </div>
 
-        <figure class="plate" aria-label="Interactive isometric crossword grid of final-1">
+        <figure class="plate" aria-label="Interactive isometric crossword grid of sfinal-3">
           <div class="plate-head">
-            <span class="plate-name">final-1, 30 Dec 2026</span>
+            <span class="plate-name">sfinal-3, 01 Jan 2027 (5 / 6 / 5)</span>
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
@@ -1207,9 +1207,58 @@ table.ledger tbody tr.is-highlight td {
         <!-- View 1: Overview & Evaluation Ledger -->
         <section class="view-panel is-active" id="view-overview" role="tabpanel" aria-labelledby="tab-overview">
           <div class="stack-6">
+            <article class="sheet" id="surrogate-sheet">
+              <div class="sheet-head">
+                <h2>Bayesian surrogate + clue-tier evaluation</h2>
+                <span class="caption" id="surrogate-meta">30 Dec 2026 to 01 Jan 2027, gemini-3.5-flash-lite, temp 0.2</span>
+              </div>
+              <div class="table-wrap">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Arm</th>
+                      <th class="num">Mean off-target</th>
+                      <th class="num">On 5 to 6</th>
+                      <th class="num">Mean solved</th>
+                      <th class="num">Held-out Brier</th>
+                      <th>By day (Dec 30 / 31 / Jan 1)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="surrogate-body">
+                    <tr><td colspan="6" class="caption">Loading surrogate evaluation…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="caption" id="surrogate-weights" style="margin-top: var(--space-4);"></p>
+            </article>
+
             <article class="sheet">
               <div class="sheet-head">
-                <h2>Unseen 3-day evaluation</h2>
+                <h2>Four-arm causal ablation (earlier rule system)</h2>
+                <span class="caption">Isolating mix shift vs. free-text rules on 30 Dec 2026 to 01 Jan 2027</span>
+              </div>
+              <div class="table-wrap">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Arm</th>
+                      <th>Mix</th>
+                      <th>Rules</th>
+                      <th class="num">Mean off-target</th>
+                      <th class="num">On 5 to 6</th>
+                      <th class="num">Mean solved</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ablation-body">
+                    <tr><td colspan="6" class="caption">Loading ablation summary…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Earlier rule-system evaluation (27 replays per arm)</h2>
                 <span class="caption" id="eval-meta">30 Dec 2026 to 01 Jan 2027, 3 repeats per puzzle</span>
               </div>
               <div class="table-wrap">
@@ -1463,9 +1512,8 @@ table.ledger tbody tr.is-highlight td {
         </div>
         <pre class="code-sample"><span class="code-head">command</span>
 python -u run.py learn
-python -u run.py final 2026-12-30 2026-12-31 2027-01-01
-python -u run.py ablate 2026-12-30 2026-12-31 2027-01-01
-python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json</pre>
+NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=replay python -u surrogate_run.py
+python check_puzzle.py results/sfinal-1.json results/sfinal-2.json results/sfinal-3.json</pre>
       </div>
     </section>
   </main>
@@ -2237,7 +2285,7 @@ var HL = (() => {
   </script>
   <script>
 /**
- * NewsGrid: isometric 9×9 crossword tray built from final-1 (2026-12-30).
+ * NewsGrid: isometric 9×9 crossword tray built from sfinal-3 (2027-01-01).
  * Hovering lifts the clue run in a distance-staggered wave on the 700ms ease-out
  * curve; pressing a crossing toggles between Across and Down. No labels or fills.
  */
@@ -2248,18 +2296,18 @@ const {
 } = HL;
 
 const GRID = [
-  "#RAJKOT##", "##U#####C", "RISHIKESH", "B#T#####O", "I#R##P##P",
-  "#SALMAN#R", "##L##W##A", "##I##A###", "#BANDRA##",
+  "SUBSTRATE", "###A#####", "TRINAMOOL", "#O#K#A###", "#H#R#H#S#",
+  "#I#A#H#H#", "#T#NOISE#", "###T###R#", "CHRISTMAS",
 ];
 const WORDS = [
-  { id: "1A", dir: "a", r: 0, c: 1, len: 6 }, { id: "2D", dir: "d", r: 0, c: 2, len: 9 },
-  { id: "3D", dir: "d", r: 1, c: 8, len: 6 }, { id: "4A", dir: "a", r: 2, c: 0, len: 9 },
-  { id: "4D", dir: "d", r: 2, c: 0, len: 3 }, { id: "5D", dir: "d", r: 4, c: 5, len: 5 },
-  { id: "6A", dir: "a", r: 5, c: 1, len: 6 }, { id: "7A", dir: "a", r: 8, c: 1, len: 6 },
+  { id: "1A", dir: "a", r: 0, c: 0, len: 9 }, { id: "2D", dir: "d", r: 0, c: 3, len: 9 },
+  { id: "3A", dir: "a", r: 2, c: 0, len: 9 }, { id: "4D", dir: "d", r: 2, c: 1, len: 5 },
+  { id: "5D", dir: "d", r: 2, c: 5, len: 5 }, { id: "6D", dir: "d", r: 4, c: 7, len: 5 },
+  { id: "7A", dir: "a", r: 6, c: 3, len: 5 }, { id: "8A", dir: "a", r: 8, c: 0, len: 9 },
 ];
 
 const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
-const REST_FOCUS = "4A";
+const REST_FOCUS = "3A";
 
 const WORD_OF = new Map();
 for (const w of WORDS) {
@@ -2388,10 +2436,10 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "newsgrid",
-  means: "Isometric 9×9 grid of final-1 (2026-12-30): hover lifts the clue run, press toggles crossings.",
+  means: "Isometric 9×9 grid of sfinal-3 (2027-01-01): hover lifts the clue run, press toggles crossings.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
-  tour: [[233, 154], [167, 154], [133, 205], null],
+  tour: [[267, 138], [150, 146], [133, 205], null],
   mount,
 });
 
@@ -2417,6 +2465,7 @@ hairline({
     memory: null,
     config: null,
     ablation: null,
+    surrogateEval: null,
     strategy0: null,
     strategiesByRound: [],
     comparisons: [],
@@ -2547,24 +2596,76 @@ hairline({
     const lastBrier = [...rounds].reverse().find((r) => r.pre_round_brier != null)?.pre_round_brier;
     const firstBrier = rounds.find((r) => r.pre_round_brier != null)?.pre_round_brier;
 
+    const se = app.surrogateEval;
+    if (se?.comparison) {
+      const sc = se.comparison;
+      $("hero-off-target").textContent = sc.learned.mean_off_target_per_puzzle.toFixed(2);
+      const lbl = $("hero-off-target-label");
+      if (lbl) lbl.textContent = `Surrogate off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
+      $("hero-brier").textContent = se.mean_brier_surrogate.toFixed(3);
+      const blbl = $("hero-brier-label");
+      if (blbl) blbl.textContent = `Held-out Brier (from ${se.mean_brier_zero.toFixed(3)})`;
+      const sm = $("surrogate-meta");
+      if (sm) {
+        const fd = se.final_days || [];
+        sm.textContent = `${fmtDate(fd[0])} to ${fmtDate(fd[fd.length - 1])}, ${se.model}, player lock ${(se.player_sha256 || "").slice(0, 12)}`;
+      }
+      const sb = $("surrogate-body");
+      if (sb) {
+        const byD = se.final_days_detail || [];
+        const bDayStr = byD.map((d) => {
+          const r = d.first[0];
+          const off = Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
+          return `${r.sports_fan}/${r.entertainment_fan}/${r.current_affairs_fan} (${off})`;
+        }).join(" / ");
+        const lDayStr = byD.map((d) => {
+          const r = d.learned[0];
+          const off = Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
+          return `${r.sports_fan}/${r.entertainment_fan}/${r.current_affairs_fan} (${off})`;
+        }).join(" / ");
+        sb.innerHTML = `<tr>
+          <td>Baseline (w = 0, tier 1)</td>
+          <td class="num">${sc.first.mean_off_target_per_puzzle.toFixed(2)}</td>
+          <td class="num">${Math.round(sc.first.target_hit_rate * 100)}% (${sc.first.total_target_hits} / ${sc.first.total_persona_plays})</td>
+          <td class="num">${sc.first.mean_words_solved.toFixed(2)}</td>
+          <td class="num">${se.mean_brier_zero.toFixed(4)}</td>
+          <td class="mono">${esc(bDayStr)}</td>
+        </tr>
+        <tr class="is-highlight">
+          <td>Surrogate (w_map, tiers 1 to 3 + MC)</td>
+          <td class="num">${sc.learned.mean_off_target_per_puzzle.toFixed(2)}</td>
+          <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
+          <td class="num">${sc.learned.mean_words_solved.toFixed(2)}</td>
+          <td class="num">${se.mean_brier_surrogate.toFixed(4)}</td>
+          <td class="mono">${esc(lDayStr)}</td>
+        </tr>`;
+      }
+      const sw = $("surrogate-weights");
+      if (sw && se.feature_names && se.final_w_map) {
+        const pairs = se.feature_names.map((n, i) => `${n} ${se.final_w_map[i] >= 0 ? "+" : ""}${se.final_w_map[i].toFixed(2)}`).join(", ");
+        const sig = sc.delta.significance;
+        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. Exact sign-flip p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"} (n = ${sig ? sig.n_pairs : 3} distinct days, 2 wins, 1 tie, 0 losses).`;
+      }
+    }
     if (fc) {
       const fOt = fc.first.mean_off_target_per_puzzle;
       const lOt = fc.learned.mean_off_target_per_puzzle;
-      $("hero-off-target").textContent = lOt.toFixed(2);
-      const lbl = $("hero-off-target-label");
-      if (lbl) lbl.textContent = `v1 off-target (v0: ${fOt.toFixed(2)})`;
+      if (!se?.comparison) {
+        $("hero-off-target").textContent = lOt.toFixed(2);
+        const lbl = $("hero-off-target-label");
+        if (lbl) lbl.textContent = `v1 off-target (v0: ${fOt.toFixed(2)})`;
+      }
       const sig = fc.delta.significance;
-      const pct = fOt ? ((fc.delta.off_target_per_puzzle / fOt) * 100).toFixed(1) : "0.0";
       const dl = fc.day_level?.by_day?.length
         ? " Day-level: " + fc.day_level.by_day.map((d) => `${d.day} ${d.first_mean.toFixed(2)} to ${d.learned_mean.toFixed(2)} (${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)})`).join("; ") + "."
         : "";
       $("sig-note").textContent =
-        `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (${pct}%). ` +
+        `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (v0: ${fOt.toFixed(2)} to v1: ${lOt.toFixed(2)}). ` +
         (sig
           ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} replay pairs.`
           : "") + dl;
     }
-    if (lastBrier != null && firstBrier != null) {
+    if (!se?.comparison && lastBrier != null && firstBrier != null) {
       $("hero-brier").textContent = lastBrier.toFixed(3);
     }
     const allP = app.puzzles.map((x) => x.puzzle);
@@ -2645,9 +2746,30 @@ hairline({
       sb.innerHTML = sRows.join("");
     }
 
-    // Ablation status
+    // Ablation table & status
     if (app.ablation?.summary) {
       const s = app.ablation.summary;
+      const abBody = $("ablation-body");
+      if (abBody) {
+        const defs = [
+          ["first", "v0 (3H/5A)", "none"],
+          ["mix_only", "v1 (4H/4A)", "none"],
+          ["rules_only", "v0 (3H/5A)", "v1 (v1-1, v1-2)"],
+          ["learned", "v1 (4H/4A)", "v1 (v1-1, v1-2)"],
+        ];
+        abBody.innerHTML = defs.map(([k, mix, rules]) => {
+          const row = s[k];
+          if (!row) return "";
+          return `<tr${k === "first" ? ' class="is-highlight"' : ""}>
+            <td class="mono">${k}</td>
+            <td>${mix}</td>
+            <td>${rules}</td>
+            <td class="num">${row.mean_off_target.toFixed(2)}</td>
+            <td class="num">${Math.round(row.target_hit_rate * 100)}% (${row.target_hits} / ${row.total})</td>
+            <td class="num">${row.mean_solved.toFixed(2)}</td>
+          </tr>`;
+        }).join("");
+      }
       $("ablation-status").textContent =
         `Ablation complete: first ${s.first.mean_off_target.toFixed(2)}, mix-only ${s.mix_only.mean_off_target.toFixed(2)}, rules-only ${s.rules_only.mean_off_target.toFixed(2)}, learned ${s.learned.mean_off_target.toFixed(2)}.`;
     }
@@ -2884,7 +3006,7 @@ hairline({
       `<option value="${esc(item.puzzle.puzzle_id)}">${esc(item.puzzle.puzzle_id)} (${esc(item.puzzle.news_date)})</option>`
     ).join("");
     sel.addEventListener("change", () => loadPuzzle(sel.value));
-    const initial = app.puzzles.find((x) => x.puzzle.puzzle_id === "final-1") || app.puzzles[0];
+    const initial = app.puzzles.find((x) => x.puzzle.puzzle_id === "sfinal-3") || app.puzzles.find((x) => x.puzzle.puzzle_id === "final-1") || app.puzzles[0];
     if (initial) {
       sel.value = initial.puzzle.puzzle_id;
       loadPuzzle(initial.puzzle.puzzle_id);
@@ -3218,12 +3340,13 @@ hairline({
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval] = await Promise.all([
       fetchJSON("metrics.json"),
       fetchJSON("learning_memory.json"),
       fetchJSON("run_config.json"),
       fetchJSON("ablation.json"),
       fetchJSON("strategy-0.json"),
+      fetchJSON("surrogate_eval.json"),
     ]);
 
     if (!metrics) {
@@ -3258,6 +3381,7 @@ hairline({
     app.memory = memory;
     app.config = config;
     app.ablation = ablation;
+    app.surrogateEval = surrogateEval;
     app.strategy0 = strategy0;
     app.strategiesByRound = strategiesByRound.filter((s) => s.data);
     app.comparisons = comparisonsRaw.filter(Boolean);
