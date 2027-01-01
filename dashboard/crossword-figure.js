@@ -1,5 +1,5 @@
 /**
- * NewsGrid: isometric 9×9 crossword tray built from final-1 (2026-12-28).
+ * NewsGrid: isometric 9×9 crossword tray built from final-1 (2026-12-30).
  * Hovering lifts the clue run in a distance-staggered wave on the 700ms ease-out
  * curve; pressing a crossing toggles between Across and Down. No labels or fills.
  */
@@ -10,18 +10,18 @@ const {
 } = HL;
 
 const GRID = [
-  "#R#K#####", "KERALAM##", "#N#N####H", "HEAD####O", "#G#L#R##M",
-  "#A#A#A##B", "#D##SNEHA", "#E###J##L", "#SIDDIQUE",
+  "#RAJKOT##", "##U#####C", "RISHIKESH", "B#T#####O", "I#R##P##P",
+  "#SALMAN#R", "##L##W##A", "##I##A###", "#BANDRA##",
 ];
 const WORDS = [
-  { id: "1D", dir: "d", r: 0, c: 1, len: 9 }, { id: "2D", dir: "d", r: 0, c: 3, len: 6 },
-  { id: "3A", dir: "a", r: 1, c: 0, len: 7 }, { id: "4D", dir: "d", r: 2, c: 8, len: 7 },
-  { id: "5A", dir: "a", r: 3, c: 0, len: 4 }, { id: "6D", dir: "d", r: 4, c: 5, len: 5 },
-  { id: "7A", dir: "a", r: 6, c: 4, len: 5 }, { id: "8A", dir: "a", r: 8, c: 1, len: 8 },
+  { id: "1A", dir: "a", r: 0, c: 1, len: 6 }, { id: "2D", dir: "d", r: 0, c: 2, len: 9 },
+  { id: "3D", dir: "d", r: 1, c: 8, len: 6 }, { id: "4A", dir: "a", r: 2, c: 0, len: 9 },
+  { id: "4D", dir: "d", r: 2, c: 0, len: 3 }, { id: "5D", dir: "d", r: 4, c: 5, len: 5 },
+  { id: "6A", dir: "a", r: 5, c: 1, len: 6 }, { id: "7A", dir: "a", r: 8, c: 1, len: 6 },
 ];
 
 const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
-const REST_FOCUS = "3A";
+const REST_FOCUS = "4A";
 
 const WORD_OF = new Map();
 for (const w of WORDS) {
@@ -150,9 +150,9 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "newsgrid",
-  means: "Isometric 9×9 grid of final-1 (2026-12-28): hover lifts the clue run, press toggles crossings.",
+  means: "Isometric 9×9 grid of final-1 (2026-12-30): hover lifts the clue run, press toggles crossings.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
-  tour: [[183, 113], [267, 205], [150, 213], null],
+  tour: [[233, 154], [167, 154], [133, 205], null],
   mount,
 });

@@ -9,8 +9,11 @@ from itertools import product
 
 import gemini
 from check_puzzle import LIMIT
-from gemini import ask
 from player import FAVOURITE
+
+
+def ask(prompt, schema, thinking=None, temperature=None):
+    return gemini.ask(prompt, schema, thinking=thinking, temperature=temperature)
 
 LOW, HIGH = 5, 6      # the target: each persona solves 5 or 6 of 8
 FADE = 0.8            # each newer puzzle makes older evidence count a little less, since clue rules evolve

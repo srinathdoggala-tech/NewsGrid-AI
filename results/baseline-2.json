@@ -1,58 +1,72 @@
 {
   "puzzle_id": "baseline-2",
-  "news_date": "2026-12-29",
+  "news_date": "2026-12-31",
   "grid": [
-    "####C####",
-    "##M#RAHUL",
-    "GAURI####",
-    "##M#S###R",
-    "##BATHTHA",
-    "##A#I###B",
-    "#VIDARBHA",
-    "####N###D",
-    "MADDOCK#A"
+    "SOFIE#M##",
+    "W#####A#K",
+    "ANTONELLI",
+    "S#A###D#S",
+    "T#N#SMITH",
+    "H#T###V#O",
+    "Y#A###E#R",
+    "A#R###S#E",
+    "#DADAR###"
   ],
   "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SOFIE",
+      "clue": "Hockey coach for the APL Pipers women's team",
+      "topic": "sports",
+      "source": {
+        "title": "HIL: APL Pipers men and women exude confidence",
+        "url": "https://www.thehindu.com/sport/hockey/hil-apl-pipers-men-and-women-exude-confidence/article71877238.ece",
+        "published_date": "2026-12-31"
+      }
+    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "CRISTIANO",
-      "clue": "Footballer seeking a historic 1,000-goal milestone as he nears age forty-two",
-      "topic": "sports",
+      "col": 1,
+      "answer": "SWASTHYA",
+      "clue": "Planned standardized health insurance product from Bima Sugam",
+      "topic": "current_affairs",
       "source": {
-        "title": "‘I feel anxious’: Cristiano Ronaldo says 1,000 goals tops first Ballon d’Or win",
-        "url": "https://indianexpress.com/article/sports/football/cristiano-ronaldo-anxious-1000-goals-milestone-ballon-d-or-win-11024992/",
-        "published_date": "2026-12-29"
+        "title": "Bima Sugam launches motor insurance renewal facility for existing car, two-wheeler owners",
+        "url": "https://www.thehindu.com/business/bima-sugam-launches-motor-insurance-renewal-facility-for-existing-car-two-wheeler-owners/article71877700.ece",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "MUMBAI",
-      "clue": "City where the Reserve Bank of India issued amended digital banking directions",
+      "row": 1,
+      "col": 7,
+      "answer": "MALDIVES",
+      "clue": "Island nation whose leader worries about sovereignty",
       "topic": "current_affairs",
       "source": {
-        "title": "RBI issues issues amended directions to curb digital frauds",
-        "url": "https://www.thehindu.com/business/rbi-issues-issues-amended-directions-to-curb-digital-frauds/article71870174.ece",
-        "published_date": "2026-12-29"
+        "title": "‘Stop picking fights with India’: Why Maldives President Muizzu is facing backlash",
+        "url": "https://indianexpress.com/article/world/maldives-president-mohamed-muizzu-india-sovereignty-remarks-mohamed-nasheed-backlash-chennai-airport-11028702/",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "3A",
-      "direction": "across",
+      "id": "3D",
+      "direction": "down",
       "row": 2,
-      "col": 5,
-      "answer": "RAHUL",
-      "clue": "Opposition leader pulled up by Speaker Birla for making unsubstantiated allegations",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "KISHORE",
+      "clue": "Legendary singer who praised a whistle artist's performance during a recording",
+      "topic": "entertainment",
       "source": {
-        "title": "OM Birla pulls up Rahul Gandhi, Congress stages walkout",
-        "url": "https://indianexpress.com/article/india/om-birla-pulls-up-rahul-gandhi-congress-stages-walkout-11026317/",
-        "published_date": "2026-12-29"
+        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
+        "published_date": "2026-12-31"
       }
     },
     {
@@ -60,69 +74,55 @@
       "direction": "across",
       "row": 3,
       "col": 1,
-      "answer": "GAURI",
-      "clue": "Producer named in the complaint alongside her husband",
-      "topic": "entertainment",
+      "answer": "ANTONELLI",
+      "clue": "Young Italian racer who became the 2026 F1 champion",
+      "topic": "sports",
       "source": {
-        "title": "Complaint filed against Shah Rukh Khan, producers over portrayal of burqa-clad woman in King",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/complaint-filed-against-shah-rukh-khan-over-portrayal-of-burqa-clad-woman-in-king-11025948/",
-        "published_date": "2026-12-29"
+        "title": "Sanju Samson, Kumkum Mohod, Antonelli, Haaland: Indian Express writers look back on 2026",
+        "url": "https://indianexpress.com/article/sports/sanju-samson-kumkum-antonelli-haaland-world-cup-best-moments-2026-11027750/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 4,
-      "col": 9,
-      "answer": "RABADA",
-      "clue": "Proteas fast bowler who claimed matching figures with his pace partner",
-      "topic": "sports",
+      "row": 3,
+      "col": 3,
+      "answer": "TANTARA",
+      "clue": "Magnum opus period drama involving the Korean music industry of the sixties",
+      "topic": "entertainment",
       "source": {
-        "title": "Updated WTC Points Table after South Africa beat England in 2nd Test: What it means for India",
-        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-england-south-africa-india-scenario-11025912/",
-        "published_date": "2026-12-29"
+        "title": "Best K-Dramas of 2026: ‘100 Days Of Deception,’ ‘Teach You A Lesson,’ ‘Make Me Tingle,’ and more",
+        "url": "https://www.thehindu.com/entertainment/movies/best-k-dramas-2026-100-days-of-deception-jinyoung-teach-you-a-lesson-gong-yoo-song-hye-kyo-tantara-kdrama/article71875346.ece",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "6A",
       "direction": "across",
       "row": 5,
-      "col": 3,
-      "answer": "BATHTHA",
-      "clue": "Balaji Tharaneetharan film about a gangster and schoolboy",
-      "topic": "entertainment",
+      "col": 5,
+      "answer": "SMITH",
+      "clue": "Veteran Aussie batter whose retirement speculation surfaced before a tour of India",
+      "topic": "sports",
       "source": {
-        "title": "Top 10 Tamil films of 2026: ‘Dorothy,’ ‘Baththa,’ ‘Irandu Vaanam’ and more",
-        "url": "https://www.thehindu.com/entertainment/movies/top-10-best-tamil-films-2026-dorothy-baththa-irandu-vaanam-makkal-kaavalan/article71864573.ece",
-        "published_date": "2026-12-29"
+        "title": "Ahead of BGT in India, Australia coach urges Steve Smith to not end Test career: ‘A very good player of spin’",
+        "url": "https://indianexpress.com/article/sports/cricket/steve-smith-retirement-border-gavaskar-trophy-india-australia-test-11028107/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 2,
-      "answer": "VIDARBHA",
-      "clue": "Cricket team for which a certain batter excelled in the Ranji Trophy",
-      "topic": "sports",
-      "source": {
-        "title": "Staying stable, tweak in stance: How Yash Rathod cracked white-ball code",
-        "url": "https://indianexpress.com/article/sports/cricket/yash-rathod-cracks-white-ball-code-stable-tweak-stance-vidarbha-11026027/",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "MADDOCK",
-      "clue": "Production company behind the film Eetha",
+      "col": 2,
+      "answer": "DADAR",
+      "clue": "Mumbai area where the whistling artist spent his childhood near Pyarelal's residence",
       "topic": "entertainment",
       "source": {
-        "title": "Padmini Kolhapure, Nora Fathehi praise Shraddha Kapoor’s Eetha: ‘You have outdone yourself’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/padmini-kolhapure-and-nora-fathehi-praise-shraddha-kapoor-film-eetha-11025731/",
-        "published_date": "2026-12-29"
+        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
+        "published_date": "2026-12-31"
       }
     }
   ],
@@ -131,113 +131,113 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "CRISTIANO"
-        },
-        {
-          "word": "2D",
-          "guess": "MUMBAI"
-        },
-        {
-          "word": "3A",
-          "guess": "RAHUL"
+          "word": "6A",
+          "guess": "SMITH"
         },
         {
           "word": "4A",
-          "guess": "GAURI"
+          "guess": "ANTONELLI"
+        },
+        {
+          "word": "3D",
+          "guess": "KISHORE"
+        },
+        {
+          "word": "1A",
+          "guess": "ANDRE"
+        },
+        {
+          "word": "1D",
+          "guess": "SWASTHYA"
+        },
+        {
+          "word": "2D",
+          "guess": "MALDIVES"
         },
         {
           "word": "5D",
-          "guess": "RABADA"
+          "guess": "TEACHER"
         },
         {
           "word": "7A",
-          "guess": "VIDARBHA"
-        },
-        {
-          "word": "6A",
-          "guess": "BATHTHA"
-        },
-        {
-          "word": "8A",
-          "guess": "MADDOCK"
+          "guess": "DADAR"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "CRISTIANO"
-        },
-        {
-          "word": "2D",
-          "guess": "MUMBAI"
-        },
-        {
-          "word": "3A",
-          "guess": "RAHUL"
-        },
-        {
-          "word": "4A",
-          "guess": "GAURI"
-        },
-        {
-          "word": "5D",
-          "guess": "RABADA"
+          "word": "3D",
+          "guess": "KISHORE"
         },
         {
           "word": "7A",
-          "guess": "VIDARBHA"
+          "guess": "DADAR"
         },
         {
-          "word": "8A",
-          "guess": "MADDOCK"
+          "word": "1D",
+          "guess": "SUGAMBIM"
         },
         {
           "word": "6A",
-          "guess": "BATHTAA"
+          "guess": "SMITH"
+        },
+        {
+          "word": "4A",
+          "guess": "ANTONELLI"
+        },
+        {
+          "word": "2D",
+          "guess": "MALDIVES"
+        },
+        {
+          "word": "1A",
+          "guess": "SINGH"
+        },
+        {
+          "word": "5D",
+          "guess": "TROPEYA"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "3A",
-          "guess": "RAHUL"
-        },
-        {
-          "word": "1D",
-          "guess": "CRISTIANO"
-        },
-        {
           "word": "2D",
-          "guess": "MUMBAI"
-        },
-        {
-          "word": "4A",
-          "guess": "GAURI"
-        },
-        {
-          "word": "5D",
-          "guess": "TRYONS"
+          "guess": "MALDIVES"
         },
         {
           "word": "6A",
-          "guess": "BETTHAI"
+          "guess": "SMITH"
+        },
+        {
+          "word": "3D",
+          "guess": "KISHORE"
+        },
+        {
+          "word": "1D",
+          "guess": "SWASTHYA"
+        },
+        {
+          "word": "4A",
+          "guess": "ANTONELLI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "VIDARBHA"
-        },
-        {
-          "word": "8A",
           "guess": ""
         }
       ],

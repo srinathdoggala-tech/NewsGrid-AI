@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "rules_only-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "#KISHAN##",
+    "###H####R",
+    "B##R####A",
+    "REVELLERS",
+    "O##Y####H",
+    "C##A####M",
+    "ODISHA##I",
+    "D#######K",
+    "EDEN#NADA"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "KISHAN",
+      "clue": "Wicketkeeper-batsman whom an expert believes should lead the Hyderabad franchise",
+      "topic": "sports",
+      "source": {
+        "title": "‘They should make Ishan Kishan the full-time captain’: Aakash Chopra on SRH",
+        "url": "https://indianexpress.com/article/sports/cricket/they-should-make-ishan-kishan-the-full-time-captain-aakash-chopra-on-srh-11029679/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SHREYAS",
+      "clue": "Batsman whose short-ball capability was questioned by his batting coach",
+      "topic": "sports",
+      "source": {
+        "title": "Batting coach on concerns over Iyer’s short ball game: ‘Noise is always there’",
+        "url": "https://indianexpress.com/article/sports/cricket/shreyas-iyer-short-ball-kanitkar-india-zimbabwe-odi-eden-gardens-11029918/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "RASHMIKA",
+      "clue": "Actress leading the tribal action thriller directed by Rawindra Pulle",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
+        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "BROCODE",
+      "clue": "Narayanan’s 2027 musical film featuring a trumpet-playing protagonist",
+      "topic": "entertainment",
+      "source": {
+        "title": "A trumpet, a spotlight, and an ID badge: what is Naslen up to in Dapram Brocode?",
+        "url": "https://indianexpress.com/article/entertainment/malayalam/dapram-brocode-first-look-kumbalangi-nights-fame-madhu-narayanan-naslen-11029865/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "REVELLERS",
+      "clue": "People celebrating New Year’s Eve who were offered temporary beds to avoid police",
+      "topic": "current_affairs",
+      "source": {
+        "title": "No hotel rooms? Daman MP offers revellers beds on New Year’s Eve to avoid Gujarat cops",
+        "url": "https://indianexpress.com/article/political-pulse/daman-mp-umeshbhai-patel-hosts-327-new-year-revellers-overnight-to-shield-them-from-gujarat-prohibition-arrests-and-curb-drunk-driving-11029841/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "ODISHA",
+      "clue": "Eastern state contributing players to the national men’s team",
+      "topic": "sports",
+      "source": {
+        "title": "Takes courage to drop a player… had question marks over two or three: Hockey India chief RP Singh",
+        "url": "https://indianexpress.com/article/sports/hockey/rp-singh-selection-domestic-game-talent-pool-interview-11029924/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "EDEN",
+      "clue": "Historic Kolkata venue where a legendary batsman seeks a milestone",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit returns to Eden to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "NADA",
+      "clue": "Agency responsible for investigating potential rule violations by sportspeople",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India’s new anti-doping law: Why athletes won’t be only ones facing penalties",
+        "url": "https://indianexpress.com/article/explained/explained-law/national-anti-doping-amendment-act-2026-penalties-athletes-11029559/",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KISHAN"
+        },
+        {
+          "word": "2D",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "7A",
+          "guess": "EDEN"
+        },
+        {
+          "word": "8A",
+          "guess": "NADA"
+        },
+        {
+          "word": "4D",
+          "guess": "DAPRAME"
+        },
+        {
+          "word": "5A",
+          "guess": "REVELLERS"
+        },
+        {
+          "word": "6A",
+          "guess": "ODISHA"
+        },
+        {
+          "word": "3D",
+          "guess": "MISSHEMA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KISHAN"
+        },
+        {
+          "word": "2D",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "3D",
+          "guess": "RASHMIKA"
+        },
+        {
+          "word": "4D",
+          "guess": "DAPRAMB"
+        },
+        {
+          "word": "5A",
+          "guess": "REVELLERS"
+        },
+        {
+          "word": "7A",
+          "guess": "EDEN"
+        },
+        {
+          "word": "8A",
+          "guess": "NADA"
+        },
+        {
+          "word": "6A",
+          "guess": "ODISHA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "KISHAN"
+        },
+        {
+          "word": "8A",
+          "guess": "NADA"
+        },
+        {
+          "word": "7A",
+          "guess": "EDEN"
+        },
+        {
+          "word": "5A",
+          "guess": "REVELLERS"
+        },
+        {
+          "word": "2D",
+          "guess": "SHREYAS"
+        },
+        {
+          "word": "4D",
+          "guess": "BROCODE"
+        },
+        {
+          "word": "6A",
+          "guess": "ODISHA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 strategy.json holds everything the creator may learn: the mix (how many answers of each kind) and its clue rules.
 A kind is topic/place: a "headline" answer appears in that article's own title, an "article" answer only in the body.
 """
+import os
 import re
 from collections import Counter
 
@@ -18,7 +19,7 @@ TASTE_BLOCKLIST = re.compile(
     r"crash\w*|disaster\w*|traged\w*|assault\w*|abuse\w*|kidnap\w*|terror\w*|bombing\w*)\b",
     re.I,
 )
-PER_ARTICLE = 2  # answers from one story, so a puzzle covers the whole day
+PER_ARTICLE = 1  # target 8 unique stories per puzzle; create() relaxes to 2 only if a pool cannot pack
 LAST_STATS = {}  # diagnostics from the most recent create() call
 AVOID_ANSWERS = set()  # optional cross-puzzle avoidance set managed by run.py (never mutated by tests)
 
@@ -45,6 +46,15 @@ ENTRIES = {"type": "array", "items": {"type": "object", "required": ["article", 
     "article": {"type": "integer"}, "quote": {"type": "string"}, "answer": {"type": "string"}, "clue": {"type": "string"}}}}
 BAD = {"type": "array", "items": {"type": "object", "required": ["n", "problem"], "properties": {
     "n": {"type": "integer"}, "problem": {"type": "string"}}}}
+AMBIG = {"type": "array", "items": {"type": "object", "required": ["n", "alt_answers"], "properties": {
+    "n": {"type": "integer"}, "alt_answers": {"type": "array", "items": {"type": "string"}}}}}
+
+BLIND_AMBIGUITY = """You are checking crossword clues for ambiguity WITHOUT knowing the intended answer.
+For each numbered item (clue, exact letter length, and its news headline), list up to 2 single A-Z words
+of the exact length that reasonably fit both the clue and the headline. Return [] for alt_answers if none
+clearly fit. Do not guess random filler words.
+
+{entries}"""
 
 WRITE = """You write a daily news crossword that ordinary Indian readers enjoy. From the articles below, write 28 entries:
 14 whose answer is a word in that article's own title, and 14 whose answer is only in that article's body text (not in its title).
@@ -176,8 +186,12 @@ def _candidates(articles, rules, taken, stats=None, avoid_answers=None):
     return found
 
 
-def _reviewed(found, max_per_article=PER_ARTICLE, stats=None):
-    """Drops entries the editor rejects, then keeps at most max_per_article per story."""
+def _reviewed(found, max_per_article=2, stats=None):
+    """Drops entries the editor rejects, then keeps at most max_per_article per story.
+
+    Default max_per_article=2 preserves backward compatibility; create() passes PER_ARTICLE=1
+    first and falls back to 2 only if packing fails.
+    """
     names = list(found)
     lines = [
         f"{n}. {found[a]['clue']} | {a} | Headline: {found[a]['article']['title']} | Quote: {found[a]['quote']}"
@@ -206,6 +220,45 @@ def _reviewed(found, max_per_article=PER_ARTICLE, stats=None):
 
 
 _DEFAULT_ASK = ask
+
+
+def _ambiguity_check(kept, stats=None, enabled=None):
+    """Reject clues where a blind solver (not shown the target answer) finds another same-length valid word."""
+    if not kept:
+        return kept
+    if enabled is None:
+        env_on = os.environ.get("CREATOR_BLIND_CHECK", "1").strip().lower() not in ("0", "false", "no", "off")
+        enabled = env_on and ask is _DEFAULT_ASK
+    if not enabled:
+        return kept
+    names = list(kept)
+    lines = [
+        f"{n}. ({len(a)} letters) {kept[a]['clue']} | Headline: {kept[a]['article']['title']}"
+        for n, a in enumerate(names)
+    ]
+    gemini.set_role("creator_ambiguity")
+    review_model = gemini.get_review_model()
+    if ask is _DEFAULT_ASK and review_model != gemini.get_model():
+        rows = ask(BLIND_AMBIGUITY.format(entries="\n".join(lines)), AMBIG, model=review_model)
+    else:
+        rows = ask(BLIND_AMBIGUITY.format(entries="\n".join(lines)), AMBIG)
+    flagged = set()
+    for r in rows:
+        idx = r.get("n")
+        if not isinstance(idx, int) or not (0 <= idx < len(names)):
+            continue
+        target = names[idx]
+        alts = {
+            re.sub("[^A-Z]", "", str(x).upper())
+            for x in (r.get("alt_answers") or [])
+        }
+        alts = {x for x in alts if len(x) == len(target) and x != target}
+        if alts:
+            flagged.add(idx)
+    if stats is not None:
+        stats["ambiguity_checked"] = stats.get("ambiguity_checked", 0) + len(names)
+        stats["ambiguity_rejected"] = stats.get("ambiguity_rejected", 0) + len(flagged)
+    return {a: kept[a] for n, a in enumerate(names) if n not in flagged}
 
 
 def _near(mix):
@@ -248,7 +301,9 @@ def create(articles, strategy, puzzle_id, avoid_answers=None):
     blocked = set(avoid_answers) if avoid_answers is not None else set(AVOID_ANSWERS)
     for attempt_idx, mixes in enumerate(([strategy["mix"]], _near(strategy["mix"])), 1):
         stats["attempts"] = attempt_idx
-        pool.update(_reviewed(_candidates(articles, strategy["rules"], set(pool), stats=stats, avoid_answers=blocked), stats=stats))
+        cands = _candidates(articles, strategy["rules"], set(pool), stats=stats, avoid_answers=blocked)
+        reviewed = _reviewed(cands, max_per_article=PER_ARTICLE, stats=stats)
+        pool.update(_ambiguity_check(reviewed, stats=stats))
         kinds = {answer: e["kind"] for answer, e in pool.items()}
         for mix in mixes:
             layout = build(kinds, mix, tries=2000 if mix == strategy["mix"] else 250)
@@ -257,6 +312,16 @@ def create(articles, strategy, puzzle_id, avoid_answers=None):
                 break
         if layout:
             break
+    if not layout and PER_ARTICLE < 2:
+        # Relax story uniqueness from 1 to 2 words/story before relaxing cross-day avoidance or mix.
+        cands = _candidates(articles, strategy["rules"], set(pool), stats=stats, avoid_answers=blocked)
+        pool.update(_reviewed(cands, max_per_article=2, stats=stats))
+        kinds = {answer: e["kind"] for answer, e in pool.items()}
+        for mix in [strategy["mix"], *_near(strategy["mix"])]:
+            layout = build(kinds, mix, tries=400)
+            if layout:
+                chosen_mix = mix
+                break
     if not layout:
         kinds = {answer: e["kind"] for answer, e in pool.items()}
         for mix in _closest_available(strategy["mix"], Counter(kinds.values())):

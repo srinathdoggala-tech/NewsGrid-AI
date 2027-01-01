@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "mix_only-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "###BHAIRA",
+    "#N######G",
+    "PATTINSON",
+    "#L######E",
+    "#K##D###E",
+    "JAGDALE#P",
+    "#N##M#D#A",
+    "#D##A#E#T",
+    "LEBANON#H"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 4,
+      "answer": "BHAIRA",
+      "clue": "Telangana village where the film's events take place",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
+        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "AGNEEPATH",
+      "clue": "1990 film in which Archana first worked with Amitabh",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amitabh Bachchan attended Archana Puran Singh’s son’s first birthday; family still treasures his gift",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amitabh-bachchan-attended-archana-puran-singh-son-first-birthday-family-treasures-gift-11029326/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "NALKANDE",
+      "clue": "Vidarbha pace bowler who currently leads the wickets tally in the tournament",
+      "topic": "sports",
+      "source": {
+        "title": "Hazare Trophy: Powerhouses run into giant-killers in last eight",
+        "url": "https://www.thehindu.com/sport/powerhouses-run-into-giant-killers-in-last-eight/article71881320.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "PATTINSON",
+      "clue": "Actor cast as the new 007 by the Prisoners director",
+      "topic": "entertainment",
+      "source": {
+        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
+        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "DAMAN",
+      "clue": "Union Territory where local MP offered sleeping space",
+      "topic": "current_affairs",
+      "source": {
+        "title": "No hotel rooms? Daman MP offers revellers beds on New Year’s Eve to avoid Gujarat cops",
+        "url": "https://indianexpress.com/article/political-pulse/daman-mp-umeshbhai-patel-hosts-327-new-year-revellers-overnight-to-shield-them-from-gujarat-prohibition-arrests-and-curb-drunk-driving-11029841/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "JAGDALE",
+      "clue": "Former national selector who expressed concern regarding Jaiswal's exclusion from the ODI squad",
+      "topic": "sports",
+      "source": {
+        "title": "Why Yashasvi Jaiswal should have been in India squad for Zimbabwe series",
+        "url": "https://indianexpress.com/article/sports/cricket/yashasvi-jaiswal-vijay-hazare-trophy-zimbabwe-odi-squad-omission-11029788/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "EDEN",
+      "clue": "Historic Kolkata stadium where the Indian captain returns to achieve a milestone",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit returns to Eden to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "LEBANON",
+      "clue": "Country where UN peacekeepers are drawing down",
+      "topic": "current_affairs",
+      "source": {
+        "title": "UN force begins ‘orderly’ withdrawal from Lebanon",
+        "url": "https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "7D",
+          "guess": "EDEN"
+        },
+        {
+          "word": "5D",
+          "guess": "DAMAN"
+        },
+        {
+          "word": "8A",
+          "guess": "LEBANON"
+        },
+        {
+          "word": "6A",
+          "guess": "JAGDALE"
+        },
+        {
+          "word": "4A",
+          "guess": "PATTINSON"
+        },
+        {
+          "word": "1A",
+          "guess": "MYSAAA"
+        },
+        {
+          "word": "2D",
+          "guess": "AGNIPATHS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "DAMAN"
+        },
+        {
+          "word": "8A",
+          "guess": "LEBANON"
+        },
+        {
+          "word": "7D",
+          "guess": "EDEN"
+        },
+        {
+          "word": "4A",
+          "guess": "PATTINSON"
+        },
+        {
+          "word": "2D",
+          "guess": "AGNEEPATH"
+        },
+        {
+          "word": "1A",
+          "guess": "MYSAAA"
+        },
+        {
+          "word": "3D",
+          "guess": "SARWATEE"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "DAMAN"
+        },
+        {
+          "word": "4A",
+          "guess": "PATTINSON"
+        },
+        {
+          "word": "2D",
+          "guess": "AGNEEPATH"
+        },
+        {
+          "word": "8A",
+          "guess": "LEBANON"
+        },
+        {
+          "word": "7D",
+          "guess": "EDEN"
+        },
+        {
+          "word": "1A",
+          "guess": "SIRIGA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "PRASADE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

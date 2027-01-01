@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-2",
-  "news_date": "2026-12-29",
+  "news_date": "2026-12-31",
   "grid": [
-    "M###S###S",
-    "A#M#H#K#T",
-    "L#AIRVANA",
-    "H#L#A#M#N",
-    "ANAND#B#C",
-    "R#Y#D#O#E",
-    "##S#H#J##",
-    "IMITATION",
-    "##A######"
+    "###F###D#",
+    "NPCI###E#",
+    "###D#D#C#",
+    "#TEENAGER",
+    "#####N#P#",
+    "#K###G#T#",
+    "MAHANADI#",
+    "#U###L#O#",
+    "INDIA##N#"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "MALHAR",
-      "clue": "Hindustani raga mentioned as being linked to the monsoon season",
-      "topic": "entertainment",
+      "col": 4,
+      "answer": "FIDE",
+      "clue": "International organization whose official handbook contains chess move and claim regulations",
+      "topic": "sports",
       "source": {
-        "title": "Bengaluru’s Rithu is where seasons find their voice in ragas",
-        "url": "https://www.thehindu.com/entertainment/music/bengalurus-rithu-is-where-seasons-find-their-voice-in-ragas/article71865625.ece",
-        "published_date": "2026-12-29"
+        "title": "Arbiters for World Blitz under fire after allowing incorrect draw claim against Bodhana",
+        "url": "https://indianexpress.com/article/sports/chess/world-blitz-arbiters-under-fire-bodhana-sivanandan-zhu-jiner-11027780/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "SHRADDHA",
-      "clue": "Actor who starred in the film Eetha",
+      "col": 8,
+      "answer": "DECEPTION",
+      "clue": "Keyword in the title of a period political spy thriller set in Gyeongseong",
       "topic": "entertainment",
       "source": {
-        "title": "Padmini Kolhapure, Nora Fathehi praise Shraddha Kapoor’s Eetha: ‘You have outdone yourself’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/padmini-kolhapure-and-nora-fathehi-praise-shraddha-kapoor-film-eetha-11025731/",
-        "published_date": "2026-12-29"
+        "title": "Best K-Dramas of 2026: ‘100 Days Of Deception,’ ‘Teach You A Lesson,’ ‘Make Me Tingle,’ and more",
+        "url": "https://www.thehindu.com/entertainment/movies/best-k-dramas-2026-100-days-of-deception-jinyoung-teach-you-a-lesson-gong-yoo-song-hye-kyo-tantara-kdrama/article71875346.ece",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "3D",
-      "direction": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "STANCE",
-      "clue": "Batting posture adjustment that helped a Vidarbha player find stability",
-      "topic": "sports",
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "NPCI",
+      "clue": "Regulatory body governing digital payment systems and transaction limits",
+      "topic": "current_affairs",
       "source": {
-        "title": "Staying stable, tweak in stance: How Yash Rathod cracked white-ball code",
-        "url": "https://indianexpress.com/article/sports/cricket/yash-rathod-cracks-white-ball-code-stable-tweak-stance-vidarbha-11026027/",
-        "published_date": "2026-12-29"
+        "title": "PhonePe, Google Pay get more time as NPCI defers 30% cap on UPI market share to Dec 2027",
+        "url": "https://indianexpress.com/article/business/phonepe-google-pay-get-more-time-as-npci-defers-30-cap-on-upi-market-share-to-dec-2027-11028788/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 2,
-      "col": 3,
-      "answer": "MALAYSIA",
-      "clue": "Country represented by Divyanshi’s semifinal opponent in the squash tournament",
-      "topic": "sports",
-      "source": {
-        "title": "Divyanshi Jain wins girls' U-15 title in Hong Kong squash",
-        "url": "https://www.thehindu.com/sport/other-sports/divyanshi-jain-wins-girls-u-15-title-in-hong-kong-squash/article71870097.ece",
-        "published_date": "2026-12-29"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "KAMBOJI",
-      "clue": "Raga used in a 90-minute concert by Shruthi Shankar Kumar",
+      "row": 3,
+      "col": 6,
+      "answer": "DANGAL",
+      "clue": "Aamir Khan sports drama that remains a box office benchmark",
       "topic": "entertainment",
       "source": {
-        "title": "Shruthi Shankar Kumar sets high expectations with her aesthetic recital",
-        "url": "https://www.thehindu.com/entertainment/music/shruthi-shankar-kumar-sets-high-expectations-with-her-aesthetic-recital/article71868076.ece",
-        "published_date": "2026-12-29"
+        "title": "Dhurandhar 2, Ramayana power India to Rs 17,903 cr worldwide box office haul in 2026",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dhurandhar-2-ramayana-power-india-to-rs-17903-cr-worldwide-box-office-2026-11028437/",
+        "published_date": "2026-12-31"
       }
     },
     {
-      "id": "6A",
+      "id": "5A",
       "direction": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "AIRVANA",
-      "clue": "Compact purifier being reviewed for urban homes troubled by city pollution",
-      "topic": "current_affairs",
+      "row": 4,
+      "col": 2,
+      "answer": "TEENAGER",
+      "clue": "A youthful athlete who surprised a multiple-time world champion in the semi-finals",
+      "topic": "sports",
       "source": {
-        "title": "Boon Airvana review: A ‘smart’ air purifier for compact urban homes",
-        "url": "https://indianexpress.com/article/technology/tech-reviews/boon-airvana-review-11025543/",
-        "published_date": "2026-12-29"
+        "title": "Teenager stuns 3-time World Champ Akane Yamaguchi at Japan nationals in new 15 points system",
+        "url": "https://indianexpress.com/article/sports/badminton/akane-yamaguchi-teenager-japan-nationals-new-15-point-system-11028388/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 2,
+      "answer": "KAUN",
+      "clue": "Game show where Amitabh recounts the whipping incident on set",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amitabh Bachchan recalls Ajay Devgn’s father being whipped on Reshma Aur Shera set: ‘He didn’t say a word’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amitabh-bachchan-recalls-ajay-devgns-father-being-whipped-on-reshma-aur-shera-set-11028559/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 5,
+      "row": 7,
       "col": 1,
-      "answer": "ANAND",
-      "clue": "Chess legend participating in the upcoming Kolkata tournament",
-      "topic": "sports",
+      "answer": "MAHANADI",
+      "clue": "Major river essential for irrigation and power generation in the region",
+      "topic": "current_affairs",
       "source": {
-        "title": "Tata Steel Chess India earns place in FIDE Circuit 2026–27",
-        "url": "https://indianexpress.com/article/sports/chess/tata-steel-chess-india-fide-circuit-2026-27-viswanathan-anand-11026086/",
-        "published_date": "2026-12-29"
+        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
+        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
+        "published_date": "2026-12-31"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 8,
+      "row": 9,
       "col": 1,
-      "answer": "IMITATION",
-      "clue": "Practice the government intends to prevent with stricter law proposals",
-      "topic": "current_affairs",
+      "answer": "INDIA",
+      "clue": "South Asian nation whose team leadership transition was recently analyzed by Agarkar",
+      "topic": "sports",
       "source": {
-        "title": "To close EU deal, Government proposes stricter law to prevent imitation of goods",
-        "url": "https://indianexpress.com/article/business/to-close-eu-deal-government-proposes-sweeping-changes-in-gi-bill-11026215/",
-        "published_date": "2026-12-29"
+        "title": "Agarkar gives a peek into how Gill became India’s ODI captain: ‘Numbers tell you the story’",
+        "url": "https://indianexpress.com/article/sports/cricket/shubman-gill-india-odi-captain-ajit-agarkar-numbers-runs-11028418/",
+        "published_date": "2026-12-31"
       }
     }
   ],
@@ -131,36 +131,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "AIRVANA"
-        },
-        {
-          "word": "7A",
-          "guess": "ANAND"
-        },
-        {
-          "word": "3D",
-          "guess": "STANCE"
-        },
-        {
-          "word": "8A",
-          "guess": "IMITATION"
+          "word": "1D",
+          "guess": "FIDE"
         },
         {
           "word": "2D",
-          "guess": "SHRADDHA"
+          "guess": "CREATURES"
         },
         {
-          "word": "1D",
-          "guess": "MALHAR"
+          "word": "3A",
+          "guess": "NPCI"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "DANGAL"
         },
         {
-          "word": "5D",
-          "guess": "RAGANAI"
+          "word": "5A",
+          "guess": "TEENAGER"
+        },
+        {
+          "word": "6D",
+          "guess": "QUIZ"
+        },
+        {
+          "word": "7A",
+          "guess": "MAHANADI"
+        },
+        {
+          "word": "8A",
+          "guess": "INDIA"
         }
       ],
       "gave_up": false,
@@ -170,75 +170,75 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "AIRVANA"
+          "word": "1D",
+          "guess": "FIDE"
         },
         {
           "word": "2D",
-          "guess": "SHRADDHA"
+          "guess": "DECEPTION"
         },
         {
-          "word": "3D",
-          "guess": "STANCE"
-        },
-        {
-          "word": "1D",
-          "guess": "MALHAR"
-        },
-        {
-          "word": "5D",
-          "guess": "KALANID"
-        },
-        {
-          "word": "7A",
-          "guess": "ANAND"
+          "word": "3A",
+          "guess": "NPCI"
         },
         {
           "word": "4D",
-          "guess": "MALAYSIA"
+          "guess": "DANGAL"
+        },
+        {
+          "word": "7A",
+          "guess": "MAHANADI"
         },
         {
           "word": "8A",
-          "guess": "IMITATION"
+          "guess": "INDIA"
+        },
+        {
+          "word": "6D",
+          "guess": "KAUN"
+        },
+        {
+          "word": "5A",
+          "guess": "TEENAGER"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 8
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "AIRVANA"
-        },
-        {
-          "word": "8A",
-          "guess": "IMITATION"
-        },
-        {
           "word": "1D",
-          "guess": "MALHAR"
+          "guess": "FIDE"
         },
         {
-          "word": "3D",
-          "guess": "STANCE"
-        },
-        {
-          "word": "2D",
-          "guess": "SHRADDHA"
-        },
-        {
-          "word": "4D",
-          "guess": "MALAYSIA"
-        },
-        {
-          "word": "5D",
-          "guess": "KALYANI"
+          "word": "3A",
+          "guess": "NPCI"
         },
         {
           "word": "7A",
-          "guess": "ANAND"
+          "guess": "MAHANADI"
+        },
+        {
+          "word": "8A",
+          "guess": "INDIA"
+        },
+        {
+          "word": "4D",
+          "guess": "DANGAL"
+        },
+        {
+          "word": "6D",
+          "guess": "KAUN"
+        },
+        {
+          "word": "5A",
+          "guess": "TEENAGER"
+        },
+        {
+          "word": "2D",
+          "guess": ""
         }
       ],
       "gave_up": false,

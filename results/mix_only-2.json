@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "mix_only-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#D#####Y#",
+    "#ANUPAMAA",
+    "#D#####M#",
+    "#A#O###A#",
+    "#RODRI#G#",
+    "###I#N#U#",
+    "N##S#D#C#",
+    "A##H#I#H#",
+    "MIYAZAKI#"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 2,
+      "answer": "DADAR",
+      "clue": "Mumbai area where the whistle artist grew up during his childhood",
+      "topic": "entertainment",
+      "source": {
+        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "YAMAGUCHI",
+      "clue": "Six-time world medallist upset by a teenager",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager stuns 3-time World Champ Akane Yamaguchi at Japan nationals in new 15 points system",
+        "url": "https://indianexpress.com/article/sports/badminton/akane-yamaguchi-teenager-japan-nationals-new-15-point-system-11028388/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "ANUPAMAA",
+      "clue": "Television show where the groom once played the character Samar Shah",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anupamaa actor Paras Kalnawat gets engaged to Arunika Khanna, drops romantic photos: ‘Its done bro’",
+        "url": "https://indianexpress.com/article/entertainment/television/anupamaa-actor-paras-kalnawat-gets-engaged-to-arunika-khanna-11028622/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 4,
+      "answer": "ODISHA",
+      "clue": "Eastern state currently disputing water sharing",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
+        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "RODRI",
+      "clue": "Spaniard named traffic controller by his coach",
+      "topic": "sports",
+      "source": {
+        "title": "Sanju Samson, Kumkum Mohod, Antonelli, Haaland: Indian Express writers look back on 2026",
+        "url": "https://indianexpress.com/article/sports/sanju-samson-kumkum-antonelli-haaland-world-cup-best-moments-2026-11027750/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "INDIA",
+      "clue": "Nation where banking systems faced tech issues",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tech issues put India’s banking system on edge as RBI flags emerging risks",
+        "url": "https://indianexpress.com/article/business/cyberattacks-india-banking-system-reserve-bank-of-india-risks-11028750/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 7,
+      "col": 1,
+      "answer": "NAM",
+      "clue": "Actress who played the conservative marketer in a rom-com",
+      "topic": "entertainment",
+      "source": {
+        "title": "Best K-Dramas of 2026: ‘100 Days Of Deception,’ ‘Teach You A Lesson,’ ‘Make Me Tingle,’ and more",
+        "url": "https://www.thehindu.com/entertainment/movies/best-k-dramas-2026-100-days-of-deception-jinyoung-teach-you-a-lesson-gong-yoo-song-hye-kyo-tantara-kdrama/article71875346.ece",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "MIYAZAKI",
+      "clue": "Senior player who defeated a teenager in the national final",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager stuns 3-time World Champ Akane Yamaguchi at Japan nationals in new 15 points system",
+        "url": "https://indianexpress.com/article/sports/badminton/akane-yamaguchi-teenager-japan-nationals-new-15-point-system-11028388/",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "ANUPAMAA"
+        },
+        {
+          "word": "4D",
+          "guess": "ODISHA"
+        },
+        {
+          "word": "2D",
+          "guess": "YAMAGUCHI"
+        },
+        {
+          "word": "6D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "1D",
+          "guess": "DADAR"
+        },
+        {
+          "word": "5A",
+          "guess": "RODRI"
+        },
+        {
+          "word": "7D",
+          "guess": "HNA"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "ANUPAMAA"
+        },
+        {
+          "word": "2D",
+          "guess": "YAMAGUCHI"
+        },
+        {
+          "word": "4D",
+          "guess": "ODISHA"
+        },
+        {
+          "word": "6D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "1D",
+          "guess": "DADAR"
+        },
+        {
+          "word": "5A",
+          "guess": "RODRI"
+        },
+        {
+          "word": "7D",
+          "guess": "EVA"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "YAMAGUCHI"
+        },
+        {
+          "word": "4D",
+          "guess": "ODISHA"
+        },
+        {
+          "word": "6D",
+          "guess": "INDIA"
+        },
+        {
+          "word": "3A",
+          "guess": "ANUPAMAA"
+        },
+        {
+          "word": "1D",
+          "guess": "DADAR"
+        },
+        {
+          "word": "5A",
+          "guess": "RADII"
+        },
+        {
+          "word": "7D",
+          "guess": "ALA"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

@@ -1,128 +1,128 @@
 {
   "puzzle_id": "baseline-1",
-  "news_date": "2026-12-28",
+  "news_date": "2026-12-30",
   "grid": [
-    "ATANA####",
-    "N#####K##",
-    "T#PRANAV#",
-    "H#I#N#R##",
-    "RATNAYAKE",
-    "O#T#N#C##",
-    "P###Y#H##",
-    "I##HASINA",
-    "C########"
+    "#O####A##",
+    "#P##K#U##",
+    "SUDHARSAN",
+    "#S##M#T##",
+    "Q#C#B#R##",
+    "AYUSHMAAN",
+    "T#B#O#L##",
+    "A#A#J#I##",
+    "R##VIJAY#"
   ],
   "words": [
-    {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "ATANA",
-      "clue": "Raga that features prominently in the concert performance",
-      "topic": "entertainment",
-      "source": {
-        "title": "Mylai Karthikeyan’s nagaswaram shines in an experimental musical setting",
-        "url": "https://www.thehindu.com/entertainment/music/mylai-karthikeyan-nagaswaram-experimental-chamber-concert-madhuradhwani/article71864873.ece",
-        "published_date": "2026-12-28"
-      }
-    },
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "ANTHROPIC",
-      "clue": "Company behind Claude, focused on AI safety and regulation",
+      "col": 2,
+      "answer": "OPUS",
+      "clue": "Advanced AI model cited for complex reasoning tasks",
       "topic": "current_affairs",
       "source": {
-        "title": "AI takeover in 2027? Geoffrey Hinton warns of ‘very bleak future’ if risks go unchecked",
-        "url": "https://indianexpress.com/article/technology/artificial-intelligence/ai-takeover-2027-geoffrey-hinton-bleak-future-11024243/",
-        "published_date": "2026-12-28"
+        "title": "Anthropic drops zero-data retention guarantee for select Claude users: Report",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/anthropic-claude-data-retention-policy-update-report-11027123/",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
+      "row": 1,
       "col": 7,
-      "answer": "KARACHI",
-      "clue": "City based team in the PSL that employed Wasim Akram as mentor",
+      "answer": "AUSTRALIA",
+      "clue": "Nation whose team drew a Test in Melbourne",
       "topic": "sports",
       "source": {
-        "title": "Wasim Akram: ‘Pakistan fans don’t watch India games anymore, it ruins their mood’",
-        "url": "https://indianexpress.com/article/sports/cricket/wasim-akram-pakistan-fans-dont-watch-india-ruins-mood-11024488/",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "PRANAV",
-      "clue": "Young chess player who defeated Magnus Carlsen for the rapid title",
-      "topic": "sports",
-      "source": {
-        "title": "Miracle of Istanbul: 45th seed Pranav beats Pragg, ends Magnus Carlsen’s reign to become World Rapid Champion",
-        "url": "https://indianexpress.com/article/sports/chess/pranav-praggnanandhaa-magnus-carlsen-world-rapid-champion-11024700/",
-        "published_date": "2026-12-28"
+        "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-australia-new-zealand-india-scenario-11026733/",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 3,
-      "col": 3,
-      "answer": "PITT",
-      "clue": "Hollywood star who plays a stuntman in a Fincher film",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘The Further Mis-Adventures of Cliff Booth’ movie review: Brad Pitt coasts on a tide of sunshine, stellar sound and sparkling dialogue",
-        "url": "https://www.thehindu.com/entertainment/movies/the-further-mis-adventures-of-cliff-booth-movie-review-brad-pitt-quentin-tarantino-david-fincher-once-upon-a-time-in-hollywood/article71864757.ece",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 3,
+      "row": 2,
       "col": 5,
-      "answer": "ANANYA",
-      "clue": "Star who successfully called all her exes on the show",
+      "answer": "KAMBHOJI",
+      "clue": "Musical raga that received expansive treatment during the recital",
       "topic": "entertainment",
       "source": {
-        "title": "‘Best Koffee episode was with Kangana Ranaut’: Karan Johar reacts to Rannvijay’s choice",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/best-koffee-episode-was-with-kangana-ranaut-karan-johar-reacts-to-rannvijays-choice-11024053/",
-        "published_date": "2026-12-28"
+        "title": "Vivek Sadasivam’s Kambhoji alapana showcases his musical strengths",
+        "url": "https://www.thehindu.com/entertainment/music/vivek-sadasivams-kambhoji-alapana-showcases-his-musical-strengths/article71872944.ece",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "5A",
+      "id": "4A",
       "direction": "across",
-      "row": 5,
+      "row": 3,
       "col": 1,
-      "answer": "RATNAYAKE",
-      "clue": "Sri Lankan spinner who tied for the most wickets in the series",
+      "answer": "SUDHARSAN",
+      "clue": "Skipper whose form helped his team early in the tournament",
       "topic": "sports",
       "source": {
-        "title": "Team India showcases its firepower in whitewash",
-        "url": "https://www.thehindu.com/sport/cricket/team-india-showcases-its-firepower-in-whitewash/article71866048.ece",
-        "published_date": "2026-12-28"
+        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
+        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "6A",
-      "direction": "across",
-      "row": 8,
-      "col": 4,
-      "answer": "HASINA",
-      "clue": "Ousted Prime Minister seeking political relevance after fleeing",
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "QATAR",
+      "clue": "Middle Eastern country where Lionel Messi won the trophy",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "CUBA",
+      "clue": "Caribbean nation where US military action concluded the year",
       "topic": "current_affairs",
       "source": {
-        "title": "For Sheikh Hasina, a political win, but not much ground mobilisation",
-        "url": "https://indianexpress.com/article/explained/sheikh-hasina-bangladesh-return-attempt-analysis-tarique-rahman-government-11024771/",
-        "published_date": "2026-12-28"
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "AYUSHMAAN",
+      "clue": "Son of Archana Puran Singh who purchased a property at age 27",
+      "topic": "entertainment",
+      "source": {
+        "title": "Archana Puran Singh’s holiday home is a 40-acre heritage property, had a view of Mt Everest",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/archana-puran-singh-holiday-home-40-acre-heritage-property-view-of-mt-everest-11027002/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 4,
+      "answer": "VIJAY",
+      "clue": "Mridangam artist who provided support at a musical recital",
+      "topic": "entertainment",
+      "source": {
+        "title": "Vivek Sadasivam’s Kambhoji alapana showcases his musical strengths",
+        "url": "https://www.thehindu.com/entertainment/music/vivek-sadasivams-kambhoji-alapana-showcases-his-musical-strengths/article71872944.ece",
+        "published_date": "2026-12-30"
       }
     }
   ],
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3A",
-          "guess": "PRANAV"
+          "word": "5D",
+          "guess": "QATAR"
         },
         {
-          "word": "2D",
-          "guess": "KARACHI"
+          "word": "6D",
+          "guess": "CUBA"
         },
         {
           "word": "3D",
-          "guess": "PITT"
+          "guess": "KAMBHOJI"
         },
         {
-          "word": "6A",
-          "guess": "HASINA"
+          "word": "4A",
+          "guess": "SUDHARSAN"
         },
         {
-          "word": "4D",
-          "guess": "ANANYA"
-        },
-        {
-          "word": "5A",
-          "guess": ""
-        },
-        {
-          "word": "1A",
-          "guess": "MAYAM"
+          "word": "2D",
+          "guess": "AUSTRALIA"
         },
         {
           "word": "1D",
-          "guess": "ANTHROPIC"
+          "guess": "OPUS"
+        },
+        {
+          "word": "7A",
+          "guess": "AYUSHMAAN"
+        },
+        {
+          "word": "8A",
+          "guess": "KIRAN"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "PITT"
-        },
-        {
           "word": "1D",
-          "guess": "ANTHROPIC"
-        },
-        {
-          "word": "3A",
-          "guess": "PRANAV"
-        },
-        {
-          "word": "6A",
-          "guess": "HASINA"
-        },
-        {
-          "word": "1A",
-          "guess": "ARABI"
+          "guess": "CLAU"
         },
         {
           "word": "2D",
-          "guess": "KARACHI"
+          "guess": "AUSTRALIA"
         },
         {
-          "word": "4D",
-          "guess": "ANUSHA"
+          "word": "3D",
+          "guess": "KAMBHOJI"
         },
         {
-          "word": "5A",
-          "guess": "RATNAYAKE"
+          "word": "5D",
+          "guess": "QATAR"
+        },
+        {
+          "word": "6D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "8A",
+          "guess": "VIJAY"
+        },
+        {
+          "word": "4A",
+          "guess": "PRIYANSHA"
+        },
+        {
+          "word": "7A",
+          "guess": "AYUSHMAAN"
         }
       ],
       "gave_up": false,
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "3A",
-          "guess": "PRANAV"
-        },
-        {
           "word": "1D",
-          "guess": "ANTHROPIC"
-        },
-        {
-          "word": "6A",
-          "guess": "HASINA"
-        },
-        {
-          "word": "3D",
-          "guess": "PITT"
-        },
-        {
-          "word": "1A",
-          "guess": "ABHOG"
+          "guess": "OPUS"
         },
         {
           "word": "2D",
-          "guess": "KARACHI"
+          "guess": "AUSTRALIA"
         },
         {
-          "word": "4D",
-          "guess": "ANANYA"
+          "word": "3D",
+          "guess": "KAMBHOJI"
         },
         {
-          "word": "5A",
-          "guess": "RATNAYAKE"
+          "word": "5D",
+          "guess": "QATAR"
+        },
+        {
+          "word": "6D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "KIRAN"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     }
   ]
 }

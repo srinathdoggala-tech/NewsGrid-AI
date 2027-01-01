@@ -51,15 +51,15 @@ def _cell_topics_and_nums(puzzle):
 
 
 def hero_banner_svg(final_puzzles, metrics_data=None):
-    delta_pct = "—"
+    delta_label = "—"
+    delta_color = "#34d399"
     on_target_str = "—"
-    pass_count = len(final_puzzles)
     if metrics_data and "final_comparison" in metrics_data:
         fc = metrics_data["final_comparison"]
         f_ot = fc["first"]["mean_off_target_per_puzzle"]
         l_ot = fc["learned"]["mean_off_target_per_puzzle"]
-        if f_ot > 0:
-            delta_pct = f"{(l_ot - f_ot) / f_ot * 100:+.1f}%"
+        delta_label = f"{f_ot:.2f} → {l_ot:.2f}"
+        delta_color = "#34d399" if l_ot <= f_ot else "#fbbf24"
         on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
 
     parts = [
@@ -79,18 +79,18 @@ def hero_banner_svg(final_puzzles, metrics_data=None):
         _t(52, 132, "NewsGrid AI", 58, "#f8fafc", "start", "800", 'letter-spacing="-1.2"'),
         _t(52, 170, "Turns real daily Indian news into 9×9 crosswords —", 19, "#cbd5e1"),
         _t(52, 196, "and calibrates itself autonomously from constrained readers.", 19, "#cbd5e1"),
-        _r(52, 232, 154, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(66, 260, delta_pct, 22, "#34d399", "start", "800"),
-        _t(66, 280, "Off-target delta", 11, "#94a3b8"),
-        _r(220, 232, 166, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(234, 260, on_target_str, 21, "#38bdf8", "start", "800"),
-        _t(234, 280, "On-target (5–6/8)", 11, "#94a3b8"),
-        _r(400, 232, 150, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(414, 260, "0 / 0", 22, "#fbbf24", "start", "800"),
-        _t(414, 280, "Cross / len violations", 10.5, "#94a3b8"),
-        _r(564, 232, 154, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
-        _t(578, 260, "0 Deps", 22, "#c4b5fd", "start", "800"),
-        _t(578, 280, "Python 3.11 stdlib", 11, "#94a3b8"),
+        _r(52, 232, 162, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(66, 260, delta_label, 20, delta_color, "start", "800"),
+        _t(66, 280, "Off-target (v0 → v1)", 10.5, "#94a3b8"),
+        _r(228, 232, 162, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(242, 260, on_target_str, 20, "#38bdf8", "start", "800"),
+        _t(242, 280, "On-target (5–6/8)", 10.5, "#94a3b8"),
+        _r(404, 232, 150, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(418, 260, "0 / 0", 22, "#fbbf24", "start", "800"),
+        _t(418, 280, "Cross / len violations", 10.5, "#94a3b8"),
+        _r(568, 232, 150, 62, "rgba(255,255,255,0.06)", "rgba(255,255,255,0.12)", 1, 10),
+        _t(582, 260, "0 Deps", 22, "#c4b5fd", "start", "800"),
+        _t(582, 280, "Python 3.11 stdlib", 10.5, "#94a3b8"),
     ]
     if final_puzzles:
         p = final_puzzles[0]

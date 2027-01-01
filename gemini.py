@@ -13,6 +13,7 @@ DEFAULT_MODEL = "gemini-3.1-flash-lite"
 MODEL = DEFAULT_MODEL
 MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
 REQUEST_TIMEOUT = 60
+MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 2 MB cap on API JSON responses
 # Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors`).
 used = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
 _current_role = "general"
@@ -81,7 +82,10 @@ def _post(body, model=None):
         data=json.dumps(body).encode(), headers={"x-goog-api-key": key, "Content-Type": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=REQUEST_TIMEOUT) as response:
-            return json.load(response)
+            raw = response.read(MAX_RESPONSE_BYTES + 1)
+            if len(raw) > MAX_RESPONSE_BYTES:
+                raise ValueError(f"Gemini response exceeded {MAX_RESPONSE_BYTES} bytes")
+            return json.loads(raw.decode("utf-8"))
     except urllib.error.HTTPError as error:
         message = _redact(error.read().decode("utf-8", "replace")[:600], key)
         if error.code == 400 and "thinking" in message.lower() and "thinkingConfig" in body.get("generationConfig", {}):

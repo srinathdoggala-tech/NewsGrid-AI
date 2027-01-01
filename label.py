@@ -2,8 +2,11 @@
 from urllib.parse import urlparse
 
 import gemini
-from gemini import ask
 from news import fetch_day
+
+
+def ask(prompt, schema, thinking=None, temperature=None):
+    return gemini.ask(prompt, schema, thinking=thinking, temperature=temperature)
 
 LABEL_BATCH = 50
 

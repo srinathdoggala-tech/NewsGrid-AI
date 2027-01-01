@@ -1,128 +1,128 @@
 {
   "puzzle_id": "final-1",
-  "news_date": "2026-12-28",
+  "news_date": "2026-12-30",
   "grid": [
-    "#R#K#####",
-    "KERALAM##",
-    "#N#N####H",
-    "HEAD####O",
-    "#G#L#R##M",
-    "#A#A#A##B",
-    "#D##SNEHA",
-    "#E###J##L",
-    "#SIDDIQUE"
+    "#RAJKOT##",
+    "##U#####C",
+    "RISHIKESH",
+    "B#T#####O",
+    "I#R##P##P",
+    "#SALMAN#R",
+    "##L##W##A",
+    "##I##A###",
+    "#BANDRA##"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
       "col": 2,
-      "answer": "RENEGADES",
-      "clue": "BBL team currently the subject of a potential $200 million sale",
+      "answer": "RAJKOT",
+      "clue": "Location where the Vijay Hazare trophy campaign began with five consecutive victories",
       "topic": "sports",
       "source": {
-        "title": "IPL franchise among six in fray to buy Melbourne Renegades for $200 million",
-        "url": "https://indianexpress.com/article/sports/cricket/ipl-franchise-in-fray-buy-melbourne-renegades-bbl-11024500/",
-        "published_date": "2026-12-28"
+        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
+        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "KANDLA",
-      "clue": "Gujarat port authority signing a major cargo terminal agreement with Essar",
-      "topic": "current_affairs",
+      "col": 3,
+      "answer": "AUSTRALIA",
+      "clue": "Cricket nation whose draw against New Zealand left India in a tight spot",
+      "topic": "sports",
       "source": {
-        "title": "Kandla port signs 30-year pact with Essar for ₹2,276-crore cargo terminal",
-        "url": "https://www.thehindu.com/business/kandla-port-signs-30-year-pact-with-essar-for-2276-crore-cargo-terminal/article71865771.ece",
-        "published_date": "2026-12-28"
+        "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-australia-new-zealand-india-scenario-11026733/",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "3A",
-      "direction": "across",
+      "id": "3D",
+      "direction": "down",
       "row": 2,
-      "col": 1,
-      "answer": "KERALAM",
-      "clue": "Indian state whose Chief Minister faces severe criticism regarding communal politics",
-      "topic": "current_affairs",
+      "col": 9,
+      "answer": "CHOPRA",
+      "clue": "Former opener calculating if remaining matches are enough for a legend to reach century",
+      "topic": "sports",
       "source": {
-        "title": "Keralam CM in hot water again with own party, ally over ‘crossing’ communal lines",
-        "url": "https://indianexpress.com/article/political-pulse/vd-satheesan-kerala-wedding-row-sonia-rahul-gandhi-remarks-11024760/",
-        "published_date": "2026-12-28"
+        "title": "Can Virat Kohli reach 100 hundreds? Not if he retires after 2027 World Cup, says former India opener",
+        "url": "https://indianexpress.com/article/sports/cricket/virat-kohli-100-centuries-hundreds-sachin-tendulkar-2027-world-cup-retirement-11027042/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "RISHIKESH",
+      "clue": "City where a legendary actor and a cricketer once crossed paths",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Virat Kohli has a spiritual side to him’: Amitabh Bachchan recalls their meeting in Rishikesh",
+        "url": "https://indianexpress.com/article/entertainment/television/virat-kohli-spiritual-side-amitabh-bachchan-meeting-in-rishikesh-kbc-11027223/",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 3,
-      "col": 9,
-      "answer": "HOMBALE",
-      "clue": "Production banner known for films like Kantara and Salaar",
-      "topic": "entertainment",
-      "source": {
-        "title": "Hombale Films announces new Kannada film with Ganesh",
-        "url": "https://www.thehindu.com/entertainment/movies/hombale-films-announces-new-kannada-film-with-ganesh/article71865033.ece",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 4,
       "col": 1,
-      "answer": "HEAD",
-      "clue": "Australian opener targeted by a major PSL franchise bid",
-      "topic": "sports",
+      "answer": "RBI",
+      "clue": "Central bank that flagged cyber threats and AI risks in 2026",
+      "topic": "current_affairs",
       "source": {
-        "title": "PSL and IPL can co-exist, says Multan Sultans owner",
-        "url": "https://indianexpress.com/article/sports/cricket/psl-ipl-co-exist-multan-sultans-owner-gohar-shah-11024540/",
-        "published_date": "2026-12-28"
+        "title": "Cyber threats, AI-driven attacks pose fresh risks to financial stability: RBI",
+        "url": "https://indianexpress.com/article/business/cyber-threats-ai-driven-attacks-pose-fresh-risks-to-financial-stability-rbi-11027317/",
+        "published_date": "2026-12-30"
       }
     },
     {
-      "id": "6D",
+      "id": "5D",
       "direction": "down",
       "row": 5,
       "col": 6,
-      "answer": "RANJI",
-      "clue": "Premier Indian first-class tournament cited for systems success",
-      "topic": "sports",
+      "answer": "PAWAR",
+      "clue": "Veteran leader whose biopic is being made on his political journey",
+      "topic": "current_affairs",
       "source": {
-        "title": "Wasim Akram: ‘Pakistan fans don’t watch India games anymore, it ruins their mood’",
-        "url": "https://indianexpress.com/article/sports/cricket/wasim-akram-pakistan-fans-dont-watch-india-ruins-mood-11024488/",
-        "published_date": "2026-12-28"
+        "title": "Biopic will be made on Sharad Pawar, party reveals first look",
+        "url": "https://www.thehindu.com/entertainment/movies/ncp-sp-chief-sharad-pawars-official-biopic-announced-supriya-sule-unveils-first-look/article71872192.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 2,
+      "answer": "SALMAN",
+      "clue": "First celebrity guest to appear on the ninth season of a popular chat show",
+      "topic": "entertainment",
+      "source": {
+        "title": "Koffee With Karan’s Koffee Awards: Shah Rukh Khan wins despite being a no-show",
+        "url": "https://indianexpress.com/article/entertainment/web-series/koffee-with-karan-koffee-awards-winners-list-shah-rukh-khan-ravi-kishan-ibrahim-ali-khan-kareena-kapoor-11027359/",
+        "published_date": "2026-12-30"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "SNEHA",
-      "clue": "Female half of the filmmaker duo directing the short film",
-      "topic": "entertainment",
-      "source": {
-        "title": "Shashank Arora: ‘Cinema is not a means of sustenance for me’",
-        "url": "https://www.thehindu.com/entertainment/movies/shashank-arora-oscars-2027-getar-hero-superboys-of-malegaon-titli-dibakar-banerjee-tees/article71864728.ece",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
       "col": 2,
-      "answer": "SIDDIQUE",
-      "clue": "Actor who portrays a senior lawyer character in the espionage action thriller",
+      "answer": "BANDRA",
+      "clue": "Upscale neighborhood where a filmmaker's new studio space is located",
       "topic": "entertainment",
       "source": {
-        "title": "Operation Tral trailer: Jayasurya, Ritika Singh go off-book as NIA officers in new actioner",
-        "url": "https://indianexpress.com/article/entertainment/malayalam/operation-tral-trailer-jayasurya-ritika-singh-go-off-book-as-nia-officers-in-new-actioner-11024555/",
-        "published_date": "2026-12-28"
+        "title": "Aditya Dhar’s B62 Studios lease three Mumbai properties for Rs 15.79 cr",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/aditya-dhars-studio-leases-three-mumbai-properties-for-rs-15-79-cr-11026768/",
+        "published_date": "2026-12-30"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "RENEGADES"
-        },
-        {
           "word": "2D",
-          "guess": "KANDLA"
+          "guess": "AUSTRALIA"
         },
         {
-          "word": "3A",
-          "guess": "KERALAM"
+          "word": "3D",
+          "guess": "CHOPRA"
         },
         {
-          "word": "5A",
-          "guess": "HEAD"
+          "word": "4A",
+          "guess": "RISHIKESH"
         },
         {
           "word": "4D",
-          "guess": "HOMBALE"
+          "guess": "RBI"
         },
         {
-          "word": "6D",
-          "guess": "RANJI"
+          "word": "5D",
+          "guess": "PAWAR"
         },
         {
-          "word": "7A",
-          "guess": ""
+          "word": "1A",
+          "guess": "RANCHI"
         },
         {
-          "word": "8A",
-          "guess": ""
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 6
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "1D",
-          "guess": "RENEGADES"
-        },
-        {
-          "word": "2D",
-          "guess": "KANDLA"
-        },
-        {
-          "word": "3A",
-          "guess": "KERALAM"
-        },
-        {
-          "word": "4D",
-          "guess": "HOMBALE"
+          "word": "6A",
+          "guess": "SALMAN"
         },
         {
           "word": "7A",
-          "guess": "SNEHA"
-        },
-        {
-          "word": "5A",
-          "guess": "HEAD"
-        },
-        {
-          "word": "6D",
-          "guess": "RANJI"
-        },
-        {
-          "word": "8A",
-          "guess": ""
+          "guess": "BANDRA"
         }
       ],
       "gave_up": false,
       "words_solved": 7
     },
     {
-      "persona": "current_affairs_fan",
+      "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KANDLA"
-        },
-        {
-          "word": "3A",
-          "guess": "KERALAM"
-        },
-        {
           "word": "4D",
-          "guess": "HOMBALE"
+          "guess": "RBI"
         },
         {
-          "word": "1D",
-          "guess": "RENEGADES"
+          "word": "5D",
+          "guess": "PAWAR"
         },
         {
-          "word": "5A",
-          "guess": "HEAD"
-        },
-        {
-          "word": "6D",
-          "guess": "RANJI"
+          "word": "4A",
+          "guess": "RISHIKESH"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "BANDRA"
         },
         {
-          "word": "8A",
+          "word": "2D",
+          "guess": "AUSTRALIA"
+        },
+        {
+          "word": "3D",
+          "guess": "CHOPRA"
+        },
+        {
+          "word": "1A",
+          "guess": "BARODA"
+        },
+        {
+          "word": "6A",
           "guess": ""
         }
       ],
       "gave_up": false,
       "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "AUSTRALIA"
+        },
+        {
+          "word": "4A",
+          "guess": "RISHIKESH"
+        },
+        {
+          "word": "4D",
+          "guess": "RBI"
+        },
+        {
+          "word": "5D",
+          "guess": "PAWAR"
+        },
+        {
+          "word": "3D",
+          "guess": "CHOPRA"
+        },
+        {
+          "word": "6A",
+          "guess": "BADRAM"
+        },
+        {
+          "word": "1A",
+          "guess": "RAJKOT"
+        },
+        {
+          "word": "7A",
+          "guess": "BANDRA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
     }
   ]
 }

@@ -371,195 +371,171 @@
       "by_persona": {
         "sports_fan": {
           "scores": [
-            6,
+            7,
             6,
             5,
-            8,
             6,
-            6,
-            6,
-            8,
+            5,
+            5,
+            7,
+            7,
             7
           ],
-          "mean": 6.444,
-          "target_hits": 6,
+          "mean": 6.111,
+          "target_hits": 5,
           "total": 9,
-          "target_hit_rate": 0.667,
-          "mae_from_midpoint": 1.056
+          "target_hit_rate": 0.556,
+          "mae_from_midpoint": 0.944
         },
         "entertainment_fan": {
           "scores": [
             6,
-            7,
             6,
-            7,
-            7,
+            6,
             5,
-            8,
-            8,
-            8
+            5,
+            5,
+            6,
+            6,
+            6
           ],
-          "mean": 6.889,
-          "target_hits": 3,
+          "mean": 5.667,
+          "target_hits": 9,
           "total": 9,
-          "target_hit_rate": 0.333,
-          "mae_from_midpoint": 1.5
+          "target_hit_rate": 1.0,
+          "mae_from_midpoint": 0.5
         },
         "current_affairs_fan": {
           "scores": [
-            7,
-            7,
+            5,
             6,
             5,
-            7,
+            5,
             6,
-            8,
-            8,
-            8
+            6,
+            6,
+            6,
+            6
           ],
-          "mean": 6.889,
-          "target_hits": 3,
+          "mean": 5.667,
+          "target_hits": 9,
           "total": 9,
-          "target_hit_rate": 0.333,
-          "mae_from_midpoint": 1.5
+          "target_hit_rate": 1.0,
+          "mae_from_midpoint": 0.5
         }
       },
-      "total_target_hits": 12,
+      "total_target_hits": 23,
       "total_persona_plays": 27,
-      "target_hit_rate": 0.444,
-      "mean_off_target_per_puzzle": 2.556,
-      "mean_words_solved": 6.741
+      "target_hit_rate": 0.852,
+      "mean_off_target_per_puzzle": 0.444,
+      "mean_words_solved": 5.815
     },
     "learned": {
       "by_persona": {
         "sports_fan": {
           "scores": [
-            6,
-            6,
-            6,
-            6,
             7,
+            8,
+            6,
+            6,
+            6,
             6,
             8,
             8,
-            7
+            8
           ],
-          "mean": 6.667,
-          "target_hits": 5,
+          "mean": 7,
+          "target_hits": 4,
           "total": 9,
-          "target_hit_rate": 0.556,
-          "mae_from_midpoint": 1.167
+          "target_hit_rate": 0.444,
+          "mae_from_midpoint": 1.5
         },
         "entertainment_fan": {
           "scores": [
-            7,
-            7,
             6,
-            7,
-            7,
             6,
+            6,
+            8,
+            7,
+            7,
             7,
             7,
             7
           ],
           "mean": 6.778,
-          "target_hits": 2,
+          "target_hits": 3,
           "total": 9,
-          "target_hit_rate": 0.222,
+          "target_hit_rate": 0.333,
           "mae_from_midpoint": 1.278
         },
         "current_affairs_fan": {
           "scores": [
-            6,
-            6,
-            6,
+            7,
+            7,
+            8,
             7,
             7,
             7,
-            5,
-            6,
-            8
+            8,
+            8,
+            7
           ],
-          "mean": 6.444,
-          "target_hits": 5,
+          "mean": 7.333,
+          "target_hits": 0,
           "total": 9,
-          "target_hit_rate": 0.556,
-          "mae_from_midpoint": 1.056
+          "target_hit_rate": 0.0,
+          "mae_from_midpoint": 1.833
         }
       },
-      "total_target_hits": 12,
+      "total_target_hits": 7,
       "total_persona_plays": 27,
-      "target_hit_rate": 0.444,
-      "mean_off_target_per_puzzle": 2,
-      "mean_words_solved": 6.63
+      "target_hit_rate": 0.259,
+      "mean_off_target_per_puzzle": 3.111,
+      "mean_words_solved": 7.037
     },
     "delta": {
-      "off_target_per_puzzle": -0.556,
-      "target_hit_rate": 0.0,
+      "off_target_per_puzzle": 2.667,
+      "target_hit_rate": -0.593,
       "significance": {
-        "mean_diff": -0.556,
-        "ci95_low": -1.333,
-        "ci95_high": 0.222,
-        "permutation_p": 0.3438,
+        "mean_diff": 2.667,
+        "ci95_low": 2,
+        "ci95_high": 3.222,
+        "permutation_p": 0.0039,
         "n_pairs": 9
       }
+    },
+    "day_level": {
+      "n_days": 3,
+      "by_day": [
+        {
+          "day": "2026-12-30",
+          "first_mean": 0.333,
+          "learned_mean": 2.333,
+          "diff": 2.0
+        },
+        {
+          "day": "2026-12-31",
+          "first_mean": 0,
+          "learned_mean": 2.333,
+          "diff": 2.333
+        },
+        {
+          "day": "2027-01-01",
+          "first_mean": 1,
+          "learned_mean": 4.667,
+          "diff": 3.667
+        }
+      ],
+      "mean_day_diff": 2.667
     }
   },
   "final_puzzles": [
     {
       "puzzle_id": "final-1",
-      "news_date": "2026-12-28",
+      "news_date": "2026-12-30",
       "scores": {
-        "sports_fan": 6,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 6
-      },
-      "off_target": 1,
-      "target_hits": 2,
-      "total_personas": 3,
-      "give_ups": 0,
-      "midpoint_mae": 0.833,
-      "solve_accuracy": 0.792,
-      "ambiguity_proxy_wrong_guess_rate": 0.0,
-      "wrong_nonempty_guesses": 0,
-      "wrong_empty_guesses": 5,
-      "crossing_violations": 0,
-      "crossing_violation_rate": 0.0,
-      "wrong_length_guesses": 0,
-      "wrong_length_rate": 0.0,
-      "crossings": 9,
-      "grid_fill_ratio": 0.5185,
-      "avg_clue_words": 10.12,
-      "max_clue_words": 12,
-      "leak_free_rate": 1.0,
-      "non_lazy_rate": 1.0,
-      "generic_answer_count": 0,
-      "partial_noun_count": 0,
-      "taste_flag_count": 0,
-      "unique_sources": 8,
-      "topic_counts": {
-        "sports": 3,
-        "current_affairs": 2,
-        "entertainment": 3
-      },
-      "creator_stats": {
-        "raw_candidates": 84,
-        "code_rejected": 12,
-        "editor_checked": 72,
-        "editor_rejected": 7,
-        "editor_rejection_rate": 0.097,
-        "pool_size": 54,
-        "mix_changed": false,
-        "own_headline_matches": 4,
-        "headline_words": 4
-      }
-    },
-    {
-      "puzzle_id": "final-2",
-      "news_date": "2026-12-29",
-      "scores": {
-        "sports_fan": 6,
-        "entertainment_fan": 7,
+        "sports_fan": 7,
+        "entertainment_fan": 6,
         "current_affairs_fan": 7
       },
       "off_target": 2,
@@ -575,10 +551,10 @@
       "crossing_violation_rate": 0.0,
       "wrong_length_guesses": 0,
       "wrong_length_rate": 0.0,
-      "crossings": 10,
-      "grid_fill_ratio": 0.5679,
-      "avg_clue_words": 9.5,
-      "max_clue_words": 11,
+      "crossings": 8,
+      "grid_fill_ratio": 0.5185,
+      "avg_clue_words": 12,
+      "max_clue_words": 14,
       "leak_free_rate": 1.0,
       "non_lazy_rate": 1.0,
       "generic_answer_count": 0,
@@ -586,65 +562,113 @@
       "taste_flag_count": 0,
       "unique_sources": 8,
       "topic_counts": {
-        "entertainment": 3,
-        "sports": 3,
-        "current_affairs": 2
-      },
-      "creator_stats": {
-        "raw_candidates": 168,
-        "code_rejected": 23,
-        "editor_checked": 145,
-        "editor_rejected": 29,
-        "editor_rejection_rate": 0.2,
-        "pool_size": 96,
-        "mix_changed": false,
-        "own_headline_matches": 4,
-        "headline_words": 4
-      }
-    },
-    {
-      "puzzle_id": "final-3",
-      "news_date": "2026-12-30",
-      "scores": {
-        "sports_fan": 8,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 5
-      },
-      "off_target": 3,
-      "target_hits": 1,
-      "total_personas": 3,
-      "give_ups": 0,
-      "midpoint_mae": 1.5,
-      "solve_accuracy": 0.833,
-      "ambiguity_proxy_wrong_guess_rate": 0.75,
-      "wrong_nonempty_guesses": 3,
-      "wrong_empty_guesses": 1,
-      "crossing_violations": 0,
-      "crossing_violation_rate": 0.0,
-      "wrong_length_guesses": 0,
-      "wrong_length_rate": 0.0,
-      "crossings": 9,
-      "grid_fill_ratio": 0.5062,
-      "avg_clue_words": 8.75,
-      "max_clue_words": 11,
-      "leak_free_rate": 1.0,
-      "non_lazy_rate": 1.0,
-      "generic_answer_count": 0,
-      "partial_noun_count": 0,
-      "taste_flag_count": 0,
-      "unique_sources": 7,
-      "topic_counts": {
         "sports": 3,
         "entertainment": 3,
         "current_affairs": 2
       },
       "creator_stats": {
         "raw_candidates": 84,
-        "code_rejected": 12,
-        "editor_checked": 72,
-        "editor_rejected": 6,
-        "editor_rejection_rate": 0.083,
-        "pool_size": 56,
+        "code_rejected": 21,
+        "editor_checked": 63,
+        "editor_rejected": 16,
+        "editor_rejection_rate": 0.254,
+        "pool_size": 26,
+        "mix_changed": false,
+        "own_headline_matches": 4,
+        "headline_words": 4
+      }
+    },
+    {
+      "puzzle_id": "final-2",
+      "news_date": "2026-12-31",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 7
+      },
+      "off_target": 3,
+      "target_hits": 1,
+      "total_personas": 3,
+      "give_ups": 0,
+      "midpoint_mae": 1.5,
+      "solve_accuracy": 0.875,
+      "ambiguity_proxy_wrong_guess_rate": 0.667,
+      "wrong_nonempty_guesses": 2,
+      "wrong_empty_guesses": 1,
+      "crossing_violations": 0,
+      "crossing_violation_rate": 0.0,
+      "wrong_length_guesses": 0,
+      "wrong_length_rate": 0.0,
+      "crossings": 8,
+      "grid_fill_ratio": 0.4938,
+      "avg_clue_words": 11,
+      "max_clue_words": 13,
+      "leak_free_rate": 1.0,
+      "non_lazy_rate": 1.0,
+      "generic_answer_count": 0,
+      "partial_noun_count": 0,
+      "taste_flag_count": 0,
+      "unique_sources": 8,
+      "topic_counts": {
+        "sports": 3,
+        "entertainment": 3,
+        "current_affairs": 2
+      },
+      "creator_stats": {
+        "raw_candidates": 164,
+        "code_rejected": 33,
+        "editor_checked": 131,
+        "editor_rejected": 52,
+        "editor_rejection_rate": 0.397,
+        "pool_size": 40,
+        "mix_changed": true,
+        "own_headline_matches": 5,
+        "headline_words": 5
+      }
+    },
+    {
+      "puzzle_id": "final-3",
+      "news_date": "2027-01-01",
+      "scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 8
+      },
+      "off_target": 5,
+      "target_hits": 0,
+      "total_personas": 3,
+      "give_ups": 0,
+      "midpoint_mae": 2.167,
+      "solve_accuracy": 0.958,
+      "ambiguity_proxy_wrong_guess_rate": 1.0,
+      "wrong_nonempty_guesses": 1,
+      "wrong_empty_guesses": 0,
+      "crossing_violations": 0,
+      "crossing_violation_rate": 0.0,
+      "wrong_length_guesses": 0,
+      "wrong_length_rate": 0.0,
+      "crossings": 9,
+      "grid_fill_ratio": 0.5679,
+      "avg_clue_words": 10.12,
+      "max_clue_words": 12,
+      "leak_free_rate": 1.0,
+      "non_lazy_rate": 1.0,
+      "generic_answer_count": 0,
+      "partial_noun_count": 0,
+      "taste_flag_count": 0,
+      "unique_sources": 8,
+      "topic_counts": {
+        "current_affairs": 2,
+        "sports": 3,
+        "entertainment": 3
+      },
+      "creator_stats": {
+        "raw_candidates": 168,
+        "code_rejected": 43,
+        "editor_checked": 125,
+        "editor_rejected": 41,
+        "editor_rejection_rate": 0.328,
+        "pool_size": 43,
         "mix_changed": false,
         "own_headline_matches": 4,
         "headline_words": 4
@@ -654,47 +678,47 @@
   "baseline_puzzles": [
     {
       "puzzle_id": "baseline-1",
-      "news_date": "2026-12-28",
+      "news_date": "2026-12-30",
       "scores": {
-        "sports_fan": 6,
+        "sports_fan": 7,
         "entertainment_fan": 6,
-        "current_affairs_fan": 7
+        "current_affairs_fan": 5
       },
       "off_target": 1,
       "target_hits": 2,
       "total_personas": 3,
       "give_ups": 0,
       "midpoint_mae": 0.833,
-      "solve_accuracy": 0.792,
-      "ambiguity_proxy_wrong_guess_rate": 0.8,
+      "solve_accuracy": 0.75,
+      "ambiguity_proxy_wrong_guess_rate": 0.667,
       "wrong_nonempty_guesses": 4,
-      "wrong_empty_guesses": 1,
+      "wrong_empty_guesses": 2,
       "crossing_violations": 0,
       "crossing_violation_rate": 0.0,
       "wrong_length_guesses": 0,
       "wrong_length_rate": 0.0,
-      "crossings": 10,
-      "grid_fill_ratio": 0.5185,
-      "avg_clue_words": 10,
+      "crossings": 9,
+      "grid_fill_ratio": 0.5432,
+      "avg_clue_words": 9.25,
       "max_clue_words": 12,
       "leak_free_rate": 1.0,
       "non_lazy_rate": 1.0,
       "generic_answer_count": 0,
       "partial_noun_count": 0,
       "taste_flag_count": 0,
-      "unique_sources": 8,
+      "unique_sources": 7,
       "topic_counts": {
-        "entertainment": 3,
         "current_affairs": 2,
-        "sports": 3
+        "sports": 3,
+        "entertainment": 3
       },
       "creator_stats": {
-        "raw_candidates": 84,
-        "code_rejected": 17,
-        "editor_checked": 67,
-        "editor_rejected": 8,
-        "editor_rejection_rate": 0.119,
-        "pool_size": 56,
+        "raw_candidates": 168,
+        "code_rejected": 44,
+        "editor_checked": 124,
+        "editor_rejected": 56,
+        "editor_rejection_rate": 0.452,
+        "pool_size": 36,
         "mix_changed": false,
         "own_headline_matches": 3,
         "headline_words": 3
@@ -702,27 +726,27 @@
     },
     {
       "puzzle_id": "baseline-2",
-      "news_date": "2026-12-29",
+      "news_date": "2026-12-31",
       "scores": {
-        "sports_fan": 8,
-        "entertainment_fan": 7,
+        "sports_fan": 6,
+        "entertainment_fan": 5,
         "current_affairs_fan": 5
       },
-      "off_target": 3,
-      "target_hits": 1,
+      "off_target": 0,
+      "target_hits": 3,
       "total_personas": 3,
       "give_ups": 0,
-      "midpoint_mae": 1.5,
-      "solve_accuracy": 0.833,
-      "ambiguity_proxy_wrong_guess_rate": 0.75,
-      "wrong_nonempty_guesses": 3,
-      "wrong_empty_guesses": 1,
+      "midpoint_mae": 0.5,
+      "solve_accuracy": 0.667,
+      "ambiguity_proxy_wrong_guess_rate": 0.625,
+      "wrong_nonempty_guesses": 5,
+      "wrong_empty_guesses": 3,
       "crossing_violations": 0,
       "crossing_violation_rate": 0.0,
       "wrong_length_guesses": 0,
       "wrong_length_rate": 0.0,
-      "crossings": 10,
-      "grid_fill_ratio": 0.5309,
+      "crossings": 8,
+      "grid_fill_ratio": 0.5679,
       "avg_clue_words": 9.88,
       "max_clue_words": 12,
       "leak_free_rate": 1.0,
@@ -730,49 +754,49 @@
       "generic_answer_count": 0,
       "partial_noun_count": 0,
       "taste_flag_count": 0,
-      "unique_sources": 8,
+      "unique_sources": 7,
       "topic_counts": {
         "sports": 3,
         "current_affairs": 2,
         "entertainment": 3
       },
       "creator_stats": {
-        "raw_candidates": 84,
-        "code_rejected": 7,
-        "editor_checked": 77,
-        "editor_rejected": 7,
-        "editor_rejection_rate": 0.091,
-        "pool_size": 52,
-        "mix_changed": false,
-        "own_headline_matches": 3,
-        "headline_words": 3
+        "raw_candidates": 168,
+        "code_rejected": 22,
+        "editor_checked": 146,
+        "editor_rejected": 24,
+        "editor_rejection_rate": 0.164,
+        "pool_size": 53,
+        "mix_changed": true,
+        "own_headline_matches": 4,
+        "headline_words": 4
       }
     },
     {
       "puzzle_id": "baseline-3",
-      "news_date": "2026-12-30",
+      "news_date": "2027-01-01",
       "scores": {
-        "sports_fan": 6,
-        "entertainment_fan": 8,
-        "current_affairs_fan": 8
+        "sports_fan": 7,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
       },
-      "off_target": 4,
-      "target_hits": 1,
+      "off_target": 1,
+      "target_hits": 2,
       "total_personas": 3,
       "give_ups": 0,
-      "midpoint_mae": 1.833,
-      "solve_accuracy": 0.917,
-      "ambiguity_proxy_wrong_guess_rate": 0.5,
-      "wrong_nonempty_guesses": 1,
-      "wrong_empty_guesses": 1,
+      "midpoint_mae": 0.833,
+      "solve_accuracy": 0.792,
+      "ambiguity_proxy_wrong_guess_rate": 0.6,
+      "wrong_nonempty_guesses": 3,
+      "wrong_empty_guesses": 2,
       "crossing_violations": 0,
       "crossing_violation_rate": 0.0,
       "wrong_length_guesses": 0,
       "wrong_length_rate": 0.0,
-      "crossings": 10,
-      "grid_fill_ratio": 0.5062,
-      "avg_clue_words": 10,
-      "max_clue_words": 11,
+      "crossings": 7,
+      "grid_fill_ratio": 0.5309,
+      "avg_clue_words": 9.25,
+      "max_clue_words": 12,
       "leak_free_rate": 1.0,
       "non_lazy_rate": 1.0,
       "generic_answer_count": 0,
@@ -785,12 +809,12 @@
         "current_affairs": 2
       },
       "creator_stats": {
-        "raw_candidates": 84,
-        "code_rejected": 13,
-        "editor_checked": 71,
-        "editor_rejected": 10,
-        "editor_rejection_rate": 0.141,
-        "pool_size": 53,
+        "raw_candidates": 168,
+        "code_rejected": 37,
+        "editor_checked": 131,
+        "editor_rejected": 34,
+        "editor_rejection_rate": 0.26,
+        "pool_size": 48,
         "mix_changed": false,
         "own_headline_matches": 3,
         "headline_words": 3
@@ -956,39 +980,44 @@
     }
   },
   "gemini_usage": {
-    "calls": 237,
-    "input_tokens": 704418,
-    "output_tokens": 303198,
-    "errors": 20,
+    "calls": 230,
+    "input_tokens": 828263,
+    "output_tokens": 394242,
+    "errors": 9,
     "by_role": {
       "label": {
         "calls": 3,
-        "input_tokens": 12342,
-        "output_tokens": 7092
+        "input_tokens": 12244,
+        "output_tokens": 4247
       },
       "player_read": {
         "calls": 17,
-        "input_tokens": 91110,
-        "output_tokens": 20339
+        "input_tokens": 90077,
+        "output_tokens": 19564
       },
       "creator_write": {
-        "calls": 21,
-        "input_tokens": 220585,
-        "output_tokens": 114585
+        "calls": 33,
+        "input_tokens": 347432,
+        "output_tokens": 178883
       },
       "creator_review": {
-        "calls": 8,
-        "input_tokens": 35752,
-        "output_tokens": 16122
+        "calls": 12,
+        "input_tokens": 49754,
+        "output_tokens": 16146
+      },
+      "creator_ambiguity": {
+        "calls": 11,
+        "input_tokens": 12742,
+        "output_tokens": 9241
       },
       "player_solve": {
-        "calls": 188,
-        "input_tokens": 344629,
-        "output_tokens": 145060
+        "calls": 154,
+        "input_tokens": 316014,
+        "output_tokens": 166161
       }
     },
     "by_model": {
-      "gemini-3.1-flash-lite": 237
+      "gemini-3.1-flash-lite": 230
     }
   }
 }

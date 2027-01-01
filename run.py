@@ -35,9 +35,22 @@ from learner import (
 from player import play_all, read_news
 
 OUT = Path(__file__).with_name("results")
-LEARNING_DAYS = ["2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27"]
-FINAL_DAYS = ["2026-12-28", "2026-12-29", "2026-12-30"]
 REPEATS = 3
+
+
+def default_days(today=None):
+    """Return 5 rolling learning days and 3 disjoint final days ending yesterday (in NEWS_TIMEZONE)."""
+    if today is None:
+        tz = news.get_target_timezone()
+        today = datetime.now(tz).date()
+    from datetime import timedelta
+    yesterday = today - timedelta(days=1)
+    learning = [(yesterday - timedelta(days=i)).isoformat() for i in range(7, 2, -1)]
+    final_d = [(yesterday - timedelta(days=i)).isoformat() for i in range(2, -1, -1)]
+    return learning, final_d
+
+
+LEARNING_DAYS, FINAL_DAYS = default_days()
 
 
 class Colors:
@@ -418,15 +431,16 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     command, days = (sys.argv[1:2] or [""])[0], sys.argv[2:]
     if command == "learn":
-        learn(days or LEARNING_DAYS)
+        learn(days or default_days()[0])
     elif command == "final":
-        final(days or FINAL_DAYS)
+        final(days or default_days()[1])
     elif command == "ablate":
-        ablate(days or FINAL_DAYS)
+        ablate(days or default_days()[1])
     elif command == "all":
-        learn(LEARNING_DAYS)
-        final(FINAL_DAYS)
-        ablate(FINAL_DAYS)
+        l_days, f_days = default_days()
+        learn(l_days)
+        final(f_days)
+        ablate(f_days)
     else:
         raise SystemExit(__doc__)
     print("Gemini used:", gemini.used, flush=True)

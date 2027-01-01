@@ -1,0 +1,71 @@
+{
+  "day": "2026-12-31",
+  "first": [
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 5
+    },
+    {
+      "sports_fan": 5,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 6
+    },
+    {
+      "sports_fan": 5,
+      "entertainment_fan": 5,
+      "current_affairs_fan": 6
+    }
+  ],
+  "learned": [
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 8,
+      "current_affairs_fan": 7
+    },
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 7
+    },
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 7
+    }
+  ],
+  "mix_only": [
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 5
+    },
+    {
+      "sports_fan": 6,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    },
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 6
+    }
+  ],
+  "rules_only": [
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 7,
+      "current_affairs_fan": 7
+    },
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 8
+    },
+    {
+      "sports_fan": 7,
+      "entertainment_fan": 6,
+      "current_affairs_fan": 7
+    }
+  ]
+}

@@ -64,6 +64,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  function safeUrl(url) {
+    const raw = String(url ?? "").trim();
+    return /^https?:\/\//i.test(raw) ? raw : "";
+  }
+
   async function fetchJSON(name) {
     try {
       const res = await fetch(`${BASE}${name}`, { cache: "no-store" });
@@ -141,16 +146,21 @@
     const firstBrier = rounds.find((r) => r.pre_round_brier != null)?.pre_round_brier;
 
     if (fc) {
-      $("hero-off-target").textContent = fc.learned.mean_off_target_per_puzzle.toFixed(2);
+      const fOt = fc.first.mean_off_target_per_puzzle;
+      const lOt = fc.learned.mean_off_target_per_puzzle;
+      $("hero-off-target").textContent = lOt.toFixed(2);
+      const lbl = $("hero-off-target-label");
+      if (lbl) lbl.textContent = `v1 off-target (v0: ${fOt.toFixed(2)})`;
       const sig = fc.delta.significance;
-      const pct = fc.first.mean_off_target_per_puzzle
-        ? ((fc.delta.off_target_per_puzzle / fc.first.mean_off_target_per_puzzle) * 100).toFixed(1)
-        : "0.0";
+      const pct = fOt ? ((fc.delta.off_target_per_puzzle / fOt) * 100).toFixed(1) : "0.0";
+      const dl = fc.day_level?.by_day?.length
+        ? " Day-level: " + fc.day_level.by_day.map((d) => `${d.day} ${d.first_mean.toFixed(2)} to ${d.learned_mean.toFixed(2)} (${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)})`).join("; ") + "."
+        : "";
       $("sig-note").textContent =
         `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (${pct}%). ` +
         (sig
-          ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} pairs.`
-          : "");
+          ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} replay pairs.`
+          : "") + dl;
     }
     if (lastBrier != null && firstBrier != null) {
       $("hero-brier").textContent = lastBrier.toFixed(3);
@@ -694,8 +704,9 @@
       btn.type = "button";
       btn.className = `clue-row${w.id === app.activeWordId ? " is-selected" : ""}`;
       btn.dataset.wordId = w.id;
-      const srcLink = w.source?.url
-        ? `<a class="clue-source" href="${esc(w.source.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Source (${esc(w.source.published_date)})</a>`
+      const href = safeUrl(w.source?.url);
+      const srcLink = href
+        ? `<a class="clue-source" href="${esc(href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Source (${esc(w.source.published_date)})</a>`
         : "";
       btn.innerHTML = `<span class="clue-id">${esc(w.id)}</span>
         <span class="clue-body">${esc(w.clue)} <span class="mono" style="color:var(--color-muted);font-size:var(--text-xs);">(${w.answer.length})</span><br>${srcLink}</span>`;
@@ -826,6 +837,8 @@
     const puzzleSpecs = [
       "final-1", "final-2", "final-3",
       "baseline-1", "baseline-2", "baseline-3",
+      "mix_only-1", "mix_only-2", "mix_only-3",
+      "rules_only-1", "rules_only-2", "rules_only-3",
       "round-1", "round-2", "round-3", "round-4", "round-5",
       "practice-1", "practice-2", "practice-3", "practice-4", "practice-5",
     ].map(async (id) => ({ id, puzzle: await fetchJSON(`${id}.json`) }));

@@ -15,7 +15,7 @@
     <div class="container topbar-inner">
       <a class="brand" href="#overview" aria-label="NewsGrid AI home">
         <span>NewsGrid AI</span>
-        <span class="brand-edition">Dec 2026</span>
+        <span class="brand-edition">Jan 2027</span>
       </a>
       <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
         <button class="nav-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="view-overview" type="button">Overview</button>
@@ -38,8 +38,8 @@
           </div>
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
-              <div class="stat-val stat-val--accent" id="hero-off-target">2.00</div>
-              <div class="stat-label">Off-target (vs 2.56)</div>
+              <div class="stat-val stat-val--accent" id="hero-off-target">3.11</div>
+              <div class="stat-label" id="hero-off-target-label">v1 off-target (v0: 0.44)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-brier">0.142</div>
@@ -50,7 +50,7 @@
               <div class="stat-label">Crossing / length errors</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-pass">14 / 14</div>
+              <div class="stat-val" id="hero-pass">20 / 20</div>
               <div class="stat-label">check_puzzle.py pass</div>
             </div>
           </div>
@@ -58,7 +58,7 @@
 
         <figure class="plate" aria-label="Interactive isometric crossword grid of final-1">
           <div class="plate-head">
-            <span class="plate-name">final-1, 28 Dec 2026</span>
+            <span class="plate-name">final-1, 30 Dec 2026</span>
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
@@ -80,7 +80,7 @@
             <article class="sheet">
               <div class="sheet-head">
                 <h2>Unseen 3-day evaluation</h2>
-                <span class="caption" id="eval-meta">28 to 30 Dec 2026, 3 repeats per puzzle</span>
+                <span class="caption" id="eval-meta">30 Dec 2026 to 01 Jan 2027, 3 repeats per puzzle</span>
               </div>
               <div class="table-wrap">
                 <table class="ledger" id="comparison-table">
@@ -151,7 +151,7 @@
               <article class="well">
                 <div class="sheet-head">
                   <h2>Constraint and taste audit</h2>
-                  <span class="caption">All 14 saved puzzles</span>
+                  <span class="caption">All 20 saved puzzles</span>
                 </div>
                 <div class="table-wrap">
                   <table class="ledger">
@@ -333,8 +333,8 @@
         </div>
         <pre class="code-sample"><span class="code-head">command</span>
 python -u run.py learn
-python -u run.py final 2026-12-28 2026-12-29 2026-12-30
-python -u run.py ablate 2026-12-28 2026-12-29 2026-12-30
+python -u run.py final 2026-12-30 2026-12-31 2027-01-01
+python -u run.py ablate 2026-12-30 2026-12-31 2027-01-01
 python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json</pre>
       </div>
     </section>

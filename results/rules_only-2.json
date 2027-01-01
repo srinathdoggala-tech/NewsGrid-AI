@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "rules_only-2",
+  "news_date": "2026-12-31",
+  "grid": [
+    "##ZHU#B#D",
+    "#M#A##R#R",
+    "MALAIKA#I",
+    "#H#L##N#S",
+    "#ANAHAT#H",
+    "#N#N##F#Y",
+    "BANDIPORA",
+    "#D####R#M",
+    "#I####D##"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "ZHU",
+      "clue": "Player who controversially claimed a draw in the blitz final",
+      "topic": "sports",
+      "source": {
+        "title": "Arbiters for World Blitz under fire after allowing incorrect draw claim against Bodhana",
+        "url": "https://indianexpress.com/article/sports/chess/world-blitz-arbiters-under-fire-bodhana-sivanandan-zhu-jiner-11027780/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "HAALAND",
+      "clue": "Blonde behemoth who scored a brace against Brazil in 2026",
+      "topic": "sports",
+      "source": {
+        "title": "Sanju Samson, Kumkum Mohod, Antonelli, Haaland: Indian Express writers look back on 2026",
+        "url": "https://indianexpress.com/article/sports/sanju-samson-kumkum-antonelli-haaland-world-cup-best-moments-2026-11027750/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "BRANTFORD",
+      "clue": "Hometown where the Jumanji friends meet at a diner",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Jumanji: Open World’ movie review: For a final throw of the CGI dice",
+        "url": "https://www.thehindu.com/entertainment/movies/jumanji-open-world-movie-review-for-a-final-throw-of-the-cgi-dice-dwanye-johnson-jack-black-kevin-hart/article71876533.ece",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "DRISHYAM",
+      "clue": "Crime thriller franchise starring Ajay Devgn at #6",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dhurandhar 2, Ramayana power India to Rs 17,903 cr worldwide box office haul in 2026",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dhurandhar-2-ramayana-power-india-to-rs-17903-cr-worldwide-box-office-2026-11028437/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "MAHANADI",
+      "clue": "River currently at the centre of a water dispute between two Indian states",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
+        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "MALAIKA",
+      "clue": "Jury member who identified the most consistent guest on Koffee",
+      "topic": "entertainment",
+      "source": {
+        "title": "Malaika Arora names ex Arjun Kapoor as the ‘most consistent’ guest on Koffee With Karan",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/malaika-arora-names-ex-arjun-kapoor-as-the-most-consistent-guest-on-koffee-with-karan-11028448/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 2,
+      "answer": "ANAHAT",
+      "clue": "Teenage squash player who defeated an eight-time champion",
+      "topic": "sports",
+      "source": {
+        "title": "Sanju Samson, Kumkum Mohod, Antonelli, Haaland: Indian Express writers look back on 2026",
+        "url": "https://indianexpress.com/article/sports/sanju-samson-kumkum-antonelli-haaland-world-cup-best-moments-2026-11027750/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "BANDIPORA",
+      "clue": "J&K district where relief operations were conducted after the avalanche",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Avalanche buries J&K village near LoC: Rescue teams battle snow and bad weather to reach missing residents",
+        "url": "https://indianexpress.com/article/india/jammu-kashmir-gurez-avalanche-tulail-rescue-death-toll-11028757/",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "ZHU"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAHAT"
+        },
+        {
+          "word": "5D",
+          "guess": "MAHANADI"
+        },
+        {
+          "word": "6A",
+          "guess": "MALAIKA"
+        },
+        {
+          "word": "8A",
+          "guess": "BARAMULLA"
+        },
+        {
+          "word": "2D",
+          "guess": "HAALAND"
+        },
+        {
+          "word": "4D",
+          "guess": "DRISHYAM"
+        },
+        {
+          "word": "3D",
+          "guess": "BRANTFORD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "LIU"
+        },
+        {
+          "word": "2D",
+          "guess": "HAALAND"
+        },
+        {
+          "word": "3D",
+          "guess": "BRANTFORD"
+        },
+        {
+          "word": "4D",
+          "guess": "DRISHYAM"
+        },
+        {
+          "word": "5D",
+          "guess": "MAHANADI"
+        },
+        {
+          "word": "6A",
+          "guess": "MALAIKA"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAHAT"
+        },
+        {
+          "word": "8A",
+          "guess": "BANDIPORA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "MAHANADI"
+        },
+        {
+          "word": "8A",
+          "guess": "BANDIPORA"
+        },
+        {
+          "word": "1A",
+          "guess": "YAN"
+        },
+        {
+          "word": "2D",
+          "guess": "HAALAND"
+        },
+        {
+          "word": "3D",
+          "guess": "BRANTFORD"
+        },
+        {
+          "word": "4D",
+          "guess": "DRISHYAM"
+        },
+        {
+          "word": "6A",
+          "guess": "MALAIKA"
+        },
+        {
+          "word": "7A",
+          "guess": "ANAHAT"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

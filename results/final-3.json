@@ -1,100 +1,100 @@
 {
   "puzzle_id": "final-3",
-  "news_date": "2026-12-30",
+  "news_date": "2027-01-01",
   "grid": [
-    "######W#K",
-    "####N#O#A",
-    "I###I#L#R",
-    "R###S#V#A",
-    "AYUSHMAAN",
-    "N#R#A#A##",
-    "#SINDAROV",
-    "######D##",
-    "##DEEPTI#"
+    "SNOWFALL#",
+    "###O#U##T",
+    "#IPL#C##R",
+    "###V#T##A",
+    "ARRAKIS#F",
+    "###A#O##F",
+    "#VARANASI",
+    "###D####C",
+    "VANTUR###"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 7,
-      "answer": "WOLVAARDT",
-      "clue": "South African captain who scored a fluent 54",
-      "topic": "sports",
+      "col": 1,
+      "answer": "SNOWFALL",
+      "clue": "Winter phenomenon expected to affect the valley in early January",
+      "topic": "current_affairs",
       "source": {
-        "title": "South Africa crush India by 7 wickets to take women’s T20I series 2-1",
-        "url": "https://www.thehindu.com/sport/cricket/south-africa-crush-india-by-7-wickets-to-take-womens-t20i-series-2-1/article71874115.ece",
-        "published_date": "2026-12-30"
+        "title": "Fresh snowfall to affect Kashmir, as coldwave tightens grip over north India",
+        "url": "https://indianexpress.com/article/india/amid-gurez-avalance-rescue-imd-issues-orange-alert-for-7-jk-districts-warns-of-fresh-snowfall-via-back-to-back-western-disturbances-11029879/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 9,
-      "answer": "KARAN",
-      "clue": "Chat show host for the Koffee Awards",
-      "topic": "entertainment",
+      "col": 4,
+      "answer": "WOLVAARDT",
+      "clue": "South African batter whose dismissal pattern was studied by India",
+      "topic": "sports",
       "source": {
-        "title": "Koffee With Karan’s Koffee Awards: Shah Rukh Khan wins despite being a no-show",
-        "url": "https://indianexpress.com/article/entertainment/web-series/koffee-with-karan-koffee-awards-winners-list-shah-rukh-khan-ravi-kishan-ibrahim-ali-khan-kareena-kapoor-11027359/",
-        "published_date": "2026-12-30"
+        "title": "Laura the ‘Wolfie’ back in the hunt",
+        "url": "https://www.thehindu.com/sport/laura-the-wolfie-back-in-the-hunt/article71881437.ece",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "NISHAD",
-      "clue": "Community whose political party seeks more seats in Uttar Pradesh",
-      "topic": "current_affairs",
+      "row": 1,
+      "col": 6,
+      "answer": "AUCTION",
+      "clue": "Event where SRH acquired Shai Hope and other players",
+      "topic": "sports",
       "source": {
-        "title": "UP polls: Are Nishad Party’s seat ambitions driving it to fish in troubled waters?",
-        "url": "https://indianexpress.com/article/political-pulse/up-assembly-polls-nishad-party-seat-demand-nda-11027477/",
-        "published_date": "2026-12-30"
+        "title": "‘They should make Ishan Kishan the full-time captain’: Aakash Chopra on SRH",
+        "url": "https://indianexpress.com/article/sports/cricket/they-should-make-ishan-kishan-the-full-time-captain-aakash-chopra-on-srh-11029679/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "IRAN",
-      "clue": "Middle Eastern nation mentioned alongside Cuba in strike reports",
+      "row": 2,
+      "col": 9,
+      "answer": "TRAFFIC",
+      "clue": "Violations related to road flow that could increase your insurance cost",
       "topic": "current_affairs",
       "source": {
-        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
-        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
-        "published_date": "2026-12-30"
+        "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
+        "url": "https://indianexpress.com/article/business/frequent-traffic-offenders-higher-insurance-premiums-11029945/",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "5A",
       "direction": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "AYUSHMAAN",
-      "clue": "Archana's son who bought a flat with social media earnings",
-      "topic": "entertainment",
+      "row": 3,
+      "col": 2,
+      "answer": "IPL",
+      "clue": "Premier cricket league whose stakeholders were invited by a government ministry",
+      "topic": "sports",
       "source": {
-        "title": "Archana Puran Singh’s holiday home is a 40-acre heritage property, had a view of Mt Everest",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/archana-puran-singh-holiday-home-40-acre-heritage-property-view-of-mt-everest-11027002/",
-        "published_date": "2026-12-30"
+        "title": "Sports Ministry invites IPL stakeholders for meeting",
+        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
+        "published_date": "2027-01-01"
       }
     },
     {
-      "id": "6D",
-      "direction": "down",
+      "id": "6A",
+      "direction": "across",
       "row": 5,
-      "col": 3,
-      "answer": "URI",
-      "clue": "Surgical strike film directed by Aditya Dhar",
+      "col": 1,
+      "answer": "ARRAKIS",
+      "clue": "Fictional desert planet central to the director's previous trilogy",
       "topic": "entertainment",
       "source": {
-        "title": "Aditya Dhar’s B62 Studios lease three Mumbai properties for Rs 15.79 cr",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/aditya-dhars-studio-leases-three-mumbai-properties-for-rs-15-79-cr-11026768/",
-        "published_date": "2026-12-30"
+        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
+        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
+        "published_date": "2027-01-01"
       }
     },
     {
@@ -102,27 +102,27 @@
       "direction": "across",
       "row": 7,
       "col": 2,
-      "answer": "SINDAROV",
-      "clue": "Uzbek player who claimed Gukesh is truly classy",
-      "topic": "sports",
+      "answer": "VARANASI",
+      "clue": "Mahesh Babu stars in this upcoming globe-trotting adventure film",
+      "topic": "entertainment",
       "source": {
-        "title": "Javokhir Sindarov: ‘Gukesh is truly classy… Magnus often looked down on lot of people’",
-        "url": "https://indianexpress.com/article/sports/chess/javokhir-sindarov-gukesh-truly-classy-magnus-looked-down-people-11027427/",
-        "published_date": "2026-12-30"
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "published_date": "2027-01-01"
       }
     },
     {
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 3,
-      "answer": "DEEPTI",
-      "clue": "She took two wickets in the 15th over against South Africa",
-      "topic": "sports",
+      "col": 1,
+      "answer": "VANTUR",
+      "clue": "Romanian singer seen hugging Salman Khan in a recent social media photo",
+      "topic": "entertainment",
       "source": {
-        "title": "South Africa crush India by 7 wickets to take women’s T20I series 2-1",
-        "url": "https://www.thehindu.com/sport/cricket/south-africa-crush-india-by-7-wickets-to-take-womens-t20i-series-2-1/article71874115.ece",
-        "published_date": "2026-12-30"
+        "title": "Salman Khan’s photo with bruised eye sparks concern among fans",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-photo-with-bruised-eye-sparks-concern-among-fans-11029934/",
+        "published_date": "2027-01-01"
       }
     }
   ],
@@ -131,36 +131,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KARAN"
-        },
-        {
-          "word": "3D",
-          "guess": "NISHAD"
-        },
-        {
-          "word": "4D",
-          "guess": "IRAN"
-        },
-        {
-          "word": "6D",
-          "guess": "URI"
-        },
-        {
-          "word": "7A",
-          "guess": "SINDAROV"
-        },
-        {
-          "word": "1D",
-          "guess": "WOLVAARDT"
+          "word": "1A",
+          "guess": "SNOWFALL"
         },
         {
           "word": "5A",
-          "guess": "AYUSHMAAN"
+          "guess": "IPL"
+        },
+        {
+          "word": "4D",
+          "guess": "TRAFFIC"
         },
         {
           "word": "8A",
-          "guess": "DEEPTI"
+          "guess": "VANTUR"
+        },
+        {
+          "word": "3D",
+          "guess": "AUCTION"
+        },
+        {
+          "word": "2D",
+          "guess": "WOLVAARDT"
+        },
+        {
+          "word": "7A",
+          "guess": "VARANASI"
+        },
+        {
+          "word": "6A",
+          "guess": "ARRAKIS"
         }
       ],
       "gave_up": false,
@@ -170,36 +170,36 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KARAN"
-        },
-        {
-          "word": "6D",
-          "guess": "URI"
-        },
-        {
-          "word": "7A",
-          "guess": "SINDAROV"
-        },
-        {
-          "word": "4D",
-          "guess": "IRAN"
-        },
-        {
-          "word": "3D",
-          "guess": "NISHAD"
-        },
-        {
-          "word": "1D",
-          "guess": "WOLVAARDT"
+          "word": "1A",
+          "guess": "SNOWFALL"
         },
         {
           "word": "5A",
-          "guess": "AYUSHMANN"
+          "guess": "IPL"
         },
         {
           "word": "8A",
-          "guess": "DEEPTI"
+          "guess": "IULIAV"
+        },
+        {
+          "word": "6A",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "2D",
+          "guess": "WOLVAARDT"
+        },
+        {
+          "word": "3D",
+          "guess": "AUCTION"
+        },
+        {
+          "word": "4D",
+          "guess": "TRAFFIC"
+        },
+        {
+          "word": "7A",
+          "guess": "VARANASI"
         }
       ],
       "gave_up": false,
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "KARAN"
+          "word": "1A",
+          "guess": "SNOWFALL"
         },
         {
           "word": "3D",
-          "guess": "NISHAD"
+          "guess": "AUCTION"
         },
         {
           "word": "4D",
-          "guess": "IRAN"
-        },
-        {
-          "word": "6D",
-          "guess": "URI"
-        },
-        {
-          "word": "7A",
-          "guess": "SINDAROV"
-        },
-        {
-          "word": "8A",
-          "guess": "RENUKA"
-        },
-        {
-          "word": "1D",
-          "guess": ""
+          "guess": "TRAFFIC"
         },
         {
           "word": "5A",
-          "guess": "AYUSHMANN"
+          "guess": "IPL"
+        },
+        {
+          "word": "6A",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "7A",
+          "guess": "VARANASI"
+        },
+        {
+          "word": "8A",
+          "guess": "VANTUR"
+        },
+        {
+          "word": "2D",
+          "guess": "WOLVAARDT"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     }
   ]
 }

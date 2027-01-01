@@ -28,6 +28,7 @@ TOPICS = {"sports": "sports", "entertainment": "entertainment", "current_affairs
 PER_TOPIC = 30
 PER_TOPIC_RSS = {"sports": 12, "entertainment": 12, "current_affairs": 16}
 MIN_CHARS = 700
+MAX_RESPONSE_BYTES = 5 * 1024 * 1024  # 5 MB cap on fetched RSS/HTML pages
 USER_AGENT = "Mozilla/5.0 (compatible; NewsGridAI/2.1)"
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -186,7 +187,10 @@ def _fetch_url(url, timeout=15, retries=2):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "en-IN,en;q=0.9"})
             with urllib.request.urlopen(request, timeout=timeout) as response:
-                return response.read()
+                raw = response.read(MAX_RESPONSE_BYTES + 1)
+                if len(raw) > MAX_RESPONSE_BYTES:
+                    raise ValueError(f"Fetched page exceeded {MAX_RESPONSE_BYTES} bytes")
+                return raw
         except urllib.error.HTTPError as err:
             last_err = err
             if err.code < 500 or attempt + 1 >= retries:

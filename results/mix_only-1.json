@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "mix_only-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "####A###A",
+    "CENTURION",
+    "O###S###T",
+    "N###T#C#H",
+    "GOA#R#A#R",
+    "R#R#A#B#O",
+    "E#Y#L#R#P",
+    "S#ALIYA#I",
+    "S#N#A#L#C"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "AUSTRALIA",
+      "clue": "Team that played a rain-affected draw against New Zealand",
+      "topic": "sports",
+      "source": {
+        "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-australia-new-zealand-india-scenario-11026733/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "ANTHROPIC",
+      "clue": "Company behind Claude model that updated retention policy",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Anthropic drops zero-data retention guarantee for select Claude users: Report",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/anthropic-claude-data-retention-policy-update-report-11027123/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 1,
+      "answer": "CENTURION",
+      "clue": "South African venue for the second Test match",
+      "topic": "sports",
+      "source": {
+        "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-australia-new-zealand-india-scenario-11026733/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "CONGRESS",
+      "clue": "Party that dismissed the seat-sharing offer for the Uttar Pradesh assembly elections",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘A joke’: Congress leaders dismiss Samajwadi Party’s offer of 44 seats for UP polls",
+        "url": "https://indianexpress.com/article/political-pulse/up-alliance-on-brink-samajwadi-party-offers-50-seats-congress-rejects-akhilesh-yadav-priyanka-gandhi-talks-11027242/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "CABRAL",
+      "clue": "Cape Verdean who scored a stunning extra time goal against Argentina",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "GOA",
+      "clue": "Coastal state where the television actor held her wedding ceremony",
+      "topic": "entertainment",
+      "source": {
+        "title": "Krishna Mukherjee announces separation after 3 years of marriage: ‘To new beginnings’",
+        "url": "https://indianexpress.com/article/entertainment/television/krishna-mukherjee-announces-separation-husband-chirag-batliwala-after-3-years-of-marriage-11027091/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "ARYAN",
+      "clue": "Son of a superstar whose brand sold out within hours",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rs 72k shoes, Rs 41k T-shirt: Amid King’s mediocre run, Aryan Khan’s brand sells out in 24 hours",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-mediocre-run-shah-rukh-khan-aryan-brand-rs-72000-shoes-rs-41000-tshirt-24-hours-11027186/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 3,
+      "answer": "ALIYA",
+      "clue": "Character played by Krishna Mukherjee in a popular TV soap",
+      "topic": "entertainment",
+      "source": {
+        "title": "Krishna Mukherjee announces separation after 3 years of marriage: ‘To new beginnings’",
+        "url": "https://indianexpress.com/article/entertainment/television/krishna-mukherjee-announces-separation-husband-chirag-batliwala-after-3-years-of-marriage-11027091/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ANTHROPIC"
+        },
+        {
+          "word": "4D",
+          "guess": "CABRAL"
+        },
+        {
+          "word": "6D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "3D",
+          "guess": "CONGRESS"
+        },
+        {
+          "word": "1D",
+          "guess": "AUSTRALIA"
+        },
+        {
+          "word": "3A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "5A",
+          "guess": "GOA"
+        },
+        {
+          "word": "7A",
+          "guess": "ALIYA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "AUSTRALIA"
+        },
+        {
+          "word": "2D",
+          "guess": "ANTHROPIC"
+        },
+        {
+          "word": "3D",
+          "guess": "CONGRESS"
+        },
+        {
+          "word": "5A",
+          "guess": "GOA"
+        },
+        {
+          "word": "6D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "7A",
+          "guess": "ALIYA"
+        },
+        {
+          "word": "3A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "4D",
+          "guess": "CABRAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "AUSTRALIA"
+        },
+        {
+          "word": "2D",
+          "guess": "ANTHROPIC"
+        },
+        {
+          "word": "3D",
+          "guess": "CONGRESS"
+        },
+        {
+          "word": "6D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "3A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "5A",
+          "guess": "GOA"
+        },
+        {
+          "word": "7A",
+          "guess": "ALIYA"
+        },
+        {
+          "word": "4D",
+          "guess": "CABRAL"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    }
+  ]
+}

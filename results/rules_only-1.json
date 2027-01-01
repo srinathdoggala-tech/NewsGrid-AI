@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "rules_only-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "G##Y##G##",
+    "R##O##O##",
+    "E#BUMRAH#",
+    "E##T#####",
+    "N#SUHANA#",
+    "O##B###N#",
+    "AHMEDABAD",
+    "K######N#",
+    "SAMAJWADI"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "GREENOAKS",
+      "clue": "Investment firm that hosted the event Wang addressed",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Meta’s Alexandr Wang apologises after warning AI giants could ‘hollow out’ economy",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/meta-alexandr-wang-apology-controversial-ai-remarks-11027303/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "YOUTUBE",
+      "clue": "Platform where Subramaniam expressed doubts about India's ODI performance",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t think they have the team to reach or win the final’: Badrinath on India’s chances at 2027 World Cup",
+        "url": "https://indianexpress.com/article/sports/cricket/subramaniam-badrinath-india-2027-odi-world-cup-semi-final-prediction-virat-kohli-11027420/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "GOA",
+      "clue": "Coastal state where the actor tied the knot",
+      "topic": "entertainment",
+      "source": {
+        "title": "Krishna Mukherjee announces separation after 3 years of marriage: ‘To new beginnings’",
+        "url": "https://indianexpress.com/article/entertainment/television/krishna-mukherjee-announces-separation-husband-chirag-batliwala-after-3-years-of-marriage-11027091/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "BUMRAH",
+      "clue": "Fast bowler whose workload management sparked a debate about medical authority",
+      "topic": "sports",
+      "source": {
+        "title": "‘He shouldn’t have that power’: Ashwin on who decides the Tests Jasprit Bumrah can skip",
+        "url": "https://indianexpress.com/article/sports/cricket/jasprit-bumrah-injury-ashwin-india-vs-australia-test-series-11026771/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "SUHANA",
+      "clue": "Actor who made her debut in a film released on Netflix",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rs 72k shoes, Rs 41k T-shirt: Amid King’s mediocre run, Aryan Khan’s brand sells out in 24 hours",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-mediocre-run-shah-rukh-khan-aryan-brand-rs-72000-shoes-rs-41000-tshirt-24-hours-11027186/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "ANAND",
+      "clue": "Director who was pushed into a swimming pool as a prank",
+      "topic": "entertainment",
+      "source": {
+        "title": "When Amitabh Bachchan pushed Tinnu Anand in pool, then gifted him a watch",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/when-amitabh-bachchan-pushed-tinnu-anand-in-pool-then-gifted-him-a-watch-11026545/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "AHMEDABAD",
+      "clue": "City where the batter discussed the evolving nature of domestic T20 cricket",
+      "topic": "sports",
+      "source": {
+        "title": "Vijay Hazare Trophy: We have to adapt to the changing demands of the game, says Priyansh Arya",
+        "url": "https://www.thehindu.com/sport/cricket/priyansh-arya-interview-vijay-hazare-trophy-2026-adapting-to-changing-demands-of-cricket/article71872905.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SAMAJWADI",
+      "clue": "Party that offered 44 seats for UP polls",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘A joke’: Congress leaders dismiss Samajwadi Party’s offer of 44 seats for UP polls",
+        "url": "https://indianexpress.com/article/political-pulse/up-alliance-on-brink-samajwadi-party-offers-50-seats-congress-rejects-akhilesh-yadav-priyanka-gandhi-talks-11027242/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "6D",
+          "guess": "TINNU"
+        },
+        {
+          "word": "8A",
+          "guess": "SAMAJWADI"
+        },
+        {
+          "word": "7A",
+          "guess": "BENGALURU"
+        },
+        {
+          "word": "2D",
+          "guess": "YOUTUBE"
+        },
+        {
+          "word": "3D",
+          "guess": "GOA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "GOA"
+        },
+        {
+          "word": "4A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "6D",
+          "guess": "TINNU"
+        },
+        {
+          "word": "8A",
+          "guess": "SAMAJWADI"
+        },
+        {
+          "word": "1D",
+          "guess": "VANGUARDS"
+        },
+        {
+          "word": "2D",
+          "guess": "YOUTUBE"
+        },
+        {
+          "word": "5A",
+          "guess": "SURINA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "SAMAJWADI"
+        },
+        {
+          "word": "6D",
+          "guess": "ANAND"
+        },
+        {
+          "word": "4A",
+          "guess": "BUMRAH"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "YOUTUBE"
+        },
+        {
+          "word": "3D",
+          "guess": "GOA"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "HYDERABAD"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}
