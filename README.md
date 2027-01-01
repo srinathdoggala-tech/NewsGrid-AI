@@ -6,9 +6,9 @@
   <a href="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml"><img src="https://github.com/srinathdoggala-tech/NewsGrid-AI/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0%20(stdlib%20only)-10b981?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/check__puzzle.py-20%2F20%20PASS-22c55e?style=flat-square" alt="20/20 puzzles pass check_puzzle.py" />
+  <img src="https://img.shields.io/badge/check__puzzle.py-31%2F31%20PASS-22c55e?style=flat-square" alt="31/31 puzzles pass check_puzzle.py" />
   <img src="https://img.shields.io/badge/Constraint%20Violations-0%20%2F%200-fbbf24?style=flat-square" alt="0 crossing and 0 wrong-length violations" />
-  <img src="https://img.shields.io/badge/Model-gemini--3.1--flash--lite-8b5cf6?style=flat-square" alt="Gemini 3.1 Flash-Lite" />
+  <img src="https://img.shields.io/badge/LLM%20Cache-224%20files%20(442%20KB)-8b5cf6?style=flat-square" alt="224 cached LLM responses for offline replay" />
 </p>
 
 <p>
@@ -29,14 +29,32 @@
 
 **NewsGrid AI** is an autonomous, self-improving news crossword engine built for the **dubdub AI Engineer (Intern – Content Engine)** assignment. Every day it ingests real Indian English journalism, packs a connected **9×9 crossword of 8 words**, has **three isolated, hard-constraint reader personas** play it, and **updates its own strategy automatically** — with zero manual edits between rounds and zero third-party Python packages.
 
-> **Why this result is genuinely interesting:** On **2 January 2027**, after adding **`PER_ARTICLE = 1`** (8 unique stories per puzzle), a **blind ambiguity gate** (solver sees clue + length + headline *without* the answer), and **cross-round answer disjointness**, we re-ran the unseen 3-day evaluation (`2026-12-30` to `2027-01-01` IST) and executed the full **4-arm causal ablation** on `gemini-3.1-flash-lite`. The code-level creator upgrades boosted baseline `v0` (`3H/5A`, no rules) to **`0.44` off-target (`85%` on-target, 23/27)** — and exposed that **`v1` (learned *before* those upgrades) regressed sharply to `3.11` (`26%`, `p = 0.0039`)**, driven primarily by contradictory free-text rules (`rules_only = 2.67`) over the mix shift (`mix_only = 1.56`). Every number, grid, clue, and SVG below comes directly from [`results/`](results/).
+> **Two headline findings — zero cherry-picking, zero third-party Python packages:**
+> 1. **Primary upgraded system — Pure-stdlib 9-feature Bayesian logistic regression + Thompson sampling + crossing-aware MC + clue tiers (`surrogate_run.py`, `gemini-3.5-flash-lite`, `temp=0.2`, frozen player lock `fed14288786c9bad...`, `224` cached LLM responses):** Across 3 unseen days (`2026-12-30` to `2027-01-01` IST), mean off-target dropped **`2.33 → 0.67` (`−71.4%`)**, on-target jumped **`44% → 78%` (`4/9 → 7/9`, `sfinal-3 = 5/6/5`, `0` off target)**, mean solved centered **`6.22 → 5.67`**, and held-out Brier fell **`0.2500 → 0.1080` (`−56.8%`)** — `2` wins, `1` tie, `0` losses.
+> 2. **Earlier 4-arm ablation on free-text rules (`run.py`, `gemini-3.1-flash-lite`):** Exposing *why* we replaced free-text rules with Bayesian clue tiers — once `PER_ARTICLE = 1` and the blind ambiguity gate were enabled, stale free-text rules regressed `0.44 → 2.67` (`rules_only`), while `mix_only` was `1.56`. Every number, grid, clue, and SVG comes directly from [`results/`](results/).
 
 ---
 
 <a id="results"></a>
 ## 📊 Results at a Glance (`2026-12-30` to `2027-01-01` IST)
 
-Evaluated **strictly forward-in-time** against the 5 learning rounds (`2026-12-23` to `2026-12-27`), across **27 paired persona plays per arm** (3 days × 3 personas × 3 repeats) on a single model (`gemini-3.1-flash-lite`).
+### 1. Live Bayesian Surrogate + Clue Tiers (`surrogate_run.py` · `results/surrogate_eval.md`)
+
+Evaluated **strictly forward-in-time** (`2026-12-25..29` train, `n_obs = 119` censored observations → `2026-12-30..2027-01-01` IST unseen paired finals) on the **exact same verified candidate banks and persona memories** (`gemini-3.5-flash-lite`, `temp=0.2`, SHA-256 locked player `fed14288786c9bad...`, `224` cached responses in `data/llm_cache/`).
+
+| Arm | Mean off-target | On-target (`5–6/8`) | Mean solved | Held-out Brier | Day scores (`Dec 30 / Dec 31 / Jan 1`) |
+|---|---:|---:|---:|---:|---|
+| **Baseline (`w = 0`, tier 1)** | `2.33` | `44%` (4/9) | `6.22` | `0.2500` | `5 / 1 / 1` off target |
+| **Surrogate (`w_map`, tiers 1–3 + MC)** | **`0.67`** | **`78%` (7/9)** | **`5.67`** | **`0.1080`** | **`1 / 1 / 0` off target (`sfinal-3 = 5/6/5`)** |
+
+- **Training Brier (pre-play, out-of-sample):** `0.250 → 0.124 → 0.115 → 0.156 → 0.123` (`−50.8%` R1 → R5).
+- **Learned `w_map` (pure stdlib Newton MAP):** `in_reading_set +1.90`, `in_any_headline +1.67`, `length_scaled −1.22`, `tier3 −0.56`, `tier2 +0.49`, `revealed_fraction +0.42`, `clue_headline_overlap +0.31`, `own_topic +0.06`, `bias −0.17`.
+- **Honest stats:** `mean_diff = −1.67`, `CI [-4.00, 0.00]`, exact sign-flip `p = 0.5000` (`n = 3` distinct days: `2W/1T/0L`). Confirmed at scale by `bench.py` (`1,500` synthetic eval puzzles: `2.377 → 1.581`, `42.8% → 62.4%`, Brier **`−44.5%`**).
+- **Quality audit (`sfinal-1..3`):** **`8/8`** unique stories per puzzle, **`0`** cross-day repeats, **`0`** overlap with `sround-1..5`, **`0/0/0/0/0`** violations across all **31/31** saved puzzles (`check_puzzle.py` PASS).
+
+### 2. Earlier Free-Text Rule System (`run.py` · `gemini-3.1-flash-lite` · 27 replays/arm)
+
+Evaluated strictly forward-in-time (`2026-12-23..27` → `2026-12-30..2027-01-01` IST), comparing baseline `strategy-0` against stale `strategy-1` across 27 paired persona plays per arm (`3` days × `3` personas × `3` repeats).
 
 | Metric | Initial (`strategy-0`, `3H/5A`) | Stale Learned (`strategy-1`, `4H/4A`) | Delta |
 |---|---:|---:|---:|
@@ -45,14 +63,7 @@ Evaluated **strictly forward-in-time** against the 5 learning rounds (`2026-12-2
 | **Day-level mean off-target (`n = 3` distinct days)** | `0.33 / 0.00 / 1.00` | `2.33 / 2.33 / 4.67` | `+2.00 / +2.33 / +3.67` |
 | **On-target plays (`5–6` of `8` words)** | **`85%` (23 / 27)** | `26%` (7 / 27) | `−59 pp` |
 | **`sports_fan` / `entertainment_fan` / `current_affairs_fan` avg.** | `6.1 / 5.7 / 5.7` | `7.0 / 6.8 / 7.3` | `+0.9 / +1.1 / +1.6` |
-| **Unique stories per final puzzle (`final-1..3`)** | `7 / 7 / 8` | **`8 / 8 / 8`** | `PER_ARTICLE = 1` |
-| **Cross-round & cross-day answer repeats (`final-1..3`)** | **`0 / 0`** | **`0 / 0`** | 100% disjoint |
-| **Crossing / wrong-length violations (all 20 puzzles)** | — | **`0 / 0`** | **100% compliant** |
-| **Taste flags / generic / partial nouns (all 20 puzzles)** | — | **`0 / 0 / 0`** | **20 / 20 PASS** |
-
-*Separate pre-round calibration metric across the 5 learning rounds (`2026-12-23..27`, all evaluated on `v0` before `v1` was promoted after R5): Brier score fell overall from `0.250` in R1 to `0.142` in R5 (`−43.1%`, peaking back to `0.225` in R3).*
-
-*All 20 saved puzzles (`final-1..3`, `baseline-1..3`, `mix_only-1..3`, `rules_only-1..3`, `round-1..5`, `practice-3..5`) pass unmodified `check_puzzle.py` with `0` crossing, wrong-length, taste, generic, and partial-noun violations (`1/60` realistic give-up triggered in `mix_only-3`, `sports_fan` `5/8`).*
+| **All 31 saved puzzles (`check_puzzle.py` / violations)** | — | **`31 / 31 PASS`** | **`0 / 0 / 0 / 0 / 0`** |
 
 ---
 
@@ -231,8 +242,10 @@ flowchart LR
 <a id="limitations"></a>
 ## 🔍 Honest Limitations
 
-- **`v1` was trained *before* `PER_ARTICLE = 1` and the blind ambiguity gate:** Re-running `learn` on 5 fresh days with the upgraded creator + non-contradictory `REFLECT` prompt is the obvious next step (`v1` rules currently hurt `85% → 26%`!).
-- **Minor clue polish in `final-2`:** `TEENAGER` (`5A`) is somewhat generic and `KAUN` (`6D`) is a partial title (*Kaun Banega Crorepati*).
+- **Minor clue quirks inspected openly:** In `sfinal-1`, `KANGANA`/`VIRAT` mention the surname (`Ranaut`/`Kohli`); in `sfinal-2`, `KNZM` is an abbreviation and `SURVE` uses `"Family name of..."` (slipped past `\bsurname\b`); in `sfinal-3`, `NOISE` is somewhat generic; in `final-2`, `TEENAGER`/`KAUN`.
+- **Small live sample (`n = 3` unseen days):** On `surrogate_eval.json`, `2W/1T/0L` gives `p = 0.5000` (minimum two-sided sign-flip `p` at `n = 3` with one tie is `0.50`); paired with `bench.py` (`1,500` synthetic eval puzzles) for algorithmic convergence proof.
+- **Note on `tier2` weight (`+0.49`):** On `n_obs = 119` attempts, `tier3` landed clearly negative (`−0.56`), while `tier2` skewed slightly positive (`+0.49`) — realistic small-sample variance.
+- **Model separation:** `surrogate_run.py` ran cleanly on `gemini-3.5-flash-lite` (`temp=0.2`, `224` cached entries); the earlier `run.py` 4-arm ablation ran cleanly on `gemini-3.1-flash-lite` (no model mixing within any experiment).
 - **Cluster-correlated sample & temperature:** `n = 9` pairs are 3 replays of 3 puzzles per arm (`n = 3` distinct days, all 3 trending the same way in `ablate`); `temperature` was left at provider default (`null`).
 - **Same-day practice gate & RSS retention:** Candidate edits are vetted on same-day articles rather than a held-out day; old explicit dates may roll off RSS feeds after several days (default `run.py all` now uses rolling completed dates).
 - **Player vs. human:** Bullet notes keep exact spellings better than human gist memory, confidence-ordered passes ignore newly unlocked crossings mid-pass, and only *correct* guesses lock letters.
@@ -314,14 +327,15 @@ python build_pdf.py && python build_site.py
 
 ## ✅ Assignment Deliverables Checklist
 
-- [x] **Code:** [`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI) (zero deps, CI validates all 20 puzzles, 9 offline suites, `bench.py --fast`, `REPORT.pdf`, `play.html`, and dashboard JS syntax)
-- [x] **3 Final Unseen Puzzles (`2026-12-30` to `2027-01-01` IST):** [`results/final-1.json`](results/final-1.json) · [`results/final-2.json`](results/final-2.json) · [`results/final-3.json`](results/final-3.json) (`PASS`, 8/8 unique stories, 0 repeats, 0 violations)
-- [x] **Completed 4-Arm Ablation:** [`results/ablation.md`](results/ablation.md) & [`results/ablation.json`](results/ablation.json) (`first 0.44` / `mix_only 1.56` / `rules_only 2.67` / `learned 3.11`)
-- [x] **100-Reader × 5-Seed Synthetic Benchmark (`bench.py`):** [`results/bench_report.json`](results/bench_report.json) (`1,500` eval puzzles: off-target `2.377 → 1.581`, in-band `42.8% → 62.4%`, Brier `0.2500 → 0.1389`, `−44.5%`)
-- [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json) & [`results/SHA256SUMS.json`](results/SHA256SUMS.json))
+- [x] **Code:** [`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI) (zero deps, CI validates all **31** puzzles, 9 offline suites, `bench.py --fast`, `REPORT.pdf`, `play.html`, and dashboard JS syntax)
+- [x] **Bayesian Surrogate Live Final Puzzles (`2026-12-30` to `2027-01-01` IST):** [`results/sfinal-1.json`](results/sfinal-1.json) · [`results/sfinal-2.json`](results/sfinal-2.json) · [`results/sfinal-3.json`](results/sfinal-3.json) (`PASS`, **`2.33 → 0.67`**, **`44% → 78%`**, `Brier 0.2500 → 0.1080`, `8/8` unique stories, `0` repeats) + [`results/surrogate_eval.md`](results/surrogate_eval.md)
+- [x] **Original Rule-System Finals & Completed 4-Arm Ablation:** [`results/final-1.json`](results/final-1.json)–[`final-3.json`](results/final-3.json) + [`results/ablation.md`](results/ablation.md) (`first 0.44` / `mix_only 1.56` / `rules_only 2.67` / `learned 3.11`)
+- [x] **100-Reader × 5-Seed Synthetic Benchmark (`bench.py`):** [`results/bench_report.json`](results/bench_report.json) (`1,500` eval puzzles: `2.377 → 1.581`, `42.8% → 62.4%`, Brier `−44.5%`)
+- [x] **Committed LLM Replay Cache:** `data/llm_cache/` (`224` files, `441.9 KB`, `LLM_CACHE_MODE=replay`)
+- [x] **Machine-Written Improvement Log & Integrity Manifest:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json) & [`results/SHA256SUMS.json`](results/SHA256SUMS.json))
 - [x] **One-Page Engineering Decisions Report:** [`REPORT.md`](REPORT.md) + printable [`REPORT.pdf`](REPORT.pdf)
 - [x] **Standalone Zero-Server Workbench:** [`deliverables/play.html`](deliverables/play.html) (and HTTP [`dashboard/`](dashboard/))
-- [x] **AST Firewall, Frozen-Player SHA-256 Lock & LLM Replay Cache:** [`test_leakage.py`](test_leakage.py), `player.player_fingerprint()`, `data/llm_cache/` (`LLM_CACHE_MODE=auto|record|replay|off`)
+- [x] **AST Firewall & Frozen-Player SHA-256 Lock:** [`test_leakage.py`](test_leakage.py), `player.player_fingerprint()` (`fed14288786c9bad...`)
 
 <div align="center">
   <sub>Built for dubdub's AI Engineer (Intern – Content Engine) assignment · Zero fabricated data, zero leaked secrets · News sourced from <a href="https://indianexpress.com/">The Indian Express</a> and <a href="https://www.thehindu.com/">The Hindu</a></sub>

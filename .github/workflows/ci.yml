@@ -16,7 +16,7 @@ jobs:
       - run: python check_puzzle.py sample_puzzle.json
       - run: |
           shopt -s nullglob
-          puzzles=(results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json)
+          puzzles=(results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json results/sround-*.json results/sbase-*.json results/sfinal-*.json)
           if [ "${#puzzles[@]}" -gt 0 ]; then
             python check_puzzle.py "${puzzles[@]}"
           fi

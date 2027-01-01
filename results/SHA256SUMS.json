@@ -1,10 +1,10 @@
 {
   "player_sha256": "1cbecfb3e2757896939248bfaae4f9ede4edda32e735c299e93b0dfc15dd0d08",
-  "file_count": 46,
+  "file_count": 60,
   "files": {
     "check_puzzle.py": "665f0a242d6647d857e607ce5e961986aa24a5bd2c2d5adbc274c5a46cdbc0dc",
-    "REPORT.md": "8f034406be5645eed7e1cd34e3d38b02b1ec76c4b59590622e02eeb6ab0439d1",
-    "REPORT.pdf": "8e30c029db212d80859f71c1572384caf084bbbaba4c6a96d7fe6082f37a43b5",
+    "REPORT.md": "2932039067a69e46fa1aa3472b202f0d3fabac14128b58fc9fde5d9d670fd4c2",
+    "REPORT.pdf": "a9ca8939638eb85aacb3e303a5e55c50767926bae5b031edac833d68c2fcc893",
     "results/ablate-1.json": "18f8c591f4c12fd377573f1e95e71e49621974f07db5784364d59f1cd7a3b0cb",
     "results/ablate-2.json": "cc70c47aaad64769ed8408586d64a6d1eac7d1ce4118b585cdecac34df73f2d5",
     "results/ablate-3.json": "5549a87d49b4fb9807c0fcf94f41139bdf5844adff5cfad351b4b592a5782ec8",
@@ -40,13 +40,27 @@
     "results/rules_only-2.json": "ba189bc30cfed2d2c72d09915992e136b04268e120b76b8dca7bb49df11eef79",
     "results/rules_only-3.json": "b4448aa1a4fa06e5a363c8e2579985be3d52d4eecd9f5a4ddb208bd8322c2450",
     "results/run_config.json": "093cce72b9b80000c7bcefee2df21c69aeced914b13e4aa97eb203e7d75a1a2f",
+    "results/sbase-1.json": "487e8110c2d811272944c3622159e60fe3cffa7fd6f4779d332ec5dfcbd6bb7b",
+    "results/sbase-2.json": "185cf0a86a77c0878bb5c54b98fd99a0aa157183059a332ddce7bc53f609c242",
+    "results/sbase-3.json": "ac099638addb74e3c3880514faca7933951a6f26d184e0b83c75a9a22fcefd00",
     "results/sensitivity.json": "ab38b14d02d334be32ed887555f0246e08026c6953d9acf550bda51eb72d8aa1",
+    "results/sfinal-1.json": "2ee2ca20614192c53a596d4fa4fd8dc0dfe9008725a47de4470d10d2a85b457c",
+    "results/sfinal-2.json": "5023e1c8e00bc67ae7426c5df6a385b1fd4675f26af97a76564b6556f1f3116a",
+    "results/sfinal-3.json": "be3998152a3af7d6a6f562c05cc5b483c7419b5c582b50285b4f4b90f692bcb2",
+    "results/sround-1.json": "85bfe10f6ff183b9f6c8e259625a72cb7ca505f016aa196036d02da87d3b6738",
+    "results/sround-2.json": "ca2838e8868265152cc33714df2004076ccadc2cff266eca3d23fcb652c25230",
+    "results/sround-3.json": "77e92ad8e0a3db644f939b6012457f1a56e95dd43d6678f428acbf41c3fd7d7f",
+    "results/sround-4.json": "fa94be3580e2be64648686fda9f6bbef16c266f61bfd6ee46c11855536b336a2",
+    "results/sround-5.json": "427f7feb2a9a4a45ea673b5cc8acdedff3f811acfd086c83fcab42b42aaf37a3",
     "results/state.json": "42a083a505bad088aa30934c46af969a9604eb58908ba3d4f524c40588ee615a",
     "results/strategy-0.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-1.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-2.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-3.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-4.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
-    "results/strategy-after-round-5.json": "a6cad3cf911ae0e2006802682706b91e1683fa61533a6bc8b6d1fa3f7d3b674c"
+    "results/strategy-after-round-5.json": "a6cad3cf911ae0e2006802682706b91e1683fa61533a6bc8b6d1fa3f7d3b674c",
+    "results/surrogate_eval.json": "18dbc4ba3cddebffca2a5c1be6f0868dd30a6b7f110a122429699e833f158a2c",
+    "results/surrogate_eval.md": "f707b5b94af34c63f1353d7e37f6bf58e29cd306af7124885b4e35da7e23e521",
+    "results/surrogate_state.json": "d3b466bd05197c69ee08f5d3cc3b5e2b225ab63662c9d5d1e3402bace481ef4a"
   }
 }

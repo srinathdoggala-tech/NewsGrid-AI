@@ -838,6 +838,9 @@
     const roundStratProms = [1, 2, 3, 4, 5].map(async (n) => ({ round: n, data: await fetchJSON(`strategy-after-round-${n}.json`) }));
     const compProms = [1, 2, 3].map((n) => fetchJSON(`compare-${n}.json`));
     const puzzleSpecs = [
+      "sfinal-1", "sfinal-2", "sfinal-3",
+      "sbase-1", "sbase-2", "sbase-3",
+      "sround-1", "sround-2", "sround-3", "sround-4", "sround-5",
       "final-1", "final-2", "final-3",
       "baseline-1", "baseline-2", "baseline-3",
       "mix_only-1", "mix_only-2", "mix_only-3",
