@@ -308,21 +308,50 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
     """Select layout and per-word clue tiers from an already-verified candidate pool (zero extra LLM calls)."""
     import surrogate
     kinds = {answer: e["kind"] for answer, e in pool.items()}
+    counts = Counter(kinds.values())
     news_date = articles[0]["published_date"]
     all_headlines = [a["title"] for a in articles]
-    mixes = [strategy["mix"], *_near(strategy["mix"]), *_closest_available(strategy["mix"], Counter(kinds.values()))]
+    mixes = [strategy["mix"], *_near(strategy["mix"]), *_closest_available(strategy["mix"], counts)]
+    # Final fallback: pack any topic-balanced 8-word mix directly from the available kinds (even if all headline).
+    seen_m = {tuple(sorted(m.items())) for m in mixes}
+    fallback_m = {}
+    left = 8
+    for topic in TOPICS:
+        for place in ("headline", "article"):
+            k = f"{topic}/{place}"
+            if counts.get(k, 0) > 0 and sum(v for kk, v in fallback_m.items() if kk.startswith(topic + "/")) < 2:
+                take = min(2 - sum(v for kk, v in fallback_m.items() if kk.startswith(topic + "/")), counts[k], left)
+                fallback_m[k] = fallback_m.get(k, 0) + take
+                left -= take
+    for k, c in sorted(counts.items(), key=lambda kv: -kv[1]):
+        if left <= 0:
+            break
+        cur = fallback_m.get(k, 0)
+        take = min(c - cur, left)
+        if take > 0:
+            fallback_m[k] = cur + take
+            left -= take
+    if sum(fallback_m.values()) == 8 and tuple(sorted(fallback_m.items())) not in seen_m:
+        mixes.append(fallback_m)
     candidates_layouts = []
     chosen_mix = strategy["mix"]
     for mix in mixes:
-        if sum(mix.values()) != 8:
+        if sum(mix.values()) != 8 or any(mix.get(k, 0) > counts.get(k, 0) for k in mix):
             continue
-        layout = build(kinds, mix, seed=seed, tries=400 if surrogate_w is None else 250)
+        layout = build(kinds, mix, seed=seed, tries=600 if surrogate_w is None else 450)
         if layout:
             candidates_layouts.append((mix, layout))
             if surrogate_w is None or len(candidates_layouts) >= 6:
                 break
     if not candidates_layouts:
-        raise SystemExit(f"No grid fits this day's {len(pool)} answers: {dict(Counter(kinds.values()))}")
+        # Last resort: pack any 8 connected words regardless of topic/place kind
+        any_kinds = {answer: "any" for answer in pool}
+        layout = build(any_kinds, {"any": 8}, seed=seed, tries=1200)
+        if layout:
+            actual = Counter(kinds[w["answer"]] for w in layout["words"])
+            candidates_layouts.append((dict(actual), layout))
+    if not candidates_layouts:
+        raise SystemExit(f"No grid fits this day's {len(pool)} answers: {dict(counts)}")
 
     if surrogate_w is not None:
         best_pack = None
