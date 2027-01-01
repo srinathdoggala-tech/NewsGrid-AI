@@ -21,6 +21,9 @@ jobs:
             python check_puzzle.py "${puzzles[@]}"
           fi
       - run: for t in test_*.py; do python "$t" || exit 1; done
+      - run: python bench.py --fast
+      - run: python build_pdf.py
+      - run: python build_site.py
       - uses: actions/setup-node@v4
         with:
           node-version: "20"

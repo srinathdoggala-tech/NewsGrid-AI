@@ -144,9 +144,10 @@ All clues paraphrase exact verbatim quotes from articles published on each puzzl
 ---
 
 <a id="dashboard"></a>
-## 🖥️ Interactive Dashboard
+## 🖥️ Interactive Dashboard & Standalone `play.html`
 
-[`dashboard/`](dashboard/) ships a zero-build web workbench (Hallmark Almanac palette in [`tokens.css`](tokens.css)) reading live JSON straight from [`results/`](results/):
+- **Zero-server standalone bundle:** Double-click [`deliverables/play.html`](deliverables/play.html) directly in any browser (no HTTP server, no API key — all 38 JSON datasets inlined!).
+- **Local HTTP dashboard:** [`dashboard/`](dashboard/) reads live JSON straight from [`results/`](results/) (Hallmark Almanac palette in [`tokens.css`](tokens.css)).
 
 <p align="center">
   <img src="assets/dashboard-preview.png" alt="NewsGrid AI interactive Almanac dashboard showing the Hairline isometric grid, evaluation ledger, and five-round learning ledger" width="100%" />
@@ -269,14 +270,24 @@ Set `GEMINI_API_KEY` in `.env` (or export it). News works out of the box via *Th
 # Run rolling 5 learning rounds + 3 unseen final days + 4-arm ablation automatically
 NEWS_TIMEZONE=IST python -u run.py all
 
-# Validate final puzzles & run all 7 offline unit + e2e test suites (no API key needed)
+# Validate final puzzles & run all 9 offline unit + e2e + leakage + surrogate suites (no API key needed)
 python check_puzzle.py results/final-1.json results/final-2.json results/final-3.json
 
 # Bash / macOS / Linux:
-python test_creator.py && python test_grid.py && python test_learner.py && python test_metrics.py && python test_news.py && python test_player.py && python test_run_e2e.py
+for t in test_*.py; do python "$t" || exit 1; done
+python bench.py
 
 # Windows PowerShell 5.1:
-foreach ($t in "test_creator.py","test_grid.py","test_learner.py","test_metrics.py","test_news.py","test_player.py","test_run_e2e.py") { python $t; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+foreach ($t in "test_creator.py","test_grid.py","test_learner.py","test_metrics.py","test_news.py","test_player.py","test_run_e2e.py","test_leakage.py","test_surrogate.py") { python $t; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }
+python bench.py
+
+# Run upgraded Bayesian surrogate + clue-tier + Thompson sampling loop (records LLM cache in data/llm_cache/)
+NEWS_TIMEZONE=IST GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=auto python -u surrogate_run.py
+# Replay any cached run offline at $0 cost:
+LLM_CACHE_MODE=replay python -u surrogate_run.py
+
+# Rebuild standalone deliverables/play.html, REPORT.pdf, and results/SHA256SUMS.json
+python build_pdf.py && python build_site.py
 ```
 
 ### Repository Layout
@@ -294,18 +305,23 @@ foreach ($t in "test_creator.py","test_grid.py","test_learner.py","test_metrics.
 | `charts.py`, `charts_hallmark.py` | Data-driven SVG generators (`results/*.svg`, `assets/*.svg`) |
 | `check_puzzle.py` | dubdub's unmodified puzzle validator |
 | `dashboard/`, `tokens.css` | Almanac interactive workbench, 20-puzzle player (`safeUrl`), and Hairline figure |
-| `test_*.py` | 7 offline suites (`creator`, `grid`, `learner`, `metrics`, `news`, `player`, `run_e2e`) |
+| `test_*.py` | 9 offline suites (`creator`, `grid`, `learner`, `metrics`, `news`, `player`, `run_e2e`, `leakage`, `surrogate`) |
+| `surrogate.py`, `surrogate_run.py` | Pure-stdlib 9-feature Bayesian logistic regression (Newton MAP + Laplace + Thompson + crossing MC) & clue-tier runner |
+| `bench.py` | 100-reader × 5-seed synthetic convergence benchmark (`results/bench_report.json`) |
+| `build_site.py`, `build_pdf.py` | Zero-server `deliverables/play.html` bundler, `results/SHA256SUMS.json`, and stdlib `REPORT.pdf` generator |
 
 ---
 
 ## ✅ Assignment Deliverables Checklist
 
-- [x] **Code:** [`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI) (zero deps, CI validates all 20 puzzles, all 7 offline test suites, and dashboard JS syntax)
+- [x] **Code:** [`srinathdoggala-tech/NewsGrid-AI`](https://github.com/srinathdoggala-tech/NewsGrid-AI) (zero deps, CI validates all 20 puzzles, 9 offline suites, `bench.py --fast`, `REPORT.pdf`, `play.html`, and dashboard JS syntax)
 - [x] **3 Final Unseen Puzzles (`2026-12-30` to `2027-01-01` IST):** [`results/final-1.json`](results/final-1.json) · [`results/final-2.json`](results/final-2.json) · [`results/final-3.json`](results/final-3.json) (`PASS`, 8/8 unique stories, 0 repeats, 0 violations)
 - [x] **Completed 4-Arm Ablation:** [`results/ablation.md`](results/ablation.md) & [`results/ablation.json`](results/ablation.json) (`first 0.44` / `mix_only 1.56` / `rules_only 2.67` / `learned 3.11`)
-- [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json))
-- [x] **One-Page Engineering Decisions Report:** [`REPORT.md`](REPORT.md)
-- [x] **Interactive Verification Workbench:** [`dashboard/`](dashboard/) (local HTTP server; live `results/` data + 20 playable grids)
+- [x] **100-Reader × 5-Seed Synthetic Benchmark (`bench.py`):** [`results/bench_report.json`](results/bench_report.json) (`1,500` eval puzzles: off-target `2.377 → 1.581`, in-band `42.8% → 62.4%`, Brier `0.2500 → 0.1389`, `−44.5%`)
+- [x] **Machine-Written Improvement Log:** [`results/improvement_log.md`](results/improvement_log.md) (+ [`results/learning_memory.json`](results/learning_memory.json) & [`results/SHA256SUMS.json`](results/SHA256SUMS.json))
+- [x] **One-Page Engineering Decisions Report:** [`REPORT.md`](REPORT.md) + printable [`REPORT.pdf`](REPORT.pdf)
+- [x] **Standalone Zero-Server Workbench:** [`deliverables/play.html`](deliverables/play.html) (and HTTP [`dashboard/`](dashboard/))
+- [x] **AST Firewall, Frozen-Player SHA-256 Lock & LLM Replay Cache:** [`test_leakage.py`](test_leakage.py), `player.player_fingerprint()`, `data/llm_cache/` (`LLM_CACHE_MODE=auto|record|replay|off`)
 
 <div align="center">
   <sub>Built for dubdub's AI Engineer (Intern – Content Engine) assignment · Zero fabricated data, zero leaked secrets · News sourced from <a href="https://indianexpress.com/">The Indian Express</a> and <a href="https://www.thehindu.com/">The Hindu</a></sub>
