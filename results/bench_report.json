@@ -1,0 +1,14 @@
+{
+  "populations": 100,
+  "seeds": 5,
+  "total_eval_puzzles": 1500,
+  "baseline_mean_off_target": 2.377,
+  "learned_mean_off_target": 1.581,
+  "off_target_delta": -0.795,
+  "baseline_in_band_rate": 0.428,
+  "learned_in_band_rate": 0.624,
+  "in_band_delta_pp": 19.6,
+  "brier_zero_prior": 0.25,
+  "brier_learned": 0.1389,
+  "brier_reduction_pct": -44.5
+}
