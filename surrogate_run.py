@@ -70,9 +70,25 @@ def main():
     model = surrogate.fit_map([], [])
     train_log = []
     used_answers = set()
+    state_path = OUT / "surrogate_state.json"
+    done_train, done_final = 0, 0
+    comp_rows = []
+    if state_path.exists():
+        st = json.loads(state_path.read_text(encoding="utf-8"))
+        if st.get("model") == gemini.get_model() and st.get("train_days") == train_days and st.get("final_days") == final_days:
+            X_all, y_all = st["X_all"], st["y_all"]
+            model = surrogate.fit_map(X_all, y_all)
+            train_log = st["train_log"]
+            used_answers = set(st["used_answers"])
+            done_train = st["done_train"]
+            comp_rows = st.get("comp_rows", [])
+            done_final = len(comp_rows)
+            print(f"Resuming surrogate_run after train={done_train}/5, final={done_final}/3", flush=True)
 
-    print(f"=== Bayesian Surrogate + Clue-Tier Loop (player_sha256={fp[:12]}...) ===", flush=True)
+    print(f"=== Bayesian Surrogate + Clue-Tier Loop (model={gemini.get_model()}, player_sha256={fp[:12]}...) ===", flush=True)
     for r_idx, day in enumerate(train_days, 1):
+        if r_idx <= done_train:
+            continue
         print(f"\n[Surrogate Train {r_idx}/5] {day}...", flush=True)
         articles, memory, pool, cstats = _build_day(day)
         # Filter cross-day repeats only if enough pool remains
@@ -83,6 +99,7 @@ def main():
         puzzle, tier_map, mc_info, chosen_mix = _make_and_play(
             pool, articles, memory, w_ts, f"sround-{r_idx}", seed=r_idx, use_surrogate=True
         )
+        _save(f"sround-{r_idx}.json", puzzle)
         all_hl = [a["title"] for a in articles]
         xr, yr = surrogate.puzzle_observations(puzzle, word_tiers=tier_map, all_headlines=all_hl)
         pre_brier = surrogate.brier_from_rows(xr, yr, model["w_map"])
@@ -101,12 +118,19 @@ def main():
             "tiers_used": tier_map,
             "w_map": [round(v, 4) for v in model["w_map"]],
         })
-        print(f"  sround-{r_idx}: {scores(puzzle['plays'])} | off={ot} | pre_brier={pre_brier:.3f} | n_obs={model['n_obs']}", flush=True)
+        done_train = r_idx
+        _save("surrogate_state.json", {
+            "model": gemini.get_model(), "train_days": train_days, "final_days": final_days,
+            "X_all": X_all, "y_all": y_all, "train_log": train_log,
+            "used_answers": sorted(used_answers), "done_train": done_train, "comp_rows": comp_rows,
+        })
+        print(f"  sround-{r_idx}: {scores(puzzle['plays'])} | off={ot} | pre_brier={pre_brier:.3f} | n_obs={model['n_obs']} | calls={gemini.used['calls']} hits={gemini.used.get('cache_hits',0)}", flush=True)
 
     # Frozen evaluation on unseen final days (exact same pools & persona memories for fair paired comparison)
     zero_w = [0.0] * surrogate.DIM
-    comp_rows = []
     for f_idx, day in enumerate(final_days, 1):
+        if f_idx <= done_final:
+            continue
         print(f"\n[Surrogate Final {f_idx}/3] {day}...", flush=True)
         articles, memory, pool, cstats = _build_day(day)
         clean_pool = {a: e for a, e in pool.items() if a not in used_answers}
@@ -131,7 +155,12 @@ def main():
             "tiers_surrogate": t_surr,
             "mc_predicted_in_band": mc_surr["in_band_rate"] if mc_surr else None,
         })
-        print(f"  sbase-{f_idx}: {scores(p_base['plays'])} (off={off_target(p_base['plays'])}) | sfinal-{f_idx}: {scores(p_surr['plays'])} (off={off_target(p_surr['plays'])})", flush=True)
+        _save("surrogate_state.json", {
+            "model": gemini.get_model(), "train_days": train_days, "final_days": final_days,
+            "X_all": X_all, "y_all": y_all, "train_log": train_log,
+            "used_answers": sorted(used_answers), "done_train": done_train, "comp_rows": comp_rows,
+        })
+        print(f"  sbase-{f_idx}: {scores(p_base['plays'])} (off={off_target(p_base['plays'])}) | sfinal-{f_idx}: {scores(p_surr['plays'])} (off={off_target(p_surr['plays'])}) | calls={gemini.used['calls']} hits={gemini.used.get('cache_hits',0)}", flush=True)
 
     summary = metrics.summarize_comparison(comp_rows)
     mean_b0 = sum(r["brier_zero"] for r in comp_rows) / len(comp_rows)
