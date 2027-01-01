@@ -19,6 +19,7 @@ import creator
 import gemini
 import metrics
 import news
+import surrogate
 from check_puzzle import LIMIT, check
 from creator import create
 from label import load_day
@@ -32,7 +33,7 @@ from learner import (
     sensitivity_analysis,
     solve_rates,
 )
-from player import play_all, read_news
+from player import play_all, player_fingerprint, read_news
 
 OUT = Path(__file__).with_name("results")
 REPEATS = 3
@@ -91,6 +92,8 @@ def _save_run_config(learning_days, final_days=None):
         "learning_days": learning_days,
         "final_days": final_days or [],
         "repeats_per_final_puzzle": REPEATS,
+        "player_sha256": player_fingerprint(),
+        "llm_cache_mode": gemini.get_cache_mode(),
         "gemini_usage": gemini.used,
     }
     save("run_config.json", cfg)
@@ -151,11 +154,16 @@ def learn(days):
                "Each round evaluates on a new day before updating (out-of-sample), then tests proposed changes on a "
                "same-day practice puzzle. True generalization is measured separately on unseen final days.\n",
     }
+    cur_fp = player_fingerprint()
     if (OUT / "state.json").exists():
         state = load(OUT / "state.json")
         if state["days"] != days:
             raise SystemExit(f"{OUT} holds a run on other days: {state['days']}. Move that folder away to start a new one.")
+        saved_fp = state.get("player_sha256")
+        if saved_fp and saved_fp != cur_fp:
+            raise SystemExit(f"Frozen player drift detected! Saved SHA-256 {saved_fp[:12]} != current {cur_fp[:12]}.")
         print(f"Carrying on after round {state['done']}.", flush=True)
+    state["player_sha256"] = cur_fp
     save("strategy-0.json", initial_strategy)
 
     for number in range(state["done"] + 1, len(days) + 1):
@@ -227,6 +235,17 @@ def learn(days):
                 summary = "No change was worth trying."
         round_record["strategy_version_after"] = state["strategy"]["version"]
         round_record["gemini_calls_round"] = gemini.used["calls"] - calls
+        round_record["player_sha256"] = cur_fp
+        # Fit 9-feature Bayesian logistic regression surrogate on all observed (censored) puzzle rows
+        sx, sy = surrogate.puzzle_observations(puzzle)
+        state.setdefault("surrogate_X", []).extend(sx)
+        state.setdefault("surrogate_y", []).extend(sy)
+        s_model = surrogate.fit_map(state["surrogate_X"], state["surrogate_y"])
+        state["surrogate"] = {
+            "feature_names": list(surrogate.FEATURE_NAMES),
+            "w_map": [round(v, 4) for v in s_model["w_map"]],
+            "n_obs": s_model["n_obs"],
+        }
         state.setdefault("rounds", []).append(round_record)
         entry += [f"**Result:** {summary} The next round uses strategy {state['strategy']['version']}. "
                   f"({gemini.used['calls'] - calls} Gemini calls)\n"]
@@ -236,7 +255,9 @@ def learn(days):
         save("improvement_log.md", state["log"])
         save("learning_memory.json", {
             "days": days,
+            "player_sha256": cur_fp,
             "current_strategy": state["strategy"],
+            "surrogate": state.get("surrogate"),
             "solve_rates": {f"{p}|{k}": round(v, 4) for (p, k), v in solve_rates(state["evidence"], state["strategy"]["mix"]).items()},
             "rounds": state["rounds"],
             "history": state["history"],
@@ -355,6 +376,8 @@ def final(days):
         "baseline_puzzles": baseline_metrics,
         "cross_day_repeats": {"learned": repeats_final, "first": repeats_base},
         "sensitivity": sens,
+        "surrogate": state.get("surrogate"),
+        "player_sha256": player_fingerprint(),
         "gemini_usage": gemini.used,
     })
     _save_run_config(state["days"], days)

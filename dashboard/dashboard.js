@@ -70,6 +70,9 @@
   }
 
   async function fetchJSON(name) {
+    if (window.__NEWSGRID_DATA__ && Object.prototype.hasOwnProperty.call(window.__NEWSGRID_DATA__, name)) {
+      return window.__NEWSGRID_DATA__[name];
+    }
     try {
       const res = await fetch(`${BASE}${name}`, { cache: "no-store" });
       if (!res.ok) return null;

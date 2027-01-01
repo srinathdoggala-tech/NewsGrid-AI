@@ -3,7 +3,9 @@
 Enforces hard grid constraints (exact slot length and already-confirmed crossing letters) with one constrained
 retry before falling back to an empty guess, matching how a real human treats filled boxes in a crossword.
 """
+import hashlib
 import re
+from pathlib import Path
 
 import gemini
 from check_puzzle import LIMIT
@@ -203,3 +205,16 @@ def play(puzzle, persona, memory, enforce_constraints=True):
 def play_all(puzzle, memory, enforce_constraints=True):
     LAST_PLAY_STATS.clear()
     return [play(puzzle, persona, memory[persona], enforce_constraints=enforce_constraints) for persona in FAVOURITE]
+
+
+def player_fingerprint():
+    """SHA-256 lock covering player code, prompts, persona rules, and model settings."""
+    src = Path(__file__).read_bytes()
+    meta = repr((
+        sorted(FAVOURITE.items()),
+        sorted(LIMIT.items()),
+        gemini.get_model(),
+        gemini.get_temperature(),
+        gemini.get_thinking_level(),
+    )).encode("utf-8")
+    return hashlib.sha256(src + b"\0" + meta).hexdigest()

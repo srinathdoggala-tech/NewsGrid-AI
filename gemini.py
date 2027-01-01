@@ -1,4 +1,5 @@
-"""The only file that talks to Gemini. The key comes from .env or env vars and is sent in a header, never in a URL, log or error."""
+"""The only file that talks to Gemini. Supports header auth, key redaction, and content-addressed LLM replay caching."""
+import hashlib
 import json
 import os
 import random
@@ -6,6 +7,7 @@ import re
 import time
 import urllib.error
 import urllib.request
+from pathlib import Path
 
 from news import load_env
 
@@ -14,10 +16,43 @@ MODEL = DEFAULT_MODEL
 MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
 REQUEST_TIMEOUT = 60
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 2 MB cap on API JSON responses
+CACHE_DIR = Path(__file__).with_name("data") / "llm_cache"
 # Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors`).
-used = {"calls": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
+used = {"calls": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
 _current_role = "general"
 _last_call_ts = 0.0
+
+
+def get_cache_mode():
+    load_env()
+    mode = os.environ.get("LLM_CACHE_MODE", "auto").strip().lower()
+    return mode if mode in ("auto", "record", "replay", "off") else "auto"
+
+
+def _cache_key(model, role, prompt, schema, level, temp):
+    payload = json.dumps(
+        {"model": model, "role": role, "prompt": prompt, "schema": schema, "thinking": level, "temp": temp},
+        sort_keys=True,
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def _cache_path(key):
+    return CACHE_DIR / key[:2] / f"{key}.json"
+
+
+def _cache_read(key):
+    p = _cache_path(key)
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    return None
+
+
+def _cache_write(key, value):
+    p = _cache_path(key)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(value, ensure_ascii=False), encoding="utf-8")
 
 
 def get_model():
@@ -119,8 +154,17 @@ def ask(prompt, schema, thinking=None, temperature=None, model=None):
     if temp is not None:
         gen_cfg["temperature"] = temp
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
-    limit = get_max_calls()
     role = _current_role
+    cache_mode = get_cache_mode()
+    ckey = _cache_key(chosen_model, role, prompt, schema, level, temp) if cache_mode != "off" else None
+    if ckey and cache_mode in ("auto", "replay"):
+        cached = _cache_read(ckey)
+        if cached is not None:
+            used["cache_hits"] = used.get("cache_hits", 0) + 1
+            return cached
+        if cache_mode == "replay":
+            raise SystemExit(f"LLM replay cache miss for role={role}, model={chosen_model}, key={ckey[:12]}")
+    limit = get_max_calls()
     min_interval = get_min_interval()
     global _last_call_ts
     for wait in (2, 8, 25, None):
@@ -145,7 +189,10 @@ def ask(prompt, schema, thinking=None, temperature=None, model=None):
             role_stats["input_tokens"] += in_tok
             role_stats["output_tokens"] += out_tok
             text = "".join(p.get("text", "") for p in reply["candidates"][0]["content"]["parts"])
-            return json.loads(text)
+            parsed = json.loads(text)
+            if ckey and cache_mode in ("auto", "record"):
+                _cache_write(ckey, parsed)
+            return parsed
         except (OSError, KeyError, IndexError, ValueError) as error:
             used["errors"] += 1
             if wait is None:
