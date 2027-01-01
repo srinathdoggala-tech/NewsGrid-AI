@@ -327,8 +327,9 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
     if surrogate_w is not None:
         best_pack = None
         for idx, (mix, lay) in enumerate(candidates_layouts):
+            enriched_words = [{**w, "topic": kinds[w["answer"]].split("/")[0]} for w in lay["words"]]
             t_map, c_map, sc = surrogate.select_tiers_for_layout(
-                lay["words"], pool, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
+                enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
             )
             if best_pack is None or sc["objective"] > best_pack[3]["objective"]:
                 best_pack = (mix, lay, (t_map, c_map), sc)

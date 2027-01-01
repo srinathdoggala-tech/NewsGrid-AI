@@ -72,4 +72,21 @@ try:
 finally:
     creator.ask = orig_ask
 
+# 6. creator.pack_from_pool attaches topic before calling select_tiers_for_layout (regression test for KeyError: 'topic')
+base_mix = json.load(open("strategy.json", encoding="utf-8"))["mix"]
+pool_for_pack = {}
+for wd in sample["words"]:
+    pool_for_pack[wd["answer"]] = {
+        "kind": f"{wd['topic']}/article",
+        "clue": wd["clue"],
+        "tiers": {1: wd["clue"], 2: f"Alt: {wd['clue']}"},
+        "article": {"title": wd["source"]["title"], "url": wd["source"]["url"], "published_date": "2026-12-30"},
+    }
+packed, p_kinds, p_tiers, p_mc, _ = creator.pack_from_pool(
+    pool_for_pack, {"mix": base_mix, "rules": []},
+    [{"published_date": "2026-12-30", "title": "t"}],
+    "pack-test", surrogate_w=model["w_map"], seed=0
+)
+assert len(packed["words"]) == 8 and set(p_tiers) == {w["id"] for w in packed["words"]} and p_mc is not None
+
 print("surrogate & clue-tier tests passed")
