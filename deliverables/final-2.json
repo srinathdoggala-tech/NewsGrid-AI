@@ -2,15 +2,15 @@
   "puzzle_id": "final-2",
   "news_date": "2026-12-31",
   "grid": [
-    "KASDAN###",
-    "N##E####B",
-    "Z##CHOPRA",
-    "M##E####R",
-    "###P##S#A",
-    "SMITH#U#U",
-    "###I##R#T",
-    "###O##V##",
-    "PHONEPE##"
+    "YAMAGUCHI",
+    "########N",
+    "##ANGELES",
+    "##R#####T",
+    "SHUBMAN#A",
+    "H#N#####G",
+    "A#I#DADAR",
+    "H#K#####A",
+    "#MAHIRA#M"
   ],
   "words": [
     {
@@ -18,26 +18,12 @@
       "direction": "across",
       "row": 1,
       "col": 1,
-      "answer": "KASDAN",
-      "clue": "Director Jake helming the movie Jumanji: Open World",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘Jumanji: Open World’ movie review: For a final throw of the CGI dice",
-        "url": "https://www.thehindu.com/entertainment/movies/jumanji-open-world-movie-review-for-a-final-throw-of-the-cgi-dice-dwanye-johnson-jack-black-kevin-hart/article71876533.ece",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "1D",
-      "direction": "down",
-      "row": 1,
-      "col": 1,
-      "answer": "KNZM",
-      "clue": "New Zealand Order of Merit honor bestowed upon Kane Williamson",
+      "answer": "YAMAGUCHI",
+      "clue": "Six-time World Championships medallist stunned in the semi-final",
       "topic": "sports",
       "source": {
-        "title": "Kane Williamson thought knighthood mail was a spam message",
-        "url": "https://indianexpress.com/article/sports/cricket/kane-williamson-knighthood-new-zealand-order-of-merit-11027987/",
+        "title": "Teenager stuns 3-time World Champ Akane Yamaguchi at Japan nationals in new 15 points system",
+        "url": "https://indianexpress.com/article/sports/badminton/akane-yamaguchi-teenager-japan-nationals-new-15-point-system-11028388/",
         "published_date": "2026-12-31"
       }
     },
@@ -45,51 +31,79 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "DECEPTION",
-      "clue": "Noun featured in the K-Drama title 100 Days Of",
+      "col": 9,
+      "answer": "INSTAGRAM",
+      "clue": "Meta-owned photo-sharing platform featuring Karan's 2026 recap",
       "topic": "entertainment",
       "source": {
-        "title": "Best K-Dramas of 2026: ‘100 Days Of Deception,’ ‘Teach You A Lesson,’ ‘Make Me Tingle,’ and more",
-        "url": "https://www.thehindu.com/entertainment/movies/best-k-dramas-2026-100-days-of-deception-jinyoung-teach-you-a-lesson-gong-yoo-song-hye-kyo-tantara-kdrama/article71875346.ece",
+        "title": "Karan Johar reflects on Koffee with Karan’s ‘fair share of troubles’; announces return to direction in 2027",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-reflects-on-koffee-with-karans-fair-share-of-troubles-11028117/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "ANGELES",
+      "clue": "City hosting the 2028 quadrennial multi-sport Olympic event",
+      "topic": "sports",
+      "source": {
+        "title": "Indian men’s and women’s cricket team book berth for 2028 LA Olympics",
+        "url": "https://indianexpress.com/article/sports/cricket/india-men-women-cricket-teams-qualify-2028-los-angeles-olympics-la28-11028598/",
         "published_date": "2026-12-31"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "BARAUT",
-      "clue": "Assembly segment where Krishan Pal Malik won by 315 votes before becoming a minister",
-      "topic": "current_affairs",
+      "row": 3,
+      "col": 3,
+      "answer": "ARUNIKA",
+      "clue": "Girlfriend of Paras Kalnawat who recently got engaged to him",
+      "topic": "entertainment",
       "source": {
-        "title": "Why NDA’s UP seat-sharing talks may be trickier than SP-Congress negotiations",
-        "url": "https://indianexpress.com/article/political-pulse/nda-uttar-pradesh-seat-sharing-rld-sbsp-apna-dal-nishad-party-2027-polls-11028176/",
+        "title": "Anupamaa actor Paras Kalnawat gets engaged to Arunika Khanna, drops romantic photos: ‘Its done bro’",
+        "url": "https://indianexpress.com/article/entertainment/television/anupamaa-actor-paras-kalnawat-gets-engaged-to-arunika-khanna-11028622/",
         "published_date": "2026-12-31"
       }
     },
     {
       "id": "4A",
       "direction": "across",
-      "row": 3,
-      "col": 4,
-      "answer": "CHOPRA",
-      "clue": "Former Indian cricketer who debated Pant's batting approach alongside Ashwin",
+      "row": 5,
+      "col": 1,
+      "answer": "SHUBMAN",
+      "clue": "This batsman finished 2026 with an impressive average of 96.50",
       "topic": "sports",
       "source": {
-        "title": "‘All of us will get out’: Aakash Chopra on Rishabh Pant’s approach",
-        "url": "https://indianexpress.com/article/sports/cricket/r-ashwin-aakash-chopra-disagree-rishabh-pant-test-batting-approach-11028461/",
+        "title": "Agarkar gives a peek into how Gill became India’s ODI captain: ‘Numbers tell you the story’",
+        "url": "https://indianexpress.com/article/sports/cricket/shubman-gill-india-odi-captain-ajit-agarkar-numbers-runs-11028418/",
         "published_date": "2026-12-31"
       }
     },
     {
-      "id": "5D",
+      "id": "4D",
       "direction": "down",
       "row": 5,
-      "col": 7,
-      "answer": "SURVE",
-      "clue": "Family name of the background musician who worked on 1,600 movies",
+      "col": 1,
+      "answer": "SHAH",
+      "clue": "The central minister whose meeting on the Mahanadi dispute is being questioned by BJD",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
+        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DADAR",
+      "clue": "Locality in Mumbai near the home of composer Pyarelal",
       "topic": "entertainment",
       "source": {
         "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
@@ -100,28 +114,14 @@
     {
       "id": "6A",
       "direction": "across",
-      "row": 6,
-      "col": 1,
-      "answer": "SMITH",
-      "clue": "Former Australian captain urged by his coach not to end his Test career",
-      "topic": "sports",
-      "source": {
-        "title": "Ahead of BGT in India, Australia coach urges Steve Smith to not end Test career: ‘A very good player of spin’",
-        "url": "https://indianexpress.com/article/sports/cricket/steve-smith-retirement-border-gavaskar-trophy-india-australia-test-11028107/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "PHONEPE",
-      "clue": "Walmart-backed dominant digital payments app granted an extension by NPCI",
-      "topic": "current_affairs",
+      "col": 2,
+      "answer": "MAHIRA",
+      "clue": "Humsafar lead who addressed her Bollywood experience with Zeteo",
+      "topic": "entertainment",
       "source": {
-        "title": "PhonePe, Google Pay get more time as NPCI defers 30% cap on UPI market share to Dec 2027",
-        "url": "https://indianexpress.com/article/business/phonepe-google-pay-get-more-time-as-npci-defers-30-cap-on-upi-market-share-to-dec-2027-11028788/",
+        "title": "Mahira Khan ‘rejected’ India offers after Raees ban, calls Pakistani actors ‘soft targets’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/mahira-khan-rejected-india-offers-after-raees-ban-calls-pakistani-actors-soft-targets-11027795/",
         "published_date": "2026-12-31"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "SMITH"
+          "word": "3A",
+          "guess": "LOSANGE"
         },
         {
           "word": "4A",
-          "guess": "AAKASH"
-        },
-        {
-          "word": "7A",
-          "guess": "PHONEPE"
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": "DECEPTION"
+          "guess": "SHUBMAN"
         },
         {
           "word": "1A",
-          "guess": "KASDAN"
+          "guess": "YAMAGUCHI"
         },
         {
-          "word": "5D",
-          "guess": ""
+          "word": "2D",
+          "guess": "INSTAGRAM"
         },
         {
           "word": "3D",
-          "guess": "BARAUT"
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "4D",
+          "guess": "SEVA"
+        },
+        {
+          "word": "5A",
+          "guess": "DADAR"
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "KASDAN"
-        },
-        {
-          "word": "6A",
-          "guess": "SMITH"
-        },
-        {
-          "word": "5D",
-          "guess": "SURVE"
-        },
-        {
-          "word": "1D",
-          "guess": "KNIG"
+          "word": "3D",
+          "guess": "ARUNIKA"
         },
         {
           "word": "2D",
-          "guess": "DECEPTION"
+          "guess": "INSTAGRAM"
         },
         {
-          "word": "3D",
-          "guess": "BARAUT"
+          "word": "3A",
+          "guess": "ANGELES"
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
         },
         {
           "word": "4A",
-          "guess": "CHOPRA"
+          "guess": "SHUBMAN"
         },
         {
-          "word": "7A",
-          "guess": "PHONEPE"
+          "word": "4D",
+          "guess": "SHAH"
+        },
+        {
+          "word": "5A",
+          "guess": "BANDR"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "PHONEPE"
-        },
-        {
-          "word": "6A",
-          "guess": "SMITH"
-        },
-        {
-          "word": "1D",
-          "guess": "KNAG"
-        },
-        {
-          "word": "1A",
-          "guess": "KASDAN"
-        },
-        {
           "word": "2D",
-          "guess": "DECEPTION"
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "3A",
+          "guess": "ANGELES"
         },
         {
           "word": "3D",
-          "guess": "BARAUT"
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "4D",
+          "guess": "AMIT"
         },
         {
           "word": "4A",
-          "guess": "CHOPRA"
+          "guess": "GAURAVS"
         },
         {
-          "word": "5D",
+          "word": "1A",
           "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
+        },
+        {
+          "word": "5A",
+          "guess": "BANDR"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     }
   ]
 }

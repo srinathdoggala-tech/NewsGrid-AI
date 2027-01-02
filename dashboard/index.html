@@ -33,32 +33,32 @@
           <h1 id="hero-title">Daily news crosswords that calibrate themselves.</h1>
           <p class="stage-lead">Eight connected words from verified Indian journalism, tested against three isolated reader personas and tuned automatically across five rounds.</p>
           <div class="stage-actions">
-            <button class="btn btn-primary" id="btn-play-latest" type="button">Play sfinal-3</button>
+            <button class="btn btn-primary" id="btn-play-latest" type="button">Play final-3</button>
             <button class="btn" id="btn-copy-cli" type="button">Copy run command</button>
           </div>
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
-              <div class="stat-val stat-val--accent" id="hero-off-target">0.67</div>
-              <div class="stat-label" id="hero-off-target-label">Surrogate off-target (base: 2.33)</div>
+              <div class="stat-val stat-val--accent" id="hero-off-target">1.83</div>
+              <div class="stat-label" id="hero-off-target-label">Words-only off-target (base: 2.50)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-brier">0.108</div>
-              <div class="stat-label" id="hero-brier-label">Held-out Brier (from 0.250)</div>
+              <div class="stat-val" id="hero-brier">0.146</div>
+              <div class="stat-label" id="hero-brier-label">OOD Brier (BSS +27.8%, base 0.202)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-violations">0 / 0</div>
               <div class="stat-label">Crossing / length errors</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-pass">31 / 31</div>
+              <div class="stat-val" id="hero-pass">57 / 57</div>
               <div class="stat-label">check_puzzle.py pass</div>
             </div>
           </div>
         </div>
 
-        <figure class="plate" aria-label="Interactive isometric crossword grid of sfinal-3">
+        <figure class="plate" aria-label="Interactive isometric crossword grid of final-3 (sfinal-6)">
           <div class="plate-head">
-            <span class="plate-name">sfinal-3, 01 Jan 2027 (5 / 6 / 5)</span>
+            <span class="plate-name">final-3, 01 Jan 2027 (4 / 6 / 4)</span>
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
@@ -413,8 +413,8 @@ python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliv
     <div class="container footer-inner">
       <span>NewsGrid AI, dubdub AI Engineer (Intern) assignment</span>
       <div class="footer-links">
-        <a href="../results/improvement_log.md">Improvement log</a>
-        <a href="../results/comparison.md">Comparison</a>
+        <a href="../results/surrogate_improvement_log.md">Improvement log</a>
+        <a href="../results/surrogate_eval.md">Evaluation</a>
         <a href="https://indianexpress.com/" target="_blank" rel="noopener">The Indian Express</a>
         <a href="https://www.thehindu.com/" target="_blank" rel="noopener">The Hindu</a>
       </div>

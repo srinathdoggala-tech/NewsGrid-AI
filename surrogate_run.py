@@ -224,8 +224,17 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
     brier_base_rate_sbase = surrogate.base_rate_brier(all_yb)
     bss_sbase = surrogate.brier_skill_score(brier_sbase, brier_base_rate_sbase)
 
+    brier_sword, brier_base_rate_sword, bss_sword = None, None, None
     ablation_3arm = None
     if word_puzzles and len(word_puzzles) == len(final_puzzles):
+        all_xw, all_yw = [], []
+        for wp in word_puzzles:
+            xw, yw = surrogate.puzzle_observations(wp, word_tiers={w["id"]: 1 for w in wp["words"]})
+            all_xw.extend(xw)
+            all_yw.extend(yw)
+        brier_sword = surrogate.brier_from_rows(all_xw, all_yw, model["w_map"])
+        brier_base_rate_sword = surrogate.base_rate_brier(all_yw)
+        bss_sword = surrogate.brier_skill_score(brier_sword, brier_base_rate_sword)
         word_comp = [
             {"day": r["day"], "first": r["first"], "learned": [scores(wp["plays"])]}
             for r, wp in zip(comp_rows, word_puzzles)
@@ -238,6 +247,9 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
             "sbase": _summarize_arm(base_puzzles),
             "sword": _summarize_arm(word_puzzles),
             "sfinal": _summarize_arm(final_puzzles),
+            "brier_sword_ood": round(brier_sword, 4),
+            "brier_base_rate_sword": round(brier_base_rate_sword, 4),
+            "bss_sword": round(bss_sword, 4),
             "sbase_vs_sword": metrics.summarize_comparison(word_comp)["delta"],
             "sword_vs_sfinal": metrics.summarize_comparison(tier_comp)["delta"],
         }
@@ -289,7 +301,7 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
     ]
     if ablation_3arm:
         sw = ablation_3arm["sword"]
-        lines.append(f"| Surrogate words only (`w_map`, tier 1) | **{sw['mean_off_target']:.2f}** | {sw['in_band_rate']:.0%} ({sw['target_hits']}/{sw['total_plays']}) | {sw['mean_solved']:.2f} | — | — | — |")
+        lines.append(f"| Surrogate words only (`w_map`, tier 1) | **{sw['mean_off_target']:.2f}** | {sw['in_band_rate']:.0%} ({sw['target_hits']}/{sw['total_plays']}) | {sw['mean_solved']:.2f} | {brier_sword:.4f} (OOD `w_map`) | {brier_base_rate_sword:.4f} | {bss_sword:+.1%} |")
     lines.append(
         f"| Surrogate full (`w_map`, tiers 1–3 + 2-pass MC) | **{summary['learned']['mean_off_target_per_puzzle']:.2f}** | {summary['learned']['target_hit_rate']:.0%} ({summary['learned']['total_target_hits']}/{summary['learned']['total_persona_plays']}) | {summary['learned']['mean_words_solved']:.2f} | **{brier_sfinal:.4f}** | {brier_base_rate_sfinal:.4f} | **{bss_sfinal:+.1%}** |"
     )

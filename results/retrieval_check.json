@@ -1,56 +1,139 @@
 {
   "player_type": "deterministic_tfidf_retrieval_non_llm",
-  "n_days": 3,
-  "baseline_mean_off_target": 3.0,
-  "surrogate_mean_off_target": 1.667,
-  "delta_off_target": -1.333,
-  "baseline_in_band_rate": 0.333,
-  "surrogate_in_band_rate": 0.556,
+  "n_days": 6,
+  "baseline_mean_off_target": 1.833,
+  "surrogate_mean_off_target": 1.833,
+  "delta_off_target": 0.0,
+  "baseline_in_band_rate": 0.5,
+  "surrogate_in_band_rate": 0.5,
   "days": [
     {
-      "day": "2026-12-30",
+      "day": "2026-12-27",
       "base_scores": {
-        "sports_fan": 8,
+        "sports_fan": 7,
         "entertainment_fan": 8,
-        "current_affairs_fan": 8
+        "current_affairs_fan": 7
       },
-      "base_off": 6,
+      "base_off": 4,
       "final_scores": {
-        "sports_fan": 8,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 6
+        "sports_fan": 7,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 7
       },
-      "final_off": 2
+      "final_off": 4,
+      "word_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 7
+      },
+      "word_off": 4
     },
     {
-      "day": "2026-12-31",
+      "day": "2026-12-28",
       "base_scores": {
         "sports_fan": 6,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 7
+        "entertainment_fan": 6,
+        "current_affairs_fan": 8
       },
       "base_off": 2,
       "final_scores": {
         "sports_fan": 6,
-        "entertainment_fan": 7,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 8
+      },
+      "final_off": 2,
+      "word_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 8
+      },
+      "word_off": 2
+    },
+    {
+      "day": "2026-12-29",
+      "base_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 6,
         "current_affairs_fan": 7
       },
-      "final_off": 2
+      "base_off": 2,
+      "final_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 7
+      },
+      "final_off": 2,
+      "word_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 8
+      },
+      "word_off": 4
+    },
+    {
+      "day": "2026-12-30",
+      "base_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 6
+      },
+      "base_off": 1,
+      "final_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 6
+      },
+      "final_off": 1,
+      "word_scores": {
+        "sports_fan": 7,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 6
+      },
+      "word_off": 1
+    },
+    {
+      "day": "2026-12-31",
+      "base_scores": {
+        "sports_fan": 5,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 5
+      },
+      "base_off": 0,
+      "final_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 4
+      },
+      "final_off": 1,
+      "word_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 4
+      },
+      "word_off": 1
     },
     {
       "day": "2027-01-01",
       "base_scores": {
-        "sports_fan": 5,
+        "sports_fan": 7,
         "entertainment_fan": 6,
-        "current_affairs_fan": 7
+        "current_affairs_fan": 4
       },
-      "base_off": 1,
+      "base_off": 2,
       "final_scores": {
         "sports_fan": 5,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 5
+        "entertainment_fan": 5,
+        "current_affairs_fan": 4
       },
-      "final_off": 1
+      "final_off": 1,
+      "word_scores": {
+        "sports_fan": 5,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 6
+      },
+      "word_off": 1
     }
-  ]
+  ],
+  "word_only_mean_off_target": 2.167,
+  "word_only_in_band_rate": 0.444
 }

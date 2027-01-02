@@ -9,20 +9,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 RESULTS = ROOT / "results"
+ARCHIVE_RULE = RESULTS / "archive" / "rule_v1"
 DASH = ROOT / "dashboard"
 DELIV = ROOT / "deliverables"
 DOCS = ROOT / "docs"
 
 
 def write_checksums():
-    """Write results/SHA256SUMS.json covering all saved puzzles, deliverables, reports, and metrics."""
+    """Write results/SHA256SUMS.json covering all active puzzles, deliverables, reports, and metrics."""
     import player
     targets = sorted(
         list(RESULTS.glob("*.json"))
         + list(RESULTS.glob("*.md"))
         + list(DELIV.glob("*.json"))
         + list(DELIV.glob("*.md"))
-        + [ROOT / "REPORT.md", ROOT / "REPORT.pdf", ROOT / "check_puzzle.py"]
+        + [ROOT / "REPORT.md", ROOT / "REPORT.pdf", ROOT / "check_puzzle.py", ROOT / "data" / "news_zipf.json"]
     )
     files = {}
     for p in targets:
@@ -40,7 +41,7 @@ def write_checksums():
 
 
 def build_standalone_html():
-    """Bundle tokens.css, Hairline kernel/figure, dashboard JS, and live results/*.json into deliverables/play.html and docs/index.html."""
+    """Bundle tokens.css, Hairline kernel/figure, dashboard JS, and live results/*.json (plus archived rule_v1)."""
     DELIV.mkdir(exist_ok=True)
     DOCS.mkdir(exist_ok=True)
     html = (DASH / "index.html").read_text(encoding="utf-8")
@@ -54,6 +55,12 @@ def build_standalone_html():
         if jf.name in ("state.json", "SHA256SUMS.json", "surrogate_state.json"):
             continue
         data[jf.name] = json.loads(jf.read_text(encoding="utf-8"))
+    # Include archived rule_v1 JSONs cleanly so the dashboard's historical ablation/ledger tabs stay populated
+    if ARCHIVE_RULE.exists():
+        for jf in sorted(ARCHIVE_RULE.glob("*.json")):
+            if jf.name in ("state.json", "SHA256SUMS.json"):
+                continue
+            data[f"archive/rule_v1/{jf.name}"] = json.loads(jf.read_text(encoding="utf-8"))
 
     data_blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace('<link rel="stylesheet" href="../tokens.css">', f"<style>\n{css}\n</style>")
@@ -64,7 +71,6 @@ def build_standalone_html():
     out = DELIV / "play.html"
     out.write_text(html, encoding="utf-8")
 
-    # GitHub Pages mirror: rewrite relative ../ links to GitHub repo URLs so every doc link resolves live
     pages_html = html.replace(
         'href="../REPORT.md"', 'href="https://github.com/srinathdoggala-tech/NewsGrid-AI/blob/main/REPORT.md"'
     ).replace(

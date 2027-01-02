@@ -426,7 +426,7 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
         layout = build(kinds, mix, seed=seed, tries=600 if surrogate_w is None else 450)
         if layout:
             candidates_layouts.append((mix, layout))
-            if surrogate_w is None or len(candidates_layouts) >= 6:
+            if surrogate_w is None or len(candidates_layouts) >= 24:
                 break
     if not candidates_layouts:
         # Last resort: pack any 8 connected words regardless of topic/place kind
@@ -439,19 +439,21 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
         raise SystemExit(f"No grid fits this day's {len(pool)} answers: {dict(counts)}")
 
     if surrogate_w is not None:
+        # Stage A: fast closed-form Poisson-Binomial pre-ranking; Stage B: exact 2-pass MC on top 6 diverse layouts
+        top_layouts = surrogate.rank_layouts_stage_a(candidates_layouts, kinds, pool, surrogate_w, all_headlines=all_headlines, top_k=6)
         best_pack = None
-        for idx, (mix, lay) in enumerate(candidates_layouts):
+        for idx, (mix, lay) in enumerate(top_layouts):
             enriched_words = [{**w, "topic": kinds[w["answer"]].split("/")[0]} for w in lay["words"]]
             if force_tier1:
                 t_map = {wd["id"]: 1 for wd in enriched_words}
                 c_map = {wd["id"]: pool[wd["answer"]]["clue"] for wd in enriched_words}
                 hb = {wd["id"]: pool[wd["answer"]]["article"]["title"] for wd in enriched_words}
                 sc = surrogate.mc_score_layout(
-                    enriched_words, t_map, c_map, hb, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
+                    enriched_words, t_map, c_map, hb, surrogate_w, all_headlines=all_headlines, n_mc=300, seed=seed + idx
                 )
             else:
                 t_map, c_map, sc = surrogate.select_tiers_for_layout(
-                    enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
+                    enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=300, seed=seed + idx
                 )
             if best_pack is None or sc["objective"] > best_pack[3]["objective"]:
                 best_pack = (mix, lay, (t_map, c_map), sc)

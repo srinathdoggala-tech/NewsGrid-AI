@@ -1,0 +1,240 @@
+{
+  "puzzle_id": "sbase-6",
+  "news_date": "2027-01-01",
+  "grid": [
+    "####MAHA#",
+    "##S#E####",
+    "##T#I#A#J",
+    "JIOSTAR#O",
+    "##K#Y#C#R",
+    "##E###H#D",
+    "CUSTOMARY",
+    "######N##",
+    "##ZARDARI"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 5,
+      "answer": "MAHA",
+      "clue": "First word of Allani Sreedhar's docudrama title",
+      "topic": "entertainment",
+      "source": {
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "MEITY",
+      "clue": "Ministry asked to furnish views on women's online safety recommendations",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Parliamentary committee asks govt. to consider new law for women’s online safety",
+        "url": "https://www.thehindu.com/news/national/parliamentary-committee-asks-govt-to-consider-new-law-for-womens-online-safety/article71880369.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "STOKES",
+      "clue": "England all-rounder speaking on the 'That's Not Cricket' podcast",
+      "topic": "sports",
+      "source": {
+        "title": "‘To pull them away from IPL…’: Why Ben Stokes doesn’t mind PSL’s ‘poach’ approach",
+        "url": "https://indianexpress.com/article/sports/cricket/ben-stokes-backs-psl-overseas-player-salaries-compete-with-ipl-11029428/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "ARCHANA",
+      "clue": "Hindi film actress married to Parmeet Sethi",
+      "topic": "entertainment",
+      "source": {
+        "title": "Amitabh Bachchan attended Archana Puran Singh’s son’s first birthday; family still treasures his gift",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/amitabh-bachchan-attended-archana-puran-singh-son-first-birthday-family-treasures-gift-11029326/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "JORDY",
+      "clue": "Salman's manager who shared a picture on Instagram",
+      "topic": "entertainment",
+      "source": {
+        "title": "Salman Khan’s photo with bruised eye sparks concern among fans",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-photo-with-bruised-eye-sparks-concern-among-fans-11029934/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "JIOSTAR",
+      "clue": "Broadcaster listed alongside Sony and Zee on the committee",
+      "topic": "sports",
+      "source": {
+        "title": "Sports Ministry invites IPL stakeholders for meeting",
+        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "CUSTOMARY",
+      "clue": "Usual or habitual, like an opening batting slot",
+      "topic": "sports",
+      "source": {
+        "title": "Laura the ‘Wolfie’ back in the hunt",
+        "url": "https://www.thehindu.com/sport/laura-the-wolfie-back-in-the-hunt/article71881437.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ZARDARI",
+      "clue": "Pakistan President who called Karachi the jugular vein of Sindh",
+      "topic": "current_affairs",
+      "source": {
+        "title": "President Zardari pushes back against Asim Munir’s reported plan to redraw Pakistan’s map",
+        "url": "https://indianexpress.com/article/world/pakistan-president-asif-ali-zardari-warns-against-separating-karachi-from-sindh-asim-munir-provinces-plan-11029604/",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "ARCHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "ZARDARI"
+        },
+        {
+          "word": "2D",
+          "guess": "STOKES"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 3
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "JORDY"
+        },
+        {
+          "word": "3D",
+          "guess": "ARCHANA"
+        },
+        {
+          "word": "6A",
+          "guess": "CUSTOMARY"
+        },
+        {
+          "word": "2D",
+          "guess": "STOKES"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "ARCHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "ZARDARI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 2
+    }
+  ]
+}

@@ -2,52 +2,94 @@
   "puzzle_id": "final-3",
   "news_date": "2027-01-01",
   "grid": [
-    "SUBSTRATE",
-    "###A#####",
+    "C#SHARMA#",
+    "U###R#O##",
+    "S#J#R#T##",
     "TRINAMOOL",
-    "#O#K#A###",
-    "#H#R#H#S#",
-    "#I#A#H#H#",
-    "#T#NOISE#",
-    "###T###R#",
-    "CHRISTMAS"
+    "O#O#K#R##",
+    "M#S#I#I#M",
+    "A#T#S#S#A",
+    "R#A###T#H",
+    "Y#R#MYSAA"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
-      "row": 1,
-      "col": 1,
-      "answer": "SUBSTRATE",
-      "clue": "Paper material used for printing specific denomination banknotes",
-      "topic": "current_affairs",
-      "source": {
-        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
-        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "2D",
+      "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "SANKRANTI",
-      "clue": "Festive timeframe hosting four specific film outings",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "CUSTOMARY",
+      "clue": "Adjective used for her usual opening role",
+      "topic": "sports",
       "source": {
-        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
-        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "title": "Laura the ‘Wolfie’ back in the hunt",
+        "url": "https://www.thehindu.com/sport/laura-the-wolfie-back-in-the-hunt/article71881437.ece",
         "published_date": "2027-01-01"
       }
     },
     {
-      "id": "3A",
+      "id": "2A",
       "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "SHARMA",
+      "clue": "Player reaching a major career milestone in Kolkata",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit Sharma returns to Eden Gardens to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "ARRAKIS",
+      "clue": "Desert planet featured in a sci-fi epic",
+      "topic": "entertainment",
+      "source": {
+        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
+        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "MOTORISTS",
+      "clue": "Drivers facing potential premium changes for traffic offenses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
+        "url": "https://indianexpress.com/article/business/frequent-traffic-offenders-higher-insurance-premiums-11029945/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
       "row": 3,
+      "col": 3,
+      "answer": "JIOSTAR",
+      "clue": "Major network mentioned among the sports ministry committee representatives",
+      "topic": "sports",
+      "source": {
+        "title": "Sports Ministry invites IPL stakeholders for meeting",
+        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
       "col": 1,
       "answer": "TRINAMOOL",
-      "clue": "Rebel MPs from this party voted with BJP and pushed for a ministry",
+      "clue": "Party whose rebel MPs voted with the BJP and sought ministerial berths",
       "topic": "current_affairs",
       "source": {
         "title": "Trinamool rebel MPs voted with BJP, now push for ministry. Bengal BJP split",
@@ -56,58 +98,16 @@
       }
     },
     {
-      "id": "4D",
+      "id": "7D",
       "direction": "down",
-      "row": 3,
-      "col": 2,
-      "answer": "ROHIT",
-      "clue": "The Hitman playing his 300th ODI game",
-      "topic": "sports",
-      "source": {
-        "title": "Rohit returns to Eden to complete a love story",
-        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 6,
-      "answer": "MAHHI",
-      "clue": "Television performer formerly married to Jay Bhanushali",
+      "row": 6,
+      "col": 9,
+      "answer": "MAHA",
+      "clue": "First word of Allani Sreedhar's docudrama title",
       "topic": "entertainment",
       "source": {
-        "title": "Mahhi Vij’s father Vinod Vij dies; ex-husband Jay Bhanushali offers support",
-        "url": "https://indianexpress.com/article/entertainment/television/mahhi-vijs-father-vinod-vij-dies-ex-husband-jay-bhanushali-offers-support-11029763/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 5,
-      "col": 8,
-      "answer": "SHERA",
-      "clue": "Bodyguard whose social media comment drew public attention",
-      "topic": "entertainment",
-      "source": {
-        "title": "Salman Khan’s New Year photo with Iulia Vantur sparks fresh romance rumours",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-new-year-photo-with-mystery-woman-sparks-fresh-romance-rumours-11029566/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "7A",
-      "direction": "across",
-      "row": 7,
-      "col": 4,
-      "answer": "NOISE",
-      "clue": "What the batting coach said is always there about batters",
-      "topic": "sports",
-      "source": {
-        "title": "Batting coach on concerns over Iyer’s short ball game: ‘Noise is always there’",
-        "url": "https://indianexpress.com/article/sports/cricket/shreyas-iyer-short-ball-kanitkar-india-zimbabwe-odi-eden-gardens-11029918/",
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
         "published_date": "2027-01-01"
       }
     },
@@ -115,13 +115,13 @@
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "CHRISTMAS",
-      "clue": "Festive date associated with Tribe's eye surgery",
-      "topic": "sports",
+      "col": 5,
+      "answer": "MYSAA",
+      "clue": "Telugu movie revolving around the village of Bhaira",
+      "topic": "entertainment",
       "source": {
-        "title": "How a Christmas eve surgery saved England batter Asa Tribe from losing his eyesight",
-        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-eye-surgery-saved-eyesight-england-south-africa-test-11029698/",
+        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
+        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
         "published_date": "2027-01-01"
       }
     }
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "2A",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "1D",
+          "guess": "OPENINGOA"
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
+        },
+        {
           "word": "4D",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "7A",
-          "guess": "NOISE"
-        },
-        {
-          "word": "3A",
-          "guess": "TRINAMOOL"
-        },
-        {
-          "word": "8A",
-          "guess": "CHRISTMAS"
+          "guess": "MOTORISTS"
         },
         {
           "word": "5D",
-          "guess": "MAHHI"
+          "guess": "KUNALKR"
         },
         {
-          "word": "6D",
-          "guess": ""
+          "word": "6A",
+          "guess": "TRINAMOOL"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "7D",
+          "guess": "SURA"
         },
         {
-          "word": "2D",
-          "guess": ""
+          "word": "8A",
+          "guess": "MASSA"
         }
       ],
-      "gave_up": true,
-      "words_solved": 5
+      "gave_up": false,
+      "words_solved": 4
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "MAHHI"
+          "word": "8A",
+          "guess": "MYSAA"
         },
         {
-          "word": "6D",
-          "guess": "SHERA"
+          "word": "2A",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
         },
         {
           "word": "4D",
-          "guess": "ROHIT"
+          "guess": "MOTORISTS"
         },
         {
-          "word": "7A",
-          "guess": "NOISE"
-        },
-        {
-          "word": "1A",
-          "guess": "NEWSPAPER"
-        },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "3A",
+          "word": "6A",
           "guess": "TRINAMOOL"
         },
         {
-          "word": "8A",
-          "guess": "CHRISTMAS"
+          "word": "7D",
+          "guess": "MAHA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
         }
       ],
       "gave_up": false,
@@ -210,39 +210,39 @@
       "attempts": [
         {
           "word": "4D",
-          "guess": "ROHIT"
+          "guess": "MOTORISTS"
         },
         {
-          "word": "5D",
-          "guess": "MAHHI"
+          "word": "2A",
+          "guess": "SHARMA"
         },
         {
-          "word": "7A",
-          "guess": "NOISE"
-        },
-        {
-          "word": "3A",
+          "word": "6A",
           "guess": "TRINAMOOL"
         },
         {
-          "word": "1A",
-          "guess": "BANKNOTES"
-        },
-        {
-          "word": "2D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": ""
-        },
-        {
           "word": "8A",
-          "guess": "CHRISTMAS"
+          "guess": "VASIY"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "5D",
+          "guess": "DISNEYP"
+        },
+        {
+          "word": "7D",
+          "guess": "DEYA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sword-6",
+  "news_date": "2027-01-01",
+  "grid": [
+    "##N#V#O#D",
+    "#VIDARBHA",
+    "##E#R#S#P",
+    "M#M#N#E#R",
+    "ADANI#S#A",
+    "H#N#S#S#M",
+    "A#N#H#I##",
+    "######V##",
+    "##TRIBE##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "NIEMANN",
+      "clue": "American Grandmaster involved in a swearing complaint with Carlsen",
+      "topic": "sports",
+      "source": {
+        "title": "Carlsen hits back at Hans Niemann’s swearing complaint: ‘Arbiter didn’t think it was anything’",
+        "url": "https://indianexpress.com/article/sports/chess/magnus-carlsen-reply-hans-niemann-swearing-complaint-world-blitz-11029871/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "VARNISH",
+      "clue": "Protective glossy coating applied to banknotes to resist moisture",
+      "topic": "current_affairs",
+      "source": {
+        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
+        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "OBSESSIVE",
+      "clue": "Characterizing Jack's relentless pursuit in the show",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘12 12 12’ series review: Anthony Mackie hunts Jamie Dornan in convoluted heist thriller",
+        "url": "https://www.thehindu.com/entertainment/movies/12-12-12-series-review/article71879980.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "DAPRAM",
+      "clue": "First word in Madhu C Narayanan's second feature film title",
+      "topic": "entertainment",
+      "source": {
+        "title": "A trumpet, a spotlight, and an ID badge: what is Naslen up to in Dapram Brocode?",
+        "url": "https://indianexpress.com/article/entertainment/malayalam/dapram-brocode-first-look-kumbalangi-nights-fame-madhu-narayanan-naslen-11029865/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "VIDARBHA",
+      "clue": "Defending champion team topping Group A in the Hazare Trophy",
+      "topic": "sports",
+      "source": {
+        "title": "Hazare Trophy: Powerhouses run into giant-killers in last eight",
+        "url": "https://www.thehindu.com/sport/powerhouses-run-into-giant-killers-in-last-eight/article71881320.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 1,
+      "answer": "MAHA",
+      "clue": "First word of Allani Sreedhar's docudrama title",
+      "topic": "entertainment",
+      "source": {
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "ADANI",
+      "clue": "Corporate group announcing a massive $100 billion AI infrastructure investment",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Adani Group bets $100 billion on AI data centres, energy and manufacturing",
+        "url": "https://www.thehindu.com/business/adani-group-bets-100-billion-on-ai-data-centres-energy-and-manufacturing/article71881345.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "TRIBE",
+      "clue": "Batsman who underwent emergency surgery right before Christmas",
+      "topic": "sports",
+      "source": {
+        "title": "How a Christmas eve surgery saved England batter Asa Tribe from losing his eyesight",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-eye-surgery-saved-eyesight-england-south-africa-test-11029698/",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "NIEMANN"
+        },
+        {
+          "word": "7A",
+          "guess": "ADANI"
+        },
+        {
+          "word": "8A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "4D",
+          "guess": "DAPRAM"
+        },
+        {
+          "word": "2D",
+          "guess": "VARNISH"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "VIDARBHA"
+        },
+        {
+          "word": "6D",
+          "guess": "MAHA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "7A",
+          "guess": "ADANI"
+        },
+        {
+          "word": "1D",
+          "guess": "NIEMANN"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "DAPRAM"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "MAHA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "NIEMANN"
+        },
+        {
+          "word": "2D",
+          "guess": "VARNISH"
+        },
+        {
+          "word": "7A",
+          "guess": "ADANI"
+        },
+        {
+          "word": "8A",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "5A",
+          "guess": "VIDARBHA"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": "DAPRAM"
+        },
+        {
+          "word": "6D",
+          "guess": "MAHA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

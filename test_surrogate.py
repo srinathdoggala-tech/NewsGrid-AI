@@ -117,4 +117,17 @@ import retrieval_check
 rp = retrieval_check.play_retrieval(sample)
 assert len(rp) == 3 and all(0 <= p["words_solved"] <= 8 for p in rp)
 
+# 10. Two-stage Stage-A analytic pre-ranking -> Stage-B 2-pass MC returns diverse top_k layouts
+a_score = surrogate.analytic_score_layout(
+    sample["words"], t_forced, {w["id"]: w["clue"] for w in sample["words"]},
+    {w["id"]: w["source"]["title"] for w in sample["words"]}, model["w_map"],
+)
+assert isinstance(a_score, float) and -10.0 <= a_score <= 10.0
+ans_kinds = {w["answer"]: f"{w['topic']}/article" for w in sample["words"]}
+ranked = surrogate.rank_layouts_stage_a(
+    [(base_mix, {"words": sample["words"]}), (base_mix, {"words": sample["words"]})],
+    ans_kinds, pool_for_pack, model["w_map"], top_k=6,
+)
+assert len(ranked) == 1, "Stage-A should deduplicate identical word sets"
+
 print("surrogate & clue-tier tests passed")

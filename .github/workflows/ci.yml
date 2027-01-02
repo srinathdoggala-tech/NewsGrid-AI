@@ -16,9 +16,16 @@ jobs:
       - run: python check_puzzle.py sample_puzzle.json
       - run: |
           shopt -s nullglob
-          puzzles=(deliverables/final-*.json results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json results/sround-*.json results/sbase-*.json results/sword-*.json results/sfinal-*.json results/hardened_3arm/sround-*.json results/hardened_3arm/sbase-*.json results/hardened_3arm/sword-*.json results/hardened_3arm/sfinal-*.json)
-          if [ "${#puzzles[@]}" -gt 0 ]; then
-            python check_puzzle.py "${puzzles[@]}"
+          puzzles=(deliverables/final-*.json results/sround-*.json results/sbase-*.json results/sword-*.json results/sfinal-*.json results/archive/surrogate_v1/s*.json results/archive/rule_v1/final-*.json results/archive/rule_v1/baseline-*.json results/archive/rule_v1/mix_only-*.json results/archive/rule_v1/rules_only-*.json results/archive/rule_v1/round-*.json results/archive/rule_v1/practice-*.json)
+          filtered=()
+          for f in "${puzzles[@]}"; do
+            base=$(basename "$f")
+            if [[ "$base" != "surrogate_state.json" && "$base" != "surrogate_eval.json" && "$base" != "strategy-"* ]]; then
+              filtered+=("$f")
+            fi
+          done
+          if [ "${#filtered[@]}" -gt 0 ]; then
+            python check_puzzle.py "${filtered[@]}"
           fi
       - run: for t in test_*.py; do python "$t" || exit 1; done
       - run: python surrogate_run.py --replay

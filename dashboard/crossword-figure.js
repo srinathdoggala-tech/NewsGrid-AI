@@ -1,5 +1,5 @@
 /**
- * NewsGrid: isometric 9×9 crossword tray built from sfinal-3 (2027-01-01).
+ * NewsGrid: isometric 9×9 crossword tray built from sfinal-6 (2027-01-01, hardened 6-day run).
  * Hovering lifts the clue run in a distance-staggered wave on the 700ms ease-out
  * curve; pressing a crossing toggles between Across and Down. No labels or fills.
  */
@@ -10,18 +10,18 @@ const {
 } = HL;
 
 const GRID = [
-  "SUBSTRATE", "###A#####", "TRINAMOOL", "#O#K#A###", "#H#R#H#S#",
-  "#I#A#H#H#", "#T#NOISE#", "###T###R#", "CHRISTMAS",
+  "C#SHARMA#", "U###R#O##", "S#J#R#T##", "TRINAMOOL", "O#O#K#R##",
+  "M#S#I#I#M", "A#T#S#S#A", "R#A###T#H", "Y#R#MYSAA",
 ];
 const WORDS = [
-  { id: "1A", dir: "a", r: 0, c: 0, len: 9 }, { id: "2D", dir: "d", r: 0, c: 3, len: 9 },
-  { id: "3A", dir: "a", r: 2, c: 0, len: 9 }, { id: "4D", dir: "d", r: 2, c: 1, len: 5 },
-  { id: "5D", dir: "d", r: 2, c: 5, len: 5 }, { id: "6D", dir: "d", r: 4, c: 7, len: 5 },
-  { id: "7A", dir: "a", r: 6, c: 3, len: 5 }, { id: "8A", dir: "a", r: 8, c: 0, len: 9 },
+  { id: "1D", dir: "d", r: 0, c: 0, len: 9 }, { id: "2A", dir: "a", r: 0, c: 2, len: 6 },
+  { id: "3D", dir: "d", r: 0, c: 4, len: 7 }, { id: "4D", dir: "d", r: 0, c: 6, len: 9 },
+  { id: "5D", dir: "d", r: 2, c: 2, len: 7 }, { id: "6A", dir: "a", r: 3, c: 0, len: 9 },
+  { id: "7D", dir: "d", r: 5, c: 8, len: 4 }, { id: "8A", dir: "a", r: 8, c: 4, len: 5 },
 ];
 
 const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
-const REST_FOCUS = "3A";
+const REST_FOCUS = "6A";
 
 const WORD_OF = new Map();
 for (const w of WORDS) {
@@ -150,7 +150,7 @@ function mount({ stage, svg, read }, value) {
 
 hairline({
   name: "newsgrid",
-  means: "Isometric 9×9 grid of sfinal-3 (2027-01-01): hover lifts the clue run, press toggles crossings.",
+  means: "Isometric 9×9 grid of sfinal-6 (2027-01-01): hover lifts the clue run, press toggles crossings.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
   tour: [[267, 138], [150, 146], [133, 205], null],

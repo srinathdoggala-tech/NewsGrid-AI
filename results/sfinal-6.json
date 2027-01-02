@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sfinal-6",
+  "news_date": "2027-01-01",
+  "grid": [
+    "C#SHARMA#",
+    "U###R#O##",
+    "S#J#R#T##",
+    "TRINAMOOL",
+    "O#O#K#R##",
+    "M#S#I#I#M",
+    "A#T#S#S#A",
+    "R#A###T#H",
+    "Y#R#MYSAA"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "CUSTOMARY",
+      "clue": "Adjective used for her usual opening role",
+      "topic": "sports",
+      "source": {
+        "title": "Laura the ‘Wolfie’ back in the hunt",
+        "url": "https://www.thehindu.com/sport/laura-the-wolfie-back-in-the-hunt/article71881437.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "SHARMA",
+      "clue": "Player reaching a major career milestone in Kolkata",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit Sharma returns to Eden Gardens to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "ARRAKIS",
+      "clue": "Desert planet featured in a sci-fi epic",
+      "topic": "entertainment",
+      "source": {
+        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
+        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "MOTORISTS",
+      "clue": "Drivers facing potential premium changes for traffic offenses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
+        "url": "https://indianexpress.com/article/business/frequent-traffic-offenders-higher-insurance-premiums-11029945/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "JIOSTAR",
+      "clue": "Major network mentioned among the sports ministry committee representatives",
+      "topic": "sports",
+      "source": {
+        "title": "Sports Ministry invites IPL stakeholders for meeting",
+        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "TRINAMOOL",
+      "clue": "Party whose rebel MPs voted with the BJP and sought ministerial berths",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trinamool rebel MPs voted with BJP, now push for ministry. Bengal BJP split",
+        "url": "https://indianexpress.com/article/political-pulse/friends-in-delhi-not-so-in-bengal-the-curious-case-of-bjp-ncpi-relationship-11028829/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7D",
+      "direction": "down",
+      "row": 6,
+      "col": 9,
+      "answer": "MAHA",
+      "clue": "First word of Allani Sreedhar's docudrama title",
+      "topic": "entertainment",
+      "source": {
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "MYSAA",
+      "clue": "Telugu movie revolving around the village of Bhaira",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
+        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2A",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "1D",
+          "guess": "OPENINGOA"
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "4D",
+          "guess": "MOTORISTS"
+        },
+        {
+          "word": "5D",
+          "guess": "KUNALKR"
+        },
+        {
+          "word": "6A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "7D",
+          "guess": "SURA"
+        },
+        {
+          "word": "8A",
+          "guess": "MASSA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "8A",
+          "guess": "MYSAA"
+        },
+        {
+          "word": "2A",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "4D",
+          "guess": "MOTORISTS"
+        },
+        {
+          "word": "6A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "7D",
+          "guess": "MAHA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "MOTORISTS"
+        },
+        {
+          "word": "2A",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "6A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "8A",
+          "guess": "VASIY"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "5D",
+          "guess": "DISNEYP"
+        },
+        {
+          "word": "7D",
+          "guess": "DEYA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

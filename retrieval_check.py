@@ -90,23 +90,30 @@ def play_retrieval(puzzle, threshold=0.56):
 def main():
     base_files = sorted(OUT.glob("sbase-*.json"), key=lambda p: int(p.stem.split("-")[1]))
     final_files = sorted(OUT.glob("sfinal-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    word_files = sorted(OUT.glob("sword-*.json"), key=lambda p: int(p.stem.split("-")[1]))
     if not base_files or len(base_files) != len(final_files):
         print("No paired sbase-*/sfinal-* files found.")
         return
 
     rows = []
-    for bf, ff in zip(base_files, final_files):
+    for idx, (bf, ff) in enumerate(zip(base_files, final_files)):
         bp = json.loads(bf.read_text(encoding="utf-8"))
         fp = json.loads(ff.read_text(encoding="utf-8"))
         b_plays = play_retrieval(bp)
         f_plays = play_retrieval(fp)
-        rows.append({
+        row = {
             "day": fp["news_date"],
             "base_scores": scores(b_plays),
             "base_off": off_target(b_plays),
             "final_scores": scores(f_plays),
             "final_off": off_target(f_plays),
-        })
+        }
+        if len(word_files) == len(final_files):
+            wp = json.loads(word_files[idx].read_text(encoding="utf-8"))
+            w_plays = play_retrieval(wp)
+            row["word_scores"] = scores(w_plays)
+            row["word_off"] = off_target(w_plays)
+        rows.append(row)
 
     b_mean = sum(r["base_off"] for r in rows) / len(rows)
     f_mean = sum(r["final_off"] for r in rows) / len(rows)
@@ -123,8 +130,16 @@ def main():
         "surrogate_in_band_rate": round(f_hits / total_p, 3),
         "days": rows,
     }
+    msg = f"Non-LLM TF-IDF retrieval check (n={len(rows)} days): sbase {b_mean:.2f} ({b_hits}/{total_p})"
+    if len(word_files) == len(final_files):
+        w_mean = sum(r["word_off"] for r in rows) / len(rows)
+        w_hits = sum(LOW <= v <= HIGH for r in rows for v in r["word_scores"].values())
+        report["word_only_mean_off_target"] = round(w_mean, 3)
+        report["word_only_in_band_rate"] = round(w_hits / total_p, 3)
+        msg += f" | sword {w_mean:.2f} ({w_hits}/{total_p})"
+    msg += f" | sfinal {f_mean:.2f} ({f_hits}/{total_p})"
     (OUT / "retrieval_check.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(f"Non-LLM TF-IDF retrieval check (n={len(rows)} days): off-target {b_mean:.2f} -> {f_mean:.2f} ({f_mean - b_mean:+.2f}), in-band {b_hits}/{total_p} -> {f_hits}/{total_p}")
+    print(msg)
 
 
 if __name__ == "__main__":

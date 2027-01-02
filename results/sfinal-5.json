@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sfinal-5",
+  "news_date": "2026-12-31",
+  "grid": [
+    "YAMAGUCHI",
+    "########N",
+    "##ANGELES",
+    "##R#####T",
+    "SHUBMAN#A",
+    "H#N#####G",
+    "A#I#DADAR",
+    "H#K#####A",
+    "#MAHIRA#M"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "YAMAGUCHI",
+      "clue": "Six-time World Championships medallist stunned in the semi-final",
+      "topic": "sports",
+      "source": {
+        "title": "Teenager stuns 3-time World Champ Akane Yamaguchi at Japan nationals in new 15 points system",
+        "url": "https://indianexpress.com/article/sports/badminton/akane-yamaguchi-teenager-japan-nationals-new-15-point-system-11028388/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "INSTAGRAM",
+      "clue": "Meta-owned photo-sharing platform featuring Karan's 2026 recap",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar reflects on Koffee with Karan’s ‘fair share of troubles’; announces return to direction in 2027",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-reflects-on-koffee-with-karans-fair-share-of-troubles-11028117/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "ANGELES",
+      "clue": "City hosting the 2028 quadrennial multi-sport Olympic event",
+      "topic": "sports",
+      "source": {
+        "title": "Indian men’s and women’s cricket team book berth for 2028 LA Olympics",
+        "url": "https://indianexpress.com/article/sports/cricket/india-men-women-cricket-teams-qualify-2028-los-angeles-olympics-la28-11028598/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 3,
+      "answer": "ARUNIKA",
+      "clue": "Girlfriend of Paras Kalnawat who recently got engaged to him",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anupamaa actor Paras Kalnawat gets engaged to Arunika Khanna, drops romantic photos: ‘Its done bro’",
+        "url": "https://indianexpress.com/article/entertainment/television/anupamaa-actor-paras-kalnawat-gets-engaged-to-arunika-khanna-11028622/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "SHUBMAN",
+      "clue": "This batsman finished 2026 with an impressive average of 96.50",
+      "topic": "sports",
+      "source": {
+        "title": "Agarkar gives a peek into how Gill became India’s ODI captain: ‘Numbers tell you the story’",
+        "url": "https://indianexpress.com/article/sports/cricket/shubman-gill-india-odi-captain-ajit-agarkar-numbers-runs-11028418/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 5,
+      "col": 1,
+      "answer": "SHAH",
+      "clue": "The central minister whose meeting on the Mahanadi dispute is being questioned by BJD",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
+        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "DADAR",
+      "clue": "Locality in Mumbai near the home of composer Pyarelal",
+      "topic": "entertainment",
+      "source": {
+        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "MAHIRA",
+      "clue": "Humsafar lead who addressed her Bollywood experience with Zeteo",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mahira Khan ‘rejected’ India offers after Raees ban, calls Pakistani actors ‘soft targets’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/mahira-khan-rejected-india-offers-after-raees-ban-calls-pakistani-actors-soft-targets-11027795/",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "LOSANGE"
+        },
+        {
+          "word": "4A",
+          "guess": "SHUBMAN"
+        },
+        {
+          "word": "1A",
+          "guess": "YAMAGUCHI"
+        },
+        {
+          "word": "2D",
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "3D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "4D",
+          "guess": "SEVA"
+        },
+        {
+          "word": "5A",
+          "guess": "DADAR"
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "2D",
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "3A",
+          "guess": "ANGELES"
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "SHUBMAN"
+        },
+        {
+          "word": "4D",
+          "guess": "SHAH"
+        },
+        {
+          "word": "5A",
+          "guess": "BANDR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "INSTAGRAM"
+        },
+        {
+          "word": "3A",
+          "guess": "ANGELES"
+        },
+        {
+          "word": "3D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "4D",
+          "guess": "AMIT"
+        },
+        {
+          "word": "4A",
+          "guess": "GAURAVS"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "MAHIRA"
+        },
+        {
+          "word": "5A",
+          "guess": "BANDR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

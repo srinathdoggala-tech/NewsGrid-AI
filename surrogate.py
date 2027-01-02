@@ -403,7 +403,54 @@ def brier_from_rows(X, y, w_vec):
     return sum((predict_prob(w_vec, x) - yi) ** 2 for x, yi in zip(X, y)) / len(X)
 
 
-def select_tiers_for_layout(words, pool, w_vec, all_headlines=None, n_mc=150, seed=0):
+def _norm_cdf(z):
+    return 0.5 * (1.0 + math.erf(z / math.sqrt(2.0)))
+
+
+def analytic_score_layout(words, word_tiers, clue_texts, headline_by_wid, w_vec, all_headlines=None):
+    """Fast Stage-A closed-form Poisson-Binomial normal approximation for screening dozens of 9x9 layouts."""
+    hl_tokens = set()
+    for h in (all_headlines or list(headline_by_wid.values())):
+        hl_tokens.update(re.sub(r"[^a-z0-9]+", " ", h.lower()).split())
+    obj_total = 0.0
+    for persona in LIMIT:
+        probs = []
+        for wd in words:
+            wid = wd["id"]
+            t = int(word_tiers.get(wid, 1))
+            in_any_hl = wd["answer"].lower() in hl_tokens
+            # Mild average crossing credit for fast Stage-A layout ranking
+            x = extract_features(persona, wd["answer"], wd["topic"], clue_texts[wid], headline_by_wid[wid], t, 0.15, in_any_headline=in_any_hl)
+            probs.append(predict_prob(w_vec, x))
+        mu = sum(probs)
+        var = max(0.25, sum(p * (1.0 - p) for p in probs))
+        sd = math.sqrt(var)
+        p_in = _norm_cdf((HIGH + 0.5 - mu) / sd) - _norm_cdf((LOW - 0.5 - mu) / sd)
+        dist = max(LOW - mu, mu - HIGH, 0.0)
+        obj_total += p_in - 0.25 * dist
+    return round(obj_total, 4)
+
+
+def rank_layouts_stage_a(candidates_layouts, kinds, pool, w_vec, all_headlines=None, top_k=6):
+    """Score candidate layouts analytically (Stage A) and return the top_k diverse layouts for exact MC (Stage B)."""
+    scored = []
+    seen_sets = set()
+    for idx, (mix, lay) in enumerate(candidates_layouts):
+        key = frozenset(w["answer"] for w in lay["words"])
+        if key in seen_sets:
+            continue
+        seen_sets.add(key)
+        enriched = [{**w, "topic": kinds[w["answer"]].split("/")[0]} for w in lay["words"]]
+        t_map = {w["id"]: 1 for w in enriched}
+        c_map = {w["id"]: pool[w["answer"]]["clue"] for w in enriched}
+        hb = {w["id"]: pool[w["answer"]]["article"]["title"] for w in enriched}
+        sc = analytic_score_layout(enriched, t_map, c_map, hb, w_vec, all_headlines=all_headlines)
+        scored.append((sc, idx, mix, lay))
+    scored.sort(key=lambda item: item[0], reverse=True)
+    return [(mix, lay) for _, _, mix, lay in scored[:top_k]]
+
+
+def select_tiers_for_layout(words, pool, w_vec, all_headlines=None, n_mc=300, seed=0):
     """Greedy coordinate ascent over per-word clue tiers {1,2,3} maximizing crossing-aware objective."""
     headline_by_wid = {wd["id"]: pool[wd["answer"]]["article"]["title"] for wd in words}
     tiers = {wd["id"]: 1 for wd in words}

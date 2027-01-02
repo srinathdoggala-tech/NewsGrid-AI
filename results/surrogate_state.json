@@ -1634,12 +1634,22 @@
     "AMITA",
     "AMITABH",
     "ANASWARA",
+    "ANGELES",
     "APOORVA",
+    "ARRAKIS",
+    "ARUNIKA",
+    "ASHWIN",
     "ASIYA",
     "BACHCHAN",
     "BACKSPACE",
+    "BADRINATH",
+    "CAPE",
+    "CENTURION",
     "CIRCUIT",
     "CRYPTOS",
+    "CUBA",
+    "CUSTOMARY",
+    "DADAR",
     "DHONI",
     "DURGA",
     "EPSON",
@@ -1653,9 +1663,12 @@
     "HEAD",
     "HINTON",
     "INDIA",
+    "INFINITE",
+    "INSTAGRAM",
     "ISTANBUL",
     "JANARDAN",
     "JEETENDRA",
+    "JIOSTAR",
     "JOURNAL",
     "KALOTI",
     "KANGANA",
@@ -1663,10 +1676,15 @@
     "KARWARIYA",
     "KHER",
     "KING",
+    "LATTE",
     "MAAERI",
+    "MAHA",
+    "MAHIRA",
     "MALAIKA",
     "MANDHANA",
+    "MOTORISTS",
     "MUMBAI",
+    "MYSAA",
     "NVIDIA",
     "OLYMPICS",
     "OPENAI",
@@ -1675,14 +1693,19 @@
     "RAJKOT",
     "RAMESH",
     "ROVANIEMI",
+    "SHAH",
     "SHAMI",
+    "SHARMA",
+    "SHUBMAN",
     "SMITH",
     "SONAMARG",
+    "SUDHARSAN",
     "SUSHIL",
     "TABLE",
     "TARIQUE",
     "TIKU",
     "TILAK",
+    "TRINAMOOL",
     "VAISHNAW",
     "VAMSHI",
     "VARMA",
@@ -1690,7 +1713,8 @@
     "VENKATESH",
     "VIDYUT",
     "WARNER",
-    "WRESTLING"
+    "WRESTLING",
+    "YAMAGUCHI"
   ],
   "done_train": 5,
   "comp_rows": [
@@ -1822,6 +1846,135 @@
         }
       ],
       "shared_word_vs_final": 8
+    },
+    {
+      "day": "2026-12-30",
+      "first": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 7
+        }
+      ],
+      "learned": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 8
+        }
+      ],
+      "shared_base_vs_final": 8,
+      "brier_zero": 0.25,
+      "brier_base_rate": 0.0399,
+      "brier_surrogate": 0.1171,
+      "brier_zero_sbase": 0.25,
+      "brier_base_rate_sbase": 0.1094,
+      "brier_surrogate_sbase": 0.1097,
+      "tiers_surrogate": {
+        "1A": 1,
+        "2D": 1,
+        "3D": 2,
+        "4D": 2,
+        "5A": 2,
+        "6A": 2,
+        "6D": 1,
+        "7A": 1
+      },
+      "mc_predicted_in_band": 0.6067,
+      "word_only": [
+        {
+          "sports_fan": 8,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
+        }
+      ],
+      "shared_word_vs_final": 8
+    },
+    {
+      "day": "2026-12-31",
+      "first": [
+        {
+          "sports_fan": 6,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 6
+        }
+      ],
+      "learned": [
+        {
+          "sports_fan": 6,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 4
+        }
+      ],
+      "shared_base_vs_final": 2,
+      "brier_zero": 0.25,
+      "brier_base_rate": 0.2222,
+      "brier_surrogate": 0.2444,
+      "brier_zero_sbase": 0.25,
+      "brier_base_rate_sbase": 0.1649,
+      "brier_surrogate_sbase": 0.1938,
+      "tiers_surrogate": {
+        "1A": 1,
+        "2D": 3,
+        "3A": 1,
+        "3D": 1,
+        "4A": 1,
+        "4D": 2,
+        "5A": 2,
+        "6A": 3
+      },
+      "mc_predicted_in_band": 0.7133,
+      "word_only": [
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 5
+        }
+      ],
+      "shared_word_vs_final": 8
+    },
+    {
+      "day": "2027-01-01",
+      "first": [
+        {
+          "sports_fan": 3,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 2
+        }
+      ],
+      "learned": [
+        {
+          "sports_fan": 4,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 4
+        }
+      ],
+      "shared_base_vs_final": 3,
+      "brier_zero": 0.25,
+      "brier_base_rate": 0.2431,
+      "brier_surrogate": 0.2353,
+      "brier_zero_sbase": 0.25,
+      "brier_base_rate_sbase": 0.2417,
+      "brier_surrogate_sbase": 0.168,
+      "tiers_surrogate": {
+        "1D": 3,
+        "2A": 3,
+        "3D": 2,
+        "4D": 1,
+        "5D": 2,
+        "6A": 1,
+        "7D": 1,
+        "8A": 3
+      },
+      "mc_predicted_in_band": 0.6733,
+      "word_only": [
+        {
+          "sports_fan": 7,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 7
+        }
+      ],
+      "shared_word_vs_final": 1
     }
   ]
 }

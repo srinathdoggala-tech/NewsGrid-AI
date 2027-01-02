@@ -152,16 +152,22 @@
     const se = app.surrogateEval;
     if (se?.comparison) {
       const sc = se.comparison;
-      $("hero-off-target").textContent = sc.learned.mean_off_target_per_puzzle.toFixed(2);
+      const ab3 = se.ablation_3arm;
+      const bestOt = ab3?.sword ? ab3.sword.mean_off_target : sc.learned.mean_off_target_per_puzzle;
+      const bestLbl = ab3?.sword ? `Words-only off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})` : `Surrogate off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
+      $("hero-off-target").textContent = bestOt.toFixed(2);
       const lbl = $("hero-off-target-label");
-      if (lbl) lbl.textContent = `Surrogate off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
-      $("hero-brier").textContent = se.mean_brier_surrogate.toFixed(3);
+      if (lbl) lbl.textContent = bestLbl;
+      const heroB = se.mean_brier_surrogate_sbase ?? se.mean_brier_surrogate;
+      const bssHero = se.brier_skill_vs_base_rate_sbase ?? se.brier_skill_vs_base_rate;
+      const bRefHero = se.mean_brier_base_rate_sbase ?? se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
+      $("hero-brier").textContent = heroB.toFixed(3);
       const bss = se.brier_skill_vs_base_rate;
       const bRef = se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
       const blbl = $("hero-brier-label");
-      if (blbl) blbl.textContent = bss != null
-        ? `Held-out Brier (BSS ${bss >= 0 ? "+" : ""}${(bss * 100).toFixed(1)}%, base ${bRef.toFixed(3)})`
-        : `Held-out Brier (from ${bRef.toFixed(3)})`;
+      if (blbl) blbl.textContent = bssHero != null
+        ? `OOD Brier (BSS ${bssHero >= 0 ? "+" : ""}${(bssHero * 100).toFixed(1)}%, base ${bRefHero.toFixed(3)})`
+        : `Held-out Brier (from ${bRefHero.toFixed(3)})`;
       const sm = $("surrogate-meta");
       if (sm) {
         const fd = se.final_days || [];
@@ -175,26 +181,25 @@
           if (!r) return "-";
           return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
         }).join(" / ");
-        const ab3 = se.ablation_3arm;
         const rowsHtml = [`<tr>
           <td>Baseline (w = 0, tier 1)</td>
           <td class="num">${sc.first.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.first.target_hit_rate * 100)}% (${sc.first.total_target_hits} / ${sc.first.total_persona_plays})</td>
           <td class="num">${sc.first.mean_words_solved.toFixed(2)}</td>
-          <td class="num">${(se.mean_brier_surrogate_sbase ?? se.mean_brier_zero).toFixed(4)}${se.mean_brier_surrogate_sbase != null ? " (OOD)" : ""}</td>
+          <td class="num">${(se.mean_brier_surrogate_sbase ?? se.mean_brier_zero).toFixed(4)}${se.brier_skill_vs_base_rate_sbase != null ? ` (BSS +${(se.brier_skill_vs_base_rate_sbase * 100).toFixed(1)}%)` : ""}</td>
           <td class="mono">${esc(fmtArmOffs("first"))}</td>
         </tr>`];
         if (ab3?.sword) {
-          rowsHtml.push(`<tr>
+          rowsHtml.push(`<tr class="is-highlight">
             <td>Words only (w_map, tier 1)</td>
             <td class="num">${ab3.sword.mean_off_target.toFixed(2)}</td>
             <td class="num">${Math.round(ab3.sword.in_band_rate * 100)}% (${ab3.sword.target_hits} / ${ab3.sword.total_plays})</td>
             <td class="num">${ab3.sword.mean_solved.toFixed(2)}</td>
-            <td class="num">—</td>
+            <td class="num">${ab3.brier_sword_ood != null ? `${ab3.brier_sword_ood.toFixed(4)} (BSS +${(ab3.bss_sword * 100).toFixed(1)}%)` : "—"}</td>
             <td class="mono">${esc(fmtArmOffs("word_only"))}</td>
           </tr>`);
         }
-        rowsHtml.push(`<tr class="is-highlight">
+        rowsHtml.push(`<tr>
           <td>Surrogate (w_map, tiers 1–3 + 2-pass MC)</td>
           <td class="num">${sc.learned.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
@@ -209,7 +214,7 @@
         const pairs = se.feature_names.map((n, i) => `${n} ${se.final_w_map[i] >= 0 ? "+" : ""}${se.final_w_map[i].toFixed(2)}`).join(", ");
         const sig = sc.delta.significance;
         const bssNote = bss != null ? ` Constant base-rate Brier = ${bRef.toFixed(4)} (coin-flip w=0 = ${se.mean_brier_zero.toFixed(4)}).` : "";
-        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. Exact sign-flip p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"}, 95% CI [${sig ? sig.ci95_low.toFixed(2) : "n/a"}, ${sig ? sig.ci95_high.toFixed(2) : "n/a"}] (n = ${sig ? sig.n_pairs : 3} unseen days).${bssNote}`;
+        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. sbase→sfinal p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"}, 95% CI [${sig ? sig.ci95_low.toFixed(2) : "n/a"}, ${sig ? sig.ci95_high.toFixed(2) : "n/a"}] (n = ${sig ? sig.n_pairs : 6} unseen days).${bssNote}`;
       }
     }
     if (fc) {
@@ -941,36 +946,36 @@
 
     const status = $("load-status");
     const [metrics, memory, config, ablation, strategy0, surrogateEval] = await Promise.all([
-      fetchJSON("metrics.json"),
-      fetchJSON("learning_memory.json"),
-      fetchJSON("run_config.json"),
-      fetchJSON("ablation.json"),
-      fetchJSON("strategy-0.json"),
+      fetchJSON("archive/rule_v1/metrics.json"),
+      fetchJSON("archive/rule_v1/learning_memory.json"),
+      fetchJSON("archive/rule_v1/run_config.json"),
+      fetchJSON("archive/rule_v1/ablation.json"),
+      fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
     ]);
 
-    if (!metrics) {
+    if (!metrics && !surrogateEval) {
       if (status) {
         status.hidden = false;
-        status.innerHTML = 'Could not load <code>../results/metrics.json</code>. Serve the repository over HTTP (for example: <code>python -m http.server 8080</code>) and open <code>/dashboard/</code>.';
+        status.innerHTML = 'Could not load <code>../results/surrogate_eval.json</code>. Serve the repository over HTTP (for example: <code>python -m http.server 8080</code>) and open <code>/dashboard/</code>.';
       }
       return;
     }
 
-    const roundStratProms = [1, 2, 3, 4, 5].map(async (n) => ({ round: n, data: await fetchJSON(`strategy-after-round-${n}.json`) }));
-    const compProms = [1, 2, 3].map((n) => fetchJSON(`compare-${n}.json`));
+    const roundStratProms = [1, 2, 3, 4, 5].map(async (n) => ({ round: n, data: await fetchJSON(`archive/rule_v1/strategy-after-round-${n}.json`) }));
+    const compProms = [1, 2, 3].map((n) => fetchJSON(`archive/rule_v1/compare-${n}.json`));
     const puzzleSpecs = [
       "sfinal-6", "sfinal-5", "sfinal-4", "sfinal-3", "sfinal-2", "sfinal-1",
       "sword-6", "sword-5", "sword-4", "sword-3", "sword-2", "sword-1",
       "sbase-6", "sbase-5", "sbase-4", "sbase-3", "sbase-2", "sbase-1",
       "sround-1", "sround-2", "sround-3", "sround-4", "sround-5",
-      "final-1", "final-2", "final-3",
-      "baseline-1", "baseline-2", "baseline-3",
-      "mix_only-1", "mix_only-2", "mix_only-3",
-      "rules_only-1", "rules_only-2", "rules_only-3",
-      "round-1", "round-2", "round-3", "round-4", "round-5",
-      "practice-1", "practice-2", "practice-3", "practice-4", "practice-5",
-    ].map(async (id) => ({ id, puzzle: await fetchJSON(`${id}.json`) }));
+      "archive/rule_v1/final-1", "archive/rule_v1/final-2", "archive/rule_v1/final-3",
+      "archive/rule_v1/baseline-1", "archive/rule_v1/baseline-2", "archive/rule_v1/baseline-3",
+      "archive/rule_v1/mix_only-1", "archive/rule_v1/mix_only-2", "archive/rule_v1/mix_only-3",
+      "archive/rule_v1/rules_only-1", "archive/rule_v1/rules_only-2", "archive/rule_v1/rules_only-3",
+      "archive/rule_v1/round-1", "archive/rule_v1/round-2", "archive/rule_v1/round-3", "archive/rule_v1/round-4", "archive/rule_v1/round-5",
+      "archive/rule_v1/practice-3", "archive/rule_v1/practice-4", "archive/rule_v1/practice-5",
+    ].map(async (id) => ({ id: id.split("/").pop(), puzzle: await fetchJSON(`${id}.json`) }));
 
     const [strategiesByRound, comparisonsRaw, puzzlesRaw] = await Promise.all([
       Promise.all(roundStratProms),

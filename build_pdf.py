@@ -67,8 +67,10 @@ def _draw_calibration_bars(ev, x0, y0, width=155.0, height=74.0):
     ]
     arms = [("Baseline", ev["comparison"]["first"]["mean_off_target_per_puzzle"], (0.62, 0.56, 0.50))]
     if ev.get("ablation_3arm"):
-        arms.append(("Words only", ev["ablation_3arm"]["sword"]["mean_off_target"], (0.76, 0.52, 0.24)))
-    arms.append(("Surrogate", ev["comparison"]["learned"]["mean_off_target_per_puzzle"], (0.14, 0.44, 0.34)))
+        arms.append(("Words only", ev["ablation_3arm"]["sword"]["mean_off_target"], (0.14, 0.44, 0.34)))
+        arms.append(("Tiers 1-3", ev["comparison"]["learned"]["mean_off_target_per_puzzle"], (0.76, 0.52, 0.24)))
+    else:
+        arms.append(("Surrogate", ev["comparison"]["learned"]["mean_off_target_per_puzzle"], (0.14, 0.44, 0.34)))
     max_v = max(2.5, max(v for _, v, _ in arms) * 1.18)
     slot = width / len(arms)
     bw = min(34.0, slot * 0.55)
@@ -128,7 +130,7 @@ def render_pdf(md_text, out_path):
             ops.append(f"/F2 9.2 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
             y -= 12
         elif kind == "row":
-            ops.append(f"/F3 5.55 Tf 1 0 0 1 38 {y} Tm ({_esc_pdf(txt)}) Tj")
+            ops.append(f"/F3 5.8 Tf 1 0 0 1 38 {y} Tm ({_esc_pdf(txt)}) Tj")
             y -= 9.5
         else:
             ops.append(f"/F1 7.7 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
