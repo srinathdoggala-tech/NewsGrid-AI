@@ -61,6 +61,9 @@ def build_standalone_html():
             if jf.name in ("state.json", "SHA256SUMS.json"):
                 continue
             data[f"archive/rule_v1/{jf.name}"] = json.loads(jf.read_text(encoding="utf-8"))
+    v1_eval = RESULTS / "archive" / "surrogate_v1" / "surrogate_eval.json"
+    if v1_eval.exists():
+        data["archive/surrogate_v1/surrogate_eval.json"] = json.loads(v1_eval.read_text(encoding="utf-8"))
 
     data_blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     html = html.replace('<link rel="stylesheet" href="../tokens.css">', f"<style>\n{css}\n</style>")

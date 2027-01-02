@@ -19,6 +19,7 @@
     config: null,
     ablation: null,
     surrogateEval: null,
+    surrogateV1Eval: null,
     strategy0: null,
     strategiesByRound: [],
     comparisons: [],
@@ -180,14 +181,14 @@
           const r = d[key]?.[0];
           if (!r) return "-";
           return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
-        }).join(" / ");
+        }).join("/");
         const rowsHtml = [`<tr>
           <td>Baseline (w = 0, tier 1)</td>
           <td class="num">${sc.first.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.first.target_hit_rate * 100)}% (${sc.first.total_target_hits} / ${sc.first.total_persona_plays})</td>
           <td class="num">${sc.first.mean_words_solved.toFixed(2)}</td>
           <td class="num">${(se.mean_brier_surrogate_sbase ?? se.mean_brier_zero).toFixed(4)}${se.brier_skill_vs_base_rate_sbase != null ? ` (BSS +${(se.brier_skill_vs_base_rate_sbase * 100).toFixed(1)}%)` : ""}</td>
-          <td class="mono">${esc(fmtArmOffs("first"))}</td>
+          <td class="num">${esc(fmtArmOffs("first"))}</td>
         </tr>`];
         if (ab3?.sword) {
           rowsHtml.push(`<tr class="is-highlight">
@@ -196,16 +197,16 @@
             <td class="num">${Math.round(ab3.sword.in_band_rate * 100)}% (${ab3.sword.target_hits} / ${ab3.sword.total_plays})</td>
             <td class="num">${ab3.sword.mean_solved.toFixed(2)}</td>
             <td class="num">${ab3.brier_sword_ood != null ? `${ab3.brier_sword_ood.toFixed(4)} (BSS +${(ab3.bss_sword * 100).toFixed(1)}%)` : "—"}</td>
-            <td class="mono">${esc(fmtArmOffs("word_only"))}</td>
+            <td class="num">${esc(fmtArmOffs("word_only"))}</td>
           </tr>`);
         }
         rowsHtml.push(`<tr>
-          <td>Surrogate (w_map, tiers 1–3 + 2-pass MC)</td>
+          <td>Surrogate (w_map, tiers 1 to 3 + 2-pass MC)</td>
           <td class="num">${sc.learned.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
           <td class="num">${sc.learned.mean_words_solved.toFixed(2)}</td>
           <td class="num">${se.mean_brier_surrogate.toFixed(4)}${bss != null ? ` (BSS ${bss >= 0 ? "+" : ""}${(bss * 100).toFixed(1)}%)` : ""}</td>
-          <td class="mono">${esc(fmtArmOffs("learned"))}</td>
+          <td class="num">${esc(fmtArmOffs("learned"))}</td>
         </tr>`);
         sb.innerHTML = rowsHtml.join("");
       }
@@ -347,11 +348,117 @@
 
   /* ── Data Charts (Token-colored, inline SVG) ───────────────── */
   function renderCharts() {
+    renderThreeArmChart(app.surrogateEval);
+    renderFeatureStabilityChart(app.surrogateV1Eval, app.surrogateEval);
     const rounds = app.metrics?.learning_rounds || [];
     renderBrierChart(rounds);
     renderOffTargetChart(rounds);
     renderComparisonChart(app.comparisons);
     renderStrategySection();
+  }
+
+  function renderThreeArmChart(se) {
+    const host = $("chart-3arm-days");
+    if (!host) return;
+    host.replaceChildren();
+    const days = se?.final_days_detail || [];
+    if (!days.length) return;
+    const W = 960, H = 250, L = 48, R = 24, T = 26, B = 42;
+    const pw = W - L - R, ph = H - T - B;
+    const dayOff = (arr) => {
+      const r = arr?.[0];
+      if (!r) return 0;
+      return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
+    };
+    const maxV = Math.max(6, ...days.flatMap((d) => [dayOff(d.first), dayOff(d.word_only), dayOff(d.learned)]));
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Six-day three-arm off-target comparison" }, host);
+
+    for (let v = 0; v <= maxV; v += 2) {
+      const y = T + ph - (v / maxV) * ph;
+      svgEl("line", { x1: L, y1: y, x2: W - R, y2: y, stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
+      const t = svgEl("text", { x: L - 10, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      t.textContent = String(v);
+    }
+
+    const slot = pw / days.length;
+    const bw = Math.min(26, slot * 0.22);
+    const series = [
+      { key: "first", label: "Baseline", fill: "var(--color-series-first)" },
+      { key: "word_only", label: "Words only", fill: "var(--color-series-learned)" },
+      { key: "learned", label: "Tiers 1 to 3", fill: "var(--color-series-tier)" },
+    ];
+    days.forEach((d, di) => {
+      const cx = L + slot * (di + 0.5);
+      series.forEach((s, si) => {
+        if (!d[s.key]) return;
+        const val = dayOff(d[s.key]);
+        const bh = val === 0 ? 2 : (val / maxV) * ph;
+        const x = cx + (si - 1) * (bw + 4) - bw / 2;
+        const y = T + ph - bh;
+        const rect = svgEl("rect", { x, y, width: bw, height: bh, fill: s.fill }, svg);
+        const tt = svgEl("title", {}, rect);
+        tt.textContent = `${d.day} (${s.label}): ${val} off target`;
+        const lbl = svgEl("text", { x: x + bw / 2, y: y - 6, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
+        lbl.textContent = String(val);
+      });
+      const ax = svgEl("text", { x: cx, y: H - 14, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      ax.textContent = d.day.slice(5);
+    });
+  }
+
+  function renderFeatureStabilityChart(ev1, ev2) {
+    const host = $("chart-feature-stability");
+    if (!host) return;
+    host.replaceChildren();
+    if (!ev1?.final_w_map || !ev2?.final_w_map) {
+      host.innerHTML = '<p class="caption">Archived Run 1 weights unavailable.</p>';
+      return;
+    }
+    const names = ev2.feature_names || [];
+    const rows = names.map((n, i) => ({ name: n, w1: ev1.final_w_map[i], w2: ev2.final_w_map[i] })).filter((r) => r.name !== "bias");
+    const W = 960, H = 360, L = 190, R = 52, T = 20, B = 38;
+    const pw = W - L - R;
+    const zeroX = L + pw * 0.44;
+    const scale = (pw * 0.48) / 2.1;
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Cross-run MAP feature weight stability" }, host);
+
+    for (const tick of [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]) {
+      const x = zeroX + tick * scale;
+      svgEl("line", {
+        x1: x, y1: T, x2: x, y2: H - B,
+        stroke: tick === 0 ? "var(--color-rule-2)" : "var(--color-rule)",
+        "stroke-width": tick === 0 ? 1.5 : 1,
+      }, svg);
+      const ax = svgEl("text", { x, y: H - 14, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
+      ax.textContent = tick === 0 ? "0.0" : (tick > 0 ? `+${tick.toFixed(1)}` : tick.toFixed(1));
+    }
+
+    const rowH = (H - T - B) / rows.length;
+    rows.forEach((r, idx) => {
+      const yMid = T + (idx + 0.5) * rowH;
+      const stable = (r.w1 >= 0) === (r.w2 >= 0);
+      const lbl = svgEl("text", { x: L - 14, y: yMid + 4, "text-anchor": "end", fill: stable ? "var(--color-ink)" : "var(--color-series-tier)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      lbl.textContent = r.name;
+      [
+        { off: -10, val: r.w1, fill: "var(--color-series-first)", run: "Run 1" },
+        { off: 2, val: r.w2, fill: stable ? "var(--color-series-stable)" : "var(--color-series-tier)", run: "Run 2" },
+      ].forEach((b) => {
+        const x = b.val >= 0 ? zeroX : zeroX + b.val * scale;
+        const bw = Math.max(2, Math.abs(b.val) * scale);
+        const rect = svgEl("rect", { x, y: yMid + b.off, width: bw, height: 8, fill: b.fill }, svg);
+        const tt = svgEl("title", {}, rect);
+        tt.textContent = `${r.name} (${b.run}): ${b.val >= 0 ? "+" : ""}${b.val.toFixed(2)}`;
+        const vt = svgEl("text", {
+          x: b.val >= 0 ? x + bw + 5 : x - 5,
+          y: yMid + b.off + 7.5,
+          "text-anchor": b.val >= 0 ? "start" : "end",
+          fill: "var(--color-muted)",
+          "font-family": "var(--font-mono)",
+          "font-size": 9.5,
+        }, svg);
+        vt.textContent = `${b.val >= 0 ? "+" : ""}${b.val.toFixed(2)}`;
+      });
+    });
   }
 
   function renderBrierChart(rounds) {
@@ -530,6 +637,38 @@
 
   /* ── Timeline ──────────────────────────────────────────────── */
   function renderTimeline() {
+    const sHost = $("surrogate-timeline-list");
+    const se = app.surrogateEval;
+    if (sHost && se?.train_rounds?.length) {
+      const fnames = se.feature_names || [];
+      let prevW = fnames.map(() => 0);
+      sHost.innerHTML = se.train_rounds.map((r) => {
+        const sc = r.scores || {};
+        const w = r.w_map || [];
+        const deltas = fnames.map((n, i) => ({ n, d: Math.abs((w[i] || 0) - (prevW[i] || 0)), o: prevW[i] || 0, v: w[i] || 0 }))
+          .sort((a, b) => b.d - a.d).slice(0, 3)
+          .map((x) => `${x.n} ${x.o >= 0 ? "+" : ""}${x.o.toFixed(2)} to ${x.v >= 0 ? "+" : ""}${x.v.toFixed(2)}`).join(", ");
+        prevW = w;
+        const badge = r.off_target === 0 ? '<span class="tag tag-ok">On target</span>' : `<span class="tag tag-warn">${r.off_target} off target</span>`;
+        return `<article class="log-entry">
+          <div class="log-aside">
+            <span class="log-round">Round ${r.round}</span>
+            <span class="mono caption">${esc(fmtDate(r.day))}</span>
+            <div>${badge}</div>
+            <span class="mono caption">${r.n_obs_total} obs total</span>
+          </div>
+          <div class="stack-2">
+            <div class="log-scores">
+              <span>Sports ${sc.sports_fan ?? "-"}/8</span>
+              <span>Ent. ${sc.entertainment_fan ?? "-"}/8</span>
+              <span>CA ${sc.current_affairs_fan ?? "-"}/8</span>
+              <span>Pre-play Brier ${r.pre_play_brier != null ? r.pre_play_brier.toFixed(3) : "-"}</span>
+            </div>
+            <p class="caption">Largest MAP shifts: <span class="mono">${esc(deltas)}</span></p>
+          </div>
+        </article>`;
+      }).join("");
+    }
     const host = $("timeline-list");
     const rounds = app.memory?.rounds || [];
     if (!host) return;
@@ -561,7 +700,7 @@
             ${r.pre_round_brier != null ? `<span>Brier ${r.pre_round_brier.toFixed(3)}</span>` : ""}
           </div>
           ${r.diagnosis ? `<p>${esc(r.diagnosis)}</p>` : '<p class="caption">All three personas landed in the 5 to 6 band, so no strategy edit was proposed.</p>'}
-          ${changes ? `<ul style="margin: var(--space-2) 0 0; padding-left: var(--space-5); font-size: var(--text-sm);">${changes}</ul>` : ""}
+          ${changes ? `<ul class="rule-list">${changes}</ul>` : ""}
           ${r.practice_off_target != null ? `<p class="caption">Practice puzzle scored ${r.practice_off_target} off target (before: ${r.off_target_before}). Expected off-target moved ${r.expected_off_target_before?.toFixed(2)} to ${r.expected_off_target_after?.toFixed(2)}.</p>` : ""}
         </div>
       </article>`;
@@ -614,6 +753,7 @@
     renderGrid(numMap);
     renderClues();
     renderPersonaPlays();
+    updateCellStyles();
   }
 
   function activeWord() {
@@ -705,6 +845,17 @@
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             moveArrow(r, c, -1, 0);
+          } else if (e.key === "Tab") {
+            const ordered = [...app.currentPuzzle.words].sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
+            const curIdx = ordered.findIndex((w) => w.id === app.activeWordId);
+            const nextIdx = e.shiftKey ? curIdx - 1 : curIdx + 1;
+            if (nextIdx >= 0 && nextIdx < ordered.length) {
+              e.preventDefault();
+              const nw = ordered[nextIdx];
+              app.dir = nw.direction;
+              app.activeWordId = nw.id;
+              selectCell(nw.row - 1, nw.col - 1, true);
+            }
           }
         });
         div.appendChild(input);
@@ -733,6 +884,17 @@
     document.querySelectorAll(".clue-row").forEach((btn) => {
       btn.classList.toggle("is-selected", btn.dataset.wordId === app.activeWordId);
     });
+    const clueIdEl = $("active-clue-id");
+    const clueTextEl = $("active-clue-text");
+    if (clueIdEl && clueTextEl && aw) {
+      clueIdEl.textContent = aw.id;
+      clueTextEl.textContent = `${aw.clue} (${aw.answer.length} letters, ${aw.direction})`;
+    }
+    const progEl = $("player-progress");
+    if (progEl && app.currentPuzzle) {
+      const filledWords = app.currentPuzzle.words.filter((w) => wordCells(w).every(({ r, c }) => Boolean(app.entries[`${r},${c}`]))).length;
+      progEl.textContent = `${filledWords} / ${app.currentPuzzle.words.length} words filled`;
+    }
   }
 
   function focusGridInput(r, c) {
@@ -824,11 +986,20 @@
     const ansByWord = new Map(app.currentPuzzle.words.map((w) => [w.id, w.answer]));
     body.innerHTML = app.currentPuzzle.plays.map((p) => {
       const name = PERSONAS.find((x) => x.key === p.persona)?.label || p.persona;
-      const misses = (p.attempts || []).filter((a) => a.guess !== ansByWord.get(a.word)).length;
+      let totalMiss = 0, streak = 0, maxStreak = 0;
+      for (const a of (p.attempts || [])) {
+        if (a.guess === ansByWord.get(a.word)) {
+          streak = 0;
+        } else {
+          totalMiss++;
+          streak++;
+          if (streak > maxStreak) maxStreak = streak;
+        }
+      }
       return `<tr>
         <td>${esc(name)}</td>
         <td class="num">${p.words_solved} / 8</td>
-        <td class="num">${misses} / ${LIMIT[p.persona] ?? "-"}</td>
+        <td class="num">${maxStreak} / ${LIMIT[p.persona] ?? "-"}<span class="streak-sub">${totalMiss} total misses</span></td>
         <td>${p.gave_up ? '<span class="tag tag-warn">Yes</span>' : '<span class="tag tag-ok">No</span>'}</td>
       </tr>`;
     }).join("");
@@ -929,6 +1100,12 @@
       renderHumanLog();
       toast(`Recorded manual playtest for ${app.currentPuzzle.puzzle_id}: ${rightWords}/8`);
     });
+    $("human-note")?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        $("btn-log-human")?.click();
+      }
+    });
     $("btn-copy-human")?.addEventListener("click", async () => {
       const rows = loadHumanLog();
       if (!rows.length) { toast("Record at least one puzzle first."); return; }
@@ -945,13 +1122,14 @@
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0, surrogateEval] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval] = await Promise.all([
       fetchJSON("archive/rule_v1/metrics.json"),
       fetchJSON("archive/rule_v1/learning_memory.json"),
       fetchJSON("archive/rule_v1/run_config.json"),
       fetchJSON("archive/rule_v1/ablation.json"),
       fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
+      fetchJSON("archive/surrogate_v1/surrogate_eval.json"),
     ]);
 
     if (!metrics && !surrogateEval) {
@@ -988,6 +1166,7 @@
     app.config = config;
     app.ablation = ablation;
     app.surrogateEval = surrogateEval;
+    app.surrogateV1Eval = surrogateV1Eval;
     app.strategy0 = strategy0;
     app.strategiesByRound = strategiesByRound.filter((s) => s.data);
     app.comparisons = comparisonsRaw.filter(Boolean);

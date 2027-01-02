@@ -76,6 +76,11 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
+  /* Additional semantic register for 3-arm / stability charts */
+  --color-series-tier: oklch(54% 0.120 65);
+  --color-series-stable: oklch(38% 0.085 165);
+  --color-bar-track: oklch(86% 0.010 245);
+
   /* Almanac rules & square geometry */
   --radius-surface: 0;
   --radius-control: 2px;
@@ -101,6 +106,8 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
+  scroll-padding-top: 72px;
+  caret-color: var(--color-accent);
   background: var(--color-paper);
   color: var(--color-ink-2);
   font-family: var(--font-body);
@@ -378,8 +385,11 @@ table.ledger tbody tr.is-highlight td {
   color: var(--color-accent-ink);
 }
 
-/* Top bar */
+/* Top bar (sticky for quick view switching; offset via scroll-padding-top) */
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   border-bottom: var(--rule-hair) solid var(--color-rule-2);
   background: var(--color-paper);
 }
@@ -963,6 +973,107 @@ table.ledger tbody tr.is-highlight td {
   color: var(--color-ink);
 }
 
+.note-after {
+  margin-top: var(--space-4);
+}
+
+.toolbar-controls {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.field-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.text-input {
+  flex: 1;
+  min-width: 160px;
+  min-height: 36px;
+  padding: var(--space-1) var(--space-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-control);
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  caret-color: var(--color-accent);
+}
+
+.text-input::placeholder {
+  color: var(--color-muted);
+}
+
+.select-compact {
+  min-width: 64px;
+}
+
+.human-log {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.active-clue-bar {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-4);
+  background: var(--color-paper-2);
+  border-left: var(--rule-bar) solid var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.player-progress {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.rule-list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.details-block {
+  margin-top: var(--space-6);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  padding-top: var(--space-4);
+}
+
+.details-block summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--color-ink);
+  padding: var(--space-2) 0;
+}
+
+.details-block[open] summary {
+  margin-bottom: var(--space-4);
+}
+
+.swatch-tier { background: var(--color-series-tier); }
+.swatch-stable { background: var(--color-series-stable); }
+
+.streak-sub {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
 /* Data-record ink band (Almanac signature closing band) */
 .ink-band {
   background: var(--color-ink);
@@ -1071,6 +1182,10 @@ table.ledger tbody tr.is-highlight td {
   .clue-columns {
     grid-template-columns: minmax(0, 1fr);
   }
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 var(--space-3);
+  }
   .xw-grid {
     margin: 0 auto;
   }
@@ -1104,6 +1219,10 @@ table.ledger tbody tr.is-highlight td {
   .mix-row {
     grid-template-columns: 92px minmax(0, 1fr) 44px;
     gap: var(--space-2);
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 0 var(--space-3);
   }
   .xw-grid {
     width: 100%;

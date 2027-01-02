@@ -91,7 +91,7 @@
                       <th class="num">On 5 to 6</th>
                       <th class="num">Mean solved</th>
                       <th class="num">Held-out Brier</th>
-                      <th>By day (off target)</th>
+                      <th class="num">By day (off target)</th>
                     </tr>
                   </thead>
                   <tbody id="surrogate-body">
@@ -99,7 +99,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="caption" id="surrogate-weights" style="margin-top: var(--space-4);"></p>
+              <p class="caption note-after" id="surrogate-weights"></p>
             </article>
 
             <article class="sheet">
@@ -147,7 +147,7 @@
                   </tbody>
                 </table>
               </div>
-              <p class="caption" id="sig-note" style="margin-top: var(--space-4);"></p>
+              <p class="caption note-after" id="sig-note"></p>
             </article>
 
             <article class="sheet">
@@ -221,7 +221,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p class="caption" id="ablation-status" style="margin-top: var(--space-4);">Four-arm ablation is wired via <code class="mono">python run.py ablate</code> and awaits fresh daily API quota.</p>
+                <p class="caption note-after" id="ablation-status">Four-arm ablation is wired via <code class="mono">python run.py ablate</code> and awaits fresh daily API quota.</p>
               </article>
             </div>
           </div>
@@ -232,7 +232,33 @@
           <div class="stack-6">
             <article class="sheet">
               <div class="sheet-head">
-                <h2>Pre-round out-of-sample Brier score</h2>
+                <h2>Six-day 3-arm off-target comparison (primary hardened run)</h2>
+                <span class="caption">Words away from 5 to 6 per puzzle by day (lower is better)</span>
+              </div>
+              <div class="chart-frame" id="chart-3arm-days"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="swatch swatch-first"></span>Baseline (w = 0, tier 1)</span>
+                <span class="legend-item"><span class="swatch swatch-learned"></span>Words only (w_map, tier 1)</span>
+                <span class="legend-item"><span class="swatch swatch-tier"></span>Full surrogate (tiers 1 to 3)</span>
+              </div>
+            </article>
+
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Cross-run feature stability (Run 1 vs Run 2)</h2>
+                <span class="caption">Two independent Newton MAP fits: visibility and crossings stay positive; tier and length flip sign</span>
+              </div>
+              <div class="chart-frame" id="chart-feature-stability"></div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="swatch swatch-first"></span>Run 1 (Dec 25 to 29, n = 119)</span>
+                <span class="legend-item"><span class="swatch swatch-stable"></span>Run 2 stable sign (Dec 22 to 26, n = 120)</span>
+                <span class="legend-item"><span class="swatch swatch-tier"></span>Run 2 flipped sign</span>
+              </div>
+            </article>
+
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Archived rule-system pre-round Brier score</h2>
                 <span class="caption">Predicted solve probability before reading each new day (lower is better)</span>
               </div>
               <div class="chart-frame" id="chart-brier"></div>
@@ -295,10 +321,15 @@
         <section class="view-panel" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
           <article class="sheet">
             <div class="sheet-head">
-              <h2>Autonomous round-by-round log</h2>
-              <span class="caption">Generated directly from results/learning_memory.json</span>
+              <h2>Bayesian surrogate training log (primary run)</h2>
+              <span class="caption">Generated directly from results/surrogate_eval.json</span>
             </div>
-            <div id="timeline-list"></div>
+            <div id="surrogate-timeline-list"></div>
+
+            <details class="details-block">
+              <summary>Archived rule-system round log (results/archive/rule_v1/)</summary>
+              <div id="timeline-list"></div>
+            </details>
           </article>
         </section>
 
@@ -307,14 +338,20 @@
           <article class="sheet">
             <div class="player-toolbar no-print">
               <div class="stack-2">
-                <h2 id="player-heading">Play final-1</h2>
+                <h2 id="player-heading">Play final-3</h2>
                 <span class="caption" id="player-meta">Select any saved puzzle to solve with keyboard navigation and source verification.</span>
+                <span class="player-progress" id="player-progress" aria-live="polite">0 / 8 words filled</span>
               </div>
-              <div style="display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap;">
+              <div class="toolbar-controls">
                 <label for="puzzle-picker" class="caption">Puzzle</label>
                 <select id="puzzle-picker" class="puzzle-select" aria-label="Choose a saved crossword puzzle"></select>
                 <button class="btn btn-sm" id="btn-download-json" type="button">Download JSON</button>
               </div>
+            </div>
+
+            <div class="active-clue-bar no-print" id="active-clue-bar" aria-live="polite">
+              <span class="clue-id" id="active-clue-id">1D</span>
+              <span id="active-clue-text">Select a cell or clue to start solving.</span>
             </div>
 
             <div class="player-layout">
@@ -355,7 +392,7 @@
                         <tr>
                           <th>Persona</th>
                           <th class="num">Solved</th>
-                          <th class="num">Misses / limit</th>
+                          <th class="num">Max streak / limit</th>
                           <th>Gave up</th>
                         </tr>
                       </thead>
@@ -369,20 +406,21 @@
                     <h3>Manual human playtest log</h3>
                     <span class="caption">Saved locally in your browser only</span>
                   </div>
-                  <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; align-items:center;">
-                    <label for="human-rating" class="caption">Fun (1–5)</label>
-                    <select id="human-rating" class="puzzle-select" style="min-width:64px;">
+                  <div class="field-row">
+                    <label for="human-rating" class="caption">Fun (1 to 5)</label>
+                    <select id="human-rating" class="puzzle-select select-compact">
                       <option value="5">5</option>
                       <option value="4" selected>4</option>
                       <option value="3">3</option>
                       <option value="2">2</option>
                       <option value="1">1</option>
                     </select>
-                    <input id="human-note" type="text" placeholder="Optional note on best/weakest clue" style="flex:1; min-width:160px; padding:6px 8px; border:1px solid var(--color-rule); background:var(--color-sheet); color:var(--color-ink); font-family:var(--font-body); font-size:var(--text-xs);" />
+                    <label for="human-note" class="visually-hidden">Playtest note</label>
+                    <input id="human-note" type="text" class="text-input" placeholder="Optional note on best or weakest clue" />
                     <button class="btn btn-sm" id="btn-log-human" type="button">Record score</button>
                     <button class="btn btn-sm" id="btn-copy-human" type="button">Copy Markdown</button>
                   </div>
-                  <div id="human-log-list" class="caption" style="margin-top:var(--space-3);">No manual playtests recorded yet.</div>
+                  <div id="human-log-list" class="caption human-log">No manual playtests recorded yet.</div>
                 </div>
               </div>
             </div>

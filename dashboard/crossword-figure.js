@@ -153,6 +153,6 @@ hairline({
   means: "Isometric 9×9 grid of sfinal-6 (2027-01-01): hover lifts the clue run, press toggles crossings.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
-  tour: [[267, 138], [150, 146], [133, 205], null],
+  tour: [[284, 146], [217, 163], [167, 221], null],
   mount,
 });
