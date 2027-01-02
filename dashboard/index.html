@@ -8,9 +8,9 @@
   <script>
     (() => {
       try {
-        const saved = localStorage.getItem("newsgrid_theme");
-        const dark = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
-        if (dark) document.documentElement.dataset.theme = "dark";
+        if (localStorage.getItem("newsgrid_theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
       } catch {}
     })();
   </script>
