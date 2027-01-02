@@ -57,8 +57,17 @@ FIRST = "First look: answer only the clues you feel fairly sure about and leave 
 SECOND = 'Second look: some letters may have been filled in. Answer every clue above. If you have no idea, use an empty guess "".'
 
 # Wrapper so tests can monkey-patch player.ask
-def ask(prompt, schema, thinking=None, temperature=None):
-    return gemini.ask(prompt, schema, thinking=thinking, temperature=temperature)
+def ask(prompt, schema, thinking=None, temperature=None, model=None):
+    return gemini.ask(prompt, schema, thinking=thinking, temperature=temperature, model=model)
+
+
+def _player_ask(prompt, schema):
+    if ask is _DEFAULT_PLAYER_ASK:
+        return ask(prompt, schema, model=gemini.get_player_model())
+    return ask(prompt, schema)
+
+
+_DEFAULT_PLAYER_ASK = ask
 
 
 def read_news(articles):
@@ -76,7 +85,7 @@ def read_news(articles):
                 if not unread:
                     break
                 texts = "\n\n---\n\n".join(f"Article {n}: {own[n]}" for n in unread)
-                for r in ask(READ.format(topic=topic.replace("_", " "), articles=texts), NOTES):
+                for r in _player_ask(READ.format(topic=topic.replace("_", " "), articles=texts), NOTES):
                     if isinstance(r.get("article"), int) and r["article"] in own and r.get("facts"):
                         facts[r["article"]] = [str(f).strip() for f in r["facts"] if str(f).strip()]
         if not all(facts.get(n) for n in own):
@@ -145,7 +154,7 @@ def play(puzzle, persona, memory, enforce_constraints=True):
         else:
             stats["crossing_violations"] += 1
         word = words[i]
-        reply = ask(RETRY.format(
+        reply = _player_ask(RETRY.format(
             topic=FAVOURITE[persona].replace("_", " "),
             notes="\n".join(memory["notes"]),
             headlines="\n".join(memory["headlines"]),
@@ -171,7 +180,7 @@ def play(puzzle, persona, memory, enforce_constraints=True):
     for task in (FIRST, SECOND):
         if not left:
             break
-        replies = ask(SOLVE.format(topic=FAVOURITE[persona].replace("_", " "), notes="\n".join(memory["notes"]),
+        replies = _player_ask(SOLVE.format(topic=FAVOURITE[persona].replace("_", " "), notes="\n".join(memory["notes"]),
                                    headlines="\n".join(memory["headlines"]), clues="\n".join(map(clue, left)), task=task), _guesses_schema(left))
         guesses = [(r["word"], re.sub("[^A-Z]", "", r["guess"].upper())) for r in replies]
         if task == FIRST:
@@ -213,7 +222,7 @@ def player_fingerprint():
     meta = repr((
         sorted(FAVOURITE.items()),
         sorted(LIMIT.items()),
-        gemini.get_model(),
+        gemini.get_player_model(),
         gemini.get_temperature(),
         gemini.get_thinking_level(),
     )).encode("utf-8")

@@ -7,7 +7,7 @@ import surrogate
 
 # 1. MAP fit recovers sign of strong positive and negative features
 rng = random.Random(7)
-w_true = [0.0, 1.5, 2.0, 0.8, -0.8, -1.6, -0.3, 1.0, 0.5]
+w_true = [0.0, 1.5, 2.0, 0.8, -0.8, -1.6, -0.3, 1.0, 0.5, 1.4, 0.6]
 X, y = [], []
 for _ in range(400):
     x = [
@@ -20,6 +20,8 @@ for _ in range(400):
         rng.uniform(-1.0, 1.0),
         rng.uniform(0.0, 0.7),
         rng.uniform(0.0, 0.5),
+        rng.choice((0.0, 0.5, 1.0)),
+        rng.uniform(-1.0, 1.0),
     ]
     y.append(1.0 if rng.random() < surrogate.predict_prob(w_true, x) else 0.0)
     X.append(x)
@@ -130,4 +132,83 @@ ranked = surrogate.rank_layouts_stage_a(
 )
 assert len(ranked) == 1, "Stage-A should deduplicate identical word sets"
 
-print("surrogate & clue-tier tests passed")
+# 11. Exact 256-state DP sums to 1.0, agrees with brute-force 2^8 enumeration to <1e-12, and supports Shapley/log-odds
+dp_res = surrogate.exact_dp_score_layout(
+    sample["words"], t_forced, {w["id"]: w["clue"] for w in sample["words"]},
+    {w["id"]: w["source"]["title"] for w in sample["words"]}, model["w_map"],
+    orders=("confidence",),
+)
+for persona, pd in dp_res["per_persona"].items():
+    assert abs(sum(pd["dist"]) - 1.0) < 1e-5, (persona, sum(pd["dist"]))
+    assert 0.0 <= pd["p_in_band"] <= 1.0 and 0.0 <= pd["p_gave_up"] <= 1.0
+
+# Exact brute-force check on 1 order (sports_fan, limit=3)
+words_s = sorted(sample["words"], key=lambda wd: dp_res["pred_probs"][f"sports_fan|{wd['id']}"], reverse=True)
+cm = {wd["id"]: set(surrogate._word_cells(wd)) for wd in words_s}
+bx = {
+    wd["id"]: surrogate.extract_features("sports_fan", wd["answer"], wd["topic"], wd["clue"], wd["source"]["title"], 1, 0.0)
+    for wd in words_s
+}
+dp_single = surrogate._exact_dp_one_order(words_s, cm, bx, model["w_map"], 3)
+bf_dist = [0.0] * 9
+def dfs_bf(t, solved_mask, streak, prob):
+    if t == 8 or streak >= 3:
+        bf_dist[solved_mask.bit_count()] += prob
+        return
+    known = set()
+    for u in range(t):
+        if solved_mask & (1 << u):
+            known.update(cm[words_s[u]["id"]])
+    rev = sum(1 for c in cm[words_s[t]["id"]] if c in known) / len(cm[words_s[t]["id"]])
+    xt = list(bx[words_s[t]["id"]])
+    xt[7] = rev
+    p = surrogate.predict_prob(model["w_map"], xt)
+    dfs_bf(t + 1, solved_mask | (1 << t), 0, prob * p)
+    dfs_bf(t + 1, solved_mask, streak + 1, prob * (1.0 - p))
+dfs_bf(0, 0, 0, 1.0)
+assert max(abs(a - b) for a, b in zip(dp_single["dist"], bf_dist)) < 1e-12, "exact DP drifted from brute force"
+
+attr = surrogate.word_log_odds_attribution(
+    "sports_fan", sample["words"][0], sample["words"][0]["clue"],
+    sample["words"][0]["source"]["title"], 1, 0.25, model["w_map"], hl_solvable=1.0
+)
+assert set(attr["contribs"]) == set(surrogate.FEATURE_NAMES) and 0.0 < attr["prob"] < 1.0
+
+# 12. Dynamic geographic fragment guard catches CAPE/ANGELES/LANKA without blocking ROHIT
+assert creator._is_partial_proper_noun("CAPE", "Cape Verde beats Argentina", "Cape Verde won.")
+assert creator._is_partial_proper_noun("ANGELES", "Los Angeles hosts games", "In Los Angeles today.")
+assert creator._is_partial_proper_noun("LANKA", "Sri Lanka tours India", "Sri Lanka lost.")
+assert not creator._is_partial_proper_noun("ROHIT", "Rohit Sharma hits ton", "Rohit Sharma scored.")
+assert not creator._is_partial_proper_noun("INDIA", "India wins Test", "India won by 6 runs.")
+
+# 13. Blind headline solvability check never leaks answers and scores 1.0/0.5/0.0 accurately
+orig_ask2 = creator.ask
+hl_prompts = []
+try:
+    creator.ask = lambda p, s, **kw: (hl_prompts.append(p), [{"n": 0, "guesses": ["ROHIT"]}, {"n": 1, "guesses": ["VIRAT", "GILLZ"]}])[1]
+    hp = {
+        "ROHIT": {"clue": "Indian skipper hitting Mumbai ton", "tiers": {1: "Indian skipper hitting Mumbai ton"}, "article": {"title": "Captain leads India in Mumbai"}},
+        "GILLZ": {"clue": "Young opener in Test squad", "tiers": {1: "Young opener in Test squad"}, "article": {"title": "India names Test squad"}},
+    }
+    creator._headline_check(hp, enabled=True)
+    assert hp["ROHIT"]["hl_solvable"][1] == 1.0 and hp["ROHIT"]["hl_ambiguity"][1] == 0.0
+    assert hp["GILLZ"]["hl_solvable"][1] == 0.5 and hp["GILLZ"]["hl_ambiguity"][1] == 0.5
+    assert "ROHIT" not in hl_prompts[0] and "GILLZ" not in hl_prompts[0], "answer leaked to blind headline check!"
+finally:
+    creator.ask = orig_ask2
+
+# 14. player_fingerprint reacts to GEMINI_PLAYER_MODEL (cross-model isolation lock)
+import os, player
+fp_a = player.player_fingerprint()
+old_pm = os.environ.get("GEMINI_PLAYER_MODEL")
+try:
+    os.environ["GEMINI_PLAYER_MODEL"] = "cross-model-test-id"
+    fp_b = player.player_fingerprint()
+    assert fp_a != fp_b, "player_fingerprint must change when GEMINI_PLAYER_MODEL changes"
+finally:
+    if old_pm is None:
+        os.environ.pop("GEMINI_PLAYER_MODEL", None)
+    else:
+        os.environ["GEMINI_PLAYER_MODEL"] = old_pm
+
+print("surrogate, exact-DP, fragment-guard & cross-model tests passed")

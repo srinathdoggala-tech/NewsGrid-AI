@@ -74,6 +74,11 @@ def get_review_model():
     return os.environ.get("GEMINI_REVIEW_MODEL", "").strip() or get_model()
 
 
+def get_player_model():
+    load_env()
+    return os.environ.get("GEMINI_PLAYER_MODEL", "").strip() or get_model()
+
+
 def get_thinking_level():
     load_env()
     return os.environ.get("GEMINI_THINKING_LEVEL", "low").strip().lower()

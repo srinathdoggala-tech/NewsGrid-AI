@@ -61,10 +61,24 @@ _NON_PERSON_CAPS = {
 # Incomplete halves of multi-word proper nouns that make frustrating standalone answers.
 PARTIAL_PROPER_NOUNS = {
     "lanka", "czech", "zealand", "arabia", "rica", "salvador", "leone", "tobago",
-    "bissau", "kitts", "vincent", "marino", "kong", "dhabi", "delhi", "mumbai",
+    "bissau", "kitts", "vincent", "marino", "kong", "dhabi", "cape", "verde",
+    "angeles", "francisco", "vegas", "diego", "antonio", "aires", "paulo",
+    "janeiro", "kuala", "lumpur", "phnom", "penh", "buenos", "sierra", "costa",
+    "puerto", "rico", "burkina", "faso", "cabo", "papua",
 }
-# Note: "delhi"/"mumbai" are single-word city names so keep only genuine incomplete halves below.
-PARTIAL_PROPER_NOUNS -= {"delhi", "mumbai"}
+_GEO_PARTNERS_LEFT = {"sri", "los", "las", "san", "santa", "hong", "abu", "kuala", "costa", "puerto", "cape", "cabo", "buenos", "sierra", "phnom", "burkina", "papua", "saudi", "czech"}
+_GEO_PARTNERS_RIGHT = {"lanka", "verde", "angeles", "francisco", "vegas", "zealand", "arabia", "rica", "rico", "kong", "dhabi", "lumpur", "penh", "aires", "leone", "faso"}
+_STANDALONE_OK = {"africa", "america", "india", "china", "korea", "guinea", "island", "islands", "york", "jersey", "city", "state", "bank", "port", "park"}
+
+HL_CHECK_SCHEMA = {"type": "array", "items": {"type": "object", "required": ["n", "guesses"], "properties": {
+    "n": {"type": "integer"}, "guesses": {"type": "array", "items": {"type": "string"}}}}}
+
+BLIND_HEADLINE_SOLVE = """You are simulating an ordinary Indian newspaper reader who ONLY glanced at the headline (NOT the full article).
+For each numbered crossword clue, exact letter length, and its headline, return up to 3 ranked single A-Z words
+of that exact length that best fit (best guess first). Return [] if you cannot make a sensible guess from the headline
+and general knowledge alone. Never invent random filler letters.
+
+{entries}"""
 
 ENTRIES = {"type": "array", "items": {"type": "object", "required": ["article", "quote", "answer", "clue"], "properties": {
     "article": {"type": "integer"}, "quote": {"type": "string"}, "answer": {"type": "string"}, "clue": {"type": "string"},
@@ -162,8 +176,26 @@ def _is_generic_answer(answer):
     return answer.lower() in GENERIC_ANSWERS
 
 
-def _is_partial_proper_noun(answer):
-    return answer.lower() in PARTIAL_PROPER_NOUNS
+def _is_partial_proper_noun(answer, title="", quote=""):
+    ans_l = answer.lower()
+    if ans_l in PARTIAL_PROPER_NOUNS:
+        return True
+    if ans_l in _STANDALONE_OK:
+        return False
+    blob = f"{title} {quote}".strip()
+    if not blob:
+        return False
+    toks = re.findall(r"[A-Za-z]+", blob)
+    occ = [i for i, tok in enumerate(toks) if tok.lower() == ans_l]
+    if not occ:
+        return False
+    frag_hits = 0
+    for i in occ:
+        left = toks[i - 1].lower() if i > 0 and toks[i - 1][0].isupper() else ""
+        right = toks[i + 1].lower() if i + 1 < len(toks) and toks[i + 1][0].isupper() else ""
+        if left in _GEO_PARTNERS_LEFT or right in _GEO_PARTNERS_RIGHT:
+            frag_hits += 1
+    return frag_hits == len(occ)
 
 
 def _leaks_alt_name(answer, clue, title="", quote=""):
@@ -249,7 +281,7 @@ def _candidates(articles, rules, taken, stats=None, avoid_answers=None):
                     and not _is_poor_taste(answer, clue, quote, article["title"])
                     and not _is_abbreviation(answer, article["title"], quote)
                     and not _is_generic_answer(answer)
-                    and not _is_partial_proper_noun(answer)
+                    and not _is_partial_proper_noun(answer, article["title"], quote)
                     and answer.lower() in _plain(quote).split()
                     and _plain(quote) in _plain(article["title"] + " " + article["text"])):
                 if stats is not None:
@@ -353,6 +385,71 @@ def _ambiguity_check(kept, stats=None, enabled=None):
     return {a: kept[a] for n, a in enumerate(names) if n not in flagged}
 
 
+def _headline_check(pool, stats=None, enabled=None):
+    """Score every (answer, clue_tier) blindly from headline + length alone (never sends the answer).
+
+    Sets e["hl_solvable"][tier_idx] in {0.0, 0.5, 1.0} and e["hl_ambiguity"][tier_idx] in {0.0, 0.5, 1.0}
+    so the Bayesian surrogate knows whether a non-specialist reader can recover the word from the headline.
+    """
+    if not pool:
+        return pool
+    if enabled is None:
+        env_on = os.environ.get("CREATOR_HEADLINE_CHECK", "1").strip().lower() not in ("0", "false", "no", "off")
+        enabled = env_on and ask is _DEFAULT_ASK
+    items = []
+    for ans, entry in pool.items():
+        tiers = entry.get("tiers") or {1: entry["clue"]}
+        entry.setdefault("hl_solvable", {})
+        entry.setdefault("hl_ambiguity", {})
+        for t_idx, clue_txt in sorted(tiers.items()):
+            items.append((ans, int(t_idx), clue_txt, entry["article"]["title"]))
+    if not enabled or not items:
+        for ans, t_idx, _, _ in items:
+            pool[ans]["hl_solvable"].setdefault(t_idx, 0.0)
+            pool[ans]["hl_ambiguity"].setdefault(t_idx, 0.0)
+        return pool
+
+    lines = [
+        f"{n}. ({len(ans)} letters) {clue_txt} | Headline: {title}"
+        for n, (ans, _, clue_txt, title) in enumerate(items)
+    ]
+    gemini.set_role("creator_headline_check")
+    rows = ask(BLIND_HEADLINE_SOLVE.format(entries="\n".join(lines)), HL_CHECK_SCHEMA, temperature=0.0)
+    by_idx = {r["n"]: r.get("guesses") or [] for r in rows if isinstance(r.get("n"), int)}
+    solv_sum = 0.0
+    for n, (ans, t_idx, _, _) in enumerate(items):
+        raw_g = by_idx.get(n, [])
+        clean_g = []
+        for g in raw_g:
+            cg = re.sub("[^A-Z]", "", str(g).upper())
+            if len(cg) == len(ans) and cg not in clean_g:
+                clean_g.append(cg)
+            if len(clean_g) >= 3:
+                break
+        if clean_g and clean_g[0] == ans:
+            solv = 1.0
+        elif ans in clean_g:
+            solv = 0.5
+        else:
+            solv = 0.0
+        # Entropy/ambiguity proxy: 0 = unique top hit, 0.5 = 2 plausible words, 1.0 = 3+ rivals or miss
+        if solv == 1.0 and len(clean_g) == 1:
+            amb = 0.0
+        elif len(clean_g) == 2 and ans in clean_g:
+            amb = 0.5
+        elif len(clean_g) >= 2:
+            amb = 1.0
+        else:
+            amb = 0.5
+        pool[ans]["hl_solvable"][t_idx] = solv
+        pool[ans]["hl_ambiguity"][t_idx] = amb
+        solv_sum += solv
+    if stats is not None:
+        stats["headline_checked"] = stats.get("headline_checked", 0) + len(items)
+        stats["headline_mean_solvable"] = round(solv_sum / len(items), 3)
+    return pool
+
+
 def _near(mix):
     """The mix itself, then every mix that differs by one word, same-topic swaps first."""
     swaps = [(a, b) for a in mix for b in mix if a != b and mix[a]]
@@ -439,7 +536,7 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
         raise SystemExit(f"No grid fits this day's {len(pool)} answers: {dict(counts)}")
 
     if surrogate_w is not None:
-        # Stage A: fast closed-form Poisson-Binomial pre-ranking; Stage B: exact 2-pass MC on top 6 diverse layouts
+        # Stage A: fast closed-form Poisson-Binomial pre-ranking; Stage B: exact 256-state bitmask DP on top 6 diverse layouts
         top_layouts = surrogate.rank_layouts_stage_a(candidates_layouts, kinds, pool, surrogate_w, all_headlines=all_headlines, top_k=6)
         best_pack = None
         for idx, (mix, lay) in enumerate(top_layouts):
@@ -448,12 +545,13 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
                 t_map = {wd["id"]: 1 for wd in enriched_words}
                 c_map = {wd["id"]: pool[wd["answer"]]["clue"] for wd in enriched_words}
                 hb = {wd["id"]: pool[wd["answer"]]["article"]["title"] for wd in enriched_words}
-                sc = surrogate.mc_score_layout(
-                    enriched_words, t_map, c_map, hb, surrogate_w, all_headlines=all_headlines, n_mc=300, seed=seed + idx
+                hl_s = {wd["id"]: float((pool[wd["answer"]].get("hl_solvable") or {}).get(1, 0.0)) for wd in enriched_words}
+                sc = surrogate.exact_dp_score_layout(
+                    enriched_words, t_map, c_map, hb, surrogate_w, all_headlines=all_headlines, hl_solvable_map=hl_s
                 )
             else:
                 t_map, c_map, sc = surrogate.select_tiers_for_layout(
-                    enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=300, seed=seed + idx
+                    enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=300, seed=seed + idx, use_exact_dp=True
                 )
             if best_pack is None or sc["objective"] > best_pack[3]["objective"]:
                 best_pack = (mix, lay, (t_map, c_map), sc)
@@ -475,7 +573,7 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
 
 
 def build_verified_pool(articles, strategy, avoid_answers=None, stats=None):
-    """Build one verified candidate bank (code + editor + blind ambiguity checks) for a day."""
+    """Build one verified candidate bank (code + editor + blind ambiguity + headline solvability) for a day."""
     blocked = set(avoid_answers) if avoid_answers is not None else set(AVOID_ANSWERS)
     pool = {}
     for max_per in (PER_ARTICLE, 2):
@@ -484,7 +582,7 @@ def build_verified_pool(articles, strategy, avoid_answers=None, stats=None):
         pool.update(_ambiguity_check(reviewed, stats=stats))
         if len(pool) >= 18:
             break
-    return pool
+    return _headline_check(pool, stats=stats)
 
 
 def create(articles, strategy, puzzle_id, avoid_answers=None):

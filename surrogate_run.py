@@ -201,16 +201,23 @@ def _summarize_arm(puzzles):
     }
 
 
+def _hl_map_for_puzzle(puzzle, pool, tier_map):
+    return {
+        w["id"]: float((pool.get(w["answer"], {}).get("hl_solvable") or {}).get(int((tier_map or {}).get(w["id"], 1)), 0.0))
+        for w in puzzle["words"]
+    }
+
+
 def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles, word_puzzles, final_puzzles, fp, usage, replay_mode=False):
     summary = metrics.summarize_comparison(comp_rows)
     all_xb, all_yb = [], []
     all_xs, all_ys = [], []
     for p, r in zip(base_puzzles, comp_rows):
-        xb, yb = surrogate.puzzle_observations(p, word_tiers={w["id"]: 1 for w in p["words"]})
+        xb, yb = surrogate.puzzle_observations(p, word_tiers={w["id"]: 1 for w in p["words"]}, hl_solvable_map=r.get("hl_solvable_sbase"))
         all_xb.extend(xb)
         all_yb.extend(yb)
     for p, r in zip(final_puzzles, comp_rows):
-        xs, ys = surrogate.puzzle_observations(p, word_tiers=r.get("tiers_surrogate"))
+        xs, ys = surrogate.puzzle_observations(p, word_tiers=r.get("tiers_surrogate"), hl_solvable_map=r.get("hl_solvable_sfinal"))
         all_xs.extend(xs)
         all_ys.extend(ys)
 
@@ -228,8 +235,8 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
     ablation_3arm = None
     if word_puzzles and len(word_puzzles) == len(final_puzzles):
         all_xw, all_yw = [], []
-        for wp in word_puzzles:
-            xw, yw = surrogate.puzzle_observations(wp, word_tiers={w["id"]: 1 for w in wp["words"]})
+        for wp, r in zip(word_puzzles, comp_rows):
+            xw, yw = surrogate.puzzle_observations(wp, word_tiers={w["id"]: 1 for w in wp["words"]}, hl_solvable_map=r.get("hl_solvable_sword"))
             all_xw.extend(xw)
             all_yw.extend(yw)
         brier_sword = surrogate.brier_from_rows(all_xw, all_yw, model["w_map"])
@@ -262,6 +269,9 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
     report = {
         "player_sha256": fp,
         "model": usage.get("by_model") and next(iter(usage["by_model"])) or gemini.get_model(),
+        "creator_model": gemini.get_model(),
+        "player_model": gemini.get_player_model(),
+        "scorer": "exact_256_dp",
         "replay_mode": replay_mode,
         "train_days": train_days,
         "final_days": final_days,
@@ -337,12 +347,13 @@ def run_replay():
         if errs:
             raise SystemExit(f"Replay check failed for sround-{r_idx}.json: {errs}")
         t_map = old_train[r_idx - 1].get("tiers_used", {}) if r_idx - 1 < len(old_train) else {}
-        xr, yr = surrogate.puzzle_observations(p, word_tiers=t_map)
+        hl_tr = old_train[r_idx - 1].get("hl_solvable") if r_idx - 1 < len(old_train) else None
+        xr, yr = surrogate.puzzle_observations(p, word_tiers=t_map, hl_solvable_map=hl_tr)
         pre_brier = surrogate.brier_from_rows(xr, yr, model["w_map"])
         X_all.extend(xr)
         y_all.extend(yr)
         model = surrogate.fit_map(X_all, y_all)
-        train_log.append({
+        tr_entry = {
             "round": r_idx,
             "day": day,
             "scores": scores(p["plays"]),
@@ -351,7 +362,10 @@ def run_replay():
             "n_obs_total": model["n_obs"],
             "tiers_used": t_map,
             "w_map": [round(v, 4) for v in model["w_map"]],
-        })
+        }
+        if hl_tr:
+            tr_entry["hl_solvable"] = hl_tr
+        train_log.append(tr_entry)
 
     zero_w = [0.0] * surrogate.DIM
     base_puzzles, word_puzzles, final_puzzles, comp_rows = [], [], [], []
@@ -373,12 +387,16 @@ def run_replay():
         final_puzzles.append(p_surr)
 
         t_surr = old_comp[f_idx - 1].get("tiers_surrogate", {}) if f_idx - 1 < len(old_comp) else {}
-        xb, yb = surrogate.puzzle_observations(p_base, word_tiers={w["id"]: 1 for w in p_base["words"]})
-        xs, ys = surrogate.puzzle_observations(p_surr, word_tiers=t_surr)
+        hl_sb = old_comp[f_idx - 1].get("hl_solvable_sbase") if f_idx - 1 < len(old_comp) else None
+        hl_sw = old_comp[f_idx - 1].get("hl_solvable_sword") if f_idx - 1 < len(old_comp) else None
+        hl_sf = old_comp[f_idx - 1].get("hl_solvable_sfinal") if f_idx - 1 < len(old_comp) else None
+        xb, yb = surrogate.puzzle_observations(p_base, word_tiers={w["id"]: 1 for w in p_base["words"]}, hl_solvable_map=hl_sb)
+        xs, ys = surrogate.puzzle_observations(p_surr, word_tiers=t_surr, hl_solvable_map=hl_sf)
         clues_s = {w["id"]: w["clue"] for w in p_surr["words"]}
         hl_s = {w["id"]: w["source"]["title"] for w in p_surr["words"]}
-        mc_2p = surrogate.mc_score_layout(p_surr["words"], t_surr, clues_s, hl_s, model["w_map"], n_mc=300, seed=200 + f_idx, pass_mode="two_pass")
-        mc_1p = surrogate.mc_score_layout(p_surr["words"], t_surr, clues_s, hl_s, model["w_map"], n_mc=300, seed=200 + f_idx, pass_mode="one_pass")
+        dp_s = surrogate.exact_dp_score_layout(p_surr["words"], t_surr, clues_s, hl_s, model["w_map"], hl_solvable_map=hl_sf)
+        mc_2p = surrogate.mc_score_layout(p_surr["words"], t_surr, clues_s, hl_s, model["w_map"], n_mc=300, seed=200 + f_idx, pass_mode="two_pass", hl_solvable_map=hl_sf)
+        mc_1p = surrogate.mc_score_layout(p_surr["words"], t_surr, clues_s, hl_s, model["w_map"], n_mc=300, seed=200 + f_idx, pass_mode="one_pass", hl_solvable_map=hl_sf)
         row = {
             "day": day,
             "first": [scores(p_base["plays"])],
@@ -391,9 +409,17 @@ def run_replay():
             "brier_base_rate_sbase": round(surrogate.base_rate_brier(yb), 4),
             "brier_surrogate_sbase": round(surrogate.brier_from_rows(xb, yb, model["w_map"]), 4),
             "tiers_surrogate": t_surr,
+            "dp_predicted_in_band": round(dp_s["in_band_rate"], 4),
+            "dp_predicted_off_target": round(dp_s["mean_off_target"], 4),
             "mc_predicted_in_band": mc_2p["in_band_rate"],
             "mc_predicted_in_band_one_pass": mc_1p["in_band_rate"],
         }
+        if hl_sb:
+            row["hl_solvable_sbase"] = hl_sb
+        if hl_sw:
+            row["hl_solvable_sword"] = hl_sw
+        if hl_sf:
+            row["hl_solvable_sfinal"] = hl_sf
         if p_word is not None:
             row["word_only"] = [scores(p_word["plays"])]
             row["shared_word_vs_final"] = _shared_words(p_word, p_surr)
@@ -435,7 +461,7 @@ def main():
     comp_rows = []
     if state_path.exists() and not args.fresh:
         st = _load_json(state_path)
-        if st.get("model") == gemini.get_model() and st.get("train_days") == train_days and st.get("final_days") == final_days:
+        if st.get("model") == gemini.get_model() and st.get("player_model", st.get("model")) == gemini.get_player_model() and st.get("feature_names", list(surrogate.FEATURE_NAMES)) == list(surrogate.FEATURE_NAMES) and st.get("train_days") == train_days and st.get("final_days") == final_days:
             X_all, y_all = st["X_all"], st["y_all"]
             model = surrogate.fit_map(X_all, y_all)
             train_log = st["train_log"]
@@ -460,7 +486,8 @@ def main():
         )
         _save(f"sround-{r_idx}.json", puzzle)
         all_hl = [a["title"] for a in articles]
-        xr, yr = surrogate.puzzle_observations(puzzle, word_tiers=tier_map, all_headlines=all_hl)
+        hl_tr = _hl_map_for_puzzle(puzzle, pool, tier_map)
+        xr, yr = surrogate.puzzle_observations(puzzle, word_tiers=tier_map, all_headlines=all_hl, hl_solvable_map=hl_tr)
         pre_brier = surrogate.brier_from_rows(xr, yr, model["w_map"])
         X_all.extend(xr)
         y_all.extend(yr)
@@ -475,11 +502,14 @@ def main():
             "pre_play_brier": round(pre_brier, 4) if pre_brier is not None else None,
             "n_obs_total": model["n_obs"],
             "tiers_used": tier_map,
+            "hl_solvable": hl_tr,
             "w_map": [round(v, 4) for v in model["w_map"]],
         })
         done_train = r_idx
         _save("surrogate_state.json", {
-            "model": gemini.get_model(), "train_days": train_days, "final_days": final_days,
+            "model": gemini.get_model(), "player_model": gemini.get_player_model(),
+            "feature_names": list(surrogate.FEATURE_NAMES),
+            "train_days": train_days, "final_days": final_days,
             "X_all": X_all, "y_all": y_all, "train_log": train_log,
             "used_answers": sorted(used_answers), "done_train": done_train, "comp_rows": comp_rows,
         })
@@ -506,8 +536,11 @@ def main():
         used_answers.update(w["answer"] for w in p_surr["words"])
         _save(f"sfinal-{f_idx}.json", p_surr)
 
-        xb, yb = surrogate.puzzle_observations(p_base, word_tiers=t_base, all_headlines=all_hl)
-        xs, ys = surrogate.puzzle_observations(p_surr, word_tiers=t_surr, all_headlines=all_hl)
+        hl_sb = _hl_map_for_puzzle(p_base, pool, t_base)
+        hl_sw = _hl_map_for_puzzle(p_word, pool, {w["id"]: 1 for w in p_word["words"]}) if p_word else None
+        hl_sf = _hl_map_for_puzzle(p_surr, pool, t_surr)
+        xb, yb = surrogate.puzzle_observations(p_base, word_tiers=t_base, all_headlines=all_hl, hl_solvable_map=hl_sb)
+        xs, ys = surrogate.puzzle_observations(p_surr, word_tiers=t_surr, all_headlines=all_hl, hl_solvable_map=hl_sf)
         row = {
             "day": day,
             "first": [scores(p_base["plays"])],
@@ -520,14 +553,21 @@ def main():
             "brier_base_rate_sbase": round(surrogate.base_rate_brier(yb), 4),
             "brier_surrogate_sbase": round(surrogate.brier_from_rows(xb, yb, model["w_map"]), 4),
             "tiers_surrogate": t_surr,
-            "mc_predicted_in_band": mc_surr["in_band_rate"] if mc_surr else None,
+            "hl_solvable_sbase": hl_sb,
+            "hl_solvable_sfinal": hl_sf,
+            "dp_predicted_in_band": round(mc_surr["in_band_rate"], 4) if mc_surr else None,
+            "dp_predicted_off_target": round(mc_surr["mean_off_target"], 4) if mc_surr else None,
+            "mc_predicted_in_band": round(mc_surr["in_band_rate"], 4) if mc_surr else None,
         }
         if p_word is not None:
             row["word_only"] = [scores(p_word["plays"])]
+            row["hl_solvable_sword"] = hl_sw
             row["shared_word_vs_final"] = _shared_words(p_word, p_surr)
         comp_rows.append(row)
         _save("surrogate_state.json", {
-            "model": gemini.get_model(), "train_days": train_days, "final_days": final_days,
+            "model": gemini.get_model(), "player_model": gemini.get_player_model(),
+            "feature_names": list(surrogate.FEATURE_NAMES),
+            "train_days": train_days, "final_days": final_days,
             "X_all": X_all, "y_all": y_all, "train_log": train_log,
             "used_answers": sorted(used_answers), "done_train": done_train, "comp_rows": comp_rows,
         })
