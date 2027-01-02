@@ -91,7 +91,7 @@
                       <th class="num">On 5 to 6</th>
                       <th class="num">Mean solved</th>
                       <th class="num">Held-out Brier</th>
-                      <th>By day (Dec 30 / 31 / Jan 1)</th>
+                      <th>By day (off target)</th>
                     </tr>
                   </thead>
                   <tbody id="surrogate-body">
@@ -363,6 +363,27 @@
                     </table>
                   </div>
                 </div>
+
+                <div class="well no-print">
+                  <div class="sheet-head">
+                    <h3>Manual human playtest log</h3>
+                    <span class="caption">Saved locally in your browser only</span>
+                  </div>
+                  <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; align-items:center;">
+                    <label for="human-rating" class="caption">Fun (1–5)</label>
+                    <select id="human-rating" class="puzzle-select" style="min-width:64px;">
+                      <option value="5">5</option>
+                      <option value="4" selected>4</option>
+                      <option value="3">3</option>
+                      <option value="2">2</option>
+                      <option value="1">1</option>
+                    </select>
+                    <input id="human-note" type="text" placeholder="Optional note on best/weakest clue" style="flex:1; min-width:160px; padding:6px 8px; border:1px solid var(--color-rule); background:var(--color-sheet); color:var(--color-ink); font-family:var(--font-body); font-size:var(--text-xs);" />
+                    <button class="btn btn-sm" id="btn-log-human" type="button">Record score</button>
+                    <button class="btn btn-sm" id="btn-copy-human" type="button">Copy Markdown</button>
+                  </div>
+                  <div id="human-log-list" class="caption" style="margin-top:var(--space-3);">No manual playtests recorded yet.</div>
+                </div>
               </div>
             </div>
           </article>
@@ -381,9 +402,9 @@
           </div>
         </div>
         <pre class="code-sample"><span class="code-head">command</span>
-python -u run.py learn
-NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 LLM_CACHE_MODE=replay python -u surrogate_run.py
-python check_puzzle.py results/sfinal-1.json results/sfinal-2.json results/sfinal-3.json</pre>
+python surrogate_run.py --replay
+NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 python -u surrogate_run.py --fresh --ablate-words
+python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliverables/final-3.json</pre>
       </div>
     </section>
   </main>

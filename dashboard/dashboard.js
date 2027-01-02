@@ -156,48 +156,60 @@
       const lbl = $("hero-off-target-label");
       if (lbl) lbl.textContent = `Surrogate off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
       $("hero-brier").textContent = se.mean_brier_surrogate.toFixed(3);
+      const bss = se.brier_skill_vs_base_rate;
+      const bRef = se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
       const blbl = $("hero-brier-label");
-      if (blbl) blbl.textContent = `Held-out Brier (from ${se.mean_brier_zero.toFixed(3)})`;
+      if (blbl) blbl.textContent = bss != null
+        ? `Held-out Brier (BSS ${bss >= 0 ? "+" : ""}${(bss * 100).toFixed(1)}%, base ${bRef.toFixed(3)})`
+        : `Held-out Brier (from ${bRef.toFixed(3)})`;
       const sm = $("surrogate-meta");
       if (sm) {
         const fd = se.final_days || [];
-        sm.textContent = `${fmtDate(fd[0])} to ${fmtDate(fd[fd.length - 1])}, ${se.model}, player lock ${(se.player_sha256 || "").slice(0, 12)}`;
+        sm.textContent = `${fmtDate(fd[0])} to ${fmtDate(fd[fd.length - 1])} (n=${fd.length} unseen), ${se.model}, lock ${(se.player_sha256 || "").slice(0, 12)}`;
       }
       const sb = $("surrogate-body");
       if (sb) {
         const byD = se.final_days_detail || [];
-        const bDayStr = byD.map((d) => {
-          const r = d.first[0];
-          const off = Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
-          return `${r.sports_fan}/${r.entertainment_fan}/${r.current_affairs_fan} (${off})`;
+        const fmtArmOffs = (key) => byD.map((d) => {
+          const r = d[key]?.[0];
+          if (!r) return "-";
+          return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
         }).join(" / ");
-        const lDayStr = byD.map((d) => {
-          const r = d.learned[0];
-          const off = Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
-          return `${r.sports_fan}/${r.entertainment_fan}/${r.current_affairs_fan} (${off})`;
-        }).join(" / ");
-        sb.innerHTML = `<tr>
+        const ab3 = se.ablation_3arm;
+        const rowsHtml = [`<tr>
           <td>Baseline (w = 0, tier 1)</td>
           <td class="num">${sc.first.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.first.target_hit_rate * 100)}% (${sc.first.total_target_hits} / ${sc.first.total_persona_plays})</td>
           <td class="num">${sc.first.mean_words_solved.toFixed(2)}</td>
-          <td class="num">${se.mean_brier_zero.toFixed(4)}</td>
-          <td class="mono">${esc(bDayStr)}</td>
-        </tr>
-        <tr class="is-highlight">
-          <td>Surrogate (w_map, tiers 1 to 3 + MC)</td>
+          <td class="num">${(se.mean_brier_surrogate_sbase ?? se.mean_brier_zero).toFixed(4)}${se.mean_brier_surrogate_sbase != null ? " (OOD)" : ""}</td>
+          <td class="mono">${esc(fmtArmOffs("first"))}</td>
+        </tr>`];
+        if (ab3?.sword) {
+          rowsHtml.push(`<tr>
+            <td>Words only (w_map, tier 1)</td>
+            <td class="num">${ab3.sword.mean_off_target.toFixed(2)}</td>
+            <td class="num">${Math.round(ab3.sword.in_band_rate * 100)}% (${ab3.sword.target_hits} / ${ab3.sword.total_plays})</td>
+            <td class="num">${ab3.sword.mean_solved.toFixed(2)}</td>
+            <td class="num">—</td>
+            <td class="mono">${esc(fmtArmOffs("word_only"))}</td>
+          </tr>`);
+        }
+        rowsHtml.push(`<tr class="is-highlight">
+          <td>Surrogate (w_map, tiers 1–3 + 2-pass MC)</td>
           <td class="num">${sc.learned.mean_off_target_per_puzzle.toFixed(2)}</td>
           <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
           <td class="num">${sc.learned.mean_words_solved.toFixed(2)}</td>
-          <td class="num">${se.mean_brier_surrogate.toFixed(4)}</td>
-          <td class="mono">${esc(lDayStr)}</td>
-        </tr>`;
+          <td class="num">${se.mean_brier_surrogate.toFixed(4)}${bss != null ? ` (BSS ${bss >= 0 ? "+" : ""}${(bss * 100).toFixed(1)}%)` : ""}</td>
+          <td class="mono">${esc(fmtArmOffs("learned"))}</td>
+        </tr>`);
+        sb.innerHTML = rowsHtml.join("");
       }
       const sw = $("surrogate-weights");
       if (sw && se.feature_names && se.final_w_map) {
         const pairs = se.feature_names.map((n, i) => `${n} ${se.final_w_map[i] >= 0 ? "+" : ""}${se.final_w_map[i].toFixed(2)}`).join(", ");
         const sig = sc.delta.significance;
-        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. Exact sign-flip p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"} (n = ${sig ? sig.n_pairs : 3} distinct days, 2 wins, 1 tie, 0 losses).`;
+        const bssNote = bss != null ? ` Constant base-rate Brier = ${bRef.toFixed(4)} (coin-flip w=0 = ${se.mean_brier_zero.toFixed(4)}).` : "";
+        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. Exact sign-flip p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"}, 95% CI [${sig ? sig.ci95_low.toFixed(2) : "n/a"}, ${sig ? sig.ci95_high.toFixed(2) : "n/a"}] (n = ${sig ? sig.n_pairs : 3} unseen days).${bssNote}`;
       }
     }
     if (fc) {
@@ -559,7 +571,8 @@
       `<option value="${esc(item.puzzle.puzzle_id)}">${esc(item.puzzle.puzzle_id)} (${esc(item.puzzle.news_date)})</option>`
     ).join("");
     sel.addEventListener("change", () => loadPuzzle(sel.value));
-    const initial = app.puzzles.find((x) => x.puzzle.puzzle_id === "sfinal-3") || app.puzzles.find((x) => x.puzzle.puzzle_id === "final-1") || app.puzzles[0];
+    const initial = [...app.puzzles].filter((x) => /^sfinal-\d+$/.test(x.puzzle.puzzle_id)).sort((a, b) => Number(b.puzzle.puzzle_id.split("-")[1]) - Number(a.puzzle.puzzle_id.split("-")[1]))[0]
+      || app.puzzles.find((x) => x.puzzle.puzzle_id === "final-1") || app.puzzles[0];
     if (initial) {
       sel.value = initial.puzzle.puzzle_id;
       loadPuzzle(initial.puzzle.puzzle_id);
@@ -884,6 +897,40 @@
       URL.revokeObjectURL(url);
       toast(`Downloaded ${app.currentPuzzle.puzzle_id}.json`);
     });
+
+    const loadHumanLog = () => {
+      try { return JSON.parse(localStorage.getItem("newsgrid_human_playtests") || "[]"); } catch { return []; }
+    };
+    const renderHumanLog = () => {
+      const host = $("human-log-list");
+      if (!host) return;
+      const rows = loadHumanLog();
+      if (!rows.length) { host.textContent = "No manual playtests recorded yet."; return; }
+      host.innerHTML = rows.map((r) => `<div class="mono" style="margin-top:2px;">${esc(r.puzzle_id)} (${esc(r.date)}): ${r.solved}/8 · fun ${r.rating}/5${r.note ? " · " + esc(r.note) : ""}</div>`).join("");
+    };
+    renderHumanLog();
+    $("btn-log-human")?.addEventListener("click", () => {
+      if (!app.currentPuzzle) return;
+      let rightWords = 0;
+      for (const w of app.currentPuzzle.words) {
+        const guess = wordCells(w).map(({ r, c }) => app.entries[`${r},${c}`] || "").join("");
+        if (guess === w.answer) rightWords++;
+      }
+      const rating = Number($("human-rating")?.value || 4);
+      const note = ($("human-note")?.value || "").trim().slice(0, 120);
+      const rows = loadHumanLog().filter((x) => x.puzzle_id !== app.currentPuzzle.puzzle_id);
+      rows.push({ puzzle_id: app.currentPuzzle.puzzle_id, date: app.currentPuzzle.news_date, solved: rightWords, rating, note });
+      try { localStorage.setItem("newsgrid_human_playtests", JSON.stringify(rows)); } catch {}
+      renderHumanLog();
+      toast(`Recorded manual playtest for ${app.currentPuzzle.puzzle_id}: ${rightWords}/8`);
+    });
+    $("btn-copy-human")?.addEventListener("click", async () => {
+      const rows = loadHumanLog();
+      if (!rows.length) { toast("Record at least one puzzle first."); return; }
+      const md = ["| Puzzle | Date | Human solved | Fun (1-5) | Note |", "|---|---|---:|---:|---|"]
+        .concat(rows.map((r) => `| ${r.puzzle_id} | ${r.date} | ${r.solved}/8 | ${r.rating}/5 | ${r.note || "-"} |`)).join("\n");
+      try { await navigator.clipboard.writeText(md); toast("Copied Markdown table."); } catch { toast("Clipboard blocked."); }
+    });
   }
 
   /* ── Init ──────────────────────────────────────────────────── */
@@ -913,8 +960,9 @@
     const roundStratProms = [1, 2, 3, 4, 5].map(async (n) => ({ round: n, data: await fetchJSON(`strategy-after-round-${n}.json`) }));
     const compProms = [1, 2, 3].map((n) => fetchJSON(`compare-${n}.json`));
     const puzzleSpecs = [
-      "sfinal-1", "sfinal-2", "sfinal-3",
-      "sbase-1", "sbase-2", "sbase-3",
+      "sfinal-6", "sfinal-5", "sfinal-4", "sfinal-3", "sfinal-2", "sfinal-1",
+      "sword-6", "sword-5", "sword-4", "sword-3", "sword-2", "sword-1",
+      "sbase-6", "sbase-5", "sbase-4", "sbase-3", "sbase-2", "sbase-1",
       "sround-1", "sround-2", "sround-3", "sround-4", "sround-5",
       "final-1", "final-2", "final-3",
       "baseline-1", "baseline-2", "baseline-3",

@@ -89,4 +89,32 @@ packed, p_kinds, p_tiers, p_mc, _ = creator.pack_from_pool(
 )
 assert len(packed["words"]) == 8 and set(p_tiers) == {w["id"] for w in packed["words"]} and p_mc is not None
 
+# 7. force_tier1=True locks every tier to 1 (3-arm word-selection vs tier-selection ablation)
+_, _, t_forced, mc_forced, _ = creator.pack_from_pool(
+    pool_for_pack, {"mix": base_mix, "rules": []},
+    [{"published_date": "2026-12-30", "title": "t"}],
+    "pack-word-only", surrogate_w=model["w_map"], seed=0, force_tier1=True
+)
+assert set(t_forced.values()) == {1} and mc_forced["pass_mode"] == "two_pass"
+
+# 8. Two-pass MC vs one-pass MC, base-rate Brier, BSS, tier_diagnostics, commonness_score, and monotonic_tiers
+mc_2p = surrogate.mc_score_layout(sample["words"], t_forced, {w["id"]: w["clue"] for w in sample["words"]}, {w["id"]: w["source"]["title"] for w in sample["words"]}, model["w_map"], n_mc=80, seed=1, pass_mode="two_pass")
+mc_1p = surrogate.mc_score_layout(sample["words"], t_forced, {w["id"]: w["clue"] for w in sample["words"]}, {w["id"]: w["source"]["title"] for w in sample["words"]}, model["w_map"], n_mc=80, seed=1, pass_mode="one_pass")
+assert mc_2p["pass_mode"] == "two_pass" and mc_1p["pass_mode"] == "one_pass"
+assert 0.0 <= mc_2p["in_band_rate"] <= 1.0 and 0.0 <= mc_1p["in_band_rate"] <= 1.0
+br = surrogate.base_rate_brier([1.0, 1.0, 1.0, 0.0])
+assert abs(br - 0.1875) < 1e-9
+assert abs(surrogate.brier_skill_score(0.09375, br) - 0.5) < 1e-9
+td_inv = surrogate.tier_diagnostics([0, 0, 0, 0, 0.49, -0.56, 0, 0, 0])
+assert td_inv["tier2_sign_inverted"] is True and td_inv["strict_monotonic"] is False
+mono_model = surrogate.fit_map(X, y, monotonic_tiers=True)
+assert mono_model["w_map"][5] <= mono_model["w_map"][4] <= 0.0
+assert -1.0 <= surrogate.commonness_score("THEATER") <= 1.0
+assert surrogate.commonness_score("THEATER") > surrogate.commonness_score("XZQJKV")
+
+# 9. Non-LLM deterministic retrieval player runs cleanly and obeys miss limits
+import retrieval_check
+rp = retrieval_check.play_retrieval(sample)
+assert len(rp) == 3 and all(0 <= p["words_solved"] <= 8 for p in rp)
+
 print("surrogate & clue-tier tests passed")

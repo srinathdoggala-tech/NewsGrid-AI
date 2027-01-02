@@ -16,11 +16,13 @@ jobs:
       - run: python check_puzzle.py sample_puzzle.json
       - run: |
           shopt -s nullglob
-          puzzles=(results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json results/sround-*.json results/sbase-*.json results/sfinal-*.json)
+          puzzles=(deliverables/final-*.json results/final-*.json results/baseline-*.json results/round-*.json results/practice-*.json results/sround-*.json results/sbase-*.json results/sword-*.json results/sfinal-*.json)
           if [ "${#puzzles[@]}" -gt 0 ]; then
             python check_puzzle.py "${puzzles[@]}"
           fi
       - run: for t in test_*.py; do python "$t" || exit 1; done
+      - run: python surrogate_run.py --replay
+      - run: python retrieval_check.py
       - run: python bench.py --fast
       - run: python build_pdf.py
       - run: python build_site.py

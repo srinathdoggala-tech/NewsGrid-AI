@@ -120,8 +120,12 @@ def extract_features(persona, answer, topic, clue, headline, tier, revealed_frac
     ]
 
 
-def fit_map(X, y, prior_var=2.0, max_iter=40, tol=1e-6):
-    """Damped Newton-Raphson MAP fit for Bayesian logistic regression w ~ N(0, prior_var * I)."""
+def fit_map(X, y, prior_var=2.0, max_iter=40, tol=1e-6, monotonic_tiers=False):
+    """Damped Newton-Raphson MAP fit for Bayesian logistic regression w ~ N(0, prior_var * I).
+
+    When monotonic_tiers=True, applies post-hoc projection enforcing tier3 <= tier2 <= 0
+    (useful as a small-sample regularization ablation in bench.py).
+    """
     if not X:
         cov = [[prior_var if i == j else 0.0 for j in range(DIM)] for i in range(DIM)]
         return {"w_map": [0.0] * DIM, "cov": cov, "n_obs": 0, "prior_var": prior_var}
@@ -174,8 +178,12 @@ def fit_map(X, y, prior_var=2.0, max_iter=40, tol=1e-6):
             xj_wt = xi[j] * wt
             for k in range(DIM):
                 H_final[j][k] += xj_wt * xi[k]
+    if monotonic_tiers:
+        # Project tier2 <= 0 and tier3 <= tier2 while preserving MAP covariance approximation.
+        w[4] = min(0.0, w[4])
+        w[5] = min(w[4], w[5])
     cov = _mat_inv(H_final)
-    return {"w_map": w, "cov": cov, "n_obs": len(X), "prior_var": prior_var}
+    return {"w_map": w, "cov": cov, "n_obs": len(X), "prior_var": prior_var, "monotonic_tiers": monotonic_tiers}
 
 
 def predict_prob(w, x):
@@ -232,8 +240,71 @@ def puzzle_observations(puzzle, word_tiers=None, all_headlines=None):
     return X, y
 
 
-def mc_score_layout(words, word_tiers, clue_texts, headline_by_wid, w_vec, all_headlines=None, n_mc=200, seed=0):
-    """Monte Carlo crossing-aware evaluation for one 8-word layout + tier assignment."""
+def base_rate_brier(y):
+    """Brier score of the constant empirical base-rate predictor p_bar = mean(y)."""
+    if not y:
+        return None
+    p = sum(y) / len(y)
+    return p * (1.0 - p)
+
+
+def brier_skill_score(brier, ref_brier):
+    """Brier Skill Score: 1 - (brier / ref_brier). Positive means better than reference."""
+    if brier is None or ref_brier is None or ref_brier <= 1e-12:
+        return None
+    return 1.0 - (brier / ref_brier)
+
+
+def commonness_score(word):
+    """Pure-stdlib lexical commonness proxy in [-1, 1] (vowel ratio, length, common English bigrams)."""
+    w = re.sub(r"[^a-z]", "", str(word or "").lower())
+    if not w:
+        return 0.0
+    common_bigrams = {
+        "th", "he", "in", "er", "an", "re", "on", "at", "en", "nd", "ti", "es", "or", "te", "of",
+        "ed", "is", "it", "al", "ar", "st", "to", "nt", "ng", "se", "ha", "as", "ou", "io", "le",
+        "ve", "co", "me", "de", "hi", "ri", "ro", "ic", "ne", "ea", "ra", "ce", "li", "ch", "ll",
+    }
+    rare_letters = set("qxzjk")
+    vowel_ratio = sum(1 for ch in w if ch in "aeiou") / len(w)
+    bg_total = max(1, len(w) - 1)
+    bg_hits = sum(1 for i in range(len(w) - 1) if w[i:i + 2] in common_bigrams) / bg_total
+    rare_frac = sum(1 for ch in w if ch in rare_letters) / len(w)
+    # Center roughly around 0 for typical 5-7 letter English/Indian-news words
+    raw = 1.4 * bg_hits + 0.8 * (1.0 - abs(vowel_ratio - 0.38)) - 1.2 * rare_frac - 0.04 * max(0, len(w) - 6)
+    return max(-1.0, min(1.0, raw - 0.85))
+
+
+def tier_diagnostics(w_map):
+    """Inspect whether learned tier weights match expected difficulty order (tier3 <= tier2 <= 0)."""
+    t2, t3 = float(w_map[4]), float(w_map[5])
+    return {
+        "tier2_weight": round(t2, 4),
+        "tier3_weight": round(t3, 4),
+        "tier2_sign_inverted": t2 > 0.0,
+        "tier3_harder_than_tier2": t3 <= t2,
+        "strict_monotonic": (t3 <= t2 <= 0.0),
+    }
+
+
+def mc_score_layout(
+    words,
+    word_tiers,
+    clue_texts,
+    headline_by_wid,
+    w_vec,
+    all_headlines=None,
+    n_mc=200,
+    seed=0,
+    pass_mode="two_pass",
+    pass1_threshold=0.62,
+):
+    """Monte Carlo crossing-aware evaluation for one 8-word layout + tier assignment.
+
+    pass_mode="two_pass" mirrors player.py's FIRST/SECOND loop: pass 1 commits only confident words
+    (base prob >= pass1_threshold) without burning streak on deferred clues; pass 2 dynamically
+    re-orders remaining clues using updated revealed_fraction from crossings.
+    """
     rng = random.Random(seed)
     hl_tokens = set()
     for h in (all_headlines or list(headline_by_wid.values())):
@@ -246,7 +317,6 @@ def mc_score_layout(words, word_tiers, clue_texts, headline_by_wid, w_vec, all_h
     off_sum = 0.0
     pred_probs = {}
     for persona, limit in LIMIT.items():
-        # Base probs (0% revealed) determine solve order (highest confidence first, matching player.py).
         base_cache = {}
         for wd in words:
             wid = wd["id"]
@@ -259,27 +329,57 @@ def mc_score_layout(words, word_tiers, clue_texts, headline_by_wid, w_vec, all_h
         order = sorted(w_by_id, key=lambda wid: base_cache[wid][0], reverse=True)
         p_in = 0
         p_off = 0.0
+
+        def _prob_with_known(wid, known):
+            wd = w_by_id[wid]
+            cells = cell_map[wid]
+            rev = sum(1 for c in cells if c in known) / len(cells)
+            if rev > 0.0:
+                _, in_any_hl, t = base_cache[wid]
+                x = extract_features(persona, wd["answer"], wd["topic"], clue_texts[wid], headline_by_wid[wid], t, rev, in_any_headline=in_any_hl)
+                return predict_prob(w_vec, x)
+            return base_cache[wid][0]
+
         for _ in range(n_mc):
             known = set()
             solved, streak = 0, 0
-            for wid in order:
-                if streak >= limit:
-                    break
-                wd = w_by_id[wid]
-                cells = cell_map[wid]
-                rev = sum(1 for c in cells if c in known) / len(cells)
-                if rev > 0.0:
-                    _, in_any_hl, t = base_cache[wid]
-                    x = extract_features(persona, wd["answer"], wd["topic"], clue_texts[wid], headline_by_wid[wid], t, rev, in_any_headline=in_any_hl)
-                    prob = predict_prob(w_vec, x)
-                else:
-                    prob = base_cache[wid][0]
-                if rng.random() < prob:
-                    solved += 1
-                    streak = 0
-                    known.update(cells)
-                else:
-                    streak += 1
+            if pass_mode == "one_pass":
+                for wid in order:
+                    if streak >= limit:
+                        break
+                    prob = _prob_with_known(wid, known)
+                    if rng.random() < prob:
+                        solved += 1
+                        streak = 0
+                        known.update(cell_map[wid])
+                    else:
+                        streak += 1
+            else:
+                remaining = list(order)
+                # Pass 1 (FIRST look): answer confident clues only; skip/defer uncertain ones cleanly.
+                pass1_ids = [wid for wid in order if base_cache[wid][0] >= pass1_threshold]
+                for wid in pass1_ids:
+                    if streak >= limit:
+                        break
+                    remaining.remove(wid)
+                    prob = _prob_with_known(wid, known)
+                    if rng.random() < prob:
+                        solved += 1
+                        streak = 0
+                        known.update(cell_map[wid])
+                    else:
+                        streak += 1
+                # Pass 2 (SECOND look): dynamically re-rank remaining clues as crossings reveal letters.
+                while remaining and streak < limit:
+                    best_wid = max(remaining, key=lambda wid: _prob_with_known(wid, known))
+                    remaining.remove(best_wid)
+                    prob = _prob_with_known(best_wid, known)
+                    if rng.random() < prob:
+                        solved += 1
+                        streak = 0
+                        known.update(cell_map[best_wid])
+                    else:
+                        streak += 1
             if LOW <= solved <= HIGH:
                 p_in += 1
             p_off += max(LOW - solved, solved - HIGH, 0)
@@ -292,6 +392,7 @@ def mc_score_layout(words, word_tiers, clue_texts, headline_by_wid, w_vec, all_h
         "objective": round(obj_total, 4),
         "in_band_rate": round(in_band / (n_mc * len(LIMIT)), 4),
         "mean_off_target": round(off_sum, 4),
+        "pass_mode": pass_mode,
         "pred_probs": pred_probs,
     }
 

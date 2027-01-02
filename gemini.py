@@ -17,8 +17,17 @@ MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
 REQUEST_TIMEOUT = 60
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 2 MB cap on API JSON responses
 CACHE_DIR = Path(__file__).with_name("data") / "llm_cache"
-# Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors`).
-used = {"calls": 0, "cache_hits": 0, "input_tokens": 0, "output_tokens": 0, "errors": 0, "by_role": {}, "by_model": {}}
+# Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors` / `error_details`).
+used = {
+    "calls": 0,
+    "cache_hits": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "errors": 0,
+    "error_details": {"retried": 0, "fatal": 0, "by_type": {}},
+    "by_role": {},
+    "by_model": {},
+}
 _current_role = "general"
 _last_call_ts = 0.0
 
@@ -195,7 +204,12 @@ def ask(prompt, schema, thinking=None, temperature=None, model=None):
             return parsed
         except (OSError, KeyError, IndexError, ValueError) as error:
             used["errors"] += 1
+            ed = used.setdefault("error_details", {"retried": 0, "fatal": 0, "by_type": {}})
+            etype = type(error).__name__
+            ed["by_type"][etype] = ed["by_type"].get(etype, 0) + 1
             if wait is None:
-                raise SystemExit(f"Gemini failed 4 times. Last problem: {type(error).__name__}: {error}")
+                ed["fatal"] += 1
+                raise SystemExit(f"Gemini failed 4 times. Last problem: {etype}: {error}")
+            ed["retried"] += 1
             delay = _retry_after_seconds(str(error), wait)
             time.sleep(delay + random.uniform(0, 0.5))

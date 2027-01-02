@@ -61,11 +61,11 @@ def hero_banner_svg(final_puzzles, metrics_data=None, surrogate_data=None):
         f_ot = fc["first"]["mean_off_target_per_puzzle"]
         l_ot = fc["learned"]["mean_off_target_per_puzzle"]
         delta_label = f"{f_ot:.2f} → {l_ot:.2f}"
-        delta_sub = "Off-target (base → surr)"
+        delta_sub = f"Off-target (n={len(surrogate_data.get('final_days', []))} days)"
         delta_color = "#34d399" if l_ot <= f_ot else "#fbbf24"
         on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
         if len(final_puzzles) >= 3:
-            hero_p = final_puzzles[2]
+            hero_p = final_puzzles[-1]
     elif metrics_data and "final_comparison" in metrics_data:
         fc = metrics_data["final_comparison"]
         f_ot = fc["first"]["mean_off_target_per_puzzle"]
@@ -250,8 +250,10 @@ def strategy_evolution_svg(out):
 
 def draw_extras(out):
     out = Path(out)
-    sfinal = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("sfinal-*.json"))]
-    sbase = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("sbase-*.json"))]
+    sfinal_files = sorted(out.glob("sfinal-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    sbase_files = sorted(out.glob("sbase-*.json"), key=lambda p: int(p.stem.split("-")[1]))
+    sfinal = [json.loads(p.read_text(encoding="utf-8")) for p in sfinal_files[-3:]]
+    sbase = [json.loads(p.read_text(encoding="utf-8")) for p in sbase_files[-3:]]
     final_puzzles = sfinal if sfinal else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("final-*.json"))]
     baseline_puzzles = sbase if sbase else [json.loads(p.read_text(encoding="utf-8")) for p in sorted(out.glob("baseline-*.json"))]
     metrics_data = json.loads((out / "metrics.json").read_text(encoding="utf-8")) if (out / "metrics.json").exists() else None

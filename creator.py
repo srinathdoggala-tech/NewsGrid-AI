@@ -11,11 +11,12 @@ import gemini
 from grid import build
 
 TOPICS = ("sports", "entertainment", "current_affairs")
-LAZY = re.compile(r"\b(first name|last name|surname|article|newsletter|headline)\b", re.I)
+LAZY = re.compile(r"\b(first name|last name|surname|family name|given name|middle name|nickname|mononym|pen name|stage name|article|newsletter|headline)\b", re.I)
 # Taste filter checked across clue, verbatim quote, source headline, and answer.
 TASTE_BLOCKLIST = re.compile(
     r"\b(sexual\s+assault\w*|rape\w*|rapist\w*|molest\w*|spik\w*|drug\w*|victim\w*|accident\w*|"
-    r"suicid\w*|self[- ]?harm|murder\w*|kill(?:ed|ing|s)?|death\w*|dead\b|funeral\w*|"
+    r"suicid\w*|self[- ]?harm|murder\w*|kill(?:ed|ing|s)?|death\w*|dead\b|dies\b|died\b|dying\b|"
+    r"passed\s+away|obituar\w*|bereav\w*|slain\b|stab\w*|funeral\w*|"
     r"crash\w*|disaster\w*|traged\w*|assault\w*|abuse\w*|kidnap\w*|terror\w*|bombing\w*)\b",
     re.I,
 )
@@ -32,6 +33,29 @@ GENERIC_ANSWERS = {
     "issue", "problem", "case", "matter", "topic", "subject", "area", "region", "zone", "sector",
     "story", "news", "month", "year", "week", "today", "night", "group", "leader", "chief",
     "cricketer", "batsman", "bowler", "official",
+    "noise", "comment", "remark", "detail", "stuff", "thing",
+}
+
+_OVERLAP_STOPWORDS = {
+    "that", "this", "with", "from", "into", "over", "what", "when", "where", "whose", "which",
+    "about", "after", "before", "under", "their", "there", "they", "have", "been", "will", "more",
+    "than", "also", "said", "says", "amid", "near", "first", "last", "year", "years", "days",
+    "after", "during", "while", "other", "both", "such", "only", "most", "some", "many",
+}
+
+_NON_PERSON_CAPS = {
+    "the", "india", "indian", "pakistan", "england", "australia", "australian", "new", "zealand",
+    "south", "north", "east", "west", "world", "test", "cup", "open", "league", "series", "trophy",
+    "minister", "president", "prime", "chief", "justice", "court", "house", "party", "congress",
+    "bjp", "delhi", "mumbai", "kolkata", "chennai", "tamil", "nadu", "uttar", "pradesh", "bengal",
+    "kerala", "punjab", "maharashtra", "gujarat", "karnataka", "film", "cinema", "movie", "song",
+    "album", "year", "day", "eve", "days", "times", "express", "hindu", "news", "police", "army",
+    "board", "bank", "trusts", "group", "commissioner", "charity", "assembly", "speaker", "panel",
+    "committee", "coach", "captain", "batter", "bowler", "player", "actor", "actress", "director",
+    "singer", "artist", "music", "bodyguard", "wife", "husband", "father", "mother", "brother",
+    "sister", "son", "daughter", "former", "late", "senate", "budget", "cricket", "football",
+    "chess", "hockey", "tennis", "badminton", "city", "state", "union", "park", "high", "star",
+    "team", "show", "days", "jumanji", "cape", "verde", "uttarakhand", "eden",
 }
 
 # Incomplete halves of multi-word proper nouns that make frustrating standalone answers.
@@ -63,12 +87,14 @@ Use as many different articles as you can. For each entry return:
 - article: the article's number
 - quote: one sentence or title copied exactly from that article, containing the answer
 - answer: one single word of 3 to 9 letters, exactly as spelled in the quote. Pick specific names, places, teams, titles,
-  companies, or memorable nouns. Avoid abbreviations, generic words (like ARMY, REPORT, CONCERT, CRICKETER, COMPLAINT),
-  and halves of multi-word names (never LANKA for Sri Lanka or CZECH for Czech Republic).
+  companies, or memorable nouns. Avoid abbreviations/initialisms (never KNZM, NPCI, BJP, ODI), generic words (like ARMY,
+  REPORT, CONCERT, CRICKETER, COMPLAINT, NOISE), and halves of multi-word names (never LANKA for Sri Lanka or CZECH for Czech Republic).
 - clue: Tier 1 (direct, fair, at most 14 words), strictly supported by the quote, with ONLY ONE sensible answer.
-  Write it like a crisp crossword clue, not a quiz question. If the story names two people or countries (e.g., two teammates
-  or rivals), specify a unique role/detail so only the target answer fits. Never use the answer or a form of it, never say
-  "first name", "surname", "article" or "headline", and skip crime, sexual assault, abuse, death, or accident stories.
+  Write it like a crisp crossword clue (do NOT copy 3+ content words verbatim from the headline), not a quiz question.
+  If the story names two people or countries (e.g., two teammates or rivals), specify a unique role/detail so only the target answer fits.
+  Never use the answer, a form of it, or the person's other name (e.g., never clue VIRAT using "Kohli" or KANGANA using "Ranaut").
+  Never say "first name", "last name", "family name", "given name", "surname", "nickname", "article" or "headline",
+  and skip crime, sexual assault, abuse, death, bereavement, or accident stories (even if the clue itself omits those words).
 - clue_tier2: optional slightly trickier paraphrase clue (same answer/rules, no leaks, at most 14 words).
 - clue_tier3: optional harder body-detail clue requiring closer reading of the quote/article (same answer/rules, no leaks, at most 14 words).
 {rules}{avoid}
@@ -140,6 +166,54 @@ def _is_partial_proper_noun(answer):
     return answer.lower() in PARTIAL_PROPER_NOUNS
 
 
+def _leaks_alt_name(answer, clue, title="", quote=""):
+    """True if answer is part of a 2-3 token capitalized person/entity name and clue uses another token from it."""
+    ans_l = answer.lower()
+    clue_words = set(_plain(clue).split())
+    text = " . ".join(s for s in (title, quote) if s)
+    # Normalize curly apostrophes and strip possessive 's so "Ranaut’s" -> "Ranaut"
+    text = re.sub(r"[\u2018\u2019']s\b", "", text)
+    for m in re.finditer(r"\b([A-Z][a-z]{2,}(?:\s+[A-Z][a-z]{2,}){1,2})\b", text):
+        parts = m.group(1).split()
+        lows = [p.lower() for p in parts]
+        if ans_l in lows:
+            for p_low in lows:
+                if p_low != ans_l and len(p_low) >= 3 and p_low not in _NON_PERSON_CAPS and p_low in clue_words:
+                    return True
+    return False
+
+
+def _is_abbreviation(answer, title="", quote=""):
+    """True for vowel-less initialisms (KNZM, BCCI) or strictly ALL-CAPS short acronyms in mixed-case news text."""
+    ans = answer.upper()
+    if not re.search(r"[AEIOUY]", ans):
+        return True
+    blob = f"{title} {quote}".strip()
+    if not blob:
+        return False
+    words = re.findall(r"[A-Za-z]+", blob)
+    if not any(w.islower() for w in words):
+        return False
+    exact = [w for w in words if w.upper() == ans]
+    if exact and len(ans) <= 6 and all(w.isupper() for w in exact):
+        return True
+    return False
+
+
+def _headline_overlap_tokens(clue, title):
+    ct = set(re.findall(r"[a-z]{4,}", (clue or "").lower())) - _OVERLAP_STOPWORDS
+    ht = set(re.findall(r"[a-z]{4,}", (title or "").lower())) - _OVERLAP_STOPWORDS
+    return sorted(ct & ht)
+
+
+def _too_much_headline_copy(clue, title):
+    ov = _headline_overlap_tokens(clue, title)
+    if len(ov) >= 4:
+        return True
+    clue_len = len((clue or "").split())
+    return len(ov) >= 3 and clue_len <= 7
+
+
 def _is_poor_taste(answer, clue, quote="", title=""):
     blob = " ".join(part for part in (answer, clue, quote, title) if part)
     return bool(TASTE_BLOCKLIST.search(blob))
@@ -168,8 +242,12 @@ def _candidates(articles, rules, taken, stats=None, avoid_answers=None):
             quote = e.get("quote", "")
             if not (article and article["topic"] == topic and re.fullmatch("[A-Z]{3,9}", answer)
                     and answer not in found and answer not in taken and answer not in blocked_cross_day
-                    and not _leaks(answer, clue) and not LAZY.search(clue)
+                    and not _leaks(answer, clue)
+                    and not _leaks_alt_name(answer, clue, article["title"], quote)
+                    and not LAZY.search(clue)
+                    and not _too_much_headline_copy(clue, article["title"])
                     and not _is_poor_taste(answer, clue, quote, article["title"])
+                    and not _is_abbreviation(answer, article["title"], quote)
                     and not _is_generic_answer(answer)
                     and not _is_partial_proper_noun(answer)
                     and answer.lower() in _plain(quote).split()
@@ -184,7 +262,10 @@ def _candidates(articles, rules, taken, stats=None, avoid_answers=None):
             for t_idx, field in ((2, "clue_tier2"), (3, "clue_tier3")):
                 raw_t = _normalize_clue(str(e.get(field) or ""))
                 if (raw_t and raw_t != t1 and not _leaks(answer, raw_t)
-                        and not LAZY.search(raw_t) and not _is_poor_taste(answer, raw_t, quote, article["title"])):
+                        and not _leaks_alt_name(answer, raw_t, article["title"], quote)
+                        and not LAZY.search(raw_t)
+                        and not _too_much_headline_copy(raw_t, article["title"])
+                        and not _is_poor_taste(answer, raw_t, quote, article["title"])):
                     tiers[t_idx] = raw_t
             found[answer] = {
                 "kind": f"{topic}/{place}",
@@ -304,8 +385,12 @@ def _closest_available(mix, counts):
     return []
 
 
-def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0):
-    """Select layout and per-word clue tiers from an already-verified candidate pool (zero extra LLM calls)."""
+def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0, force_tier1=False):
+    """Select layout and per-word clue tiers from an already-verified candidate pool (zero extra LLM calls).
+
+    When surrogate_w is provided and force_tier1=True, optimizes layout/word selection under tier 1 only
+    (used for the clean 3-arm live ablation separating word selection from clue-tier selection).
+    """
     import surrogate
     kinds = {answer: e["kind"] for answer, e in pool.items()}
     counts = Counter(kinds.values())
@@ -357,9 +442,17 @@ def pack_from_pool(pool, strategy, articles, puzzle_id, surrogate_w=None, seed=0
         best_pack = None
         for idx, (mix, lay) in enumerate(candidates_layouts):
             enriched_words = [{**w, "topic": kinds[w["answer"]].split("/")[0]} for w in lay["words"]]
-            t_map, c_map, sc = surrogate.select_tiers_for_layout(
-                enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
-            )
+            if force_tier1:
+                t_map = {wd["id"]: 1 for wd in enriched_words}
+                c_map = {wd["id"]: pool[wd["answer"]]["clue"] for wd in enriched_words}
+                hb = {wd["id"]: pool[wd["answer"]]["article"]["title"] for wd in enriched_words}
+                sc = surrogate.mc_score_layout(
+                    enriched_words, t_map, c_map, hb, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
+                )
+            else:
+                t_map, c_map, sc = surrogate.select_tiers_for_layout(
+                    enriched_words, pool, surrogate_w, all_headlines=all_headlines, n_mc=150, seed=seed + idx
+                )
             if best_pack is None or sc["objective"] > best_pack[3]["objective"]:
                 best_pack = (mix, lay, (t_map, c_map), sc)
         chosen_mix, layout, (tier_map, clue_map), mc_info = best_pack

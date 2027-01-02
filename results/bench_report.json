@@ -2,13 +2,59 @@
   "populations": 100,
   "seeds": 5,
   "total_eval_puzzles": 1500,
-  "baseline_mean_off_target": 2.377,
-  "learned_mean_off_target": 1.581,
-  "off_target_delta": -0.795,
-  "baseline_in_band_rate": 0.428,
-  "learned_in_band_rate": 0.624,
-  "in_band_delta_pp": 19.6,
+  "simulator": "two_pass_crossing_aware",
+  "baseline_mean_off_target": 2.455,
+  "learner_6cell_mean_off_target": 1.852,
+  "learned_mean_off_target": 1.433,
+  "off_target_delta": -1.022,
+  "off_target_delta_vs_6cell": -0.419,
+  "baseline_in_band_rate": 0.399,
+  "learner_6cell_in_band_rate": 0.522,
+  "learned_in_band_rate": 0.613,
+  "in_band_delta_pp": 21.4,
+  "in_band_delta_vs_6cell_pp": 9.1,
   "brier_zero_prior": 0.25,
-  "brier_learned": 0.1389,
-  "brier_reduction_pct": -44.5
+  "brier_base_rate": 0.204,
+  "brier_learner_6cell": 0.1543,
+  "brier_learned": 0.1404,
+  "brier_reduction_pct": -43.8,
+  "brier_skill_vs_base_rate": 0.3116,
+  "arms": {
+    "baseline_w0": {
+      "mean_off_target": 2.455,
+      "in_band_rate": 0.399,
+      "brier_zero_prior": 0.25,
+      "brier_base_rate": 0.1448,
+      "brier": 0.25,
+      "brier_skill_vs_base_rate": -0.7262,
+      "total_eval_puzzles": 1500
+    },
+    "learner_6cell_table": {
+      "mean_off_target": 1.852,
+      "in_band_rate": 0.522,
+      "brier_zero_prior": 0.25,
+      "brier_base_rate": 0.1766,
+      "brier": 0.1543,
+      "brier_skill_vs_base_rate": 0.1267,
+      "total_eval_puzzles": 1500
+    },
+    "surrogate_9feat": {
+      "mean_off_target": 1.433,
+      "in_band_rate": 0.613,
+      "brier_zero_prior": 0.25,
+      "brier_base_rate": 0.204,
+      "brier": 0.1404,
+      "brier_skill_vs_base_rate": 0.3116,
+      "total_eval_puzzles": 1500
+    },
+    "surrogate_monotonic_tiers": {
+      "mean_off_target": 1.458,
+      "in_band_rate": 0.605,
+      "brier_zero_prior": 0.25,
+      "brier_base_rate": 0.2018,
+      "brier": 0.1412,
+      "brier_skill_vs_base_rate": 0.3002,
+      "total_eval_puzzles": 1500
+    }
+  }
 }

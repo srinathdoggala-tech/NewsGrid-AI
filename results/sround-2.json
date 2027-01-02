@@ -1,128 +1,128 @@
 {
   "puzzle_id": "sround-2",
-  "news_date": "2026-12-26",
+  "news_date": "2026-12-23",
   "grid": [
-    "#####K###",
-    "#S#SUHANA",
-    "#I#W#E##R",
-    "#J#I#R##Y",
-    "#I#M####A",
-    "#M#M##C#N",
-    "FARIDPUR#",
-    "#L#N##B##",
-    "#I#G#RAJU"
+    "##SUSHIL#",
+    "######N#M",
+    "JEETENDRA",
+    "######I#N",
+    "#NVIDIA#D",
+    "##A#####H",
+    "KARNATAKA",
+    "##U#####N",
+    "KING####A"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 6,
-      "answer": "KHER",
-      "clue": "Surnamed political figure alleging factional loyalties in candidate choices",
-      "topic": "current_affairs",
+      "col": 3,
+      "answer": "SUSHIL",
+      "clue": "Wrestler remembered by his former opponent for doing really well for India",
+      "topic": "sports",
       "source": {
-        "title": "How BJP kept its edge in Chandigarh’s 2026 civic polls: Know the 5 reasons",
-        "url": "https://indianexpress.com/article/political-pulse/chandigarh-municipal-corporation-2026-bjp-five-factors-aap-congress-11021861/",
-        "published_date": "2026-12-26"
+        "title": "He beat Sushil, won Olympic gold — now he is building India’s next champions",
+        "url": "https://indianexpress.com/article/sports/yandro-quintana-cuba-coach-sushil-kumar-olympics-gold-wrestling-11018541/",
+        "published_date": "2026-12-23"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 2,
-      "col": 2,
-      "answer": "SIJIMALI",
-      "clue": "Proposed bauxite initiative in Odisha monitored by tribal welfare reports",
-      "topic": "current_affairs",
+      "row": 1,
+      "col": 7,
+      "answer": "INDIA",
+      "clue": "Team whose recent fielding lapses were highlighted following a match against Sri Lanka",
+      "topic": "sports",
       "source": {
-        "title": "Ahead of House debate next week, Government preps its tribal welfare pitch",
-        "url": "https://indianexpress.com/article/india/parliament-debate-tribal-issues-forest-rights-act-claims-pm-janman-da-jgua-11022046/",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 2,
-      "col": 4,
-      "answer": "SUHANA",
-      "clue": "Name of the young star facing cuts in her action scenes",
-      "topic": "entertainment",
-      "source": {
-        "title": "Shah Rukh Khan’s King gets 8 cuts: Durga Puja scene deleted, Suhana’s fight sequence trimmed",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/king-8-cuts-durga-puja-scene-deleted-shah-rukh-khan-suhana-khan-fight-scene-trimmed-11021947/",
-        "published_date": "2026-12-26"
+        "title": "Culprits with butter fingers: India have shelled 66 catches in last 39 T20Is",
+        "url": "https://indianexpress.com/article/sports/cricket/india-dropped-catches-66-t20is-fielding-standards-2026-11018633/",
+        "published_date": "2026-12-23"
       }
     },
     {
       "id": "3D",
       "direction": "down",
       "row": 2,
-      "col": 4,
-      "answer": "SWIMMING",
-      "clue": "Aquatic discipline where Indian juniors face burnout issues",
+      "col": 9,
+      "answer": "MANDHANA",
+      "clue": "Cricketer who equaled Meg Lanning with her 15th ODI hundred",
       "topic": "sports",
       "source": {
-        "title": "Why training 5 km for a 50m race in Jrs is an Indian Swimming problem",
-        "url": "https://indianexpress.com/article/sports/indian-swimming-overtraining-burnout-srihari-natraj-11021499/",
-        "published_date": "2026-12-26"
+        "title": "How captaincy has sharpened Mandhana’s batting rather than burdened it",
+        "url": "https://indianexpress.com/article/sports/cricket/smriti-mandhana-captaincy-sharpened-batting-odi-hundreds-record-11018557/",
+        "published_date": "2026-12-23"
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "ARYAN",
-      "clue": "Shah Rukh Khan's son who made his acting debut in King",
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "JEETENDRA",
+      "clue": "Actor who recalled getting tied up alongside Amitabh Bachchan",
       "topic": "entertainment",
       "source": {
-        "title": "Aryan Khan was reluctant to act in King, came up with idea of burning Shah Rukh Khan’s photo",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/how-aryan-khan-planned-cameo-in-shah-rukh-khan-king-11021922/",
-        "published_date": "2026-12-26"
+        "title": "When Hema Malini rescued a tied-up Amitabh Bachchan, Jeetendra: ‘Our films flopped so…’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/hema-malini-rescued-a-tied-up-amitabh-bachchan-jeetendra-our-films-flopped-she-was-a-success-11018159/",
+        "published_date": "2026-12-23"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 6,
-      "col": 7,
-      "answer": "CUBA",
-      "clue": "Island nation off whose coast a US Navy warship was spotted",
-      "topic": "current_affairs",
-      "source": {
-        "title": "US warship USS Hershel ‘Woody’ Williams, choppers spotted off Cuba as Trump weighs military action",
-        "url": "https://indianexpress.com/article/world/us-warship-spotted-off-cuba-trump-military-action-11022070/",
-        "published_date": "2026-12-26"
-      }
-    },
-    {
-      "id": "6A",
+      "id": "5A",
       "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "FARIDPUR",
-      "clue": "District area where a medical college hospital treated an injured supporter",
+      "row": 5,
+      "col": 2,
+      "answer": "NVIDIA",
+      "clue": "Corporation ranked among the world's top four companies by market capitalisation",
       "topic": "current_affairs",
       "source": {
-        "title": "Bangladesh unrest: BNP attacked, vehicles torched ahead of Hasina’s Dec 28 return plan",
-        "url": "https://indianexpress.com/article/world/bangladesh-violence-bnp-activists-attacked-vehicles-torched-as-sheikh-hasinas-return-plan-sparks-tension-11021944/",
-        "published_date": "2026-12-26"
+        "title": "Nvidia H-1B filings reveal software engineer salaries of up to Rs 3.9 crore: Report",
+        "url": "https://indianexpress.com/article/world/us-news/nvidia-h1b-filings-software-engineer-salaries-11018441/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "VARUN",
+      "clue": "Player who noted that the past six months of his career felt very weird",
+      "topic": "sports",
+      "source": {
+        "title": "I am aspiring to play the upcoming World Cup too: Varun Chakaravarthy",
+        "url": "https://indianexpress.com/article/sports/cricket/varun-chakaravarthy-aspires-2027-odi-world-cup-india-team-11018122/",
+        "published_date": "2026-12-23"
       }
     },
     {
       "id": "7A",
       "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "KARNATAKA",
+      "clue": "Region whose Assembly unanimously passed a symbols bill awaiting the Governor's assent",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why does Karnataka want its own state flag, and can it get one?",
+        "url": "https://indianexpress.com/article/explained/explained-law/karnataka-state-flag-history-legal-status-new-bill-explained-11017887/",
+        "published_date": "2026-12-23"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
       "row": 9,
-      "col": 6,
-      "answer": "RAJU",
-      "clue": "Co-star of Tiku Talsania in a 2000 film",
+      "col": 1,
+      "answer": "KING",
+      "clue": "The theatrical project featuring Deepika Padukone and Anil Kapoor",
       "topic": "entertainment",
       "source": {
-        "title": "Rishi Kapoor passed out in casino after placing a bet, won 4 times: ‘Is this mine?’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/rishi-kapoor-passed-out-casino-after-placing-bet-won-4-times-11021852/",
-        "published_date": "2026-12-26"
+        "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-movie-review-release-live-updates-shah-rukh-khan-suhana-khan-deepika-padukone-11018041/",
+        "published_date": "2026-12-23"
       }
     }
   ],
@@ -131,114 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "ARYAN"
-        },
-        {
           "word": "3D",
-          "guess": "SWIMMING"
+          "guess": "MANDHANA"
         },
         {
-          "word": "5D",
-          "guess": "CUBA"
-        },
-        {
-          "word": "3A",
-          "guess": "SUHANA"
-        },
-        {
-          "word": "1D",
-          "guess": ""
+          "word": "1A",
+          "guess": "SUSHIL"
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "INDIA"
         },
         {
-          "word": "6A",
-          "guess": ""
+          "word": "4A",
+          "guess": "JEETENDRA"
+        },
+        {
+          "word": "5A",
+          "guess": "NVIDIA"
+        },
+        {
+          "word": "6D",
+          "guess": "VARUN"
+        },
+        {
+          "word": "7A",
+          "guess": "KARNATAKA"
+        },
+        {
+          "word": "8A",
+          "guess": "KING"
         }
       ],
-      "gave_up": true,
-      "words_solved": 4
+      "gave_up": false,
+      "words_solved": 8
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "ARYAN"
+          "word": "4A",
+          "guess": "JEETENDRA"
         },
         {
-          "word": "3A",
-          "guess": "SUHANA"
+          "word": "8A",
+          "guess": "KING"
         },
         {
-          "word": "7A",
-          "guess": "RAJU"
-        },
-        {
-          "word": "5D",
-          "guess": "CUBA"
-        },
-        {
-          "word": "3D",
-          "guess": "SWIMMING"
-        },
-        {
-          "word": "1D",
-          "guess": "SHAH"
+          "word": "1A",
+          "guess": "SUSHIL"
         },
         {
           "word": "2D",
-          "guess": "MININGOP"
+          "guess": "INDIA"
         },
         {
-          "word": "6A",
-          "guess": ""
+          "word": "3D",
+          "guess": "MANDHANA"
+        },
+        {
+          "word": "5A",
+          "guess": "NVIDIA"
+        },
+        {
+          "word": "6D",
+          "guess": "VARUN"
+        },
+        {
+          "word": "7A",
+          "guess": "KARNATAKA"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1D",
-          "guess": "KHER"
-        },
-        {
-          "word": "3D",
-          "guess": "SWIMMING"
-        },
-        {
-          "word": "5D",
-          "guess": "CUBA"
-        },
-        {
-          "word": "4D",
-          "guess": "ARYAN"
-        },
-        {
-          "word": "3A",
-          "guess": "SUHANA"
-        },
-        {
           "word": "7A",
-          "guess": ""
+          "guess": "KARNATAKA"
         },
         {
-          "word": "6A",
-          "guess": "FARIDPUR"
+          "word": "1A",
+          "guess": "SUSHIL"
         },
         {
           "word": "2D",
-          "guess": "RAYAGADA"
+          "guess": "INDIA"
+        },
+        {
+          "word": "3D",
+          "guess": "MANDHANA"
+        },
+        {
+          "word": "4A",
+          "guess": "JEETENDRA"
+        },
+        {
+          "word": "5A",
+          "guess": "NVIDIA"
+        },
+        {
+          "word": "6D",
+          "guess": "VARUN"
+        },
+        {
+          "word": "8A",
+          "guess": "KING"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 8
     }
   ]
 }

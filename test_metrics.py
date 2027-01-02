@@ -150,5 +150,22 @@ assert player._constraint_error(p_word, "TRAIL", {}) is not None
 assert player._constraint_error(p_word, "XRAILER", {(1, 1): "T"}) is not None
 assert player._constraint_error(p_word, "TRAILER", {(1, 1): "T"}) is None
 
+# Hardened creator filters: alt-name leak, initialisms/acronyms, death/bereavement, LAZY family name, generic filler, headline copy
+assert creator._leaks_alt_name("KANGANA", "Ranaut who made the iconic nepotism remark", "Karan Johar had the option to remove Kangana Ranaut’s ‘nepotism’ remark")
+assert creator._leaks_alt_name("VIRAT", "Kohli whose spiritual side was recalled by the host", "‘Virat Kohli has a spiritual side to him’")
+assert not creator._leaks_alt_name("CHOPRA", "Former Indian cricketer who debated Pant's approach", "Aakash Chopra on Rishabh Pant’s approach")
+assert creator._is_abbreviation("KNZM", "Kane Williamson thought knighthood mail was spam", "New Zealand Order of Merit KNZM")
+assert creator._is_abbreviation("NPCI", "NPCI defers cap", "Payments app granted extension by NPCI")
+assert not creator._is_abbreviation("PHONEPE", "PhonePe gets more time", "PhonePe, Google Pay get more time")
+assert not creator._is_abbreviation("MYTH", "A myth busted", "It is a myth in sports")
+assert creator._is_poor_taste("MAHHI", "Television performer", "", "Mahhi Vij’s father Vinod Vij dies; ex-husband offers support")
+assert not creator._is_poor_taste("ACTOR", "Performer who shot a film in Pune", "He played a great shot in the scene", "Actor talks cinema")
+assert creator.LAZY.search("Family name of the background musician")
+assert creator.LAZY.search("Nickname of the opener")
+assert creator._is_generic_answer("NOISE")
+assert creator._too_much_headline_copy("Director Jake helming the movie Jumanji: Open World", "‘Jumanji: Open World’ movie review: CGI dice")
+assert not creator._too_much_headline_copy("Former Australian captain urged not to end Test career", "Ahead of BGT in India, Australia coach urges Steve Smith to not end Test career")
+assert "error_details" in gemini.used and "retried" in gemini.used["error_details"]
+
 # Clean up any leftover answer_history pollution from prior runs only in test assertions
 print("metrics & upgrade tests passed")
