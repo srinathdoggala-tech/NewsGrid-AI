@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-1",
+  "news_date": "2026-12-30",
+  "grid": [
+    "##B#I#S##",
+    "#KHANDURI",
+    "M#A#F#D##",
+    "A#S#I#H#C",
+    "D#KANGANA",
+    "H#A#I#R#B",
+    "VIRAT#S#R",
+    "I###E#A#A",
+    "######N#L"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "BHASKAR",
+      "clue": "Trustee alongside Noel Tata and Neville Tata directed to submit meeting records",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tata Trusts dispute: Charity Commissioner seeks documents from Noel Tata on Neville’s appointment",
+        "url": "https://indianexpress.com/article/business/tata-trusts-dispute-charity-commissioner-documents-noel-tata-nevilles-appointment-11027383/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "INFINITE",
+      "clue": "Adjective used for the root and expressions in the display",
+      "topic": "entertainment",
+      "source": {
+        "title": "Infinite emotions find expression on canvas",
+        "url": "https://www.thehindu.com/entertainment/art/infinite-emotions-find-expression-on-canvas/article71868941.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SUDHARSAN",
+      "clue": "Tamil Nadu captain ruled out for the final two matches",
+      "topic": "sports",
+      "source": {
+        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
+        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "KHANDURI",
+      "clue": "Uttarakhand Assembly Speaker appointed as the chairperson of the BJP campaign committee",
+      "topic": "current_affairs",
+      "source": {
+        "title": "BJP’s big women push for Uttarakhand polls, appoints Ritu Khanduri as campaign panel head",
+        "url": "https://indianexpress.com/article/political-pulse/bjp-women-push-for-uttarakhand-polls-ritu-khanduri-campaign-panel-head-11027053/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "MADHVI",
+      "clue": "Artist behind 'When God First Made Animals'",
+      "topic": "entertainment",
+      "source": {
+        "title": "In Madhvi Parekh’s work all creatures find a place on one canvas",
+        "url": "https://www.thehindu.com/entertainment/art/in-madhvi-parekhs-work-all-creatures-find-a-place-on-one-canvas/article71865590.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "CABRAL",
+      "clue": "Cape Verdean footballer who shocked the defending champions",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "KANGANA",
+      "clue": "Ranaut who made the iconic nepotism remark",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar had the option to remove Kangana Ranaut’s ‘nepotism’ remark, chose not to",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-kangana-ranaut-nepotim-remark-koffee-with-karan-option-to-remove-it-11027351/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "VIRAT",
+      "clue": "Kohli whose spiritual side was recalled by the host",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Virat Kohli has a spiritual side to him’: Amitabh Bachchan recalls their meeting in Rishikesh",
+        "url": "https://indianexpress.com/article/entertainment/television/virat-kohli-spiritual-side-amitabh-bachchan-meeting-in-rishikesh-kbc-11027223/",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "INFINITE"
+        },
+        {
+          "word": "3D",
+          "guess": "SUDHARSAN"
+        },
+        {
+          "word": "4A",
+          "guess": "KHANDURI"
+        },
+        {
+          "word": "5D",
+          "guess": "MADHVI"
+        },
+        {
+          "word": "6D",
+          "guess": "CABRAL"
+        },
+        {
+          "word": "7A",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "8A",
+          "guess": "VIRAT"
+        },
+        {
+          "word": "1D",
+          "guess": "CHHIKAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "7A",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "8A",
+          "guess": "VIRAT"
+        },
+        {
+          "word": "5D",
+          "guess": "MADHVI"
+        },
+        {
+          "word": "4A",
+          "guess": "KHANDURI"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "INFINITE"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "NANCIU"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "KHANDURI"
+        },
+        {
+          "word": "7A",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "8A",
+          "guess": "VIRAT"
+        },
+        {
+          "word": "1D",
+          "guess": "BHASKAR"
+        },
+        {
+          "word": "6D",
+          "guess": "VARELA"
+        },
+        {
+          "word": "5D",
+          "guess": "MADHVI"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "SUBRAMANI"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "final-3",
+  "news_date": "2027-01-01",
+  "grid": [
+    "SUBSTRATE",
+    "###A#####",
+    "TRINAMOOL",
+    "#O#K#A###",
+    "#H#R#H#S#",
+    "#I#A#H#H#",
+    "#T#NOISE#",
+    "###T###R#",
+    "CHRISTMAS"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "SUBSTRATE",
+      "clue": "Paper material used for printing specific denomination banknotes",
+      "topic": "current_affairs",
+      "source": {
+        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
+        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "SANKRANTI",
+      "clue": "Festive timeframe hosting four specific film outings",
+      "topic": "entertainment",
+      "source": {
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "TRINAMOOL",
+      "clue": "Rebel MPs from this party voted with BJP and pushed for a ministry",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trinamool rebel MPs voted with BJP, now push for ministry. Bengal BJP split",
+        "url": "https://indianexpress.com/article/political-pulse/friends-in-delhi-not-so-in-bengal-the-curious-case-of-bjp-ncpi-relationship-11028829/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "ROHIT",
+      "clue": "The Hitman playing his 300th ODI game",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit returns to Eden to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "MAHHI",
+      "clue": "Television performer formerly married to Jay Bhanushali",
+      "topic": "entertainment",
+      "source": {
+        "title": "Mahhi Vij’s father Vinod Vij dies; ex-husband Jay Bhanushali offers support",
+        "url": "https://indianexpress.com/article/entertainment/television/mahhi-vijs-father-vinod-vij-dies-ex-husband-jay-bhanushali-offers-support-11029763/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 8,
+      "answer": "SHERA",
+      "clue": "Bodyguard whose social media comment drew public attention",
+      "topic": "entertainment",
+      "source": {
+        "title": "Salman Khan’s New Year photo with Iulia Vantur sparks fresh romance rumours",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-new-year-photo-with-mystery-woman-sparks-fresh-romance-rumours-11029566/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "NOISE",
+      "clue": "What the batting coach said is always there about batters",
+      "topic": "sports",
+      "source": {
+        "title": "Batting coach on concerns over Iyer’s short ball game: ‘Noise is always there’",
+        "url": "https://indianexpress.com/article/sports/cricket/shreyas-iyer-short-ball-kanitkar-india-zimbabwe-odi-eden-gardens-11029918/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "CHRISTMAS",
+      "clue": "Festive date associated with Tribe's eye surgery",
+      "topic": "sports",
+      "source": {
+        "title": "How a Christmas eve surgery saved England batter Asa Tribe from losing his eyesight",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-eye-surgery-saved-eyesight-england-south-africa-test-11029698/",
+        "published_date": "2027-01-01"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ROHIT"
+        },
+        {
+          "word": "7A",
+          "guess": "NOISE"
+        },
+        {
+          "word": "3A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "8A",
+          "guess": "CHRISTMAS"
+        },
+        {
+          "word": "5D",
+          "guess": "MAHHI"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "MAHHI"
+        },
+        {
+          "word": "6D",
+          "guess": "SHERA"
+        },
+        {
+          "word": "4D",
+          "guess": "ROHIT"
+        },
+        {
+          "word": "7A",
+          "guess": "NOISE"
+        },
+        {
+          "word": "1A",
+          "guess": "NEWSPAPER"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "8A",
+          "guess": "CHRISTMAS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ROHIT"
+        },
+        {
+          "word": "5D",
+          "guess": "MAHHI"
+        },
+        {
+          "word": "7A",
+          "guess": "NOISE"
+        },
+        {
+          "word": "3A",
+          "guess": "TRINAMOOL"
+        },
+        {
+          "word": "1A",
+          "guess": "BANKNOTES"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "CHRISTMAS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

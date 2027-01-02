@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 def _esc_pdf(text):
     repl = {
         "\u2014": "--", "\u2013": "-", "\u2212": "-", "\u2192": "->", "\u00d7": "x",
-        "\u2264": "<=", "\u2265": ">=", "\u2208": "in", "\u2018": "'", "\u2019": "'",
+        "\u2264": "<=", "\u2265": ">=", "\u2208": "in", "\u2248": "~", "\u2018": "'", "\u2019": "'",
         "\u201c": '"', "\u201d": '"', "\u00b7": "|",
     }
     for k, v in repl.items():
@@ -101,13 +101,13 @@ def render_pdf(md_text, out_path):
             cols = [c.strip() for c in s.strip("|").split("|")]
             lines.append(("row", " | ".join(_strip_md(c) for c in cols)))
         elif s.startswith("- "):
-            for i, chunk in enumerate(textwrap.wrap(_strip_md(s[2:]), width=106)):
+            for i, chunk in enumerate(textwrap.wrap(_strip_md(s[2:]), width=124)):
                 lines.append(("body", ("- " if i == 0 else "  ") + chunk))
         else:
-            for chunk in textwrap.wrap(_strip_md(s), width=108):
+            for chunk in textwrap.wrap(_strip_md(s), width=126):
                 lines.append(("body", chunk))
 
-    y = 762
+    y = 758
     ops = [
         # Subtle warm editorial header accent bar
         "0.14 0.44 0.34 rg 36 774 540 3 re f",
@@ -115,24 +115,24 @@ def render_pdf(md_text, out_path):
         "0.11 0.10 0.09 rg",
     ]
     for kind, txt in lines:
-        if y < 138:
+        if y < 142:
             break
         if kind == "gap":
-            y -= 3
+            y -= 4
             continue
         if kind == "h1":
-            ops.append(f"/F2 12.5 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
-            y -= 15
+            ops.append(f"/F2 13 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
+            y -= 17
         elif kind == "h2":
-            y -= 2.5
-            ops.append(f"/F2 9.0 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
-            y -= 11
+            y -= 3
+            ops.append(f"/F2 9.2 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
+            y -= 12
         elif kind == "row":
-            ops.append(f"/F3 7.1 Tf 1 0 0 1 40 {y} Tm ({_esc_pdf(txt)}) Tj")
+            ops.append(f"/F3 5.55 Tf 1 0 0 1 38 {y} Tm ({_esc_pdf(txt)}) Tj")
             y -= 9.5
         else:
-            ops.append(f"/F1 7.6 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
-            y -= 9.2
+            ops.append(f"/F1 7.7 Tf 1 0 0 1 36 {y} Tm ({_esc_pdf(txt)}) Tj")
+            y -= 10.2
     ops.append("ET")
 
     # Embedded vector visual strip at bottom of page 1 (zero third-party deps)

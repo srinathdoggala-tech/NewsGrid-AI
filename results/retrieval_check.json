@@ -1,0 +1,56 @@
+{
+  "player_type": "deterministic_tfidf_retrieval_non_llm",
+  "n_days": 3,
+  "baseline_mean_off_target": 3.0,
+  "surrogate_mean_off_target": 1.667,
+  "delta_off_target": -1.333,
+  "baseline_in_band_rate": 0.333,
+  "surrogate_in_band_rate": 0.556,
+  "days": [
+    {
+      "day": "2026-12-30",
+      "base_scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 8,
+        "current_affairs_fan": 8
+      },
+      "base_off": 6,
+      "final_scores": {
+        "sports_fan": 8,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 6
+      },
+      "final_off": 2
+    },
+    {
+      "day": "2026-12-31",
+      "base_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "base_off": 2,
+      "final_scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "final_off": 2
+    },
+    {
+      "day": "2027-01-01",
+      "base_scores": {
+        "sports_fan": 5,
+        "entertainment_fan": 6,
+        "current_affairs_fan": 7
+      },
+      "base_off": 1,
+      "final_scores": {
+        "sports_fan": 5,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 5
+      },
+      "final_off": 1
+    }
+  ]
+}

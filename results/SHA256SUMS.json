@@ -1,10 +1,14 @@
 {
   "player_sha256": "1cbecfb3e2757896939248bfaae4f9ede4edda32e735c299e93b0dfc15dd0d08",
-  "file_count": 60,
+  "file_count": 66,
   "files": {
     "check_puzzle.py": "665f0a242d6647d857e607ce5e961986aa24a5bd2c2d5adbc274c5a46cdbc0dc",
-    "REPORT.md": "2932039067a69e46fa1aa3472b202f0d3fabac14128b58fc9fde5d9d670fd4c2",
-    "REPORT.pdf": "a9ca8939638eb85aacb3e303a5e55c50767926bae5b031edac833d68c2fcc893",
+    "deliverables/final-1.json": "a60dd8f85257646547bd388b349cc1defebeb2099e0d5f0763a242f6d812c505",
+    "deliverables/final-2.json": "20989f392adadecbb1d809ca0e6f7d8f351d6fbc76e678d92fb688f6769449e8",
+    "deliverables/final-3.json": "0620a169f34232982b198c64f5704344c1ace43c83b1860e63b7f2d523d72b6f",
+    "deliverables/improvement_log.md": "eec9d48b2e2a913eac19499415597d1c4b6f7e6d37790aef86400ed545d6db29",
+    "REPORT.md": "e819586d3c4636aa5863c48f38cc3da478927f7fbabc0553a9ab76f94edaa5fe",
+    "REPORT.pdf": "f48ea49e88490bfe60aeb5f200635690825884b0ae9ca2bd72470bfac71eed2e",
     "results/ablate-1.json": "18f8c591f4c12fd377573f1e95e71e49621974f07db5784364d59f1cd7a3b0cb",
     "results/ablate-2.json": "cc70c47aaad64769ed8408586d64a6d1eac7d1ce4118b585cdecac34df73f2d5",
     "results/ablate-3.json": "5549a87d49b4fb9807c0fcf94f41139bdf5844adff5cfad351b4b592a5782ec8",
@@ -13,7 +17,7 @@
     "results/baseline-1.json": "4f53d0699732fd48fb5316ef5b2d84dab306689df9ab4056342c076ffa9add51",
     "results/baseline-2.json": "af7fc186353bdf98f24bbd237fe429b3f2612d01cd19a7122d75da77d74feaa7",
     "results/baseline-3.json": "e25510cc9e69125150a2594245f11eeec37e2b5af672e81dad6d8686ab7ea76d",
-    "results/bench_report.json": "fb628da9b8f1c47926c7c5140e3fd971cdbbf7408c9737276d04f0eba7d13494",
+    "results/bench_report.json": "6a9b1923050faaba772328e7a573f18ade56d441bd8d03a8c85641e0e429092c",
     "results/compare-1.json": "d8fc0a58f1e60caf22af6137a6d380d4482e6a8f967355f311f691f3813bc19f",
     "results/compare-2.json": "ca2ee0980e4ccbd1235acdf46659f713b239759a19bedb628414d6bd847bb5c3",
     "results/compare-3.json": "6c945abf72e2ae37170a1930499dadd94458e1aa0e00e210419a4dc869523432",
@@ -31,6 +35,7 @@
     "results/practice-4.json": "a6227989b10b2509cf5b9cb0ebe46c963890e2b9a3823da3e33538df7ef964ab",
     "results/practice-5.json": "04579d485ceae6d32dcd792a158dd030445c373578c461766c4f2dda251a68a7",
     "results/progress.md": "05639e1cd468ff6549c78e6883da0d1db6454a41fa9276f677c69fdc3dba0865",
+    "results/retrieval_check.json": "6ad0ef57aa8943dfb782b8ab26b1f899e41754df162b5b1ceb21ad621ac28b29",
     "results/round-1.json": "472f88261bb322be03d19b75e4ed83f3700a88842e49f55024b72cfd976e921f",
     "results/round-2.json": "a897389f8a0b7f2999185a5632cc0db969405d537d991b4e1b0dd37684e692fd",
     "results/round-3.json": "60e8237f998677a5c6ceb608cdad6251ad24501a196b473fc7a1c224cb8828c6",
@@ -59,8 +64,9 @@
     "results/strategy-after-round-3.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-4.json": "5ba3faab55db8f6f63fa4bb49b999917cfd6cb802ef37df848ee3ed5c3f419a1",
     "results/strategy-after-round-5.json": "a6cad3cf911ae0e2006802682706b91e1683fa61533a6bc8b6d1fa3f7d3b674c",
-    "results/surrogate_eval.json": "18dbc4ba3cddebffca2a5c1be6f0868dd30a6b7f110a122429699e833f158a2c",
-    "results/surrogate_eval.md": "f707b5b94af34c63f1353d7e37f6bf58e29cd306af7124885b4e35da7e23e521",
+    "results/surrogate_eval.json": "570b53f2db9061353a21b23a22ed5c34c6b28070602ee421a4e92319c678231b",
+    "results/surrogate_eval.md": "0cec386da18a3cccfcd88a183221365012611538749fea8cbfc895991d36696d",
+    "results/surrogate_improvement_log.md": "eec9d48b2e2a913eac19499415597d1c4b6f7e6d37790aef86400ed545d6db29",
     "results/surrogate_state.json": "d3b466bd05197c69ee08f5d3cc3b5e2b225ab63662c9d5d1e3402bace481ef4a"
   }
 }

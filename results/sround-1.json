@@ -1,114 +1,114 @@
 {
   "puzzle_id": "sround-1",
-  "news_date": "2026-12-22",
+  "news_date": "2026-12-25",
   "grid": [
-    "GYANESH#W",
-    "######E#R",
-    "BACKSPACE",
-    "#M####D#S",
-    "RAJKOT##T",
-    "#Z######L",
-    "ROVANIEMI",
-    "#N######N",
-    "##ALIBAUG"
+    "######T##",
+    "####G#R#V",
+    "P##HASINA",
+    "I###R#B#J",
+    "N#M#D#E#P",
+    "TRAVIS##A",
+    "O#R#N###Y",
+    "##S#E###E",
+    "##HARRY#E"
   ],
   "words": [
     {
-      "id": "1A",
-      "direction": "across",
+      "id": "1D",
+      "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "GYANESH",
-      "clue": "Chief Election Commissioner who was the target of an October demonstration in Mumbai",
-      "topic": "current_affairs",
+      "col": 7,
+      "answer": "TRIBE",
+      "clue": "England's breakout Test debutant forced out of the South Africa series",
+      "topic": "sports",
       "source": {
-        "title": "Foreigners in India can no longer join protests against the State. What new rules say",
-        "url": "https://indianexpress.com/article/explained/mha-new-immigration-rules-foreigners-protests-india-11016288/",
-        "published_date": "2026-12-22"
+        "title": "Why is England’s breakout Test debutant Asa Tribe out of the South Africa series?",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-ruled-out-south-africa-test-series-emergency-eye-surgery-11021052/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "2D",
       "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "HEAD",
-      "clue": "Australian World Cup winner targeted with a massive 15 million dollar offer",
-      "topic": "sports",
+      "row": 2,
+      "col": 5,
+      "answer": "GARDINER",
+      "clue": "Francesca serving as the showrunner for the new series",
+      "topic": "entertainment",
       "source": {
-        "title": "‘It’s almost like the LIV Golf situation…’: Buttler’s take on PSL-IPL tussle",
-        "url": "https://indianexpress.com/article/sports/cricket/jos-buttler-psl-ipl-tussle-stuart-broad-liv-golf-situation-11016773/",
-        "published_date": "2026-12-22"
+        "title": "Harry Potter premiere review: Dominic McLaughlin is a worthy successor to Daniel Radcliffe",
+        "url": "https://indianexpress.com/article/entertainment/web-series/harry-potter-review-dominic-mclaughlin-worthy-successor-to-daniel-radcliffe-11019570/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 1,
+      "row": 2,
       "col": 9,
-      "answer": "WRESTLING",
-      "clue": "Combat sport governed by a national federation cracking down on age cheats",
-      "topic": "sports",
-      "source": {
-        "title": "Crackdown on age fraud hits 45 wrestlers; total number for the year at 700-plus",
-        "url": "https://indianexpress.com/article/sports/crackdown-age-fraud-45-wrestlers-total-number-year-700-plus-wfi-11016934/",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "4A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "BACKSPACE",
-      "clue": "Lower Parel venue where shows were scheduled",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘Goons have won’: Kunal Kamra pulls out of Mumbai shows after Shiv Sena threat",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/kunal-kamra-cancels-mumbai-shows-of-his-comedy-special-standing-up-11017025/",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 2,
-      "answer": "AMAZON",
-      "clue": "E-commerce giant opening its product catalog to a third-party AI agent",
+      "answer": "VAJPAYEE",
+      "clue": "Former Prime Minister whose landmark visits to China are recalled",
       "topic": "current_affairs",
       "source": {
-        "title": "Amazon makes rare exception to let Instinct AI agent browse listings: What it means for users",
-        "url": "https://indianexpress.com/article/technology/artificial-intelligence/amazon-instinct-ai-agent-browse-products-what-it-means-for-users-11016513/",
-        "published_date": "2026-12-22"
+        "title": "On Vajpayee’s birth anniversary, recalling his landmark visits to improve India-China ties",
+        "url": "https://indianexpress.com/article/explained/explained-history/vajpayee-birth-anniversary-china-relations-11020628/",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
       "col": 1,
-      "answer": "RAJKOT",
-      "clue": "Gujarat stadium city hosting the opening T20I match between India and Sri Lanka",
+      "answer": "PINTO",
+      "clue": "Albert whose 1980 film was referenced by Dalip Tahil",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dalip-tahil-mocks-naseeruddin-shahs-dhurandhar-remarks-senior-actors-nostalgia-syndrome-11020909/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 4,
+      "answer": "HASINA",
+      "clue": "Ousted Prime planning to return to Bangladesh on December 28",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Sheikh Hasina will return to Bangladesh via Bengal land crossing on Dec 28, says her party",
+        "url": "https://indianexpress.com/article/india/sheikh-hasina-awami-league-petrapole-benapole-border-return-bangladesh-unrest-11021099/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 3,
+      "answer": "MARSH",
+      "clue": "Australian all-rounder who walked away from his IPL contract with Delhi",
       "topic": "sports",
       "source": {
-        "title": "India vs Sri Lanka highlights, 1st T20I: IND beat SL by 5 wickets and take 1-0 lead in Rajkot",
-        "url": "https://indianexpress.com/article/sports/cricket/ind-vs-sl-1st-t20i-live-cricket-score-india-vs-sri-lanka-match-scorecard-rajkot-11016504/",
-        "published_date": "2026-12-22"
+        "title": "PSL gig a ‘retirement package’, says Delhi Capitals co-owner Parth Jindal",
+        "url": "https://indianexpress.com/article/sports/cricket/parth-jindal-psl-retirement-package-unprofessional-ipl-11021112/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
+      "row": 6,
       "col": 1,
-      "answer": "ROVANIEMI",
-      "clue": "The town in Finland where the proposal took place",
-      "topic": "entertainment",
+      "answer": "TRAVIS",
+      "clue": "Australian left-handed batsman mentioned alongside Cummins by the former captain",
+      "topic": "sports",
       "source": {
-        "title": "Ranveer Allahbadia gets engaged to Juhi Bhatt in Finland: ‘Picked me up in my lowest moment’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/ranveer-allahbadia-gets-engaged-to-juhi-bhatt-in-finland-see-photos-11017040/",
-        "published_date": "2026-12-22"
+        "title": "Pat Cummins hits back at Ricky Ponting’s criticism of Australia’s pay structure",
+        "url": "https://indianexpress.com/article/sports/cricket/pat-cummins-ricky-ponting-cricket-australia-pay-travis-head-injuries-11020783/",
+        "published_date": "2026-12-25"
       }
     },
     {
@@ -116,13 +116,13 @@
       "direction": "across",
       "row": 9,
       "col": 3,
-      "answer": "ALIBAUG",
-      "clue": "Coastal getaway destination for the celebrity couple",
+      "answer": "HARRY",
+      "clue": "Boy wizard whose series adaptation premiered with Dominic McLaughlin",
       "topic": "entertainment",
       "source": {
-        "title": "Anushka Sharma twins with Virat Kohli as they head to Alibaug for a getaway, shares adorable selfie",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/anushka-sharma-twins-with-virat-kohli-as-they-head-to-alibaug-for-a-getaway-11016758/",
-        "published_date": "2026-12-22"
+        "title": "Harry Potter premiere review: Dominic McLaughlin is a worthy successor to Daniel Radcliffe",
+        "url": "https://indianexpress.com/article/entertainment/web-series/harry-potter-review-dominic-mclaughlin-worthy-successor-to-daniel-radcliffe-11019570/",
+        "published_date": "2026-12-25"
       }
     }
   ],
@@ -131,35 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "RAJKOT"
+          "word": "1D",
+          "guess": "TRIBE"
         },
         {
-          "word": "2D",
-          "guess": "HEAD"
-        },
-        {
-          "word": "3D",
-          "guess": "WRESTLING"
-        },
-        {
-          "word": "5D",
-          "guess": "AMAZON"
-        },
-        {
-          "word": "8A",
-          "guess": "ALIBAUG"
+          "word": "6D",
+          "guess": "MARSH"
         },
         {
           "word": "7A",
-          "guess": "ROVANIEMI"
+          "guess": "TRAVIS"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "8A",
+          "guess": "HARRY"
         },
         {
-          "word": "4A",
+          "word": "5A",
+          "guess": "HASINA"
+        },
+        {
+          "word": "3D",
+          "guess": "VAJPAYEE"
+        },
+        {
+          "word": "4D",
+          "guess": "FINTH"
+        },
+        {
+          "word": "2D",
           "guess": ""
         }
       ],
@@ -170,75 +170,75 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "BACKSPACE"
-        },
-        {
-          "word": "7A",
-          "guess": "ROVANIEMI"
+          "word": "2D",
+          "guess": "GARDINER"
         },
         {
           "word": "8A",
-          "guess": "ALIBAUG"
+          "guess": "HARRY"
         },
         {
-          "word": "6A",
-          "guess": "RAJKOT"
+          "word": "1D",
+          "guess": "TRIBE"
+        },
+        {
+          "word": "5A",
+          "guess": "HASINA"
         },
         {
           "word": "3D",
-          "guess": "WRESTLING"
+          "guess": "VAJPAYEE"
         },
         {
-          "word": "5D",
-          "guess": "AMAZON"
+          "word": "4D",
+          "guess": "FINCH"
         },
         {
-          "word": "2D",
-          "guess": ""
+          "word": "6D",
+          "guess": "MARSH"
         },
         {
-          "word": "1A",
-          "guess": "ANILDEV"
+          "word": "7A",
+          "guess": "TRAVIS"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "AMAZON"
+          "word": "3D",
+          "guess": "VAJPAYEE"
         },
         {
-          "word": "6A",
-          "guess": "RAJKOT"
+          "word": "5A",
+          "guess": "HASINA"
         },
         {
           "word": "8A",
-          "guess": "ALIBAUG"
+          "guess": "HARRY"
         },
         {
-          "word": "7A",
-          "guess": "ROVANIEMI"
-        },
-        {
-          "word": "3D",
-          "guess": "WRESTLING"
-        },
-        {
-          "word": "4A",
-          "guess": ""
+          "word": "1D",
+          "guess": "TRIBE"
         },
         {
           "word": "2D",
-          "guess": "PONT"
+          "guess": ""
         },
         {
-          "word": "1A",
-          "guess": "GYANESH"
+          "word": "4D",
+          "guess": "FINNY"
+        },
+        {
+          "word": "6D",
+          "guess": "MARSH"
+        },
+        {
+          "word": "7A",
+          "guess": "TRAVIS"
         }
       ],
       "gave_up": false,
