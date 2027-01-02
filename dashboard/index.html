@@ -3,30 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NewsGrid AI: an autonomous Indian news crossword engine, evaluation ledger, and interactive puzzle player.">
-  <title>NewsGrid AI, Edition 2026</title>
+  <meta name="description" content="NewsGrid AI: autonomous Indian news crossword engine, exact 256-state DP calibration lab, evaluation ledger, and interactive puzzle player.">
+  <title>NewsGrid AI, Edition 2027</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("newsgrid_theme");
+        const dark = saved === "dark" || (!saved && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (dark) document.documentElement.dataset.theme = "dark";
+      } catch {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../tokens.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="topbar no-print">
     <div class="container topbar-inner">
       <a class="brand" href="#overview" aria-label="NewsGrid AI home">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i class="is-ink"></i>
+          <i></i><i class="is-acc"></i><i></i>
+          <i class="is-ink"></i><i></i><i></i>
+        </span>
         <span>NewsGrid AI</span>
         <span class="brand-edition">Jan 2027</span>
       </a>
-      <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
-        <button class="nav-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="view-overview" type="button">Overview</button>
-        <button class="nav-tab" role="tab" id="tab-charts" aria-selected="false" aria-controls="view-charts" type="button">Charts &amp; strategy</button>
-        <button class="nav-tab" role="tab" id="tab-timeline" aria-selected="false" aria-controls="view-timeline" type="button">Learning log</button>
-        <button class="nav-tab" role="tab" id="tab-player" aria-selected="false" aria-controls="view-player" type="button">Play puzzles</button>
-      </nav>
+
+      <div class="topbar-right">
+        <nav class="nav-tabs" role="tablist" aria-label="Workspace views">
+          <button class="nav-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="view-overview" type="button">Overview</button>
+          <button class="nav-tab" role="tab" id="tab-charts" aria-selected="false" aria-controls="view-charts" type="button">Charts</button>
+          <button class="nav-tab" role="tab" id="tab-sandbox" aria-selected="false" aria-controls="view-sandbox" type="button">Calibration lab</button>
+          <button class="nav-tab" role="tab" id="tab-timeline" aria-selected="false" aria-controls="view-timeline" type="button">Learning log</button>
+          <button class="nav-tab" role="tab" id="tab-player" aria-selected="false" aria-controls="view-player" type="button">Play puzzles</button>
+        </nav>
+
+        <div class="topbar-utils">
+          <button class="cmd-trigger" id="btn-open-cmd" type="button" aria-label="Open quick jump palette">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <span class="cmd-label">Jump</span>
+            <kbd>/</kbd>
+          </button>
+          <button class="icon-btn" id="btn-theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">
+            <svg class="icon" id="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+            <svg class="icon" id="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section class="stage no-print" aria-labelledby="hero-title">
       <div class="container stage-grid">
         <div class="stage-copy">
@@ -34,24 +66,24 @@
           <p class="stage-lead">Eight connected words from verified Indian journalism, tested against three isolated reader personas and tuned automatically across five rounds.</p>
           <div class="stage-actions">
             <button class="btn btn-primary" id="btn-play-latest" type="button">Play final-3</button>
-            <button class="btn" id="btn-copy-cli" type="button">Copy run command</button>
+            <button class="btn" id="btn-open-sandbox" type="button">Open calibration lab</button>
           </div>
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
               <div class="stat-val stat-val--accent" id="hero-off-target">1.83</div>
-              <div class="stat-label" id="hero-off-target-label">Words-only off-target (base: 2.50)</div>
+              <div class="stat-label" id="hero-off-target-label">Words-only off-target (base 2.50)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-brier">0.146</div>
-              <div class="stat-label" id="hero-brier-label">OOD Brier (BSS +27.8%, base 0.202)</div>
+              <div class="stat-label" id="hero-brier-label">OOD Brier (BSS +27.8%)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-violations">0 / 0</div>
               <div class="stat-label">Crossing / length errors</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-pass">57 / 57</div>
-              <div class="stat-label">check_puzzle.py pass</div>
+              <div class="stat-val" id="hero-pass">43 / 43</div>
+              <div class="stat-label" id="hero-pass-label">Loaded puzzles pass (57 on disk)</div>
             </div>
           </div>
         </div>
@@ -62,8 +94,14 @@
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
+          <div class="lens-bar" role="group" aria-label="Persona solve lens">
+            <button class="chip-btn" type="button" data-lens="rest" aria-pressed="true">Rest</button>
+            <button class="chip-btn" type="button" data-lens="sports_fan" aria-pressed="false">Sports (4/8)</button>
+            <button class="chip-btn" type="button" data-lens="entertainment_fan" aria-pressed="false">Ent. (6/8)</button>
+            <button class="chip-btn" type="button" data-lens="current_affairs_fan" aria-pressed="false">CA (4/8)</button>
+          </div>
           <figcaption class="plate-controls">
-            <span class="plate-caption">Hover a tile to lift its clue run. Press a crossing to switch direction.</span>
+            <span class="plate-caption">Hover a tile to lift its run, press a crossing to flip, or apply a persona lens.</span>
             <button class="btn btn-sm" id="btn-hl-tour" type="button" aria-pressed="false">Play tour</button>
           </figcaption>
         </figure>
@@ -80,7 +118,7 @@
             <article class="sheet" id="surrogate-sheet">
               <div class="sheet-head">
                 <h2>Bayesian surrogate + clue-tier evaluation</h2>
-                <span class="caption" id="surrogate-meta">30 Dec 2026 to 01 Jan 2027, gemini-3.5-flash-lite, temp 0.2</span>
+                <span class="caption" id="surrogate-meta">27 Dec 2026 to 01 Jan 2027, gemini-3.5-flash-lite, temp 0.2</span>
               </div>
               <div class="table-wrap">
                 <table class="ledger">
@@ -102,96 +140,25 @@
               <p class="caption note-after" id="surrogate-weights"></p>
             </article>
 
-            <article class="sheet">
-              <div class="sheet-head">
-                <h2>Four-arm causal ablation (earlier rule system)</h2>
-                <span class="caption">Isolating mix shift vs. free-text rules on 30 Dec 2026 to 01 Jan 2027</span>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Arm</th>
-                      <th>Mix</th>
-                      <th>Rules</th>
-                      <th class="num">Mean off-target</th>
-                      <th class="num">On 5 to 6</th>
-                      <th class="num">Mean solved</th>
-                    </tr>
-                  </thead>
-                  <tbody id="ablation-body">
-                    <tr><td colspan="6" class="caption">Loading ablation summary…</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
-            <article class="sheet">
-              <div class="sheet-head">
-                <h2>Earlier rule-system evaluation (27 replays per arm)</h2>
-                <span class="caption" id="eval-meta">30 Dec 2026 to 01 Jan 2027, 3 repeats per puzzle</span>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger" id="comparison-table">
-                  <thead>
-                    <tr>
-                      <th>Strategy</th>
-                      <th>Persona</th>
-                      <th>Solved by day</th>
-                      <th class="num">Mean</th>
-                      <th class="num">On 5 to 6</th>
-                    </tr>
-                  </thead>
-                  <tbody id="comparison-body">
-                    <tr><td colspan="5" class="caption">Loading saved comparison records…</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="caption note-after" id="sig-note"></p>
-            </article>
-
-            <article class="sheet">
-              <div class="sheet-head">
-                <h2>Five-round learning ledger</h2>
-                <span class="caption">Out-of-sample before updating</span>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Round</th>
-                      <th>Date</th>
-                      <th class="num">S / E / CA</th>
-                      <th class="num">Off target</th>
-                      <th class="num">Brier</th>
-                      <th>Gate</th>
-                    </tr>
-                  </thead>
-                  <tbody id="rounds-body">
-                    <tr><td colspan="6" class="caption">Loading round ledger…</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </article>
-
             <div class="split-even">
               <article class="sheet">
                 <div class="sheet-head">
-                  <h2>Hyperparameter sensitivity</h2>
-                  <span class="caption">Stability across fade, lean, penalty, and crossing bonus</span>
+                  <h2>Bayesian training rounds (primary)</h2>
+                  <span class="caption">Out-of-sample before refitting</span>
                 </div>
                 <div class="table-wrap">
                   <table class="ledger">
                     <thead>
                       <tr>
-                        <th>Parameter</th>
-                        <th>Value</th>
-                        <th class="num">Headline words</th>
-                        <th class="num">Expected cost</th>
+                        <th>Round</th>
+                        <th>Date</th>
+                        <th class="num">S / E / CA</th>
+                        <th class="num">Off target</th>
+                        <th class="num">Brier</th>
                       </tr>
                     </thead>
-                    <tbody id="sensitivity-body">
-                      <tr><td colspan="4" class="caption">Loading sensitivity matrix…</td></tr>
+                    <tbody id="srounds-body">
+                      <tr><td colspan="5" class="caption">Loading primary rounds…</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -200,7 +167,7 @@
               <article class="well">
                 <div class="sheet-head">
                   <h2>Constraint and taste audit</h2>
-                  <span class="caption">All 31 saved puzzles</span>
+                  <span class="caption" id="audit-scope">Computed live from loaded puzzles</span>
                 </div>
                 <div class="table-wrap">
                   <table class="ledger">
@@ -208,108 +175,136 @@
                       <tr>
                         <th>Check</th>
                         <th class="num">Prior run</th>
-                        <th class="num">Current run</th>
+                        <th class="num">Active run</th>
                       </tr>
                     </thead>
                     <tbody id="audit-body">
-                      <tr><td>Crossing-letter violations</td><td class="num">42</td><td class="num">0</td></tr>
-                      <tr><td>Wrong-length guesses</td><td class="num">47</td><td class="num">0</td></tr>
-                      <tr><td>Taste-filter flags</td><td class="num">1</td><td class="num">0</td></tr>
-                      <tr><td>Generic filler answers</td><td class="num">4</td><td class="num">0</td></tr>
-                      <tr><td>Partial proper nouns</td><td class="num">2</td><td class="num">0</td></tr>
-                      <tr><td>Repeated answers (final 1 to 3)</td><td class="num">1</td><td class="num">0</td></tr>
+                      <tr><td>Crossing-letter violations</td><td class="num">42</td><td class="num" id="audit-cross">0</td></tr>
+                      <tr><td>Wrong-length guesses</td><td class="num">47</td><td class="num" id="audit-len">0</td></tr>
+                      <tr><td>Repeated answers (final 1 to 3)</td><td class="num">1</td><td class="num" id="audit-rep">0</td></tr>
+                      <tr><td>Cross-day repeats (all 6 sfinal)</td><td class="num">1</td><td class="num" id="audit-srep">0</td></tr>
+                      <tr><td>Train-final word overlap</td><td class="num">0</td><td class="num" id="audit-overlap">0</td></tr>
+                      <tr><td>Loaded puzzles valid</td><td class="num">16 / 16</td><td class="num" id="audit-valid">43 / 43</td></tr>
                     </tbody>
                   </table>
                 </div>
-                <p class="caption note-after" id="ablation-status">Four-arm ablation is wired via <code class="mono">python run.py ablate</code> and awaits fresh daily API quota.</p>
+                <p class="caption note-after" id="audit-note">Zero active crossing, length, or repeat errors. Two partial place nouns remain disclosed in the report (CAPE, ANGELES).</p>
               </article>
             </div>
+
+            <details class="sheet details-block">
+              <summary>Archived rule-system evaluation and four-arm ablation (results/archive/rule_v1/)</summary>
+              <div class="stack-6">
+                <div>
+                  <div class="sheet-head">
+                    <h3>Four-arm causal ablation</h3>
+                    <span class="caption">Isolating mix shift vs. free-text rules on 30 Dec 2026 to 01 Jan 2027</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="ledger">
+                      <thead>
+                        <tr>
+                          <th>Arm</th>
+                          <th>Mix</th>
+                          <th>Rules</th>
+                          <th class="num">Mean off-target</th>
+                          <th class="num">On 5 to 6</th>
+                          <th class="num">Mean solved</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ablation-body">
+                        <tr><td colspan="6" class="caption">Loading ablation summary…</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="caption note-after" id="ablation-status"></p>
+                </div>
+
+                <div>
+                  <div class="sheet-head">
+                    <h3>Rule-system comparison (27 replays per arm)</h3>
+                    <span class="caption" id="eval-meta">30 Dec 2026 to 01 Jan 2027, 3 repeats per puzzle</span>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="ledger" id="comparison-table">
+                      <thead>
+                        <tr>
+                          <th>Strategy</th>
+                          <th>Persona</th>
+                          <th>Solved by day</th>
+                          <th class="num">Mean</th>
+                          <th class="num">On 5 to 6</th>
+                        </tr>
+                      </thead>
+                      <tbody id="comparison-body">
+                        <tr><td colspan="5" class="caption">Loading saved comparison records…</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <p class="caption note-after" id="sig-note"></p>
+                </div>
+
+                <div class="split-even">
+                  <div>
+                    <div class="sheet-head">
+                      <h3>Rule-system rounds</h3>
+                      <span class="caption">Gate kept or undone</span>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="ledger">
+                        <thead>
+                          <tr>
+                            <th>Round</th>
+                            <th>Date</th>
+                            <th class="num">S / E / CA</th>
+                            <th class="num">Off</th>
+                            <th class="num">Brier</th>
+                            <th>Gate</th>
+                          </tr>
+                        </thead>
+                        <tbody id="rounds-body">
+                          <tr><td colspan="6" class="caption">Loading round ledger…</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="sheet-head">
+                      <h3>Hyperparameter sensitivity</h3>
+                      <span class="caption">Fade, lean, penalty, crossing bonus</span>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="ledger">
+                        <thead>
+                          <tr>
+                            <th>Parameter</th>
+                            <th class="num">Value</th>
+                            <th class="num">Headline</th>
+                            <th class="num">Cost</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sensitivity-body">
+                          <tr><td colspan="4" class="caption">Loading sensitivity matrix…</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
 
         <!-- View 2: Charts & Strategy -->
         <section class="view-panel" id="view-charts" role="tabpanel" aria-labelledby="tab-charts">
           <div class="stack-6">
-            <article class="sheet" id="dp-sandbox">
-              <div class="sheet-head">
-                <h2>Exact 256-state DP &amp; log-odds sandbox</h2>
-                <span class="caption" id="dp-summary-obj">Zero Monte Carlo noise; runs live in your browser with Python parity</span>
-              </div>
-              <div class="field-row">
-                <label for="dp-puzzle-select" class="caption">Puzzle</label>
-                <select id="dp-puzzle-select" class="puzzle-select select-compact"></select>
-                <label for="dp-order-select" class="caption">Order</label>
-                <select id="dp-order-select" class="puzzle-select select-compact">
-                  <option value="avg3" selected>Avg of 3 orders</option>
-                  <option value="confidence">Confidence first</option>
-                  <option value="own_topic_first">Own topic first</option>
-                  <option value="clue_id">Clue ID order</option>
-                </select>
-                <label for="dp-shift-slider" class="caption">Logit shift <span id="dp-shift-val" class="mono">+0.0</span></label>
-                <input id="dp-shift-slider" class="dp-range" type="range" min="-2.0" max="2.0" step="0.1" value="0">
-                <button class="btn btn-sm" id="dp-reset-btn" type="button">Reset</button>
-              </div>
-              <div class="dp-controls">
-                <div class="dp-control-group">
-                  <div class="dp-control-row"><strong>Sports fan</strong><span class="mono">limit <span id="dp-limit-val-sports_fan">3</span></span></div>
-                  <input id="dp-limit-sports_fan" class="dp-range" type="range" min="2" max="6" step="1" value="3" aria-label="Sports fan miss limit">
-                  <select id="dp-access-sports_fan" class="puzzle-select select-compact" aria-label="Sports fan article access">
-                    <option value="beat" selected>Own beat full text</option>
-                    <option value="headlines">Headlines only</option>
-                    <option value="all_full">All full articles</option>
-                  </select>
-                </div>
-                <div class="dp-control-group">
-                  <div class="dp-control-row"><strong>Entertainment fan</strong><span class="mono">limit <span id="dp-limit-val-entertainment_fan">4</span></span></div>
-                  <input id="dp-limit-entertainment_fan" class="dp-range" type="range" min="2" max="6" step="1" value="4" aria-label="Entertainment fan miss limit">
-                  <select id="dp-access-entertainment_fan" class="puzzle-select select-compact" aria-label="Entertainment fan article access">
-                    <option value="beat" selected>Own beat full text</option>
-                    <option value="headlines">Headlines only</option>
-                    <option value="all_full">All full articles</option>
-                  </select>
-                </div>
-                <div class="dp-control-group">
-                  <div class="dp-control-row"><strong>Current affairs fan</strong><span class="mono">limit <span id="dp-limit-val-current_affairs_fan">6</span></span></div>
-                  <input id="dp-limit-current_affairs_fan" class="dp-range" type="range" min="2" max="6" step="1" value="6" aria-label="Current affairs fan miss limit">
-                  <select id="dp-access-current_affairs_fan" class="puzzle-select select-compact" aria-label="Current affairs fan article access">
-                    <option value="beat" selected>Own beat full text</option>
-                    <option value="headlines">Headlines only</option>
-                    <option value="all_full">All full articles</option>
-                  </select>
-                </div>
-              </div>
-              <div class="dp-persona-cards" id="dp-persona-cards"></div>
-              <div class="dp-tier-toggles" id="dp-tier-toggles" aria-label="Per-word clue tier toggles"></div>
-              <div class="sheet-head">
-                <h3>Log-odds attribution &amp; crossing lift</h3>
-                <select id="dp-shapley-persona" class="puzzle-select select-compact" aria-label="Persona for log-odds attribution">
-                  <option value="sports_fan" selected>Sports fan</option>
-                  <option value="entertainment_fan">Entertainment fan</option>
-                  <option value="current_affairs_fan">Current affairs fan</option>
-                </select>
-              </div>
-              <div class="table-wrap">
-                <table class="ledger">
-                  <thead>
-                    <tr>
-                      <th>Word</th>
-                      <th>Tier</th>
-                      <th class="num">Base P(solve)</th>
-                      <th class="num">+25% crossing lift</th>
-                      <th>Top additive log-odds terms</th>
-                    </tr>
-                  </thead>
-                  <tbody id="dp-shapley-body"></tbody>
-                </table>
-              </div>
-            </article>
-
             <article class="sheet">
               <div class="sheet-head">
                 <h2>Six-day 3-arm off-target comparison (primary hardened run)</h2>
                 <span class="caption">Words away from 5 to 6 per puzzle by day (lower is better)</span>
               </div>
               <div class="chart-frame" id="chart-3arm-days"></div>
+              <div class="chart-readout" id="readout-3arm" aria-live="polite">Hover any bar for exact day and arm score.</div>
               <div class="chart-legend">
                 <span class="legend-item"><span class="swatch swatch-first"></span>Baseline (w = 0, tier 1)</span>
                 <span class="legend-item"><span class="swatch swatch-learned"></span>Words only (w_map, tier 1)</span>
@@ -323,6 +318,7 @@
                 <span class="caption">Two independent Newton MAP fits: visibility and crossings stay positive; tier and length flip sign</span>
               </div>
               <div class="chart-frame" id="chart-feature-stability"></div>
+              <div class="chart-readout" id="readout-stability" aria-live="polite">Hover any bar for exact MAP weight in both runs.</div>
               <div class="chart-legend">
                 <span class="legend-item"><span class="swatch swatch-first"></span>Run 1 (Dec 25 to 29, n = 119)</span>
                 <span class="legend-item"><span class="swatch swatch-stable"></span>Run 2 stable sign (Dec 22 to 26, n = 120)</span>
@@ -330,26 +326,27 @@
               </div>
             </article>
 
-            <article class="sheet">
-              <div class="sheet-head">
-                <h2>Archived rule-system pre-round Brier score</h2>
-                <span class="caption">Predicted solve probability before reading each new day (lower is better)</span>
-              </div>
-              <div class="chart-frame" id="chart-brier"></div>
-              <div class="chart-legend">
-                <span class="legend-item"><span class="swatch swatch-learned"></span>Observed pre-round Brier score</span>
-              </div>
-            </article>
-
             <div class="split-even">
               <article class="sheet">
                 <div class="sheet-head">
-                  <h2>Words off target by round</h2>
+                  <h2>Archived pre-round Brier score</h2>
+                  <span class="caption">Predicted before each round (lower is better)</span>
+                </div>
+                <div class="chart-frame" id="chart-brier"></div>
+                <div class="chart-readout" id="readout-brier" aria-live="polite">Hover a point for exact round Brier.</div>
+              </article>
+
+              <article class="sheet">
+                <div class="sheet-head">
+                  <h2>Archived off-target by round</h2>
                   <span class="caption">Baseline zero, lower is better</span>
                 </div>
                 <div class="chart-frame" id="chart-off-target"></div>
+                <div class="chart-readout" id="readout-offtarget" aria-live="polite">Rule-system rounds 1 to 5.</div>
               </article>
+            </div>
 
+            <div class="split-even">
               <article class="sheet">
                 <div class="sheet-head">
                   <h2>First vs learned on unseen days</h2>
@@ -359,15 +356,14 @@
                 <div class="chart-legend">
                   <span class="legend-item"><span class="swatch swatch-first"></span>First (strategy-0)</span>
                   <span class="legend-item"><span class="swatch swatch-learned"></span>Learned (final strategy)</span>
+                  <span class="legend-item"><span class="swatch swatch-band"></span>Target 5 to 6</span>
                 </div>
               </article>
-            </div>
 
-            <div class="split-even">
               <article class="sheet">
                 <div class="sheet-head">
                   <h2>Word mix evolution</h2>
-                  <span class="caption">Dark segments are own-headline words; light segments are body-only</span>
+                  <span class="caption">Dark = headline, light = article body only</span>
                 </div>
                 <div class="stack-4" id="strategy-mix"></div>
                 <div class="chart-legend">
@@ -379,19 +375,136 @@
                   <span class="legend-item"><span class="swatch swatch-ca-a"></span>CA article</span>
                 </div>
               </article>
-
-              <article class="sheet">
-                <div class="sheet-head">
-                  <h2>Active clue rules</h2>
-                  <span class="caption" id="strategy-version-label">Latest saved strategy</span>
-                </div>
-                <div id="strategy-rules"></div>
-              </article>
             </div>
+
+            <article class="sheet">
+              <div class="sheet-head">
+                <h2>Active rule-system clue rules</h2>
+                <span class="caption" id="strategy-version-label">Archived final strategy</span>
+              </div>
+              <div id="strategy-rules"></div>
+            </article>
           </div>
         </section>
 
-        <!-- View 3: Learning Log -->
+        <!-- View 3: Live Exact 256-State Bitmask DP Calibration Lab -->
+        <section class="view-panel" id="view-sandbox" role="tabpanel" aria-labelledby="tab-sandbox">
+          <div class="stack-6">
+            <article class="sheet">
+              <div class="sheet-head">
+                <div>
+                  <h2>Exact 256-state bitmask DP calibration lab</h2>
+                  <p class="caption">Runs live in your browser using the real fitted <code class="mono">final_w_map</code> weights from <code class="mono">results/surrogate_eval.json</code>. Change miss limits, clue tiers, article access, or attempt order to see exact solve distributions update instantly.</p>
+                </div>
+                <button class="btn btn-sm" id="btn-sb-reset" type="button">Reset to recorded run</button>
+              </div>
+
+              <div class="sandbox-grid">
+                <aside class="well" aria-label="Simulation controls">
+                  <div class="sandbox-control-group">
+                    <label for="sb-puzzle" class="sandbox-label-row">
+                      <span>Recorded puzzle</span>
+                      <span class="mono caption" id="sb-date-label">2027-01-01</span>
+                    </label>
+                    <select id="sb-puzzle" class="puzzle-select"></select>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <label for="sb-order" class="sandbox-label-row">
+                      <span>Attempt order</span>
+                    </label>
+                    <select id="sb-order" class="puzzle-select">
+                      <option value="own_topic_first">Own topic first</option>
+                      <option value="max_crossing_first">Most crossings first</option>
+                      <option value="clue_id_order">Clue ID order</option>
+                    </select>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
+                      <label for="sb-lim-sports">Sports miss limit</label>
+                      <span class="mono" id="sb-lim-sports-val">3</span>
+                    </div>
+                    <input class="range-input" id="sb-lim-sports" type="range" min="1" max="6" step="1" value="3">
+                    <div class="sandbox-label-row">
+                      <label for="sb-lim-ent">Entertainment miss limit</label>
+                      <span class="mono" id="sb-lim-ent-val">4</span>
+                    </div>
+                    <input class="range-input" id="sb-lim-ent" type="range" min="1" max="6" step="1" value="4">
+                    <div class="sandbox-label-row">
+                      <label for="sb-lim-ca">Current affairs miss limit</label>
+                      <span class="mono" id="sb-lim-ca-val">6</span>
+                    </div>
+                    <input class="range-input" id="sb-lim-ca" type="range" min="1" max="6" step="1" value="6">
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
+                      <span>Article access override</span>
+                    </div>
+                    <div class="toolbar-controls">
+                      <button class="chip-btn" type="button" data-access="recorded" aria-pressed="true">As brief</button>
+                      <button class="chip-btn" type="button" data-access="all_headlines" aria-pressed="false">Headlines only</button>
+                      <button class="chip-btn" type="button" data-access="all_full" aria-pressed="false">Full articles</button>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
+                      <span>All-word clue tier</span>
+                    </div>
+                    <div class="toolbar-controls">
+                      <button class="chip-btn" type="button" id="btn-sb-t1">All T1</button>
+                      <button class="chip-btn" type="button" id="btn-sb-t2">All T2</button>
+                      <button class="chip-btn" type="button" id="btn-sb-t3">All T3</button>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
+                      <label for="sb-weights-mode">Weight vector</label>
+                    </div>
+                    <select id="sb-weights-mode" class="puzzle-select">
+                      <option value="run2">Run 2 primary (n = 120)</option>
+                      <option value="run1">Run 1 archived (n = 119)</option>
+                      <option value="zero">Untrained (w = 0, p = 0.50)</option>
+                    </select>
+                  </div>
+                </aside>
+
+                <div class="stack-6">
+                  <div class="dp-cards" id="sb-dp-cards"></div>
+
+                  <div class="well">
+                    <div class="sheet-head">
+                      <h3>Per-word tier controls and leave-one-out crossing impact</h3>
+                      <span class="caption" id="sb-timing">Computed via exact 256-state DP</span>
+                    </div>
+                    <div class="table-wrap">
+                      <table class="ledger">
+                        <thead>
+                          <tr>
+                            <th>Clue</th>
+                            <th>Topic</th>
+                            <th class="num">Len</th>
+                            <th>Tier</th>
+                            <th class="num">Mean P(solve)</th>
+                            <th>Crossing lift</th>
+                            <th class="num" title="Log-odds at zero revealed crossings">Log-odds</th>
+                          </tr>
+                        </thead>
+                        <tbody id="sb-words-body"></tbody>
+                      </table>
+                    </div>
+                    <p class="caption note-after">Note: in-puzzle headline checks inspect the 8 headlines stored inside each puzzle JSON (the full daily RSS corpus is not shipped in the static browser bundle).</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- View 4: Learning Log -->
         <section class="view-panel" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
           <article class="sheet">
             <div class="sheet-head">
@@ -407,14 +520,17 @@
           </article>
         </section>
 
-        <!-- View 4: Interactive Crossword Player -->
+        <!-- View 5: Interactive Crossword Player -->
         <section class="view-panel" id="view-player" role="tabpanel" aria-labelledby="tab-player">
           <article class="sheet">
             <div class="player-toolbar no-print">
               <div class="stack-2">
-                <h2 id="player-heading">Play final-3</h2>
+                <h2 id="player-heading">Play sfinal-6</h2>
                 <span class="caption" id="player-meta">Select any saved puzzle to solve with keyboard navigation and source verification.</span>
-                <span class="player-progress" id="player-progress" aria-live="polite">0 / 8 words filled</span>
+                <div class="progress-row">
+                  <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progress-fill"></span></div>
+                  <span class="player-progress" id="player-progress" aria-live="polite">0 / 8 words filled</span>
+                </div>
               </div>
               <div class="toolbar-controls">
                 <label for="puzzle-picker" class="caption">Puzzle</label>
@@ -424,8 +540,11 @@
             </div>
 
             <div class="active-clue-bar no-print" id="active-clue-bar" aria-live="polite">
-              <span class="clue-id" id="active-clue-id">1D</span>
-              <span id="active-clue-text">Select a cell or clue to start solving.</span>
+              <div class="active-clue-main">
+                <span class="clue-id" id="active-clue-id">1D</span>
+                <span id="active-clue-text">Select a cell or clue to start solving.</span>
+              </div>
+              <span class="active-clue-meta" id="active-clue-meta">9 letters, down</span>
             </div>
 
             <div class="player-layout">
@@ -433,13 +552,14 @@
                 <div class="xw-grid" id="xw-grid" role="grid" aria-label="Interactive 9 by 9 crossword grid"></div>
                 <div class="player-actions no-print">
                   <button class="btn btn-primary btn-sm" id="btn-check" type="button">Check puzzle</button>
+                  <button class="btn btn-sm" id="btn-check-word" type="button">Check word</button>
                   <button class="btn btn-sm" id="btn-reveal-word" type="button">Reveal word</button>
                   <button class="btn btn-sm" id="btn-reveal-all" type="button">Reveal all</button>
                   <button class="btn btn-sm" id="btn-clear" type="button">Clear</button>
                   <button class="btn btn-sm" id="btn-print" type="button">Print</button>
                 </div>
                 <p class="key-help no-print">
-                  Keys: <kbd>Arrow</kbd> move, <kbd>Space</kbd> toggle across/down, <kbd>Backspace</kbd> clear letter, <kbd>Tab</kbd> next clue.
+                  Keys: <kbd>Arrow</kbd> move, <kbd>Space</kbd> flip direction, <kbd>Backspace</kbd> clear, <kbd>Tab</kbd> next clue, <kbd>/</kbd> quick jump.
                 </p>
               </div>
 
@@ -458,7 +578,7 @@
                 <div class="well">
                   <div class="sheet-head">
                     <h3>Recorded persona plays</h3>
-                    <span class="caption">No cross-puzzle memory, answers hidden</span>
+                    <button class="chip-btn" id="btn-toggle-spoilers" type="button" aria-pressed="false">Show guesses</button>
                   </div>
                   <div class="table-wrap">
                     <table class="ledger">
@@ -473,6 +593,7 @@
                       <tbody id="persona-plays-body"></tbody>
                     </table>
                   </div>
+                  <p class="caption note-after spoiler-blurred" id="persona-spoiler-detail">Click “Show guesses” to inspect each persona’s exact word outcomes without spoiling your solve.</p>
                 </div>
 
                 <div class="well no-print">
@@ -533,6 +654,15 @@ python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliv
     </div>
   </footer>
 
+  <dialog class="cmd-dialog" id="cmd-palette" aria-label="Quick jump palette">
+    <div class="cmd-search-row">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input class="cmd-input" id="cmd-input" type="text" placeholder="Jump to view, puzzle, or action" autocomplete="off" spellcheck="false" aria-label="Search views, puzzles, and actions">
+      <button class="btn btn-ghost btn-sm" id="btn-close-cmd" type="button">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Search results"></div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="hairline-kernel.js"></script>
@@ -568,7 +698,6 @@ python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliv
     };
   </script>
   <script src="crossword-figure.js"></script>
-  <script src="dp-sandbox.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

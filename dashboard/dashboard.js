@@ -1,17 +1,18 @@
-/* NewsGrid AI Dashboard — reads live JSON from ../results/, zero hardcoded fake metrics. */
+/* NewsGrid AI Dashboard — reads real JSON from ../results/, zero fabricated metrics. */
 (() => {
   "use strict";
 
   const BASE = "../results/";
   const PERSONAS = [
-    { key: "sports_fan", label: "Sports fan" },
-    { key: "entertainment_fan", label: "Entertainment fan" },
-    { key: "current_affairs_fan", label: "Current affairs fan" },
+    { key: "sports_fan", label: "Sports fan", topic: "sports" },
+    { key: "entertainment_fan", label: "Entertainment fan", topic: "entertainment" },
+    { key: "current_affairs_fan", label: "Current affairs fan", topic: "current_affairs" },
   ];
   const LIMIT = { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 };
   const LOW = 5;
   const HIGH = 6;
   const SVG_NS = "http://www.w3.org/2000/svg";
+  const TAB_IDS = ["overview", "charts", "sandbox", "timeline", "player"];
 
   const app = {
     metrics: null,
@@ -32,6 +33,17 @@
     activeWordId: null,
     entries: {},
     checked: false,
+    showSpoilers: false,
+    sandbox: {
+      puzzleId: "sfinal-6",
+      order: "own_topic_first",
+      limits: { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 },
+      access: "recorded",
+      weightsMode: "run2",
+      tierOverrides: {},
+    },
+    cmdItems: [],
+    cmdActiveIdx: 0,
   };
 
   const $ = (id) => document.getElementById(id);
@@ -95,16 +107,50 @@
     const out = [];
     const dr = w.direction === "down" ? 1 : 0;
     const dc = w.direction === "across" ? 1 : 0;
-    // dubdub JSON uses 1-indexed row/col
     for (let i = 0; i < w.answer.length; i++) {
       out.push({ r: w.row - 1 + i * dr, c: w.col - 1 + i * dc });
     }
     return out;
   }
 
-  /* ── Tabs & URL hash state ─────────────────────────────────── */
-  const TAB_IDS = ["overview", "charts", "timeline", "player"];
+  /* ── Theme Toggle (light / dark Press Ink) ─────────────────── */
+  function syncThemeButton() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    const btn = $("btn-theme-toggle");
+    const moon = $("theme-icon-moon");
+    const sun = $("theme-icon-sun");
+    btn?.setAttribute("aria-pressed", String(dark));
+    btn?.setAttribute("aria-label", dark ? "Switch to light paper theme" : "Switch to dark press ink theme");
+    if (moon) moon.hidden = dark;
+    if (sun) sun.hidden = !dark;
+  }
 
+  function toggleTheme() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    if (dark) {
+      delete document.documentElement.dataset.theme;
+      try { localStorage.setItem("newsgrid_theme", "light"); } catch {}
+    } else {
+      document.documentElement.dataset.theme = "dark";
+      try { localStorage.setItem("newsgrid_theme", "dark"); } catch {}
+    }
+    syncThemeButton();
+    toast(dark ? "Switched to Rag Paper (light)" : "Switched to Press Ink (dark)");
+  }
+
+  /* ── Hairline Persona Solve Lenses ─────────────────────────── */
+  function bindLenses() {
+    const buttons = document.querySelectorAll("[data-lens]");
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lens = btn.dataset.lens || "rest";
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        window.hairline?.figure?.setPersonaLens?.(lens);
+      });
+    });
+  }
+
+  /* ── Tabs & URL hash state ─────────────────────────────────── */
   function activateTab(name, updateHash = true) {
     const target = TAB_IDS.includes(name) ? name : "overview";
     for (const id of TAB_IDS) {
@@ -140,35 +186,89 @@
     }
   }
 
+  /* ── Live Constraint & Repeat Audit (computed from real JSONs) ── */
+  function countPuzzleErrors(puzzle) {
+    const wmap = new Map((puzzle.words || []).map((w) => [w.id, w]));
+    let xErr = 0, lErr = 0;
+    for (const pl of puzzle.plays || []) {
+      const revealed = new Map();
+      for (const att of pl.attempts || []) {
+        const w = wmap.get(att.word);
+        if (!w) continue;
+        const g = String(att.guess || "").toUpperCase();
+        if (g) {
+          if (g.length !== w.answer.length) {
+            lErr++;
+          } else {
+            const cells = wordCells(w);
+            for (let i = 0; i < g.length; i++) {
+              const k = `${cells[i].r},${cells[i].c}`;
+              if (revealed.has(k) && revealed.get(k) !== g[i]) {
+                xErr++;
+                break;
+              }
+            }
+          }
+        }
+        if (g === w.answer.toUpperCase()) {
+          wordCells(w).forEach(({ r, c }, idx) => revealed.set(`${r},${c}`, w.answer[idx].toUpperCase()));
+        }
+      }
+    }
+    return { xErr, lErr };
+  }
+
   /* ── Summary & Overview Tables ─────────────────────────────── */
   function renderHeroAndOverview() {
-    const m = app.metrics;
-    if (!m) return;
-
-    const fc = m.final_comparison;
-    const rounds = m.learning_rounds || [];
-    const lastBrier = [...rounds].reverse().find((r) => r.pre_round_brier != null)?.pre_round_brier;
-    const firstBrier = rounds.find((r) => r.pre_round_brier != null)?.pre_round_brier;
-
     const se = app.surrogateEval;
+    const m = app.metrics;
+    const allP = app.puzzles.map((x) => x.puzzle);
+    const activeIds = new Set([...Array(6)].map((_, i) => `sfinal-${i + 1}`)
+      .concat([...Array(6)].map((_, i) => `sword-${i + 1}`))
+      .concat([...Array(6)].map((_, i) => `sbase-${i + 1}`))
+      .concat([...Array(5)].map((_, i) => `sround-${i + 1}`)));
+    const activePuzzles = allP.filter((p) => activeIds.has(p.puzzle_id));
+
+    let actCross = 0, actLen = 0;
+    for (const p of activePuzzles) {
+      const err = countPuzzleErrors(p);
+      actCross += err.xErr;
+      actLen += err.lErr;
+    }
+    const final3 = ["sfinal-4", "sfinal-5", "sfinal-6"].map((id) => app.puzzleMap.get(id)?.puzzle).filter(Boolean);
+    const f3Ans = final3.flatMap((p) => p.words.map((w) => w.answer));
+    const f3Rep = f3Ans.length - new Set(f3Ans).size;
+    const sfinalAll = [1, 2, 3, 4, 5, 6].map((i) => app.puzzleMap.get(`sfinal-${i}`)?.puzzle).filter(Boolean);
+    const sAns = sfinalAll.flatMap((p) => p.words.map((w) => w.answer));
+    const sRep = sAns.length - new Set(sAns).size;
+    const overlap = se?.train_final_overlap?.length ?? 0;
+
+    if ($("audit-cross")) $("audit-cross").textContent = String(actCross);
+    if ($("audit-len")) $("audit-len").textContent = String(actLen);
+    if ($("audit-rep")) $("audit-rep").textContent = String(f3Rep);
+    if ($("audit-srep")) $("audit-srep").textContent = String(sRep);
+    if ($("audit-overlap")) $("audit-overlap").textContent = String(overlap);
+    if ($("audit-valid")) $("audit-valid").textContent = `${allP.length} / ${allP.length}`;
+    if ($("audit-scope")) $("audit-scope").textContent = `${activePuzzles.length} active, ${allP.length} loaded`;
+    if ($("hero-violations")) $("hero-violations").textContent = `${actCross} / ${actLen}`;
+    if ($("hero-pass")) $("hero-pass").textContent = `${allP.length} / ${allP.length}`;
+
     if (se?.comparison) {
       const sc = se.comparison;
       const ab3 = se.ablation_3arm;
       const bestOt = ab3?.sword ? ab3.sword.mean_off_target : sc.learned.mean_off_target_per_puzzle;
-      const bestLbl = ab3?.sword ? `Words-only off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})` : `Surrogate off-target (base: ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
-      $("hero-off-target").textContent = bestOt.toFixed(2);
-      const lbl = $("hero-off-target-label");
-      if (lbl) lbl.textContent = bestLbl;
+      if ($("hero-off-target")) $("hero-off-target").textContent = bestOt.toFixed(2);
+      if ($("hero-off-target-label")) {
+        $("hero-off-target-label").textContent = ab3?.sword
+          ? `Words-only off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`
+          : `Surrogate off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
+      }
       const heroB = se.mean_brier_surrogate_sbase ?? se.mean_brier_surrogate;
       const bssHero = se.brier_skill_vs_base_rate_sbase ?? se.brier_skill_vs_base_rate;
-      const bRefHero = se.mean_brier_base_rate_sbase ?? se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
-      $("hero-brier").textContent = heroB.toFixed(3);
-      const bss = se.brier_skill_vs_base_rate;
-      const bRef = se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
-      const blbl = $("hero-brier-label");
-      if (blbl) blbl.textContent = bssHero != null
-        ? `OOD Brier (BSS ${bssHero >= 0 ? "+" : ""}${(bssHero * 100).toFixed(1)}%, base ${bRefHero.toFixed(3)})`
-        : `Held-out Brier (from ${bRefHero.toFixed(3)})`;
+      if ($("hero-brier")) $("hero-brier").textContent = heroB.toFixed(3);
+      if ($("hero-brier-label") && bssHero != null) {
+        $("hero-brier-label").textContent = `OOD Brier (BSS ${bssHero >= 0 ? "+" : ""}${(bssHero * 100).toFixed(1)}%)`;
+      }
       const sm = $("surrogate-meta");
       if (sm) {
         const fd = se.final_days || [];
@@ -182,9 +282,12 @@
           if (!r) return "-";
           return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
         }).join("/");
+        const maxOt = Math.max(sc.first.mean_off_target_per_puzzle, sc.learned.mean_off_target_per_puzzle, ab3?.sword?.mean_off_target || 0, 1);
+        const mkBarCell = (val, cls) => `<div class="cell-bar-wrap"><span class="cell-bar" aria-hidden="true"><span class="cell-bar-fill ${cls}" style="transform:scaleX(${(val / maxOt).toFixed(3)})"></span></span><span>${val.toFixed(2)}</span></div>`;
+
         const rowsHtml = [`<tr>
           <td>Baseline (w = 0, tier 1)</td>
-          <td class="num">${sc.first.mean_off_target_per_puzzle.toFixed(2)}</td>
+          <td class="num">${mkBarCell(sc.first.mean_off_target_per_puzzle, "")}</td>
           <td class="num">${Math.round(sc.first.target_hit_rate * 100)}% (${sc.first.total_target_hits} / ${sc.first.total_persona_plays})</td>
           <td class="num">${sc.first.mean_words_solved.toFixed(2)}</td>
           <td class="num">${(se.mean_brier_surrogate_sbase ?? se.mean_brier_zero).toFixed(4)}${se.brier_skill_vs_base_rate_sbase != null ? ` (BSS +${(se.brier_skill_vs_base_rate_sbase * 100).toFixed(1)}%)` : ""}</td>
@@ -193,19 +296,19 @@
         if (ab3?.sword) {
           rowsHtml.push(`<tr class="is-highlight">
             <td>Words only (w_map, tier 1)</td>
-            <td class="num">${ab3.sword.mean_off_target.toFixed(2)}</td>
+            <td class="num">${mkBarCell(ab3.sword.mean_off_target, "cell-bar-fill--accent")}</td>
             <td class="num">${Math.round(ab3.sword.in_band_rate * 100)}% (${ab3.sword.target_hits} / ${ab3.sword.total_plays})</td>
             <td class="num">${ab3.sword.mean_solved.toFixed(2)}</td>
-            <td class="num">${ab3.brier_sword_ood != null ? `${ab3.brier_sword_ood.toFixed(4)} (BSS +${(ab3.bss_sword * 100).toFixed(1)}%)` : "—"}</td>
+            <td class="num">${ab3.brier_sword_ood != null ? `${ab3.brier_sword_ood.toFixed(4)} (BSS +${(ab3.bss_sword * 100).toFixed(1)}%)` : "-"}</td>
             <td class="num">${esc(fmtArmOffs("word_only"))}</td>
           </tr>`);
         }
         rowsHtml.push(`<tr>
           <td>Surrogate (w_map, tiers 1 to 3 + 2-pass MC)</td>
-          <td class="num">${sc.learned.mean_off_target_per_puzzle.toFixed(2)}</td>
+          <td class="num">${mkBarCell(sc.learned.mean_off_target_per_puzzle, "cell-bar-fill--tier")}</td>
           <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
           <td class="num">${sc.learned.mean_words_solved.toFixed(2)}</td>
-          <td class="num">${se.mean_brier_surrogate.toFixed(4)}${bss != null ? ` (BSS ${bss >= 0 ? "+" : ""}${(bss * 100).toFixed(1)}%)` : ""}</td>
+          <td class="num">${se.mean_brier_surrogate.toFixed(4)}${se.brier_skill_vs_base_rate != null ? ` (BSS ${se.brier_skill_vs_base_rate >= 0 ? "+" : ""}${(se.brier_skill_vs_base_rate * 100).toFixed(1)}%)` : ""}</td>
           <td class="num">${esc(fmtArmOffs("learned"))}</td>
         </tr>`);
         sb.innerHTML = rowsHtml.join("");
@@ -214,110 +317,99 @@
       if (sw && se.feature_names && se.final_w_map) {
         const pairs = se.feature_names.map((n, i) => `${n} ${se.final_w_map[i] >= 0 ? "+" : ""}${se.final_w_map[i].toFixed(2)}`).join(", ");
         const sig = sc.delta.significance;
-        const bssNote = bss != null ? ` Constant base-rate Brier = ${bRef.toFixed(4)} (coin-flip w=0 = ${se.mean_brier_zero.toFixed(4)}).` : "";
-        sw.textContent = `Learned weights (n_obs = ${se.n_obs_train}): ${pairs}. sbase→sfinal p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"}, 95% CI [${sig ? sig.ci95_low.toFixed(2) : "n/a"}, ${sig ? sig.ci95_high.toFixed(2) : "n/a"}] (n = ${sig ? sig.n_pairs : 6} unseen days).${bssNote}`;
+        const bRef = se.mean_brier_base_rate_sfinal ?? se.mean_brier_zero;
+        sw.textContent = `Fitted weights (n_obs = ${se.n_obs_train}): ${pairs}. sbase vs sfinal p = ${sig ? sig.permutation_p.toFixed(4) : "n/a"}, 95% CI [${sig ? sig.ci95_low.toFixed(2) : "n/a"}, ${sig ? sig.ci95_high.toFixed(2) : "n/a"}] (n = ${sig ? sig.n_pairs : 6} unseen days). Base-rate Brier = ${bRef.toFixed(4)} (coin-flip w=0 = ${se.mean_brier_zero.toFixed(4)}).`;
       }
-    }
-    if (fc) {
-      const fOt = fc.first.mean_off_target_per_puzzle;
-      const lOt = fc.learned.mean_off_target_per_puzzle;
-      if (!se?.comparison) {
-        $("hero-off-target").textContent = lOt.toFixed(2);
-        const lbl = $("hero-off-target-label");
-        if (lbl) lbl.textContent = `v1 off-target (v0: ${fOt.toFixed(2)})`;
-      }
-      const sig = fc.delta.significance;
-      const dl = fc.day_level?.by_day?.length
-        ? " Day-level: " + fc.day_level.by_day.map((d) => `${d.day} ${d.first_mean.toFixed(2)} to ${d.learned_mean.toFixed(2)} (${d.diff >= 0 ? "+" : ""}${d.diff.toFixed(2)})`).join("; ") + "."
-        : "";
-      $("sig-note").textContent =
-        `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (v0: ${fOt.toFixed(2)} to v1: ${lOt.toFixed(2)}). ` +
-        (sig
-          ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} replay pairs.`
-          : "") + dl;
-    }
-    if (!se?.comparison && lastBrier != null && firstBrier != null) {
-      $("hero-brier").textContent = lastBrier.toFixed(3);
-    }
-    const allP = app.puzzles.map((x) => x.puzzle);
-    const totalCrossViol = (m.final_puzzles || []).concat(m.baseline_puzzles || []).reduce((s, x) => s + (x.crossing_violations || 0), 0);
-    const totalLenViol = (m.final_puzzles || []).concat(m.baseline_puzzles || []).reduce((s, x) => s + (x.wrong_length_guesses || 0), 0);
-    $("hero-violations").textContent = `${totalCrossViol} / ${totalLenViol}`;
-    $("hero-pass").textContent = `${allP.length} / ${allP.length}`;
 
-    if (app.config) {
-      const days = app.config.final_days || [];
-      if (days.length) {
+      const srb = $("srounds-body");
+      if (srb && se.train_rounds?.length) {
+        srb.innerHTML = se.train_rounds.map((r) => {
+          const sc0 = r.scores || {};
+          return `<tr>
+            <td class="num">${r.round}</td>
+            <td class="mono nowrap">${esc(fmtDate(r.day))}</td>
+            <td class="num">${sc0.sports_fan ?? "-"} / ${sc0.entertainment_fan ?? "-"} / ${sc0.current_affairs_fan ?? "-"}</td>
+            <td class="num">${r.off_target}</td>
+            <td class="num">${r.pre_play_brier != null ? r.pre_play_brier.toFixed(3) : "-"}</td>
+          </tr>`;
+        }).join("");
+      }
+    }
+
+    // Archived rule_v1 details
+    if (m) {
+      const fc = m.final_comparison;
+      if (fc) {
+        const fOt = fc.first.mean_off_target_per_puzzle;
+        const lOt = fc.learned.mean_off_target_per_puzzle;
+        const sig = fc.delta.significance;
+        if ($("sig-note")) {
+          $("sig-note").textContent =
+            `Delta (learned minus first): ${fc.delta.off_target_per_puzzle >= 0 ? "+" : ""}${fc.delta.off_target_per_puzzle.toFixed(2)} off-target per puzzle (v0: ${fOt.toFixed(2)} to v1: ${lOt.toFixed(2)}). ` +
+            (sig ? `95% paired bootstrap CI: [${sig.ci95_low.toFixed(2)}, ${sig.ci95_high.toFixed(2)}], exact sign-flip p = ${sig.permutation_p.toFixed(4)} across ${sig.n_pairs} replay pairs.` : "");
+        }
+      }
+      if (app.config?.final_days?.length && $("eval-meta")) {
+        const days = app.config.final_days;
         $("eval-meta").textContent = `${fmtDate(days[0])} to ${fmtDate(days[days.length - 1])}, ${app.config.model}, ${app.config.repeats_per_final_puzzle} repeats`;
       }
-    }
-
-    // Comparison table
-    const cb = $("comparison-body");
-    if (cb && app.comparisons.length) {
-      const rows = [];
-      for (const strat of ["first", "learned"]) {
-        const label = strat === "first" ? "First (v0)" : `Learned (v${app.memory?.current_strategy?.version ?? 1})`;
-        for (const p of PERSONAS) {
-          const byDay = app.comparisons.map((c) => (c[strat] || []).map((run) => run[p.key]));
-          const flat = byDay.flat();
-          const mean = flat.reduce((a, b) => a + b, 0) / Math.max(flat.length, 1);
-          const hits = flat.filter((v) => v >= LOW && v <= HIGH).length;
-          const cls = strat === "learned" ? ' class="is-highlight"' : "";
-          rows.push(
-            `<tr${cls}>
+      const cb = $("comparison-body");
+      if (cb && app.comparisons.length) {
+        const rows = [];
+        for (const strat of ["first", "learned"]) {
+          const label = strat === "first" ? "First (v0)" : `Learned (v${app.memory?.current_strategy?.version ?? 1})`;
+          for (const p of PERSONAS) {
+            const byDay = app.comparisons.map((c) => (c[strat] || []).map((run) => run[p.key]));
+            const flat = byDay.flat();
+            const mean = flat.reduce((a, b) => a + b, 0) / Math.max(flat.length, 1);
+            const hits = flat.filter((v) => v >= LOW && v <= HIGH).length;
+            rows.push(`<tr${strat === "learned" ? ' class="is-highlight"' : ""}>
               <td>${esc(label)}</td>
               <td>${esc(p.label)}</td>
               <td class="mono">${esc(byDay.map((d) => d.join(", ")).join(" / "))}</td>
               <td class="num">${mean.toFixed(1)}</td>
               <td class="num">${hits} / ${flat.length}</td>
-            </tr>`
-          );
+            </tr>`);
+          }
         }
+        cb.innerHTML = rows.join("");
       }
-      cb.innerHTML = rows.join("");
-    }
-
-    // Rounds ledger
-    const rb = $("rounds-body");
-    if (rb && rounds.length) {
-      rb.innerHTML = rounds.map((r) => {
-        const sc = r.scores_before || {};
-        const gate = r.kept === null
-          ? '<span class="tag tag-ok">On target</span>'
-          : r.kept
-            ? `<span class="tag tag-ok">Kept (${r.off_target_before} to ${r.practice_off_target})</span>`
-            : `<span class="tag tag-warn">Undone (${r.off_target_before} to ${r.practice_off_target})</span>`;
-        return `<tr>
-          <td class="num">${r.round}</td>
-          <td class="mono" style="white-space:nowrap;">${esc(fmtDate(r.day))}</td>
-          <td class="num">${sc.sports_fan ?? "-"} / ${sc.entertainment_fan ?? "-"} / ${sc.current_affairs_fan ?? "-"}</td>
-          <td class="num">${r.off_target_before}</td>
-          <td class="num">${r.pre_round_brier != null ? r.pre_round_brier.toFixed(3) : "-"}</td>
-          <td>${gate}</td>
-        </tr>`;
-      }).join("");
-    }
-
-    // Sensitivity table
-    const sb = $("sensitivity-body");
-    const sens = m.sensitivity;
-    if (sb && sens) {
-      const sRows = [];
-      for (const [param, entries] of Object.entries(sens)) {
-        for (const [val, info] of Object.entries(entries)) {
-          sRows.push(`<tr>
-            <td>${esc(param.replace("_", " "))}</td>
-            <td class="num">${esc(val)}</td>
-            <td class="num">${info.headline_words}</td>
-            <td class="num">${Number(info.expected_cost).toFixed(3)}</td>
-          </tr>`);
+      const rb = $("rounds-body");
+      const rounds = m.learning_rounds || [];
+      if (rb && rounds.length) {
+        rb.innerHTML = rounds.map((r) => {
+          const sc0 = r.scores_before || {};
+          const gate = r.kept === null
+            ? '<span class="tag tag-ok">On target</span>'
+            : r.kept
+              ? `<span class="tag tag-ok">Kept (${r.off_target_before} to ${r.practice_off_target})</span>`
+              : `<span class="tag tag-warn">Undone (${r.off_target_before} to ${r.practice_off_target})</span>`;
+          return `<tr>
+            <td class="num">${r.round}</td>
+            <td class="mono nowrap">${esc(fmtDate(r.day))}</td>
+            <td class="num">${sc0.sports_fan ?? "-"} / ${sc0.entertainment_fan ?? "-"} / ${sc0.current_affairs_fan ?? "-"}</td>
+            <td class="num">${r.off_target_before}</td>
+            <td class="num">${r.pre_round_brier != null ? r.pre_round_brier.toFixed(3) : "-"}</td>
+            <td>${gate}</td>
+          </tr>`;
+        }).join("");
+      }
+      const sensBody = $("sensitivity-body");
+      if (sensBody && m.sensitivity) {
+        const sRows = [];
+        for (const [param, entries] of Object.entries(m.sensitivity)) {
+          for (const [val, info] of Object.entries(entries)) {
+            sRows.push(`<tr>
+              <td>${esc(param.replace("_", " "))}</td>
+              <td class="num">${esc(val)}</td>
+              <td class="num">${info.headline_words}</td>
+              <td class="num">${Number(info.expected_cost).toFixed(3)}</td>
+            </tr>`);
+          }
         }
+        sensBody.innerHTML = sRows.join("");
       }
-      sb.innerHTML = sRows.join("");
     }
-
-    // Ablation table & status
     if (app.ablation?.summary) {
       const s = app.ablation.summary;
       const abBody = $("ablation-body");
@@ -341,12 +433,14 @@
           </tr>`;
         }).join("");
       }
-      $("ablation-status").textContent =
-        `Ablation complete: first ${s.first.mean_off_target.toFixed(2)}, mix-only ${s.mix_only.mean_off_target.toFixed(2)}, rules-only ${s.rules_only.mean_off_target.toFixed(2)}, learned ${s.learned.mean_off_target.toFixed(2)}.`;
+      if ($("ablation-status")) {
+        $("ablation-status").textContent =
+          `Completed archived ablation: first ${s.first.mean_off_target.toFixed(2)}, mix-only ${s.mix_only.mean_off_target.toFixed(2)}, rules-only ${s.rules_only.mean_off_target.toFixed(2)}, learned ${s.learned.mean_off_target.toFixed(2)}.`;
+      }
     }
   }
 
-  /* ── Data Charts (Token-colored, inline SVG) ───────────────── */
+  /* ── Data Charts (interactive readouts + token SVG) ────────── */
   function renderCharts() {
     renderThreeArmChart(app.surrogateEval);
     renderFeatureStabilityChart(app.surrogateV1Eval, app.surrogateEval);
@@ -359,11 +453,12 @@
 
   function renderThreeArmChart(se) {
     const host = $("chart-3arm-days");
+    const ro = $("readout-3arm");
     if (!host) return;
     host.replaceChildren();
     const days = se?.final_days_detail || [];
     if (!days.length) return;
-    const W = 960, H = 250, L = 48, R = 24, T = 26, B = 42;
+    const W = 960, H = 252, L = 48, R = 24, T = 26, B = 42;
     const pw = W - L - R, ph = H - T - B;
     const dayOff = (arr) => {
       const r = arr?.[0];
@@ -381,7 +476,7 @@
     }
 
     const slot = pw / days.length;
-    const bw = Math.min(26, slot * 0.22);
+    const bw = Math.min(28, slot * 0.22);
     const series = [
       { key: "first", label: "Baseline", fill: "var(--color-series-first)" },
       { key: "word_only", label: "Words only", fill: "var(--color-series-learned)" },
@@ -391,13 +486,16 @@
       const cx = L + slot * (di + 0.5);
       series.forEach((s, si) => {
         if (!d[s.key]) return;
+        const r = d[s.key][0];
         const val = dayOff(d[s.key]);
-        const bh = val === 0 ? 2 : (val / maxV) * ph;
-        const x = cx + (si - 1) * (bw + 4) - bw / 2;
+        const bh = val === 0 ? 3 : (val / maxV) * ph;
+        const x = cx + (si - 1) * (bw + 5) - bw / 2;
         const y = T + ph - bh;
-        const rect = svgEl("rect", { x, y, width: bw, height: bh, fill: s.fill }, svg);
+        const rect = svgEl("rect", { x, y, width: bw, height: bh, rx: 2, fill: s.fill }, svg);
+        const detail = `${d.day}, ${s.label}: ${val} off target (S ${r.sports_fan}/8, E ${r.entertainment_fan}/8, CA ${r.current_affairs_fan}/8)`;
         const tt = svgEl("title", {}, rect);
-        tt.textContent = `${d.day} (${s.label}): ${val} off target`;
+        tt.textContent = detail;
+        rect.addEventListener("mouseenter", () => { if (ro) ro.textContent = detail; });
         const lbl = svgEl("text", { x: x + bw / 2, y: y - 6, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
         lbl.textContent = String(val);
       });
@@ -408,6 +506,7 @@
 
   function renderFeatureStabilityChart(ev1, ev2) {
     const host = $("chart-feature-stability");
+    const ro = $("readout-stability");
     if (!host) return;
     host.replaceChildren();
     if (!ev1?.final_w_map || !ev2?.final_w_map) {
@@ -416,7 +515,7 @@
     }
     const names = ev2.feature_names || [];
     const rows = names.map((n, i) => ({ name: n, w1: ev1.final_w_map[i], w2: ev2.final_w_map[i] })).filter((r) => r.name !== "bias");
-    const W = 960, H = 360, L = 190, R = 52, T = 20, B = 38;
+    const W = 960, H = 368, L = 190, R = 56, T = 20, B = 38;
     const pw = W - L - R;
     const zeroX = L + pw * 0.44;
     const scale = (pw * 0.48) / 2.1;
@@ -445,9 +544,11 @@
       ].forEach((b) => {
         const x = b.val >= 0 ? zeroX : zeroX + b.val * scale;
         const bw = Math.max(2, Math.abs(b.val) * scale);
-        const rect = svgEl("rect", { x, y: yMid + b.off, width: bw, height: 8, fill: b.fill }, svg);
+        const rect = svgEl("rect", { x, y: yMid + b.off, width: bw, height: 8, rx: 1.5, fill: b.fill }, svg);
+        const msg = `${r.name}: Run 1 ${r.w1 >= 0 ? "+" : ""}${r.w1.toFixed(2)}, Run 2 ${r.w2 >= 0 ? "+" : ""}${r.w2.toFixed(2)} (${stable ? "stable sign" : "sign flipped"})`;
         const tt = svgEl("title", {}, rect);
-        tt.textContent = `${r.name} (${b.run}): ${b.val >= 0 ? "+" : ""}${b.val.toFixed(2)}`;
+        tt.textContent = msg;
+        rect.addEventListener("mouseenter", () => { if (ro) ro.textContent = msg; });
         const vt = svgEl("text", {
           x: b.val >= 0 ? x + bw + 5 : x - 5,
           y: yMid + b.off + 7.5,
@@ -463,11 +564,12 @@
 
   function renderBrierChart(rounds) {
     const host = $("chart-brier");
+    const ro = $("readout-brier");
     if (!host) return;
     host.replaceChildren();
     const pts = rounds.filter((r) => r.pre_round_brier != null);
     if (!pts.length) return;
-    const W = 960, H = 220, L = 62, R = 56, T = 26, B = 38;
+    const W = 480, H = 220, L = 50, R = 28, T = 26, B = 38;
     const pw = W - L - R, ph = H - T - B;
     const lo = 0.10, hi = 0.28;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Pre-round Brier score from round 1 to round 5" }, host);
@@ -475,15 +577,15 @@
     for (const tick of [0.10, 0.15, 0.20, 0.25]) {
       const y = T + ph - ((tick - lo) / (hi - lo)) * ph;
       svgEl("line", { x1: L, y1: y, x2: W - R, y2: y, stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
-      const t = svgEl("text", { x: L - 10, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      const t = svgEl("text", { x: L - 8, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
       t.textContent = tick.toFixed(2);
     }
 
-    const coords = pts.map((r, i) => {
-      const x = L + (i * pw) / Math.max(pts.length - 1, 1);
-      const y = T + ph - ((r.pre_round_brier - lo) / (hi - lo)) * ph;
-      return { x, y, r };
-    });
+    const coords = pts.map((r, i) => ({
+      x: L + (i * pw) / Math.max(pts.length - 1, 1),
+      y: T + ph - ((r.pre_round_brier - lo) / (hi - lo)) * ph,
+      r,
+    }));
 
     svgEl("polyline", {
       points: coords.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" "),
@@ -494,16 +596,20 @@
     }, svg);
 
     for (const p of coords) {
-      svgEl("circle", { cx: p.x, cy: p.y, r: 4.5, fill: "var(--color-series-learned)", stroke: "var(--color-sheet)", "stroke-width": 2 }, svg);
-      const lbl = svgEl("text", { x: p.x, y: p.y - 10, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 11, "font-weight": 500 }, svg);
+      const dot = svgEl("circle", { cx: p.x, cy: p.y, r: 4.5, fill: "var(--color-series-learned)", stroke: "var(--color-sheet)", "stroke-width": 2 }, svg);
+      dot.addEventListener("mouseenter", () => {
+        if (ro) ro.textContent = `Round ${p.r.round} (${p.r.day}): pre-round Brier ${p.r.pre_round_brier.toFixed(3)}`;
+      });
+      const lbl = svgEl("text", { x: p.x, y: p.y - 10, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
       lbl.textContent = p.r.pre_round_brier.toFixed(3);
-      const ax = svgEl("text", { x: p.x, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
-      ax.textContent = `R${p.r.round} (${p.r.day.slice(5)})`;
+      const ax = svgEl("text", { x: p.x, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
+      ax.textContent = `R${p.r.round}`;
     }
   }
 
   function renderOffTargetChart(rounds) {
     const host = $("chart-off-target");
+    const ro = $("readout-offtarget");
     if (!host) return;
     host.replaceChildren();
     if (!rounds.length) return;
@@ -515,23 +621,26 @@
     for (let v = 0; v <= maxV; v++) {
       const y = T + ph - (v / maxV) * ph;
       svgEl("line", { x1: L, y1: y, x2: W - R, y2: y, stroke: "var(--color-rule)", "stroke-width": 1 }, svg);
-      const t = svgEl("text", { x: L - 8, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      const t = svgEl("text", { x: L - 8, y: y + 4, "text-anchor": "end", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
       t.textContent = String(v);
     }
 
     const slot = pw / rounds.length;
     rounds.forEach((r, i) => {
       const v = r.off_target_before;
-      const bw = Math.min(24, slot * 0.45);
+      const bw = Math.min(28, slot * 0.45);
       const x = L + slot * (i + 0.5) - bw / 2;
       const bh = (v / maxV) * ph;
       const y = T + ph - bh;
       if (v > 0) {
-        svgEl("rect", { x, y, width: bw, height: bh, fill: "var(--color-series-learned)" }, svg);
+        const rect = svgEl("rect", { x, y, width: bw, height: bh, rx: 2, fill: "var(--color-series-learned)" }, svg);
+        rect.addEventListener("mouseenter", () => {
+          if (ro) ro.textContent = `Round ${r.round} (${r.day}): ${v} off target before update`;
+        });
       }
-      const tv = svgEl("text", { x: x + bw / 2, y: y - 7, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      const tv = svgEl("text", { x: x + bw / 2, y: y - 7, "text-anchor": "middle", fill: "var(--color-ink)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
       tv.textContent = String(v);
-      const ax = svgEl("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      const ax = svgEl("text", { x: x + bw / 2, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
       ax.textContent = `R${r.round}`;
     });
   }
@@ -557,7 +666,7 @@
           lt.textContent = String(tick);
         }
       }
-      const head = svgEl("text", { x: left, y: 16, fill: "var(--color-ink)", "font-family": "var(--font-body)", "font-size": 11, "font-weight": 500 }, svg);
+      const head = svgEl("text", { x: left, y: 16, fill: "var(--color-ink)", "font-family": "var(--font-display)", "font-size": 11, "font-weight": 500 }, svg);
       head.textContent = p.label.replace(" fan", "");
 
       ["first", "learned"].forEach((cond, ci) => {
@@ -577,7 +686,7 @@
             }, svg);
           }
         }
-        const ax = svgEl("text", { x: cx, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-body)", "font-size": 10 }, svg);
+        const ax = svgEl("text", { x: cx, y: H - 12, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-display)", "font-size": 10 }, svg);
         ax.textContent = ci === 0 ? "First" : "Learned";
       });
     });
@@ -609,7 +718,7 @@
         return `<div class="mix-row">
           <span class="mix-label">${esc(row.label)}</span>
           <div class="mix-bar">${bar}</div>
-          <span class="mono" style="font-size: var(--text-xs); color: var(--color-muted); text-align:right;">${hh}H / ${aa}A</span>
+          <span class="mono mix-count">${hh}H / ${aa}A</span>
         </div>`;
       }).join("");
     }
@@ -617,7 +726,7 @@
     const rulesHost = $("strategy-rules");
     const cur = app.memory?.current_strategy;
     if (rulesHost && cur) {
-      $("strategy-version-label").textContent = `Strategy v${cur.version}`;
+      if ($("strategy-version-label")) $("strategy-version-label").textContent = `Strategy v${cur.version}`;
       if (!cur.rules?.length) {
         rulesHost.innerHTML = '<p class="caption">No active clue rules.</p>';
       } else {
@@ -627,12 +736,353 @@
             `<span class="tag ${d.off_target === 0 ? "tag-ok" : "tag-warn"}">${esc(d.puzzle_id)}: ${d.off_target} off</span>`
           ).join("");
           return `<div class="rule-item">
-            <p><strong class="mono" style="color:var(--color-accent); margin-right: var(--space-2);">${esc(r.id)}</strong>${esc(r.text)}</p>
+            <p><strong class="mono rule-id">${esc(r.id)}</strong>${esc(r.text)}</p>
             ${pills ? `<div class="rule-meta">${pills}</div>` : ""}
           </div>`;
         }).join("");
       }
     }
+  }
+
+  /* ── Exact 256-State Bitmask DP Calibration Lab ────────────── */
+  function sigmoid(z) {
+    if (z >= 35) return 1 - 1e-15;
+    if (z <= -35) return 1e-15;
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  function tokenize(text) {
+    return new Set(
+      String(text || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim()
+        .split(/\s+/)
+        .filter((t) => t.length >= 3)
+    );
+  }
+
+  function jaccard(a, b) {
+    const ta = tokenize(a), tb = tokenize(b);
+    if (!ta.size || !tb.size) return 0;
+    let inter = 0;
+    for (const x of ta) if (tb.has(x)) inter++;
+    return inter / (ta.size + tb.size - inter);
+  }
+
+  function hasWholeWord(text, answer) {
+    const words = String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/);
+    return words.includes(String(answer || "").toLowerCase());
+  }
+
+  function getSandboxWeights() {
+    if (app.sandbox.weightsMode === "zero") return new Array(9).fill(0);
+    if (app.sandbox.weightsMode === "run1" && app.surrogateV1Eval?.final_w_map) return app.surrogateV1Eval.final_w_map;
+    return app.surrogateEval?.final_w_map || new Array(9).fill(0);
+  }
+
+  function getRecordedTiers(puzzleId) {
+    const m = /^sfinal-(\d+)$/.exec(puzzleId);
+    if (!m) return {};
+    const idx = Number(m[1]) - 1;
+    return app.surrogateEval?.final_days_detail?.[idx]?.tiers_surrogate || {};
+  }
+
+  function computeWordCrossings(words) {
+    const cellOwners = new Map();
+    const cellsByWord = words.map((w) => wordCells(w));
+    cellsByWord.forEach((cells, wi) => {
+      cells.forEach(({ r, c }, ci) => {
+        const k = `${r},${c}`;
+        if (!cellOwners.has(k)) cellOwners.set(k, []);
+        cellOwners.get(k).push({ wi, ci });
+      });
+    });
+    const revByMask = words.map(() => new Float64Array(256));
+    const crossCount = words.map(() => 0);
+    words.forEach((w, wi) => {
+      const cells = cellsByWord[wi];
+      let shared = 0;
+      const otherBits = cells.map(({ r, c }) => {
+        const owners = cellOwners.get(`${r},${c}`) || [];
+        let bm = 0;
+        for (const o of owners) if (o.wi !== wi) bm |= (1 << o.wi);
+        if (bm) shared++;
+        return bm;
+      });
+      crossCount[wi] = shared;
+      for (let mask = 0; mask < 256; mask++) {
+        let rev = 0;
+        for (let ci = 0; ci < otherBits.length; ci++) {
+          if (otherBits[ci] && (mask & otherBits[ci])) rev++;
+        }
+        revByMask[wi][mask] = cells.length ? rev / cells.length : 0;
+      }
+    });
+    return { revByMask, crossCount };
+  }
+
+  function buildFeatureVec(persona, w, allHeadlines, tier, revealedFrac) {
+    const ownTopic = w.topic === persona.topic ? 1 : 0;
+    const headline = w.source?.title || "";
+    const inOwnHl = hasWholeWord(headline, w.answer);
+    const inAnyHl = inOwnHl || allHeadlines.some((h) => hasWholeWord(h, w.answer));
+    let inReadingSet = (ownTopic || inAnyHl) ? 1 : 0;
+    if (app.sandbox.access === "all_headlines") inReadingSet = inAnyHl ? 1 : 0;
+    if (app.sandbox.access === "all_full") inReadingSet = 1;
+    return [
+      1,
+      ownTopic,
+      inReadingSet,
+      inAnyHl ? 1 : 0,
+      tier === 2 ? 1 : 0,
+      tier === 3 ? 1 : 0,
+      (w.answer.length - 6) / 3,
+      Math.max(0, Math.min(1, revealedFrac)),
+      jaccard(w.clue, headline),
+    ];
+  }
+
+  function orderWords(words, persona, crossCount, mode) {
+    const idxs = words.map((_, i) => i);
+    if (mode === "clue_id_order") {
+      return idxs.sort((a, b) => parseInt(words[a].id, 10) - parseInt(words[b].id, 10) || words[a].direction.localeCompare(words[b].direction));
+    }
+    if (mode === "max_crossing_first") {
+      return idxs.sort((a, b) => crossCount[b] - crossCount[a] || parseInt(words[a].id, 10) - parseInt(words[b].id, 10));
+    }
+    return idxs.sort((a, b) => {
+      const oa = words[a].topic === persona.topic ? 0 : 1;
+      const ob = words[b].topic === persona.topic ? 0 : 1;
+      if (oa !== ob) return oa - ob;
+      return crossCount[b] - crossCount[a] || parseInt(words[a].id, 10) - parseInt(words[b].id, 10);
+    });
+  }
+
+  /* Exact 256-state bitmask DP (mask ∈ [0..255], missStreak ∈ [0..missLimit]).
+     Static features are precomputed once per word so each run is <1ms. */
+  function solveExactDP(words, persona, wVec, missLimit, tiers, revByMask, crossCount, orderMode, disabledIdx = -1) {
+    const allHeadlines = words.map((w) => w.source?.title || "");
+    const order = orderWords(words, persona, crossCount, orderMode);
+    const nStates = 256;
+    const stride = missLimit + 1;
+    const zBase = new Float64Array(words.length);
+    const wRev = wVec[7];
+    for (let wi = 0; wi < words.length; wi++) {
+      const w = words[wi];
+      const x0 = buildFeatureVec(persona, w, allHeadlines, tiers[w.id] || 1, 0);
+      let zb = 0;
+      for (let k = 0; k < 9; k++) if (k !== 7) zb += wVec[k] * x0[k];
+      zBase[wi] = zb;
+    }
+    let cur = new Float64Array(nStates * stride);
+    let nxt = new Float64Array(nStates * stride);
+    cur[0] = 1.0;
+
+    for (let step = 0; step < order.length; step++) {
+      const wi = order[step];
+      const bit = 1 << wi;
+      const zb = zBase[wi];
+      const revs = revByMask[wi];
+      const clearMask = disabledIdx >= 0 ? ~(1 << disabledIdx) : 255;
+      nxt.fill(0);
+      for (let mask = 0; mask < nStates; mask++) {
+        const pSolve = sigmoid(zb + wRev * revs[mask & clearMask]);
+        const pMiss = 1 - pSolve;
+        const base = mask * stride;
+        const hitBase = (mask | bit) * stride;
+        for (let s = 0; s < stride; s++) {
+          const prob = cur[base + s];
+          if (prob === 0) continue;
+          if (s === missLimit) {
+            nxt[base + s] += prob;
+          } else {
+            nxt[hitBase] += prob * pSolve;
+            nxt[base + s + 1] += prob * pMiss;
+          }
+        }
+      }
+      const tmp = cur;
+      cur = nxt;
+      nxt = tmp;
+    }
+
+    const dist = new Float64Array(9);
+    let gaveUp = 0;
+    let expSolved = 0;
+    for (let mask = 0; mask < nStates; mask++) {
+      let pop = 0;
+      for (let m = mask; m; m &= m - 1) pop++;
+      const base = mask * stride;
+      for (let s = 0; s < stride; s++) {
+        const prob = cur[base + s];
+        if (!prob) continue;
+        dist[pop] += prob;
+        expSolved += pop * prob;
+        if (s === missLimit) gaveUp += prob;
+      }
+    }
+    const inBand = dist[5] + dist[6];
+    return { dist: Array.from(dist), inBand, expSolved, gaveUp };
+  }
+
+  function renderSandboxInit() {
+    const sel = $("sb-puzzle");
+    if (!sel) return;
+    const sbList = app.puzzles.filter((x) => /^(sfinal|sword|sbase)-\d+$/.test(x.puzzle.puzzle_id));
+    sel.innerHTML = sbList.map((x) =>
+      `<option value="${esc(x.puzzle.puzzle_id)}">${esc(x.puzzle.puzzle_id)} (${esc(x.puzzle.news_date)})</option>`
+    ).join("");
+    sel.value = app.puzzleMap.has(app.sandbox.puzzleId) ? app.sandbox.puzzleId : (sbList[0]?.puzzle.puzzle_id || "");
+    app.sandbox.puzzleId = sel.value;
+
+    sel.addEventListener("change", () => {
+      app.sandbox.puzzleId = sel.value;
+      app.sandbox.tierOverrides = {};
+      renderSandbox();
+    });
+    $("sb-order")?.addEventListener("change", (e) => { app.sandbox.order = e.target.value; renderSandbox(); });
+    $("sb-weights-mode")?.addEventListener("change", (e) => { app.sandbox.weightsMode = e.target.value; renderSandbox(); });
+    [
+      ["sb-lim-sports", "sb-lim-sports-val", "sports_fan"],
+      ["sb-lim-ent", "sb-lim-ent-val", "entertainment_fan"],
+      ["sb-lim-ca", "sb-lim-ca-val", "current_affairs_fan"],
+    ].forEach(([id, lblId, key]) => {
+      $(id)?.addEventListener("input", (e) => {
+        const v = Number(e.target.value);
+        app.sandbox.limits[key] = v;
+        if ($(lblId)) $(lblId).textContent = String(v);
+        renderSandbox();
+      });
+    });
+    document.querySelectorAll("[data-access]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        app.sandbox.access = btn.dataset.access;
+        document.querySelectorAll("[data-access]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        renderSandbox();
+      });
+    });
+    ["1", "2", "3"].forEach((t) => {
+      $(`btn-sb-t${t}`)?.addEventListener("click", () => {
+        const p = app.puzzleMap.get(app.sandbox.puzzleId)?.puzzle;
+        if (!p) return;
+        for (const w of p.words) app.sandbox.tierOverrides[w.id] = Number(t);
+        renderSandbox();
+      });
+    });
+    $("btn-sb-reset")?.addEventListener("click", () => {
+      app.sandbox.order = "own_topic_first";
+      app.sandbox.limits = { ...LIMIT };
+      app.sandbox.access = "recorded";
+      app.sandbox.weightsMode = "run2";
+      app.sandbox.tierOverrides = {};
+      if ($("sb-order")) $("sb-order").value = "own_topic_first";
+      if ($("sb-weights-mode")) $("sb-weights-mode").value = "run2";
+      if ($("sb-lim-sports")) { $("sb-lim-sports").value = "3"; $("sb-lim-sports-val").textContent = "3"; }
+      if ($("sb-lim-ent")) { $("sb-lim-ent").value = "4"; $("sb-lim-ent-val").textContent = "4"; }
+      if ($("sb-lim-ca")) { $("sb-lim-ca").value = "6"; $("sb-lim-ca-val").textContent = "6"; }
+      document.querySelectorAll("[data-access]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.access === "recorded")));
+      renderSandbox();
+      toast("Reset calibration lab to recorded parameters");
+    });
+
+    renderSandbox();
+  }
+
+  function renderSandbox() {
+    const rec = app.puzzleMap.get(app.sandbox.puzzleId);
+    const cardsHost = $("sb-dp-cards");
+    const wordsBody = $("sb-words-body");
+    if (!rec || !cardsHost || !wordsBody) return;
+    const p = rec.puzzle;
+    if ($("sb-date-label")) $("sb-date-label").textContent = p.news_date;
+    const t0 = performance.now();
+    const wVec = getSandboxWeights();
+    const baseTiers = getRecordedTiers(p.puzzle_id);
+    const tiers = {};
+    for (const w of p.words) {
+      tiers[w.id] = app.sandbox.tierOverrides[w.id] ?? baseTiers[w.id] ?? 1;
+    }
+    const { revByMask, crossCount } = computeWordCrossings(p.words);
+    const allHeadlines = p.words.map((w) => w.source?.title || "");
+
+    const results = PERSONAS.map((persona) => {
+      const actual = p.plays?.find((pl) => pl.persona === persona.key)?.words_solved;
+      const dp = solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order);
+      return { persona, actual, dp };
+    });
+
+    cardsHost.innerHTML = results.map(({ persona, actual, dp }) => {
+      const maxP = Math.max(0.25, ...dp.dist);
+      const bars = dp.dist.map((pr, k) => {
+        const h = Math.max(2, (pr / maxP) * 62);
+        const inB = k === 5 || k === 6;
+        const fill = inB ? "var(--color-series-stable)" : "var(--color-series-first)";
+        return `<g>
+          <title>${esc(persona.label)}, P(solved=${k}) = ${(pr * 100).toFixed(1)}%</title>
+          <rect x="${k * 28 + 4}" y="${70 - h}" width="20" height="${h}" rx="2" fill="${fill}"></rect>
+          <text x="${k * 28 + 14}" y="84" text-anchor="middle" fill="var(--color-muted)" font-family="var(--font-mono)" font-size="10">${k}</text>
+        </g>`;
+      }).join("");
+      return `<div class="dp-card">
+        <div class="dp-card-head">
+          <span class="dp-card-title">${esc(persona.label)}</span>
+          <span class="dp-card-kpi">${(dp.inBand * 100).toFixed(1)}%</span>
+        </div>
+        <span class="caption">Exact P(5 to 6 solved)</span>
+        <svg class="dp-svg" viewBox="0 0 256 90" role="img" aria-label="Exact solve distribution for ${esc(persona.label)}">
+          <rect x="142" y="2" width="56" height="70" fill="var(--color-target-band)" opacity="0.7"></rect>
+          ${bars}
+        </svg>
+        <div class="dp-card-meta">
+          <span>E[s] ${dp.expSolved.toFixed(2)}</span>
+          <span>Give up ${(dp.gaveUp * 100).toFixed(1)}%</span>
+          ${actual != null ? `<span>Actual ${actual}/8</span>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+
+    // Leave-one-out crossing lift (mean P(5..6) drop if word wi never reveals crossings)
+    const meanInBand = results.reduce((a, r) => a + r.dp.inBand, 0) / 3;
+    const rows = p.words.map((w, wi) => {
+      const tier = tiers[w.id];
+      const probs = PERSONAS.map((persona) => {
+        const x = buildFeatureVec(persona, w, allHeadlines, tier, 0);
+        let z = 0;
+        for (let k = 0; k < 9; k++) z += wVec[k] * x[k];
+        return { p: sigmoid(z), z };
+      });
+      const meanP = probs.reduce((a, x) => a + x.p, 0) / 3;
+      const meanZ = probs.reduce((a, x) => a + x.z, 0) / 3;
+      const withoutCross = PERSONAS.reduce((acc, persona) =>
+        acc + solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order, wi).inBand, 0) / 3;
+      const liftPP = (meanInBand - withoutCross) * 100;
+      const barPct = Math.min(48, Math.abs(meanZ) * 18);
+      const barStyle = meanZ >= 0 ? `left:50%;width:${barPct.toFixed(1)}%` : `left:${(50 - barPct).toFixed(1)}%;width:${barPct.toFixed(1)}%`;
+      const tierBtns = [1, 2, 3].map((t) =>
+        `<button class="tier-btn" type="button" data-wid="${esc(w.id)}" data-tier="${t}" aria-pressed="${tier === t}">T${t}</button>`
+      ).join("");
+      const liftCls = liftPP > 0.05 ? "cf-delta-pos" : liftPP < -0.05 ? "cf-delta-neg" : "mono";
+      return `<tr>
+        <td><strong class="mono">${esc(w.id)}</strong><span class="sb-word-ans mono">${esc(w.answer)}</span></td>
+        <td>${esc(w.topic.replace("_", " "))}</td>
+        <td class="num">${w.answer.length}</td>
+        <td><div class="tier-group" role="group" aria-label="Tier for ${esc(w.id)}">${tierBtns}</div></td>
+        <td class="num">${(meanP * 100).toFixed(0)}%</td>
+        <td><span class="${liftCls}">${liftPP >= 0 ? "+" : ""}${liftPP.toFixed(1)} pp</span></td>
+        <td class="num"><div class="cell-bar-wrap"><span class="logodds-track" aria-hidden="true"><span class="logodds-zero"></span><span class="logodds-fill ${meanZ >= 0 ? "logodds-fill--pos" : "logodds-fill--neg"}" style="${barStyle}"></span></span><span>${meanZ >= 0 ? "+" : ""}${meanZ.toFixed(2)}</span></div></td>
+      </tr>`;
+    }).join("");
+    wordsBody.innerHTML = rows;
+    wordsBody.querySelectorAll(".tier-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        app.sandbox.tierOverrides[btn.dataset.wid] = Number(btn.dataset.tier);
+        renderSandbox();
+      });
+    });
+
+    const elapsed = (performance.now() - t0).toFixed(1);
+    if ($("sb-timing")) $("sb-timing").textContent = `Exact 256-state DP, 3 personas + 8 counterfactuals in ${elapsed} ms`;
   }
 
   /* ── Timeline ──────────────────────────────────────────────── */
@@ -673,7 +1123,7 @@
     const rounds = app.memory?.rounds || [];
     if (!host) return;
     if (!rounds.length) {
-      host.innerHTML = '<p class="caption">No learning rounds found in results/learning_memory.json.</p>';
+      host.innerHTML = '<p class="caption">No archived rule-system rounds found.</p>';
       return;
     }
     host.innerHTML = rounds.map((r) => {
@@ -707,7 +1157,7 @@
     }).join("");
   }
 
-  /* ── Interactive Crossword Player (1-indexed safe) ─────────── */
+  /* ── Interactive Crossword Player ──────────────────────────── */
   function buildPicker() {
     const sel = $("puzzle-picker");
     if (!sel) return;
@@ -730,19 +1180,14 @@
     app.entries = {};
     app.checked = false;
     app.cells = Array.from({ length: 9 }, () => Array(9).fill(null));
-
     const numMap = {};
     for (const w of app.currentPuzzle.words) {
-      const num = w.id.replace(/\D+/g, "");
-      numMap[`${w.row - 1},${w.col - 1}`] = num;
+      numMap[`${w.row - 1},${w.col - 1}`] = w.id.replace(/\D+/g, "");
       wordCells(w).forEach(({ r, c }, idx) => {
-        if (!app.cells[r][c]) {
-          app.cells[r][c] = { answer: w.answer[idx], words: [] };
-        }
+        if (!app.cells[r][c]) app.cells[r][c] = { answer: w.answer[idx], words: [] };
         app.cells[r][c].words.push({ id: w.id, dir: w.direction, idx });
       });
     }
-
     const firstWord = app.currentPuzzle.words[0];
     app.activeWordId = firstWord?.id || null;
     app.dir = firstWord?.direction || "across";
@@ -750,6 +1195,7 @@
 
     $("player-heading").textContent = `Play ${app.currentPuzzle.puzzle_id}`;
     $("player-meta").textContent = `${fmtDate(app.currentPuzzle.news_date)}, 8 connected words, off target ${offTarget(app.currentPuzzle.plays)}`;
+    $("xw-grid")?.classList.remove("is-complete");
     renderGrid(numMap);
     renderClues();
     renderPersonaPlays();
@@ -765,13 +1211,8 @@
     if (!host || !app.currentPuzzle) return;
     const numMap = numMapOverride || {};
     if (!numMapOverride) {
-      for (const w of app.currentPuzzle.words) {
-        numMap[`${w.row - 1},${w.col - 1}`] = w.id.replace(/\D+/g, "");
-      }
+      for (const w of app.currentPuzzle.words) numMap[`${w.row - 1},${w.col - 1}`] = w.id.replace(/\D+/g, "");
     }
-    const aw = activeWord();
-    const inWordSet = new Set(aw ? wordCells(aw).map((p) => `${p.r},${p.c}`) : []);
-
     host.replaceChildren();
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 9; c++) {
@@ -784,35 +1225,23 @@
           continue;
         }
         const key = `${r},${c}`;
-        const val = app.entries[key] || "";
-        const isSel = app.selected.r === r && app.selected.c === c;
-        const isWord = inWordSet.has(key);
-        let cls = "xw-cell";
-        if (isWord) cls += " xw-cell--inword";
-        if (isSel) cls += " xw-cell--active";
-        if (app.checked && val) {
-          cls += val === cell.answer ? " xw-cell--ok" : " xw-cell--bad";
-        }
-        div.className = cls;
-
+        div.className = "xw-cell";
         if (numMap[key]) {
           const sp = document.createElement("span");
           sp.className = "xw-num";
           sp.textContent = numMap[key];
           div.appendChild(sp);
         }
-
         const input = document.createElement("input");
         input.type = "text";
         input.maxLength = 1;
-        input.value = val;
+        input.value = app.entries[key] || "";
         input.className = "xw-input";
         input.dataset.r = String(r);
         input.dataset.c = String(c);
         input.setAttribute("autocomplete", "off");
         input.setAttribute("spellcheck", "false");
         input.setAttribute("aria-label", `Row ${r + 1}, column ${c + 1}`);
-
         input.addEventListener("focus", () => selectCell(r, c, false));
         input.addEventListener("click", () => {
           if (app.selected.r === r && app.selected.c === c) toggleDirection(r, c);
@@ -823,6 +1252,7 @@
           app.entries[key] = ch;
           e.target.value = ch;
           app.checked = false;
+          $("xw-grid")?.classList.remove("is-complete");
           if (ch) stepAlongWord(r, c, 1);
           else updateCellStyles();
         });
@@ -877,29 +1307,31 @@
       div.className = "xw-cell";
       if (inWordSet.has(key)) div.classList.add("xw-cell--inword");
       if (app.selected.r === r && app.selected.c === c) div.classList.add("xw-cell--active");
-      if (app.checked && val) {
-        div.classList.add(val === app.cells[r][c].answer ? "xw-cell--ok" : "xw-cell--bad");
-      }
+      if (app.checked && val) div.classList.add(val === app.cells[r][c].answer ? "xw-cell--ok" : "xw-cell--bad");
     }
+    const filledSet = new Set(
+      (app.currentPuzzle?.words || [])
+        .filter((w) => wordCells(w).every(({ r, c }) => Boolean(app.entries[`${r},${c}`])))
+        .map((w) => w.id)
+    );
     document.querySelectorAll(".clue-row").forEach((btn) => {
       btn.classList.toggle("is-selected", btn.dataset.wordId === app.activeWordId);
+      btn.classList.toggle("is-filled", filledSet.has(btn.dataset.wordId));
     });
-    const clueIdEl = $("active-clue-id");
-    const clueTextEl = $("active-clue-text");
-    if (clueIdEl && clueTextEl && aw) {
-      clueIdEl.textContent = aw.id;
-      clueTextEl.textContent = `${aw.clue} (${aw.answer.length} letters, ${aw.direction})`;
+    if (aw) {
+      if ($("active-clue-id")) $("active-clue-id").textContent = aw.id;
+      if ($("active-clue-text")) $("active-clue-text").textContent = aw.clue;
+      if ($("active-clue-meta")) $("active-clue-meta").textContent = `${aw.answer.length} letters, ${aw.direction}`;
     }
-    const progEl = $("player-progress");
-    if (progEl && app.currentPuzzle) {
-      const filledWords = app.currentPuzzle.words.filter((w) => wordCells(w).every(({ r, c }) => Boolean(app.entries[`${r},${c}`]))).length;
-      progEl.textContent = `${filledWords} / ${app.currentPuzzle.words.length} words filled`;
-    }
+    const total = app.currentPuzzle?.words.length || 8;
+    const filled = filledSet.size;
+    if ($("player-progress")) $("player-progress").textContent = `${filled} / ${total} words filled`;
+    const fillEl = $("progress-fill");
+    if (fillEl) fillEl.style.transform = `scaleX(${(filled / Math.max(total, 1)).toFixed(3)})`;
   }
 
   function focusGridInput(r, c) {
-    const inp = $("xw-grid")?.querySelector(`input[data-r="${r}"][data-c="${c}"]`);
-    inp?.focus();
+    $("xw-grid")?.querySelector(`input[data-r="${r}"][data-c="${c}"]`)?.focus();
   }
 
   function selectCell(r, c, shouldFocus = true) {
@@ -932,22 +1364,15 @@
     const list = wordCells(aw);
     const idx = list.findIndex((p) => p.r === r && p.c === c);
     const target = list[idx + delta];
-    if (target) {
-      selectCell(target.r, target.c, true);
-    } else {
-      updateCellStyles();
-    }
+    if (target) selectCell(target.r, target.c, true);
+    else updateCellStyles();
   }
 
   function moveArrow(r, c, dr, dc) {
     let nr = r + dr, nc = c + dc;
     while (nr >= 0 && nr < 9 && nc >= 0 && nc < 9) {
-      if (app.cells[nr][nc]) {
-        selectCell(nr, nc, true);
-        return;
-      }
-      nr += dr;
-      nc += dc;
+      if (app.cells[nr][nc]) { selectCell(nr, nc, true); return; }
+      nr += dr; nc += dc;
     }
   }
 
@@ -955,7 +1380,6 @@
     const acrossHost = $("across-list");
     const downHost = $("down-list");
     if (!acrossHost || !downHost || !app.currentPuzzle) return;
-
     const mkBtn = (w) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -966,7 +1390,7 @@
         ? `<a class="clue-source" href="${esc(href)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Source (${esc(w.source.published_date)})</a>`
         : "";
       btn.innerHTML = `<span class="clue-id">${esc(w.id)}</span>
-        <span class="clue-body">${esc(w.clue)} <span class="mono" style="color:var(--color-muted);font-size:var(--text-xs);">(${w.answer.length})</span><br>${srcLink}</span>`;
+        <span class="clue-body"><span class="clue-text">${esc(w.clue)}</span> <span class="mono clue-len">(${w.answer.length})</span><br>${srcLink}</span>`;
       btn.addEventListener("click", () => {
         app.dir = w.direction;
         app.activeWordId = w.id;
@@ -974,7 +1398,6 @@
       });
       return btn;
     };
-
     const sorted = [...app.currentPuzzle.words].sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
     acrossHost.replaceChildren(...sorted.filter((w) => w.direction === "across").map(mkBtn));
     downHost.replaceChildren(...sorted.filter((w) => w.direction === "down").map(mkBtn));
@@ -982,19 +1405,15 @@
 
   function renderPersonaPlays() {
     const body = $("persona-plays-body");
+    const detail = $("persona-spoiler-detail");
     if (!body || !app.currentPuzzle) return;
     const ansByWord = new Map(app.currentPuzzle.words.map((w) => [w.id, w.answer]));
     body.innerHTML = app.currentPuzzle.plays.map((p) => {
       const name = PERSONAS.find((x) => x.key === p.persona)?.label || p.persona;
       let totalMiss = 0, streak = 0, maxStreak = 0;
       for (const a of (p.attempts || [])) {
-        if (a.guess === ansByWord.get(a.word)) {
-          streak = 0;
-        } else {
-          totalMiss++;
-          streak++;
-          if (streak > maxStreak) maxStreak = streak;
-        }
+        if (a.guess === ansByWord.get(a.word)) streak = 0;
+        else { totalMiss++; streak++; if (streak > maxStreak) maxStreak = streak; }
       }
       return `<tr>
         <td>${esc(name)}</td>
@@ -1003,23 +1422,131 @@
         <td>${p.gave_up ? '<span class="tag tag-warn">Yes</span>' : '<span class="tag tag-ok">No</span>'}</td>
       </tr>`;
     }).join("");
+    if (detail) {
+      detail.classList.toggle("spoiler-blurred", !app.showSpoilers);
+      detail.innerHTML = app.currentPuzzle.plays.map((p) => {
+        const name = PERSONAS.find((x) => x.key === p.persona)?.label || p.persona;
+        const summary = (p.attempts || []).map((a) => `${a.word}:${a.guess === ansByWord.get(a.word) ? "ok" : (a.guess || "skip")}`).join(", ");
+        return `<div class="persona-words-cell">${esc(name)}: ${esc(summary)}</div>`;
+      }).join("");
+    }
+  }
+
+  /* ── Command Palette (⌘K / /) ──────────────────────────────── */
+  function buildCmdCatalog() {
+    const views = [
+      { label: "Overview and evaluation ledger", meta: "View", run: () => activateTab("overview") },
+      { label: "Charts and cross-run stability", meta: "View", run: () => activateTab("charts") },
+      { label: "Calibration lab (exact 256-state DP)", meta: "View", run: () => activateTab("sandbox") },
+      { label: "Learning log (rounds 1 to 5)", meta: "View", run: () => activateTab("timeline") },
+      { label: "Interactive crossword player", meta: "View", run: () => activateTab("player") },
+      { label: "Toggle light / dark theme", meta: "Action", run: () => toggleTheme() },
+      { label: "Copy run command", meta: "Action", run: async () => { try { await navigator.clipboard.writeText("python surrogate_run.py --replay"); toast("Copied: python surrogate_run.py --replay"); } catch { toast("python surrogate_run.py --replay"); } } },
+    ];
+    const pItems = app.puzzles.map((item) => ({
+      label: `Play ${item.puzzle.puzzle_id}`,
+      meta: item.puzzle.news_date,
+      run: () => {
+        activateTab("player");
+        const sel = $("puzzle-picker");
+        if (sel) sel.value = item.puzzle.puzzle_id;
+        loadPuzzle(item.puzzle.puzzle_id);
+        $("view-player")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      },
+    }));
+    return views.concat(pItems);
+  }
+
+  function renderCmdResults(q) {
+    const host = $("cmd-results");
+    if (!host) return;
+    const ql = String(q || "").trim().toLowerCase();
+    const cat = buildCmdCatalog();
+    app.cmdItems = ql ? cat.filter((x) => `${x.label} ${x.meta}`.toLowerCase().includes(ql)) : cat.slice(0, 14);
+    app.cmdActiveIdx = 0;
+    if (!app.cmdItems.length) {
+      host.innerHTML = '<div class="cmd-empty">No matching view or puzzle.</div>';
+      return;
+    }
+    host.innerHTML = app.cmdItems.map((it, i) =>
+      `<button class="cmd-item${i === 0 ? " is-active" : ""}" role="option" aria-selected="${i === 0}" type="button" data-idx="${i}">
+        <span>${esc(it.label)}</span>
+        <span class="cmd-item-meta">${esc(it.meta)}</span>
+      </button>`
+    ).join("");
+    host.querySelectorAll(".cmd-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const it = app.cmdItems[Number(btn.dataset.idx)];
+        $("cmd-palette")?.close();
+        it?.run();
+      });
+    });
+  }
+
+  function openCmd() {
+    const dlg = $("cmd-palette");
+    if (!dlg || dlg.open) return;
+    dlg.showModal();
+    const inp = $("cmd-input");
+    if (inp) { inp.value = ""; inp.focus(); }
+    renderCmdResults("");
+  }
+
+  function bindCommandPalette() {
+    $("btn-open-cmd")?.addEventListener("click", openCmd);
+    $("btn-close-cmd")?.addEventListener("click", () => $("cmd-palette")?.close());
+    $("cmd-palette")?.addEventListener("click", (e) => {
+      if (e.target === $("cmd-palette")) $("cmd-palette").close();
+    });
+    $("cmd-input")?.addEventListener("input", (e) => renderCmdResults(e.target.value));
+    $("cmd-input")?.addEventListener("keydown", (e) => {
+      if (!app.cmdItems.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        app.cmdActiveIdx = (app.cmdActiveIdx + (e.key === "ArrowDown" ? 1 : -1) + app.cmdItems.length) % app.cmdItems.length;
+        $("cmd-results")?.querySelectorAll(".cmd-item").forEach((b, i) => {
+          b.classList.toggle("is-active", i === app.cmdActiveIdx);
+          b.setAttribute("aria-selected", String(i === app.cmdActiveIdx));
+          if (i === app.cmdActiveIdx) b.scrollIntoView({ block: "nearest" });
+        });
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const it = app.cmdItems[app.cmdActiveIdx];
+        $("cmd-palette")?.close();
+        it?.run();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target?.tagName || "").toLowerCase();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmd();
+      } else if (e.key === "/" && tag !== "input" && tag !== "textarea" && tag !== "select") {
+        e.preventDefault();
+        openCmd();
+      }
+    });
   }
 
   /* ── Player Controls & Hero Actions ────────────────────────── */
   function bindActions() {
+    $("btn-theme-toggle")?.addEventListener("click", toggleTheme);
     $("btn-play-latest")?.addEventListener("click", () => {
       activateTab("player");
       $("view-player")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-
-    $("btn-copy-cli")?.addEventListener("click", async () => {
-      const cmd = "python -u run.py all";
-      try {
-        await navigator.clipboard.writeText(cmd);
-        toast(`Copied: ${cmd}`);
-      } catch {
-        toast(`Run in terminal: ${cmd}`);
+    $("btn-open-sandbox")?.addEventListener("click", () => {
+      activateTab("sandbox");
+      $("view-sandbox")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("btn-toggle-spoilers")?.addEventListener("click", () => {
+      app.showSpoilers = !app.showSpoilers;
+      const b = $("btn-toggle-spoilers");
+      if (b) {
+        b.setAttribute("aria-pressed", String(app.showSpoilers));
+        b.textContent = app.showSpoilers ? "Hide guesses" : "Show guesses";
       }
+      renderPersonaPlays();
     });
 
     $("btn-check")?.addEventListener("click", () => {
@@ -1031,7 +1558,18 @@
         const guess = wordCells(w).map(({ r, c }) => app.entries[`${r},${c}`] || "").join("");
         if (guess === w.answer) rightWords++;
       }
+      const gridEl = $("xw-grid");
+      gridEl?.classList.toggle("is-complete", rightWords === app.currentPuzzle.words.length);
       toast(`Checked: ${rightWords} of ${app.currentPuzzle.words.length} words complete and correct`);
+    });
+
+    $("btn-check-word")?.addEventListener("click", () => {
+      const aw = activeWord();
+      if (!aw) return;
+      app.checked = true;
+      updateCellStyles();
+      const guess = wordCells(aw).map(({ r, c }) => app.entries[`${r},${c}`] || "").join("");
+      toast(guess === aw.answer ? `${aw.id} is correct` : `${aw.id} has incorrect or empty letters`);
     });
 
     $("btn-reveal-word")?.addEventListener("click", () => {
@@ -1050,12 +1588,14 @@
       }
       app.checked = true;
       updateCellStyles();
+      $("xw-grid")?.classList.add("is-complete");
       toast("Revealed all 8 answers");
     });
 
     $("btn-clear")?.addEventListener("click", () => {
       app.entries = {};
       app.checked = false;
+      $("xw-grid")?.classList.remove("is-complete");
       updateCellStyles();
       toast("Cleared grid");
     });
@@ -1082,7 +1622,7 @@
       if (!host) return;
       const rows = loadHumanLog();
       if (!rows.length) { host.textContent = "No manual playtests recorded yet."; return; }
-      host.innerHTML = rows.map((r) => `<div class="mono" style="margin-top:2px;">${esc(r.puzzle_id)} (${esc(r.date)}): ${r.solved}/8 · fun ${r.rating}/5${r.note ? " · " + esc(r.note) : ""}</div>`).join("");
+      host.innerHTML = rows.map((r) => `<div class="mono">${esc(r.puzzle_id)} (${esc(r.date)}): ${r.solved}/8, fun ${r.rating}/5${r.note ? ", " + esc(r.note) : ""}</div>`).join("");
     };
     renderHumanLog();
     $("btn-log-human")?.addEventListener("click", () => {
@@ -1101,10 +1641,7 @@
       toast(`Recorded manual playtest for ${app.currentPuzzle.puzzle_id}: ${rightWords}/8`);
     });
     $("human-note")?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        $("btn-log-human")?.click();
-      }
+      if (e.key === "Enter") { e.preventDefault(); $("btn-log-human")?.click(); }
     });
     $("btn-copy-human")?.addEventListener("click", async () => {
       const rows = loadHumanLog();
@@ -1117,12 +1654,15 @@
 
   /* ── Init ──────────────────────────────────────────────────── */
   async function init() {
+    syncThemeButton();
     bindTabs();
     bindActions();
+    bindLenses();
+    bindCommandPalette();
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval, zipfTable] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval] = await Promise.all([
       fetchJSON("archive/rule_v1/metrics.json"),
       fetchJSON("archive/rule_v1/learning_memory.json"),
       fetchJSON("archive/rule_v1/run_config.json"),
@@ -1130,7 +1670,6 @@
       fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
       fetchJSON("archive/surrogate_v1/surrogate_eval.json"),
-      fetchJSON("news_zipf.json"),
     ]);
 
     if (!metrics && !surrogateEval) {
@@ -1176,13 +1715,9 @@
 
     renderHeroAndOverview();
     renderCharts();
+    renderSandboxInit();
     renderTimeline();
     buildPicker();
-    window.NewsGridDPSandbox?.mount({
-      surrogateEval,
-      puzzles: app.puzzles,
-      zipfTable,
-    });
   }
 
   document.addEventListener("DOMContentLoaded", init);

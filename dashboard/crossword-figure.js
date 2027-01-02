@@ -1,13 +1,5 @@
-/**
- * NewsGrid: isometric 9×9 crossword tray built from sfinal-6 (2027-01-01, hardened 6-day run).
- * Hovering lifts the clue run in a distance-staggered wave on the 700ms ease-out
- * curve; pressing a crossing toggles between Across and Down. No labels or fills.
- */
-const {
-  Cam, clamp, disposer, facing, fit, flatDot, mk, place, pointer,
-  prism, proj, put, register, rings, seg, solid,
-  tdone, tset, tval, tween, unproj,
-} = HL;
+/** NewsGrid: isometric sfinal-6 tray; hover lifts run, press flips crossing, lenses lift persona solves. */
+const { Cam, clamp, disposer, facing, fit, flatDot, mk, place, pointer, prism, proj, put, register, rings, seg, solid, tdone, tset, tval, tween, unproj } = HL;
 
 const GRID = [
   "C#SHARMA#", "U###R#O##", "S#J#R#T##", "TRINAMOOL", "O#O#K#R##",
@@ -19,6 +11,16 @@ const WORDS = [
   { id: "5D", dir: "d", r: 2, c: 2, len: 7 }, { id: "6A", dir: "a", r: 3, c: 0, len: 9 },
   { id: "7D", dir: "d", r: 5, c: 8, len: 4 }, { id: "8A", dir: "a", r: 8, c: 4, len: 5 },
 ];
+const PERSONA_SOLVES = {
+  sports_fan: ["2A", "3D", "4D", "6A"],
+  entertainment_fan: ["2A", "3D", "4D", "6A", "7D", "8A"],
+  current_affairs_fan: ["2A", "3D", "4D", "6A"],
+};
+const PERSONA_NAMES = {
+  sports_fan: "sports 4 / 8 solved",
+  entertainment_fan: "entertainment 6 / 8 solved",
+  current_affairs_fan: "current affairs 4 / 8 solved",
+};
 
 const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
 const REST_FOCUS = "6A";
@@ -82,11 +84,19 @@ function mount({ stage, svg, read }, value) {
   }
 
   const restAnchor = tiles.find((t) => t.members.some((m) => m.w.id === REST_FOCUS)) || tiles[0];
-  let activeWord = REST_FOCUS, activeAnchor = restAnchor, toggleIdx = 0;
+  let activeWord = REST_FOCUS, activeAnchor = restAnchor, activeLens = "rest", toggleIdx = 0;
+
+  function activeSet() {
+    if (activeLens !== "rest" && PERSONA_SOLVES[activeLens]) {
+      return new Set(PERSONA_SOLVES[activeLens]);
+    }
+    return activeWord ? new Set([activeWord]) : new Set();
+  }
 
   function applyHighlight() {
+    const hi = activeSet();
     for (const t of tiles) {
-      const hit = !!activeWord && t.members.some((m) => m.w.id === activeWord);
+      const hit = t.members.some((m) => hi.has(m.w.id));
       t.el.sil.classList.toggle("hi", hit);
       if (t.dot) t.dot.classList.toggle("m", !hit);
     }
@@ -104,6 +114,7 @@ function mount({ stage, svg, read }, value) {
   bag.add(B.unregister);
 
   function selectWord(wordId, anchorTile, now) {
+    activeLens = "rest";
     activeWord = wordId;
     activeAnchor = anchorTile;
     for (const t of tiles) {
@@ -117,7 +128,28 @@ function mount({ stage, svg, read }, value) {
     B.wake();
   }
 
+  function setPersonaLens(lens) {
+    const now = performance.now();
+    if (!lens || lens === "rest" || !PERSONA_SOLVES[lens]) {
+      selectWord(REST_FOCUS, restAnchor, now);
+      read.textContent = "rest";
+      return;
+    }
+    activeLens = lens;
+    activeWord = null;
+    const solved = new Set(PERSONA_SOLVES[lens]);
+    for (const t of tiles) {
+      const hit = t.members.some((m) => solved.has(m.w.id));
+      const dist = t.r + t.c;
+      tset(t.z, hit ? t.restZ + liftMax * 0.85 : t.restZ * 0.72, now, dist * 24);
+    }
+    applyHighlight();
+    read.textContent = PERSONA_NAMES[lens] || lens;
+    B.wake();
+  }
+
   function onMove(pt) {
+    if (activeLens !== "rest") return;
     const t = pickTile(pt);
     if (!t) { if (activeWord !== null) selectWord(null, null, performance.now()); return; }
     const chosen = t.members[toggleIdx % t.members.length].w.id;
@@ -132,6 +164,7 @@ function mount({ stage, svg, read }, value) {
   }
 
   function onLeave() {
+    if (activeLens !== "rest") return;
     toggleIdx = 0;
     selectWord(REST_FOCUS, restAnchor, performance.now());
   }
@@ -143,14 +176,15 @@ function mount({ stage, svg, read }, value) {
   bag.add(pointer(stage, { move: onMove, down: onDown, leave: onLeave }));
   bag.add(() => svg.replaceChildren());
   return {
-    set(v) { liftMax = clamp(v, 2, 16); if (activeWord) selectWord(activeWord, activeAnchor, performance.now()); },
+    set(v) { liftMax = clamp(v, 2, 16); if (activeLens !== "rest") setPersonaLens(activeLens); else if (activeWord) selectWord(activeWord, activeAnchor, performance.now()); },
+    setPersonaLens,
     destroy: bag.dispose,
   };
 }
 
 hairline({
   name: "newsgrid",
-  means: "Isometric 9×9 grid of sfinal-6 (2027-01-01): hover lifts the clue run, press toggles crossings.",
+  means: "Isometric 9×9 grid of sfinal-6 (2027-01-01): hover lifts the clue run, press toggles crossings, lenses show persona solves.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
   tour: [[284, 146], [217, 163], [167, 221], null],
