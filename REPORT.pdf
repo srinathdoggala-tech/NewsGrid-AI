@@ -6,7 +6,7 @@
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
 6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
-7 0 obj << /Length 15875 >> stream
+7 0 obj << /Length 15953 >> stream
 0.14 0.44 0.34 rg 36 774 540 3 re f
 BT
 0.11 0.10 0.09 rg
@@ -17,9 +17,9 @@ BT
 /F1 7.7 Tf 1 0 0 1 36 701.5999999999999 Tm (  unmodified check_puzzle.py. CI runs 11/11 test suites \(incl. AST isolation test_player_isolation.py\), $0 surrogate_run.py) Tj
 /F1 7.7 Tf 1 0 0 1 36 691.3999999999999 Tm (  --replay, retrieval_check.py, bench.py --fast, build_pdf.py, build_site.py, and JS syntax checks.) Tj
 /F1 7.7 Tf 1 0 0 1 36 681.1999999999998 Tm (- Dual-model split + AST-isolated blind player \(player.py\): Creator gemini-3.5-flash-lite != frozen blind player) Tj
-/F1 7.7 Tf 1 0 0 1 36 670.9999999999998 Tm (  gemini-3.1-flash-lite \(player_sha256 = 9c3b419cc1c8ca72...\). Personas read full articles strictly on their own topic before) Tj
-/F1 7.7 Tf 1 0 0 1 36 660.7999999999997 Tm (  clues, headlines elsewhere, zero cross-puzzle memory, zero answer access, miss limits 3/4/6, and hard length + revealed-) Tj
-/F1 7.7 Tf 1 0 0 1 36 650.5999999999997 Tm (  letter enforcement \(0/0 errors across all 23 active puzzles\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 670.9999999999998 Tm (  gemini-3.1-flash-lite \(player_sha256 = 9c3b419cc1c8ca72... at GEMINI_TEMPERATURE=0.2\). Personas read full articles strictly) Tj
+/F1 7.7 Tf 1 0 0 1 36 660.7999999999997 Tm (  on their own topic before clues, headlines elsewhere, zero cross-puzzle memory, zero answer access, miss limits 3/4/6, and) Tj
+/F1 7.7 Tf 1 0 0 1 36 650.5999999999997 Tm (  hard length + revealed-letter enforcement \(0/0 errors across all 23 active puzzles\).) Tj
 /F1 7.7 Tf 1 0 0 1 36 640.3999999999996 Tm (- Date-verified Indian news + hardened creator \(news.py, creator.py, grid.py\): The Indian Express & The Hindu RSS + JSON-LD) Tj
 /F1 7.7 Tf 1 0 0 1 36 630.1999999999996 Tm (  \(IST\). PER_ARTICLE = 1, cross-day disjointness, leak/alt-name/acronym/death/lazy/generic/partial-noun guards, headline-copy) Tj
 /F1 7.7 Tf 1 0 0 1 36 619.9999999999995 Tm (  cap, and blind ambiguity gate. Active 23-puzzle hygiene audit: 0 crossing, 0 length, 0 generic, 0 partial-noun, 0 taste) Tj
@@ -48,16 +48,17 @@ BT
 /F3 5.8 Tf 1 0 0 1 38 365.8999999999992 Tm (Non-LLM TF-IDF \(6d\) | 2.83 \(28%, 5/18\) | 2.17 \(44%, 8/18\) | 1.17 \(72%, 13/18\) | -58.7% cross-solver drop) Tj
 /F3 5.8 Tf 1 0 0 1 38 356.3999999999992 Tm (Synth bench.py \(1,500\) | 2.455 \(6-cell: 1.852\) | -- | 1.433 \(61.3%, 0.140\) | -1.022 vs base, +31.2% BSS) Tj
 /F1 7.7 Tf 1 0 0 1 36 342.8999999999992 Tm (- Final days off-target \(Dec 27..Jan 1\): sbase 2/0/3/3/6/1, sword 5/2/3/1/5/1, sfinal 2/1/2/2/2/2.) Tj
-/F1 7.7 Tf 1 0 0 1 36 332.6999999999992 Tm (- Training \(sround-1..5, n=120\): 6/8/6 \(2, 0.250\) | 8/8/8 \(6, 0.005\) | 4/4/4 \(3, 0.156\) | 6/7/7 \(2, 0.177\) | 6/5/5 \(0, 0.027\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 322.4999999999992 Tm (- deliverables/final-1..3.json \(Dec 30..Jan 1\): final-1 [3,5,5] | final-2 [6,7,7] | final-3 [6,6,3] \(5/9 = 56%, 0.67/play; 0) Tj
-/F1 7.7 Tf 1 0 0 1 36 312.2999999999992 Tm (  repeats, 0 train overlap, 0 partial nouns\).) Tj
-/F2 9.2 Tf 1 0 0 1 36 295.0999999999992 Tm (4. Limitations & Deliverables) Tj
-/F1 7.7 Tf 1 0 0 1 36 283.0999999999992 Tm (- Honest gaps: n = 6 unseen LLM days still yields wide CIs \(sbase -> sfinal [-2.17, +0.50], p = 0.6875; sword -> sfinal -1.00,) Tj
-/F1 7.7 Tf 1 0 0 1 36 272.89999999999924 Tm (  p = 0.3438\). final-3 covers 2027-01-01 IST \(valid for 2 Jan submission; 2027-01-02 news is incomplete until midnight IST\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 262.69999999999925 Tm (  Manual human playtests are left un-fabricated for reviewer/author scoring inside the live web UI.) Tj
-/F1 7.7 Tf 1 0 0 1 36 252.49999999999926 Tm (- Deliverables: deliverables/final-1..3.json, deliverables/improvement_log.md, deliverables/play.html \(live white Rag Paper) Tj
-/F1 7.7 Tf 1 0 0 1 36 242.29999999999927 Tm (  workbench + exact 256-state DP Calibration Lab at srinathdoggala-tech.github.io/NewsGrid-AI/\), REPORT.pdf,) Tj
-/F1 7.7 Tf 1 0 0 1 36 232.09999999999928 Tm (  results/bench_report.json, results/retrieval_check.json, results/SHA256SUMS.json.) Tj
+/F1 7.7 Tf 1 0 0 1 36 332.6999999999992 Tm (- Training \(sround-1..5, n=120\): 6/8/6 \(2, 0.250\) | 8/8/8 \(6, 0.011\) | 4/4/4 \(3, 0.1865\) | 6/7/7 \(2, 0.1975\) | 6/5/5 \(0,) Tj
+/F1 7.7 Tf 1 0 0 1 36 322.4999999999992 Tm (  0.035\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 312.2999999999992 Tm (- deliverables/final-1..3.json \(Dec 30..Jan 1\): final-1 [3,5,5] | final-2 [6,7,7] | final-3 [6,6,3] \(5/9 = 56%, 0.67/play; 0) Tj
+/F1 7.7 Tf 1 0 0 1 36 302.0999999999992 Tm (  repeats, 0 train overlap, 0 partial nouns\).) Tj
+/F2 9.2 Tf 1 0 0 1 36 284.89999999999924 Tm (4. Limitations & Deliverables) Tj
+/F1 7.7 Tf 1 0 0 1 36 272.89999999999924 Tm (- Honest gaps: n = 6 unseen LLM days still yields wide CIs \(sbase -> sfinal [-2.17, +0.50], p = 0.6875; sword -> sfinal -1.00,) Tj
+/F1 7.7 Tf 1 0 0 1 36 262.69999999999925 Tm (  p = 0.3438\). final-3 covers 2027-01-01 IST \(valid for 2 Jan submission; 2027-01-02 news is incomplete until midnight IST\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 252.49999999999926 Tm (  Manual human playtests are left un-fabricated for reviewer/author scoring inside the live web UI.) Tj
+/F1 7.7 Tf 1 0 0 1 36 242.29999999999927 Tm (- Deliverables: deliverables/final-1..3.json, deliverables/improvement_log.md, deliverables/play.html \(live white Rag Paper) Tj
+/F1 7.7 Tf 1 0 0 1 36 232.09999999999928 Tm (  workbench + exact 256-state DP Calibration Lab at srinathdoggala-tech.github.io/NewsGrid-AI/\), REPORT.pdf,) Tj
+/F1 7.7 Tf 1 0 0 1 36 221.8999999999993 Tm (  results/bench_report.json, results/retrieval_check.json, results/SHA256SUMS.json.) Tj
 ET
 0.5 w 0.80 0.77 0.72 RG 36 131 m 576 131 l S
 0.6 w 0.25 0.22 0.20 RG
@@ -232,5 +233,5 @@ xref
 0000000480 00000 n 
 trailer << /Size 8 /Root 1 0 R >>
 startxref
-16408
+16486
 %%EOF

@@ -2,7 +2,7 @@
 
 ## 1. Key Choices
 - **Zero-dependency Python 3.11 + strict verification:** Stdlib only (`0` pip packages). All **80/80** saved puzzles (incl. `deliverables/final-1..3.json`, 23 active dual-model puzzles, archived `surrogate_v1`, `surrogate_v2`, and `rule_v1`) pass dubdub's unmodified `check_puzzle.py`. CI runs **11/11** test suites (incl. AST isolation `test_player_isolation.py`), `$0` `surrogate_run.py --replay`, `retrieval_check.py`, `bench.py --fast`, `build_pdf.py`, `build_site.py`, and JS syntax checks.
-- **Dual-model split + AST-isolated blind player (`player.py`):** Creator `gemini-3.5-flash-lite` != frozen blind player `gemini-3.1-flash-lite` (`player_sha256 = 9c3b419cc1c8ca72...`). Personas read full articles strictly on their own topic *before* clues, headlines elsewhere, zero cross-puzzle memory, zero answer access, miss limits `3/4/6`, and hard length + revealed-letter enforcement (**`0/0`** errors across all 23 active puzzles).
+- **Dual-model split + AST-isolated blind player (`player.py`):** Creator `gemini-3.5-flash-lite` != frozen blind player `gemini-3.1-flash-lite` (`player_sha256 = 9c3b419cc1c8ca72...` at `GEMINI_TEMPERATURE=0.2`). Personas read full articles strictly on their own topic *before* clues, headlines elsewhere, zero cross-puzzle memory, zero answer access, miss limits `3/4/6`, and hard length + revealed-letter enforcement (**`0/0`** errors across all 23 active puzzles).
 - **Date-verified Indian news + hardened creator (`news.py`, `creator.py`, `grid.py`):** *The Indian Express* & *The Hindu* RSS + JSON-LD (`IST`). `PER_ARTICLE = 1`, cross-day disjointness, leak/alt-name/acronym/death/lazy/generic/partial-noun guards, headline-copy cap, and blind ambiguity gate. Active 23-puzzle hygiene audit: **`0`** crossing, **`0`** length, **`0`** generic, **`0`** partial-noun, **`0`** taste violations.
 - **11-feature Bayesian surrogate + exact 256-state bitmask DP (`surrogate.py`, `wordfreq_in.py`):** Newton-Raphson MAP logistic regression (`w ~ N(0, 2I)`), Laplace covariance, Thompson sampling during training, and **exact 256-state bitmask DP** (zero MC variance, Python-vs-browser JS parity `4.64e-07` on `p_in_band`). Adding **`hl_solvable`** (blind headline solvability) and **`zipf_in`** (causal Indian-news DF table from `182` training-only articles, `5,882` tokens, max date `2026-12-26`) deconfounded the difficulty tiers cleanly.
 - **Durable `$0` replay (`gemini.py`, `surrogate_run.py`):** `data/llm_cache/` (`894` cached responses). `python surrogate_run.py --replay` reproduces the exact dual-model `creator_model`/`player_model`, `final_w_map`, Brier/BSS, `deliverables/final-1..3.json`, and machine-written `deliverables/improvement_log.md` offline.
@@ -22,7 +22,7 @@
 | **Synth `bench.py` (`1,500`)** | `2.455` (`6-cell: 1.852`) | — | **`1.433` (`61.3%`, `0.140`)** | `-1.022` vs base, `+31.2%` BSS |
 
 - **Final days off-target (`Dec 27..Jan 1`):** `sbase` `2/0/3/3/6/1`, `sword` `5/2/3/1/5/1`, **`sfinal` `2/1/2/2/2/2`**.
-- **Training (`sround-1..5`, `n=120`):** `6/8/6 (2, 0.250)` · `8/8/8 (6, 0.005)` · `4/4/4 (3, 0.156)` · `6/7/7 (2, 0.177)` · `6/5/5 (0, 0.027)`.
+- **Training (`sround-1..5`, `n=120`):** `6/8/6 (2, 0.250)` · `8/8/8 (6, 0.011)` · `4/4/4 (3, 0.1865)` · `6/7/7 (2, 0.1975)` · `6/5/5 (0, 0.035)`.
 - **`deliverables/final-1..3.json` (`Dec 30..Jan 1`):** `final-1` **`[3,5,5]`** · `final-2` **`[6,7,7]`** · `final-3` **`[6,6,3]`** (**`5/9 = 56%`, `0.67`/play**; `0` repeats, `0` train overlap, `0` partial nouns).
 
 ## 4. Limitations & Deliverables

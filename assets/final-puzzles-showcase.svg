@@ -11,8 +11,8 @@
 <rect x="998.0" y="22.0" width="14.0" height="14.0" fill="#fff8dc" stroke="#9a6700" stroke-width="1" rx="3"/>
 <text x="1018.0" y="33.0" font-size="11" fill="#475569" text-anchor="start" font-weight="normal" >Crossing</text>
 <rect x="28.0" y="74.0" width="344.0" height="348.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="10"/>
-<text x="44.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >final-1  ·  2026-12-30</text>
-<text x="44.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 3 · E 5 · CA 5  |  2 off target</text>
+<text x="44.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >sfinal-4  ·  2026-12-30</text>
+<text x="44.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 3 · E 5 · CA 5  |  2 off target (vs 3)</text>
 <rect x="52.0" y="126.0" width="292.0" height="292.0" fill="#14181f" rx="4"/>
 <rect x="54.0" y="128.0" width="32.0" height="32.0" fill="#e8f1fb" stroke="#cbd3de" stroke-width="0.8"/>
 <text x="57.0" y="137.0" font-size="8" fill="#4b5563" text-anchor="start" font-weight="700" >1</text>
@@ -147,8 +147,8 @@
 <rect x="278.0" y="384.0" width="32.0" height="32.0" fill="#14181f" stroke="#26303e" stroke-width="0.6"/>
 <rect x="310.0" y="384.0" width="32.0" height="32.0" fill="#14181f" stroke="#26303e" stroke-width="0.6"/>
 <rect x="388.0" y="74.0" width="344.0" height="348.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="10"/>
-<text x="404.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >final-2  ·  2026-12-31</text>
-<text x="404.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 6 · E 7 · CA 7  |  2 off target</text>
+<text x="404.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >sfinal-5  ·  2026-12-31</text>
+<text x="404.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 6 · E 7 · CA 7  |  2 off target (vs 6)</text>
 <rect x="412.0" y="126.0" width="292.0" height="292.0" fill="#14181f" rx="4"/>
 <rect x="414.0" y="128.0" width="32.0" height="32.0" fill="#e8f1fb" stroke="#cbd3de" stroke-width="0.8"/>
 <text x="417.0" y="137.0" font-size="8" fill="#4b5563" text-anchor="start" font-weight="700" >1</text>
@@ -285,8 +285,8 @@
 <rect x="638.0" y="384.0" width="32.0" height="32.0" fill="#14181f" stroke="#26303e" stroke-width="0.6"/>
 <rect x="670.0" y="384.0" width="32.0" height="32.0" fill="#14181f" stroke="#26303e" stroke-width="0.6"/>
 <rect x="748.0" y="74.0" width="344.0" height="348.0" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="10"/>
-<text x="764.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >final-3  ·  2027-01-01</text>
-<text x="764.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 6 · E 6 · CA 3  |  2 off target</text>
+<text x="764.0" y="98.0" font-size="14" fill="#0f172a" text-anchor="start" font-weight="700" >sfinal-6  ·  2027-01-01</text>
+<text x="764.0" y="116.0" font-size="11.5" fill="#475569" text-anchor="start" font-weight="normal" >S 6 · E 6 · CA 3  |  2 off target (vs 1)</text>
 <rect x="772.0" y="126.0" width="292.0" height="292.0" fill="#14181f" rx="4"/>
 <rect x="774.0" y="128.0" width="32.0" height="32.0" fill="#e8f1fb" stroke="#cbd3de" stroke-width="0.8"/>
 <text x="777.0" y="137.0" font-size="8" fill="#4b5563" text-anchor="start" font-weight="700" >1</text>

@@ -58,16 +58,10 @@ def hero_banner_svg(final_puzzles, metrics_data=None, surrogate_data=None):
     hero_p = final_puzzles[0] if final_puzzles else None
     if surrogate_data and "comparison" in surrogate_data:
         fc = surrogate_data["comparison"]
-        ab3 = surrogate_data.get("ablation_3arm")
         f_ot = fc["first"]["mean_off_target_per_puzzle"]
-        if ab3 and "sword" in ab3:
-            l_ot = ab3["sword"]["mean_off_target"]
-            delta_sub = f"Off-target base→words (n={len(surrogate_data.get('final_days', []))})"
-            on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {ab3['sword']['in_band_rate']:.0%}"
-        else:
-            l_ot = fc["learned"]["mean_off_target_per_puzzle"]
-            delta_sub = f"Off-target (n={len(surrogate_data.get('final_days', []))} days)"
-            on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
+        l_ot = fc["learned"]["mean_off_target_per_puzzle"]
+        delta_sub = f"Off-target base→full (n={len(surrogate_data.get('final_days', []))})"
+        on_target_str = f"{fc['first']['target_hit_rate']:.0%} → {fc['learned']['target_hit_rate']:.0%}"
         delta_label = f"{f_ot:.2f} → {l_ot:.2f}"
         delta_color = "#34d399" if l_ot <= f_ot else "#fbbf24"
         if len(final_puzzles) >= 3:

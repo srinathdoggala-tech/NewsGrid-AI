@@ -16,7 +16,7 @@ jobs:
       - run: python check_puzzle.py sample_puzzle.json
       - run: |
           shopt -s nullglob
-          puzzles=(deliverables/final-*.json results/sround-*.json results/sbase-*.json results/sword-*.json results/sfinal-*.json results/archive/surrogate_v1/s*.json results/archive/rule_v1/final-*.json results/archive/rule_v1/baseline-*.json results/archive/rule_v1/mix_only-*.json results/archive/rule_v1/rules_only-*.json results/archive/rule_v1/round-*.json results/archive/rule_v1/practice-*.json)
+          puzzles=(deliverables/final-*.json results/sround-*.json results/sbase-*.json results/sword-*.json results/sfinal-*.json results/archive/surrogate_v1/s*.json results/archive/surrogate_v2/s*.json results/archive/rule_v1/final-*.json results/archive/rule_v1/baseline-*.json results/archive/rule_v1/mix_only-*.json results/archive/rule_v1/rules_only-*.json results/archive/rule_v1/round-*.json results/archive/rule_v1/practice-*.json)
           filtered=()
           for f in "${puzzles[@]}"; do
             base=$(basename "$f")

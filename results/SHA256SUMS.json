@@ -1,5 +1,5 @@
 {
-  "player_sha256": "5edae040e62ffe66d7fe29ac4999a0ed3e0013ca1531b11f377d5727fb6f31b0",
+  "player_sha256": "9c3b419cc1c8ca7249ee7a7812b2368066e4c9dbac21c7c7e5fc9a833b9d8108",
   "file_count": 38,
   "files": {
     "check_puzzle.py": "665f0a242d6647d857e607ce5e961986aa24a5bd2c2d5adbc274c5a46cdbc0dc",
@@ -9,8 +9,8 @@
     "deliverables/final-3.json": "420be0c70627acc89d82bca6b4809c680a7f97ca7f435d9ebfb3e39f5e2a41e9",
     "deliverables/improvement_log.md": "9975726de384f45aaf24f817523f50d468f40098c4c15c64125bdd34aec1ff37",
     "deliverables/README.md": "f9eb9bb99ad507f9e9d44cd6b2f38b6ce28373ad0304c2c16da51911d1145512",
-    "REPORT.md": "68f256009be1f3020ff8e583989a33c834e1289ee5b2056a7239ee6756e40b49",
-    "REPORT.pdf": "27359e2d21c23e416092415d751b2eacb38bef66b937e87e5116e144e2557960",
+    "REPORT.md": "678a4379777792b1b0a14d86f32cff51c3f926b7264aa837bf889e203e8252f3",
+    "REPORT.pdf": "d3856b78460891da8380407f14d44d34ddf06b3da0d61a5cd213d51d37a60d45",
     "results/bench_report.json": "6a9b1923050faaba772328e7a573f18ade56d441bd8d03a8c85641e0e429092c",
     "results/retrieval_check.json": "758b2479ae2f951d5392bc28030c590b97c50cd12fa218579094ec1377610f72",
     "results/sbase-1.json": "2e180627afb644ce370669ede2939e16c0565e301235753535a5399b7002e204",
