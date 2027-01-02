@@ -19,7 +19,7 @@
       "row": 1,
       "col": 3,
       "answer": "SUSHIL",
-      "clue": "Wrestler remembered by his former opponent for doing really well for India",
+      "clue": "Indian grappler who won two medals at the Olympics after his defeat in Athens",
       "topic": "sports",
       "source": {
         "title": "He beat Sushil, won Olympic gold — now he is building India’s next champions",
@@ -33,7 +33,7 @@
       "row": 1,
       "col": 7,
       "answer": "INDIA",
-      "clue": "Team whose recent fielding lapses were highlighted following a match against Sri Lanka",
+      "clue": "Squad whose fielding standards are discussed in the context of dropped catches",
       "topic": "sports",
       "source": {
         "title": "Culprits with butter fingers: India have shelled 66 catches in last 39 T20Is",
@@ -47,7 +47,7 @@
       "row": 2,
       "col": 9,
       "answer": "MANDHANA",
-      "clue": "Cricketer who equaled Meg Lanning with her 15th ODI hundred",
+      "clue": "Smriti who became India's full-time captain in October",
       "topic": "sports",
       "source": {
         "title": "How captaincy has sharpened Mandhana’s batting rather than burdened it",
@@ -61,7 +61,7 @@
       "row": 3,
       "col": 1,
       "answer": "JEETENDRA",
-      "clue": "Actor who recalled getting tied up alongside Amitabh Bachchan",
+      "clue": "Star who shared a memory about Gehri Chaal on a YouTube show",
       "topic": "entertainment",
       "source": {
         "title": "When Hema Malini rescued a tied-up Amitabh Bachchan, Jeetendra: ‘Our films flopped so…’",
@@ -75,7 +75,7 @@
       "row": 5,
       "col": 2,
       "answer": "NVIDIA",
-      "clue": "Corporation ranked among the world's top four companies by market capitalisation",
+      "clue": "Chip designer whose recent labor condition applications revealed software engineering pay scales",
       "topic": "current_affairs",
       "source": {
         "title": "Nvidia H-1B filings reveal software engineer salaries of up to Rs 3.9 crore: Report",
@@ -89,7 +89,7 @@
       "row": 5,
       "col": 3,
       "answer": "VARUN",
-      "clue": "Player who noted that the past six months of his career felt very weird",
+      "clue": "Spinner who took one wicket against Sri Lanka in the Rajkot T20I",
       "topic": "sports",
       "source": {
         "title": "I am aspiring to play the upcoming World Cup too: Varun Chakaravarthy",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 1,
       "answer": "KING",
-      "clue": "The theatrical project featuring Deepika Padukone and Anil Kapoor",
+      "clue": "Siddharth Anand directorial reviewed in live blog updates",
       "topic": "entertainment",
       "source": {
         "title": "King Movie Review and Release LIVE Updates: Shah Rukh Khan film can’t surpass Jawan, Pathaan; earns Rs 49 cr in India",
@@ -131,10 +131,6 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "MANDHANA"
-        },
-        {
           "word": "1A",
           "guess": "SUSHIL"
         },
@@ -143,12 +139,20 @@
           "guess": "INDIA"
         },
         {
-          "word": "4A",
-          "guess": "JEETENDRA"
+          "word": "3D",
+          "guess": "MANDHANA"
         },
         {
           "word": "5A",
           "guess": "NVIDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "KING"
+        },
+        {
+          "word": "4A",
+          "guess": "JEETENDRA"
         },
         {
           "word": "6D",
@@ -157,10 +161,6 @@
         {
           "word": "7A",
           "guess": "KARNATAKA"
-        },
-        {
-          "word": "8A",
-          "guess": "KING"
         }
       ],
       "gave_up": false,
@@ -170,14 +170,6 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "JEETENDRA"
-        },
-        {
-          "word": "8A",
-          "guess": "KING"
-        },
-        {
           "word": "1A",
           "guess": "SUSHIL"
         },
@@ -190,6 +182,10 @@
           "guess": "MANDHANA"
         },
         {
+          "word": "4A",
+          "guess": "JEETENDRA"
+        },
+        {
           "word": "5A",
           "guess": "NVIDIA"
         },
@@ -200,6 +196,10 @@
         {
           "word": "7A",
           "guess": "KARNATAKA"
+        },
+        {
+          "word": "8A",
+          "guess": "KING"
         }
       ],
       "gave_up": false,
@@ -209,12 +209,12 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "7A",
-          "guess": "KARNATAKA"
+          "word": "5A",
+          "guess": "NVIDIA"
         },
         {
-          "word": "1A",
-          "guess": "SUSHIL"
+          "word": "8A",
+          "guess": "KING"
         },
         {
           "word": "2D",
@@ -225,20 +225,20 @@
           "guess": "MANDHANA"
         },
         {
+          "word": "7A",
+          "guess": "KARNATAKA"
+        },
+        {
+          "word": "1A",
+          "guess": "SUSHIL"
+        },
+        {
           "word": "4A",
           "guess": "JEETENDRA"
         },
         {
-          "word": "5A",
-          "guess": "NVIDIA"
-        },
-        {
           "word": "6D",
           "guess": "VARUN"
-        },
-        {
-          "word": "8A",
-          "guess": "KING"
         }
       ],
       "gave_up": false,

@@ -2,28 +2,28 @@
   "puzzle_id": "sround-1",
   "news_date": "2026-12-22",
   "grid": [
-    "GYANESH#W",
-    "######E#R",
+    "#NITISH##",
+    "A#####E#W",
     "BACKSPACE",
-    "#M####D#S",
-    "RAJKOT##T",
-    "#Z######L",
-    "ROVANIEMI",
-    "#N######N",
-    "##ALIBAUG"
+    "H###E#D#L",
+    "I###B###C",
+    "SHOPIFY#O",
+    "H#######M",
+    "E#######E",
+    "KOLKATA##"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "GYANESH",
-      "clue": "Chief Election Commissioner who was the target of an October demonstration in Mumbai",
-      "topic": "current_affairs",
+      "col": 2,
+      "answer": "NITISH",
+      "clue": "Canadian player whose long-standing international age record was broken",
+      "topic": "sports",
       "source": {
-        "title": "Foreigners in India can no longer join protests against the State. What new rules say",
-        "url": "https://indianexpress.com/article/explained/mha-new-immigration-rules-foreigners-protests-india-11016288/",
+        "title": "Vaibhav Sooryavanshi makes home debut vs Sri Lanka at Rajkot in 1st T20I",
+        "url": "https://indianexpress.com/article/sports/cricket/vaibhav-sooryavanshi-home-debut-vs-sri-lanka-rajkot-1st-t20i-11016761/",
         "published_date": "2026-12-22"
       }
     },
@@ -44,19 +44,33 @@
     {
       "id": "3D",
       "direction": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "WRESTLING",
-      "clue": "Combat sport governed by a national federation cracking down on age cheats",
+      "row": 2,
+      "col": 1,
+      "answer": "ABHISHEK",
+      "clue": "Aggressive Indian opener who slammed four consecutive sixes in Rajkot",
       "topic": "sports",
       "source": {
-        "title": "Crackdown on age fraud hits 45 wrestlers; total number for the year at 700-plus",
-        "url": "https://indianexpress.com/article/sports/crackdown-age-fraud-45-wrestlers-total-number-year-700-plus-wfi-11016934/",
+        "title": "Abhishek Sharma takes Salim Malik’s old trick and sends it over the rope",
+        "url": "https://indianexpress.com/article/sports/cricket/abhishek-sharma-vaibhav-sooryavanshi-axar-patel-india-sri-lanka-11017016/",
         "published_date": "2026-12-22"
       }
     },
     {
-      "id": "4A",
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "WELCOME",
+      "clue": "Comedy film starring Majnu Bhai and Uday Shetty",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anil Kapoor recalls Nana Patekar tearing up Welcome script on set: ‘Fresh likhte hain’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/anil-kapoor-recalls-nana-patekar-tearing-up-welcome-script-on-set-11016762/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5A",
       "direction": "across",
       "row": 3,
       "col": 1,
@@ -70,44 +84,30 @@
       }
     },
     {
-      "id": "5D",
+      "id": "6D",
       "direction": "down",
       "row": 3,
-      "col": 2,
-      "answer": "AMAZON",
-      "clue": "E-commerce giant opening its product catalog to a third-party AI agent",
+      "col": 5,
+      "answer": "SEBI",
+      "clue": "Capital markets regulator that scrapped its 2023 Additional Disclosure Framework",
       "topic": "current_affairs",
       "source": {
-        "title": "Amazon makes rare exception to let Instinct AI agent browse listings: What it means for users",
-        "url": "https://indianexpress.com/article/technology/artificial-intelligence/amazon-instinct-ai-agent-browse-products-what-it-means-for-users-11016513/",
-        "published_date": "2026-12-22"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "RAJKOT",
-      "clue": "Gujarat stadium city hosting the opening T20I match between India and Sri Lanka",
-      "topic": "sports",
-      "source": {
-        "title": "India vs Sri Lanka highlights, 1st T20I: IND beat SL by 5 wickets and take 1-0 lead in Rajkot",
-        "url": "https://indianexpress.com/article/sports/cricket/ind-vs-sl-1st-t20i-live-cricket-score-india-vs-sri-lanka-match-scorecard-rajkot-11016504/",
+        "title": "With eye on foreign money, Sebi scraps additional disclosures of 2023",
+        "url": "https://indianexpress.com/article/business/sebi-scraps-additional-disclosure-framework-for-foreign-portfolio-investors-to-ease-market-access-11016827/",
         "published_date": "2026-12-22"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
+      "row": 6,
       "col": 1,
-      "answer": "ROVANIEMI",
-      "clue": "The town in Finland where the proposal took place",
-      "topic": "entertainment",
+      "answer": "SHOPIFY",
+      "clue": "E-commerce platform listed as an early participant in the OpenAI access programme",
+      "topic": "current_affairs",
       "source": {
-        "title": "Ranveer Allahbadia gets engaged to Juhi Bhatt in Finland: ‘Picked me up in my lowest moment’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/ranveer-allahbadia-gets-engaged-to-juhi-bhatt-in-finland-see-photos-11017040/",
+        "title": "What is OpenAI’s new GPT-Ada model, and how does its Voyager partnership programme work?",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/what-is-openai-new-gpt-ada-voyager-ai-programme-11015866/",
         "published_date": "2026-12-22"
       }
     },
@@ -115,13 +115,13 @@
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 3,
-      "answer": "ALIBAUG",
-      "clue": "Coastal getaway destination for the celebrity couple",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "KOLKATA",
+      "clue": "Indian city from where numerous ousted party leaders booked return flights",
+      "topic": "current_affairs",
       "source": {
-        "title": "Anushka Sharma twins with Virat Kohli as they head to Alibaug for a getaway, shares adorable selfie",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/anushka-sharma-twins-with-virat-kohli-as-they-head-to-alibaug-for-a-getaway-11016758/",
+        "title": "Ex-MPs among 140 Awami League leaders book Kolkata-Dhaka flights after Sheikh Hasina’s return plan",
+        "url": "https://indianexpress.com/article/world/bangladesh-awami-league-leaders-kolkata-dhaka-flights-sheikh-hasina-11017001/",
         "published_date": "2026-12-22"
       }
     }
@@ -131,35 +131,35 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "RAJKOT"
+          "word": "3D",
+          "guess": "ABHISHEK"
+        },
+        {
+          "word": "4D",
+          "guess": "WELCOME"
+        },
+        {
+          "word": "6D",
+          "guess": "SEBI"
+        },
+        {
+          "word": "7A",
+          "guess": "SHOPIFY"
+        },
+        {
+          "word": "8A",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "1A",
+          "guess": "HASSAN"
         },
         {
           "word": "2D",
           "guess": "HEAD"
         },
         {
-          "word": "3D",
-          "guess": "WRESTLING"
-        },
-        {
-          "word": "5D",
-          "guess": "AMAZON"
-        },
-        {
-          "word": "8A",
-          "guess": "ALIBAUG"
-        },
-        {
-          "word": "7A",
-          "guess": "ROVANIEMI"
-        },
-        {
-          "word": "1A",
-          "guess": ""
-        },
-        {
-          "word": "4A",
+          "word": "5A",
           "guess": ""
         }
       ],
@@ -170,75 +170,75 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
+          "word": "3D",
+          "guess": "ABHISHEK"
+        },
+        {
+          "word": "4D",
+          "guess": "WELCOME"
+        },
+        {
+          "word": "5A",
           "guess": "BACKSPACE"
         },
         {
-          "word": "7A",
-          "guess": "ROVANIEMI"
+          "word": "6D",
+          "guess": "SEBI"
         },
         {
           "word": "8A",
-          "guess": "ALIBAUG"
-        },
-        {
-          "word": "6A",
-          "guess": "RAJKOT"
-        },
-        {
-          "word": "3D",
-          "guess": "WRESTLING"
-        },
-        {
-          "word": "5D",
-          "guess": "AMAZON"
-        },
-        {
-          "word": "2D",
-          "guess": ""
+          "guess": "KOLKATA"
         },
         {
           "word": "1A",
-          "guess": "ANILDEV"
+          "guess": "NITISH"
+        },
+        {
+          "word": "2D",
+          "guess": "HEAD"
+        },
+        {
+          "word": "7A",
+          "guess": "SHOPIFY"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 8
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "AMAZON"
+          "word": "6D",
+          "guess": "SEBI"
         },
         {
-          "word": "6A",
-          "guess": "RAJKOT"
-        },
-        {
-          "word": "8A",
-          "guess": "ALIBAUG"
+          "word": "4D",
+          "guess": "WELCOME"
         },
         {
           "word": "7A",
-          "guess": "ROVANIEMI"
+          "guess": "SHOPIFY"
+        },
+        {
+          "word": "8A",
+          "guess": "KOLKATA"
         },
         {
           "word": "3D",
-          "guess": "WRESTLING"
+          "guess": "ABHISHEK"
         },
         {
-          "word": "4A",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": "PONT"
+          "word": "5A",
+          "guess": "BACKSTAGE"
         },
         {
           "word": "1A",
-          "guess": "GYANESH"
+          "guess": "HOCKEY"
+        },
+        {
+          "word": "2D",
+          "guess": "HEAD"
         }
       ],
       "gave_up": false,

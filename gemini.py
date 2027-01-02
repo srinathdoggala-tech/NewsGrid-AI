@@ -14,7 +14,7 @@ from news import load_env
 DEFAULT_MODEL = "gemini-3.1-flash-lite"
 MODEL = DEFAULT_MODEL
 MAX_CALLS = 800  # per run, configurable via GEMINI_MAX_CALLS
-REQUEST_TIMEOUT = 60
+REQUEST_TIMEOUT = 90
 MAX_RESPONSE_BYTES = 2 * 1024 * 1024  # 2 MB cap on API JSON responses
 CACHE_DIR = Path(__file__).with_name("data") / "llm_cache"
 # Note: `calls` counts total HTTP attempts (including transient retries tracked in `errors` / `error_details`).
@@ -214,7 +214,7 @@ def ask(prompt, schema, thinking=None, temperature=None, model=None):
             ed["by_type"][etype] = ed["by_type"].get(etype, 0) + 1
             if wait is None:
                 ed["fatal"] += 1
-                raise SystemExit(f"Gemini failed 4 times. Last problem: {etype}: {error}")
+                raise SystemExit(f"Gemini failed 4 times (role={role}, model={chosen_model}). Last problem: {etype}: {error}")
             ed["retried"] += 1
             delay = _retry_after_seconds(str(error), wait)
             time.sleep(delay + random.uniform(0, 0.5))

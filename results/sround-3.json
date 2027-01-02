@@ -61,7 +61,7 @@
       "row": 2,
       "col": 8,
       "answer": "ANASWARA",
-      "clue": "Performer listed in the cast of Bobby Kolli's directorial project",
+      "clue": "Cast member sharing screen space with Sunil in an action drama",
       "topic": "entertainment",
       "source": {
         "title": "Chiranjeevi’s Kaaka raises action stakes with Anurag Kashyap as Anwar Malik, watch",
@@ -103,7 +103,7 @@
       "row": 7,
       "col": 4,
       "answer": "VARMA",
-      "clue": "Filmmaker who described Suhana Khan as intensity personified",
+      "clue": "Industry veteran quoted on his perception of a newcomer's performance",
       "topic": "entertainment",
       "source": {
         "title": "Karan Johar praises King; calls Suhana Khan a worthy successor to Shah Rukh Khan",
@@ -144,7 +144,7 @@
         },
         {
           "word": "7A",
-          "guess": "KARAN"
+          "guess": "JOHAR"
         },
         {
           "word": "2D",
@@ -152,11 +152,11 @@
         },
         {
           "word": "3A",
-          "guess": "BALAKRAM"
+          "guess": "RAJAPURI"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "ANURAGMK"
         },
         {
           "word": "8A",
@@ -178,10 +178,6 @@
           "guess": "KANGANA"
         },
         {
-          "word": "4D",
-          "guess": "ANURAGKA"
-        },
-        {
           "word": "5D",
           "guess": "DHONI"
         },
@@ -195,46 +191,50 @@
         },
         {
           "word": "3A",
-          "guess": "MAHARAJA"
+          "guess": "RAJABHAI"
+        },
+        {
+          "word": "4D",
+          "guess": "KOMALRAN"
         },
         {
           "word": "8A",
           "guess": "REUTERS"
         }
       ],
-      "gave_up": false,
+      "gave_up": true,
       "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "6A",
-          "guess": "OPENAI"
-        },
-        {
           "word": "1D",
           "guess": "WARNER"
-        },
-        {
-          "word": "5D",
-          "guess": "DHONI"
-        },
-        {
-          "word": "7A",
-          "guess": "KARAN"
         },
         {
           "word": "2D",
           "guess": "KANGANA"
         },
         {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
           "word": "3A",
-          "guess": ""
+          "guess": "RAJANDER"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "KAASHYAP"
         },
         {
           "word": "8A",

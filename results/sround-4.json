@@ -19,7 +19,7 @@
       "row": 1,
       "col": 5,
       "answer": "MALAIKA",
-      "clue": "Actress who married Arbaaz in 1998 before their eventual separation",
+      "clue": "Family member whose wedding in 1998 led to strict independence ground rules",
       "topic": "entertainment",
       "source": {
         "title": "Salim Khan asked son Arbaaz to move out after marriage with Malaika: ‘Didn’t have much money’",
@@ -75,7 +75,7 @@
       "row": 3,
       "col": 1,
       "answer": "RAJESH",
-      "clue": "Superstar whose tardiness and tantrums provoked a famous slap on set",
+      "clue": "Aradhana star who faced disciplinary action during a farmhouse shoot",
       "topic": "entertainment",
       "source": {
         "title": "Angered by Rajesh Khanna’s tantrums, Mehmood slapped him: ‘Hoga star apne ghar pe’",
@@ -89,7 +89,7 @@
       "row": 4,
       "col": 1,
       "answer": "AMITABH",
-      "clue": "Legendary actor who was famously mentored by Mehmood",
+      "clue": "Tall baritone-voiced superstar struggling before his breakthrough in Saat Hindustani",
       "topic": "entertainment",
       "source": {
         "title": "‘Drunk’ Mehmood wanted to make Rajiv Gandhi a hero, handed him Rs. 5,000 as signing amount",
@@ -117,7 +117,7 @@
       "row": 9,
       "col": 2,
       "answer": "ADITYA",
-      "clue": "Director whose film faced criticism from Naseeruddin",
+      "clue": "The creative mind whose directorial sparked a major controversy",
       "topic": "entertainment",
       "source": {
         "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
@@ -131,10 +131,6 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3A",
-          "guess": "ISTANBUL"
-        },
-        {
           "word": "1D",
           "guess": "MALAIKA"
         },
@@ -143,12 +139,16 @@
           "guess": "OLYMPICS"
         },
         {
+          "word": "3A",
+          "guess": "ISTANBUL"
+        },
+        {
           "word": "4D",
           "guess": "SMITH"
         },
         {
           "word": "5D",
-          "guess": "RAJESH"
+          "guess": "KHANNA"
         },
         {
           "word": "6A",
@@ -160,11 +160,11 @@
         },
         {
           "word": "8A",
-          "guess": "ADITYA"
+          "guess": "MEHMOA"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
@@ -174,12 +174,59 @@
           "guess": "MALAIKA"
         },
         {
+          "word": "2D",
+          "guess": "OLYMPICS"
+        },
+        {
+          "word": "3A",
+          "guess": "ISTANBUL"
+        },
+        {
           "word": "5D",
           "guess": "KHANNA"
         },
         {
+          "word": "6A",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "7D",
+          "guess": "HALDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "ADITYA"
+        },
+        {
+          "word": "4D",
+          "guess": "SMITH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
           "word": "2D",
           "guess": "OLYMPICS"
+        },
+        {
+          "word": "7D",
+          "guess": "HALDIA"
+        },
+        {
+          "word": "6A",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "5D",
+          "guess": "RAJESH"
+        },
+        {
+          "word": "1D",
+          "guess": "MALAIKA"
         },
         {
           "word": "3A",
@@ -190,59 +237,12 @@
           "guess": "SMITH"
         },
         {
-          "word": "6A",
-          "guess": "AMITABH"
-        },
-        {
-          "word": "7D",
-          "guess": "HALDIA"
-        },
-        {
           "word": "8A",
-          "guess": "ADITYA"
+          "guess": "MEHMOA"
         }
       ],
       "gave_up": false,
       "words_solved": 7
-    },
-    {
-      "persona": "current_affairs_fan",
-      "attempts": [
-        {
-          "word": "1D",
-          "guess": "MALAIKA"
-        },
-        {
-          "word": "5D",
-          "guess": "RAJESH"
-        },
-        {
-          "word": "2D",
-          "guess": "OLYMPICS"
-        },
-        {
-          "word": "3A",
-          "guess": "ANTAKYAL"
-        },
-        {
-          "word": "4D",
-          "guess": "BENFO"
-        },
-        {
-          "word": "6A",
-          "guess": "AMITABH"
-        },
-        {
-          "word": "7D",
-          "guess": "HALDIA"
-        },
-        {
-          "word": "8A",
-          "guess": "ADITYA"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 6
     }
   ]
 }
