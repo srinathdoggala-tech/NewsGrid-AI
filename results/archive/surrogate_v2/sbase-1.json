@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sbase-1",
+  "news_date": "2026-12-27",
+  "grid": [
+    "###K###B#",
+    "###O#Q#A#",
+    "RAILWAYS#",
+    "#N#K#Z#T#",
+    "#J#ASIYA#",
+    "#A#T###R#",
+    "ALCARAZ##",
+    "#E#######",
+    "BENGALURU"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 4,
+      "answer": "KOLKATA",
+      "clue": "City from which dozens of grounded political leaders booked flights to Dhaka",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Sheikh Hasina’s return: 70 Awami League leaders book Kolkata-Dhaka flights amid arrest threat",
+        "url": "https://indianexpress.com/article/world/70-awami-league-leaders-book-kolkata-dhaka-flights-sheikh-hasina-return-benapole-border-11023131/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 8,
+      "answer": "BASTAR",
+      "clue": "Chhattisgarh region where the ruling party swept tribal seats in local polls",
+      "topic": "current_affairs",
+      "source": {
+        "title": "After Assembly vandalism shocker, BJP celebrates Bastar sweep in civic elections",
+        "url": "https://indianexpress.com/article/india/after-assembly-vandalism-shocker-bjp-celebrates-bastar-sweep-in-civic-elections-11023168/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 6,
+      "answer": "QAZI",
+      "clue": "Kashmir-based singer meeting veteran actor Sanjay Dutt",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss 20 runner-up Qazi Touqeer meets Sanjay Dutt, says ‘Khalnayak hain hum’",
+        "url": "https://indianexpress.com/article/entertainment/television/bigg-boss-20-runner-up-qazi-touqeer-meets-sanjay-dutt-11022484/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "RAILWAYS",
+      "clue": "Transport sector that operated special trains to assist stranded passengers",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Railways steps in with 7 specials as J-K snowfall hits air, road traffic",
+        "url": "https://indianexpress.com/article/business/amid-heavy-snowfall-in-kashmir-railways-steps-in-and-runs-7-special-trains-11023012/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "ANJALEE",
+      "clue": "Actor dressed as a Bengali woman fighting the titular character",
+      "topic": "entertainment",
+      "source": {
+        "title": "King actor says Shah Rukh Khan doesn’t hit women in axed Durga Puja scene: ‘Respect girls’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-actor-says-shah-rukh-khan-doesnt-hit-women-in-axed-durga-puja-scene-11022382/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "ASIYA",
+      "clue": "Actor who finished as the first runner-up of Bigg Boss Kannada",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss Kannada Season 13 Winner Updates: Winner Dhanush never expected to reach finale, says mother; he addresses girlfriend’s allegations, Kichcha Sudeep’s gift",
+        "url": "https://indianexpress.com/article/entertainment/regional/bigg-boss-kannada-13-finale-winner-runner-up-live-updates-11022643/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "ALCARAZ",
+      "clue": "Spanish tennis star who completed a career Grand Slam",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Alcaraz and Sinner weren’t injured",
+        "url": "https://indianexpress.com/article/sports/tennis/carlos-alcaraz-jannik-sinner-injured-alexander-zverev-no-1-2026-re-imagined-11022464/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "BENGALURU",
+      "clue": "City whose ministers reportedly snubbed the Chief Minister ahead of GBA elections",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Why Bengaluru’s ministers snubbed CM Shivakumar ahead of civic polls",
+        "url": "https://indianexpress.com/article/political-pulse/bengaluru-ministers-snub-shivakumar-civic-polls-11022881/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "RAILWAYS"
+        },
+        {
+          "word": "7A",
+          "guess": "ALCARAZ"
+        },
+        {
+          "word": "1D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "2D",
+          "guess": "BASTAR"
+        },
+        {
+          "word": "3D",
+          "guess": "QAZI"
+        },
+        {
+          "word": "6A",
+          "guess": "ANITA"
+        },
+        {
+          "word": "8A",
+          "guess": "BENGALURU"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "2D",
+          "guess": "BASTAR"
+        },
+        {
+          "word": "3D",
+          "guess": "QAZI"
+        },
+        {
+          "word": "4A",
+          "guess": "RAILWAYS"
+        },
+        {
+          "word": "5D",
+          "guess": "ANJALEE"
+        },
+        {
+          "word": "6A",
+          "guess": "ASIYA"
+        },
+        {
+          "word": "7A",
+          "guess": "ALCARAZ"
+        },
+        {
+          "word": "8A",
+          "guess": "BENGALURU"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "KOLKATA"
+        },
+        {
+          "word": "2D",
+          "guess": "BASTAR"
+        },
+        {
+          "word": "4A",
+          "guess": "RAILWAYS"
+        },
+        {
+          "word": "8A",
+          "guess": "BENGALURU"
+        },
+        {
+          "word": "6A",
+          "guess": "AKSHA"
+        },
+        {
+          "word": "7A",
+          "guess": "ALCARAZ"
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": "ZAFA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

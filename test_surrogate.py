@@ -97,7 +97,7 @@ _, _, t_forced, mc_forced, _ = creator.pack_from_pool(
     [{"published_date": "2026-12-30", "title": "t"}],
     "pack-word-only", surrogate_w=model["w_map"], seed=0, force_tier1=True
 )
-assert set(t_forced.values()) == {1} and mc_forced["pass_mode"] == "two_pass"
+assert set(t_forced.values()) == {1} and mc_forced["pass_mode"] == "exact_256_dp"
 
 # 8. Two-pass MC vs one-pass MC, base-rate Brier, BSS, tier_diagnostics, commonness_score, and monotonic_tiers
 mc_2p = surrogate.mc_score_layout(sample["words"], t_forced, {w["id"]: w["clue"] for w in sample["words"]}, {w["id"]: w["source"]["title"] for w in sample["words"]}, model["w_map"], n_mc=80, seed=1, pass_mode="two_pass")

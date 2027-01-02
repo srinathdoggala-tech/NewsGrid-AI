@@ -48,6 +48,7 @@ def build_standalone_html():
     css = (ROOT / "tokens.css").read_text(encoding="utf-8")
     kernel = (DASH / "hairline-kernel.js").read_text(encoding="utf-8")
     figure = (DASH / "crossword-figure.js").read_text(encoding="utf-8")
+    dp_js = (DASH / "dp-sandbox.js").read_text(encoding="utf-8")
     app_js = (DASH / "dashboard.js").read_text(encoding="utf-8")
 
     data = {}
@@ -55,6 +56,9 @@ def build_standalone_html():
         if jf.name in ("state.json", "SHA256SUMS.json", "surrogate_state.json"):
             continue
         data[jf.name] = json.loads(jf.read_text(encoding="utf-8"))
+    zipf_path = ROOT / "data" / "news_zipf.json"
+    if zipf_path.exists():
+        data["news_zipf.json"] = json.loads(zipf_path.read_text(encoding="utf-8"))
     # Include archived rule_v1 JSONs cleanly so the dashboard's historical ablation/ledger tabs stay populated
     if ARCHIVE_RULE.exists():
         for jf in sorted(ARCHIVE_RULE.glob("*.json")):
@@ -69,6 +73,7 @@ def build_standalone_html():
     html = html.replace('<link rel="stylesheet" href="../tokens.css">', f"<style>\n{css}\n</style>")
     html = html.replace('<script src="hairline-kernel.js"></script>', f"<script>\nwindow.__NEWSGRID_DATA__ = {data_blob};\n</script>\n<script>\n{kernel}\n</script>")
     html = html.replace('<script src="crossword-figure.js"></script>', f"<script>\n{figure}\n</script>")
+    html = html.replace('<script src="dp-sandbox.js"></script>', f"<script>\n{dp_js}\n</script>")
     html = html.replace('<script src="dashboard.js"></script>', f"<script>\n{app_js}\n</script>")
 
     out = DELIV / "play.html"

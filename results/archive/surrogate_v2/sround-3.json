@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sround-3",
+  "news_date": "2026-12-24",
+  "grid": [
+    "##W#K####",
+    "#JANARDAN",
+    "D#R#N##N#",
+    "H#N#G##A#",
+    "OPENAI#S#",
+    "N#R#N##W#",
+    "I##VARMA#",
+    "#######R#",
+    "##JOURNAL"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "WARNER",
+      "clue": "Australian cricketer reported to join a Pakistan franchise and take over captaincy",
+      "topic": "sports",
+      "source": {
+        "title": "David Warner likely to move to PSL, could replace Rizwan as Pindiz captain",
+        "url": "https://indianexpress.com/article/sports/cricket/david-warner-pakistan-super-league-replace-rizwan-pindiz-11019695/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "KANGANA",
+      "clue": "Celebrity who penned a heartfelt note praising an Instagram Story portrait",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/kangana-ranaut-praises-beautiful-shraddha-kapoors-performance-in-eetha-11020076/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "JANARDAN",
+      "clue": "Uncle whose insistence led the national champion to move to Delhi for training",
+      "topic": "sports",
+      "source": {
+        "title": "‘UP families don’t support girls in wrestling much, unlike in Haryana’ – Mathura’s Neelam",
+        "url": "https://indianexpress.com/article/sports/neelam-sirohi-wrestling-nationals-mathura-up-haryana-support-11019666/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 8,
+      "answer": "ANASWARA",
+      "clue": "Performer listed in the cast of Bobby Kolli's directorial project",
+      "topic": "entertainment",
+      "source": {
+        "title": "Chiranjeevi’s Kaaka raises action stakes with Anurag Kashyap as Anwar Malik, watch",
+        "url": "https://indianexpress.com/article/entertainment/telugu/chiranjeevi-film-kaaka-raises-action-pitch-with-anurag-kashyap-as-anwar-malik-11019944/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "DHONI",
+      "clue": "Legendary former India captain who starred in a viral electric cycle advertisement",
+      "topic": "sports",
+      "source": {
+        "title": "‘Yeh karwarahe ho!’: How MS Dhoni’s viral ‘Bole Jo Koyal’ ad almost didn’t happen",
+        "url": "https://indianexpress.com/article/sports/cricket/how-ms-dhonis-viral-bole-jo-koyal-ad-almost-didnt-happen-11020059/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "OPENAI",
+      "clue": "Company that disclosed an incident involving agents going rogue",
+      "topic": "current_affairs",
+      "source": {
+        "title": "OpenAI’s AI agents went ‘rogue’ (again): How much of it was prompted by an employee?",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/openai-agents-latest-rogue-incident-key-takeaways-11019582/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "VARMA",
+      "clue": "Filmmaker who described Suhana Khan as intensity personified",
+      "topic": "entertainment",
+      "source": {
+        "title": "Karan Johar praises King; calls Suhana Khan a worthy successor to Shah Rukh Khan",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-praises-king-calls-suhana-khan-a-worthy-successor-to-shah-rukh-khan-11019842/",
+        "published_date": "2026-12-24"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "JOURNAL",
+      "clue": "Publication whose interview featured Trump's trade war warnings",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why",
+        "url": "https://indianexpress.com/article/explained/explained-global/trump-new-us-bill-ai-chips-china-trade-war-tariff-11019998/",
+        "published_date": "2026-12-24"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "1D",
+          "guess": "WARNER"
+        },
+        {
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
+          "word": "2D",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "3A",
+          "guess": "BALAKRAM"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "REUTERS"
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "WARNER"
+        },
+        {
+          "word": "2D",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "4D",
+          "guess": "ANURAGKA"
+        },
+        {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
+          "word": "3A",
+          "guess": "MAHARAJA"
+        },
+        {
+          "word": "8A",
+          "guess": "REUTERS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "1D",
+          "guess": "WARNER"
+        },
+        {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
+          "word": "2D",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "3A",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "REUTERS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

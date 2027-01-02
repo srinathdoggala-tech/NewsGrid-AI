@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sbase-5",
+  "news_date": "2026-12-31",
+  "grid": [
+    "#WALMART#",
+    "######I#S",
+    "ANGELES#A",
+    "R#####H#C",
+    "U#PATHAAN",
+    "N###R#B#I",
+    "I###U#H#L",
+    "K###M###K",
+    "A#PIPERS#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 2,
+      "answer": "WALMART",
+      "clue": "US retail behemoth that owns the dominant UPI payment app PhonePe",
+      "topic": "current_affairs",
+      "source": {
+        "title": "PhonePe, Google Pay get more time as NPCI defers 30% cap on UPI market share to Dec 2027",
+        "url": "https://indianexpress.com/article/business/phonepe-google-pay-get-more-time-as-npci-defers-30-cap-on-upi-market-share-to-dec-2027-11028788/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "RISHABH",
+      "clue": "Wicketkeeper-batter whose Test innings approach has been widely debated",
+      "topic": "sports",
+      "source": {
+        "title": "‘All of us will get out’: Aakash Chopra on Rishabh Pant’s approach",
+        "url": "https://indianexpress.com/article/sports/cricket/r-ashwin-aakash-chopra-disagree-rishabh-pant-test-batting-approach-11028461/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "SACNILK",
+      "clue": "Platform providing box office haul statistics for 2026 films",
+      "topic": "entertainment",
+      "source": {
+        "title": "Dhurandhar 2, Ramayana power India to Rs 17,903 cr worldwide box office haul in 2026",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dhurandhar-2-ramayana-power-india-to-rs-17903-cr-worldwide-box-office-2026-11028437/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "ANGELES",
+      "clue": "City hosting the 2028 quadrennial multi-sport Olympic event",
+      "topic": "sports",
+      "source": {
+        "title": "Indian men’s and women’s cricket team book berth for 2028 LA Olympics",
+        "url": "https://indianexpress.com/article/sports/cricket/india-men-women-cricket-teams-qualify-2028-los-angeles-olympics-la28-11028598/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "ARUNIKA",
+      "clue": "Girlfriend of Paras Kalnawat who recently got engaged to him",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anupamaa actor Paras Kalnawat gets engaged to Arunika Khanna, drops romantic photos: ‘Its done bro’",
+        "url": "https://indianexpress.com/article/entertainment/television/anupamaa-actor-paras-kalnawat-gets-engaged-to-arunika-khanna-11028622/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 3,
+      "answer": "PATHAAN",
+      "clue": "2023 action blockbuster starring Shah Rukh Khan prior to King",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
+        "url": "https://www.thehindu.com/entertainment/movies/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification/article71875887.ece",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 5,
+      "answer": "TRUMP",
+      "clue": "US President who signed legislation banning Chinese car sales for 15 years",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Trump signs bill banning Chinese car sales in U.S. for 15 years",
+        "url": "https://www.thehindu.com/news/international/trump-signs-bill-banning-chinese-car-sales-in-us-for-15-years/article71875976.ece",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "PIPERS",
+      "clue": "Hockey team name that was formerly known as SG",
+      "topic": "sports",
+      "source": {
+        "title": "HIL: APL Pipers men and women exude confidence",
+        "url": "https://www.thehindu.com/sport/hockey/hil-apl-pipers-men-and-women-exude-confidence/article71877238.ece",
+        "published_date": "2026-12-31"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "WALMART"
+        },
+        {
+          "word": "2D",
+          "guess": "RISHABH"
+        },
+        {
+          "word": "4A",
+          "guess": "ANGHELS"
+        },
+        {
+          "word": "4D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "5A",
+          "guess": "PATHAAN"
+        },
+        {
+          "word": "6D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "7A",
+          "guess": "PIPERS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "2D",
+          "guess": "RISHABH"
+        },
+        {
+          "word": "6D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "5A",
+          "guess": "PATHAAN"
+        },
+        {
+          "word": "4A",
+          "guess": "ANGELES"
+        },
+        {
+          "word": "1A",
+          "guess": "WALMART"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "PIPERS"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "6D",
+          "guess": "TRUMP"
+        },
+        {
+          "word": "2D",
+          "guess": "RISHABH"
+        },
+        {
+          "word": "5A",
+          "guess": "PATHAAN"
+        },
+        {
+          "word": "1A",
+          "guess": "WALMART"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": "ANGELES"
+        },
+        {
+          "word": "4D",
+          "guess": "ARUNIKA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

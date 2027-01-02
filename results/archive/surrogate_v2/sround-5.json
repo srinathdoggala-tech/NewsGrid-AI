@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sround-5",
+  "news_date": "2026-12-26",
+  "grid": [
+    "####V###G",
+    "#GOHAR##E",
+    "####I###N",
+    "FREESTYLE",
+    "#A##H###L",
+    "#M##N#T#I",
+    "#E##AMITA",
+    "#S##W#K##",
+    "KHER##U##"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "VAISHNAW",
+      "clue": "Union Minister calling for algorithm transparency from platforms",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Social media platforms must act on voice of citizens, make their algorithms transparent: Ashwini Vaishnaw",
+        "url": "https://indianexpress.com/article/business/social-media-platforms-voice-of-citizens-algorithms-transparent-ashwini-vaishnaw-interview-11021247/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "GENELIA",
+      "clue": "Actor who faced backlash after comments on the actors' roundtable",
+      "topic": "entertainment",
+      "source": {
+        "title": "Genelia Deshmukh addresses feminism row, says she will call out ‘uncalled-for male-bashing’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/genelia-deshmukh-addresses-feminism-row-says-she-will-call-out-uncalled-for-male-bashing-11021961/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "GOHAR",
+      "clue": "Chief executive and owner defending the league's spending on overseas stars",
+      "topic": "sports",
+      "source": {
+        "title": "Six times less than Marsh? Multan Sultans owner tells Pakistani players why they can’t match foreign pay",
+        "url": "https://indianexpress.com/article/sports/cricket/multan-sultans-owner-gohar-shah-defends-psl-overseas-spending-ipl-clash-11022011/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 1,
+      "answer": "FREESTYLE",
+      "clue": "Swimming stroke event won by the Olympic champion from the Gold Coast",
+      "topic": "sports",
+      "source": {
+        "title": "Why training 5 km for a 50m race in Jrs is an Indian Swimming problem",
+        "url": "https://indianexpress.com/article/sports/indian-swimming-overtraining-burnout-srihari-natraj-11021499/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 2,
+      "answer": "RAMESH",
+      "clue": "Former cricketer who opined on the star batsman reaching a century milestone",
+      "topic": "sports",
+      "source": {
+        "title": "‘Kohli should be given the opportunity to reach 100’: Sadagoppan Ramesh",
+        "url": "https://indianexpress.com/article/sports/cricket/virat-kohli-100-centuries-sadagoppan-ramesh-2027-odi-world-cup-11021554/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "TIKU",
+      "clue": "He worked with Rishi Kapoor in several films and shared casino anecdotes",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rishi Kapoor passed out in casino after placing a bet, won 4 times: ‘Is this mine?’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/rishi-kapoor-passed-out-casino-after-placing-bet-won-4-times-11021852/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 5,
+      "answer": "AMITA",
+      "clue": "Person sharing a copy of the legal notice on X regarding a pandal",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shah Rukh Khan’s King gets 8 cuts: Durga Puja scene deleted, Suhana’s fight sequence trimmed",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-8-cuts-durga-puja-scene-deleted-shah-rukh-khan-suhana-khan-fight-scene-trimmed-11021947/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "KHER",
+      "clue": "Former MP who openly criticised the candidate-selection process",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How BJP kept its edge in Chandigarh’s 2026 civic polls: Know the 5 reasons",
+        "url": "https://indianexpress.com/article/political-pulse/chandigarh-municipal-corporation-2026-bjp-five-factors-aap-congress-11021861/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3A",
+          "guess": "GOHAR"
+        },
+        {
+          "word": "1D",
+          "guess": "VAISHNAW"
+        },
+        {
+          "word": "2D",
+          "guess": "AKHILAK"
+        },
+        {
+          "word": "4A",
+          "guess": "FREESTYLE"
+        },
+        {
+          "word": "5D",
+          "guess": "RAMESH"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "GENELIA"
+        },
+        {
+          "word": "6D",
+          "guess": "TIKU"
+        },
+        {
+          "word": "3A",
+          "guess": "OWNER"
+        },
+        {
+          "word": "5D",
+          "guess": "RAMESH"
+        },
+        {
+          "word": "1D",
+          "guess": "VAISHNAW"
+        },
+        {
+          "word": "4A",
+          "guess": "FREESTYLE"
+        },
+        {
+          "word": "7A",
+          "guess": "ANITA"
+        },
+        {
+          "word": "8A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "VAISHNAW"
+        },
+        {
+          "word": "8A",
+          "guess": "KHER"
+        },
+        {
+          "word": "2D",
+          "guess": "AKHILAK"
+        },
+        {
+          "word": "3A",
+          "guess": "ALIAS"
+        },
+        {
+          "word": "4A",
+          "guess": "FREESTYLE"
+        },
+        {
+          "word": "5D",
+          "guess": "RAMESH"
+        },
+        {
+          "word": "6D",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "ADITY"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
+    }
+  ]
+}

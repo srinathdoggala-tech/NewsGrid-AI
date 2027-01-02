@@ -230,6 +230,80 @@
         <!-- View 2: Charts & Strategy -->
         <section class="view-panel" id="view-charts" role="tabpanel" aria-labelledby="tab-charts">
           <div class="stack-6">
+            <article class="sheet" id="dp-sandbox">
+              <div class="sheet-head">
+                <h2>Exact 256-state DP &amp; log-odds sandbox</h2>
+                <span class="caption" id="dp-summary-obj">Zero Monte Carlo noise; runs live in your browser with Python parity</span>
+              </div>
+              <div class="field-row">
+                <label for="dp-puzzle-select" class="caption">Puzzle</label>
+                <select id="dp-puzzle-select" class="puzzle-select select-compact"></select>
+                <label for="dp-order-select" class="caption">Order</label>
+                <select id="dp-order-select" class="puzzle-select select-compact">
+                  <option value="avg3" selected>Avg of 3 orders</option>
+                  <option value="confidence">Confidence first</option>
+                  <option value="own_topic_first">Own topic first</option>
+                  <option value="clue_id">Clue ID order</option>
+                </select>
+                <label for="dp-shift-slider" class="caption">Logit shift <span id="dp-shift-val" class="mono">+0.0</span></label>
+                <input id="dp-shift-slider" class="dp-range" type="range" min="-2.0" max="2.0" step="0.1" value="0">
+                <button class="btn btn-sm" id="dp-reset-btn" type="button">Reset</button>
+              </div>
+              <div class="dp-controls">
+                <div class="dp-control-group">
+                  <div class="dp-control-row"><strong>Sports fan</strong><span class="mono">limit <span id="dp-limit-val-sports_fan">3</span></span></div>
+                  <input id="dp-limit-sports_fan" class="dp-range" type="range" min="2" max="6" step="1" value="3" aria-label="Sports fan miss limit">
+                  <select id="dp-access-sports_fan" class="puzzle-select select-compact" aria-label="Sports fan article access">
+                    <option value="beat" selected>Own beat full text</option>
+                    <option value="headlines">Headlines only</option>
+                    <option value="all_full">All full articles</option>
+                  </select>
+                </div>
+                <div class="dp-control-group">
+                  <div class="dp-control-row"><strong>Entertainment fan</strong><span class="mono">limit <span id="dp-limit-val-entertainment_fan">4</span></span></div>
+                  <input id="dp-limit-entertainment_fan" class="dp-range" type="range" min="2" max="6" step="1" value="4" aria-label="Entertainment fan miss limit">
+                  <select id="dp-access-entertainment_fan" class="puzzle-select select-compact" aria-label="Entertainment fan article access">
+                    <option value="beat" selected>Own beat full text</option>
+                    <option value="headlines">Headlines only</option>
+                    <option value="all_full">All full articles</option>
+                  </select>
+                </div>
+                <div class="dp-control-group">
+                  <div class="dp-control-row"><strong>Current affairs fan</strong><span class="mono">limit <span id="dp-limit-val-current_affairs_fan">6</span></span></div>
+                  <input id="dp-limit-current_affairs_fan" class="dp-range" type="range" min="2" max="6" step="1" value="6" aria-label="Current affairs fan miss limit">
+                  <select id="dp-access-current_affairs_fan" class="puzzle-select select-compact" aria-label="Current affairs fan article access">
+                    <option value="beat" selected>Own beat full text</option>
+                    <option value="headlines">Headlines only</option>
+                    <option value="all_full">All full articles</option>
+                  </select>
+                </div>
+              </div>
+              <div class="dp-persona-cards" id="dp-persona-cards"></div>
+              <div class="dp-tier-toggles" id="dp-tier-toggles" aria-label="Per-word clue tier toggles"></div>
+              <div class="sheet-head">
+                <h3>Log-odds attribution &amp; crossing lift</h3>
+                <select id="dp-shapley-persona" class="puzzle-select select-compact" aria-label="Persona for log-odds attribution">
+                  <option value="sports_fan" selected>Sports fan</option>
+                  <option value="entertainment_fan">Entertainment fan</option>
+                  <option value="current_affairs_fan">Current affairs fan</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table class="ledger">
+                  <thead>
+                    <tr>
+                      <th>Word</th>
+                      <th>Tier</th>
+                      <th class="num">Base P(solve)</th>
+                      <th class="num">+25% crossing lift</th>
+                      <th>Top additive log-odds terms</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dp-shapley-body"></tbody>
+                </table>
+              </div>
+            </article>
+
             <article class="sheet">
               <div class="sheet-head">
                 <h2>Six-day 3-arm off-target comparison (primary hardened run)</h2>
@@ -494,6 +568,7 @@ python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliv
     };
   </script>
   <script src="crossword-figure.js"></script>
+  <script src="dp-sandbox.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

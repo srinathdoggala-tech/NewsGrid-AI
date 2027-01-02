@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sword-4",
+  "news_date": "2026-12-30",
+  "grid": [
+    "CUBA#####",
+    "##A###A#I",
+    "SUDHARSAN",
+    "##R###H#F",
+    "##I###W#I",
+    "CENTURION",
+    "A#A###N#I",
+    "P#T#####T",
+    "E#H#LATTE"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "CUBA",
+      "clue": "Country where the year 2026 ended with a strike at Havana's port",
+      "topic": "current_affairs",
+      "source": {
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "BADRINATH",
+      "clue": "Former cricketer predicting India's semi-final ceiling for 2027",
+      "topic": "sports",
+      "source": {
+        "title": "‘I don’t think they have the team to reach or win the final’: Badrinath on India’s chances at 2027 World Cup",
+        "url": "https://indianexpress.com/article/sports/cricket/subramaniam-badrinath-india-2027-odi-world-cup-semi-final-prediction-virat-kohli-11027420/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "ASHWIN",
+      "clue": "Spinner commenting on workload management for a pace spearhead",
+      "topic": "sports",
+      "source": {
+        "title": "‘He shouldn’t have that power’: Ashwin on who decides the Tests Jasprit Bumrah can skip",
+        "url": "https://indianexpress.com/article/sports/cricket/jasprit-bumrah-injury-ashwin-india-vs-australia-test-series-11026771/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "INFINITE",
+      "clue": "Word preceding emotions in a group art exhibition title",
+      "topic": "entertainment",
+      "source": {
+        "title": "Infinite emotions find expression on canvas",
+        "url": "https://www.thehindu.com/entertainment/art/infinite-emotions-find-expression-on-canvas/article71868941.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "SUDHARSAN",
+      "clue": "Skipper whose prolific run-scoring powered an early winning streak",
+      "topic": "sports",
+      "source": {
+        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
+        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 6,
+      "col": 1,
+      "answer": "CENTURION",
+      "clue": "Ground hosting a Test victory that bolstered South Africa's standings",
+      "topic": "sports",
+      "source": {
+        "title": "Updated WTC Points Table as Australia vs New Zealand 3rd Test ends in draw: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-australia-new-zealand-india-scenario-11026733/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 1,
+      "answer": "CAPE",
+      "clue": "Archipelago nation imagined pulling off a stunning football upset",
+      "topic": "sports",
+      "source": {
+        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
+        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 5,
+      "answer": "LATTE",
+      "clue": "Style of artistic coffee preparation demonstrated by robotic hands in Beijing",
+      "topic": "current_affairs",
+      "source": {
+        "title": "China’s push to bring robots into everyday life",
+        "url": "https://www.thehindu.com/sci-tech/technology/chinas-push-to-bring-robots-into-everyday-life/article71873825.ece",
+        "published_date": "2026-12-30"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "3D",
+          "guess": "ASHWIN"
+        },
+        {
+          "word": "6D",
+          "guess": "CAPE"
+        },
+        {
+          "word": "5A",
+          "guess": "SUDHARSAN"
+        },
+        {
+          "word": "4D",
+          "guess": "INFINITE"
+        },
+        {
+          "word": "1A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "7A",
+          "guess": "LATTE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 8
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "INFINITE"
+        },
+        {
+          "word": "1A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "2D",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "3D",
+          "guess": "ASHWIN"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "6D",
+          "guess": "CAPE"
+        },
+        {
+          "word": "7A",
+          "guess": "LATTE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "6D",
+          "guess": "CAPE"
+        },
+        {
+          "word": "4D",
+          "guess": "INFINITE"
+        },
+        {
+          "word": "2D",
+          "guess": "BADRINATH"
+        },
+        {
+          "word": "3D",
+          "guess": "ASHWIN"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "7A",
+          "guess": "LATTE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

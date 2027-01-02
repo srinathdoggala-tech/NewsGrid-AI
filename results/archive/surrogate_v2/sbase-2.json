@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sbase-2",
+  "news_date": "2026-12-28",
+  "grid": [
+    "##HACKERS",
+    "A#I######",
+    "B#N##N###",
+    "R#T##E##W",
+    "APOORVA#A",
+    "H#N##I##S",
+    "A##KALOTI",
+    "M####L##M",
+    "##MAAERI#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 3,
+      "answer": "HACKERS",
+      "clue": "Malicious digital actors becoming more sophisticated according to cybersecurity tips",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI-led cyberattacks on the rise: 5 ways to protect yourself online",
+        "url": "https://indianexpress.com/article/technology/tech-news-technology/5-tips-on-how-to-protect-yourself-from-ai-cyberattacks-11024098/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "HINTON",
+      "clue": "Nobel laureate known as the godfather of artificial intelligence",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI takeover in 2027? Geoffrey Hinton warns of ‘very bleak future’ if risks go unchecked",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/ai-takeover-2027-geoffrey-hinton-bleak-future-11024243/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 1,
+      "answer": "ABRAHAM",
+      "clue": "Actor who confessed about his mother's dementia battle",
+      "topic": "entertainment",
+      "source": {
+        "title": "John Abraham says his mother doesn’t recognise him amid dementia battle: ‘Heartbreaking’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/john-abraham-heartbreaking-iranian-mother-does-not-recognize-him-dementia-11023634/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 6,
+      "answer": "NEVILLE",
+      "clue": "Pundit who urged Manchester United to part ways with a forward",
+      "topic": "sports",
+      "source": {
+        "title": "‘Get him out’: Neville calls Rashford’s Man United stay a ‘marriage of convenience that ended’",
+        "url": "https://indianexpress.com/article/sports/football/gary-neville-marcus-rashford-marriage-of-convenience-man-united-11023797/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 4,
+      "col": 9,
+      "answer": "WASIM",
+      "clue": "Legendary fast bowler who spoke about viewership trends",
+      "topic": "sports",
+      "source": {
+        "title": "Wasim Akram: ‘Pakistan fans don’t watch India games anymore, it ruins their mood’",
+        "url": "https://indianexpress.com/article/sports/cricket/wasim-akram-pakistan-fans-dont-watch-india-ruins-mood-11024488/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "APOORVA",
+      "clue": "Director who spoke about the commercial failure of Maatrubhumi",
+      "topic": "entertainment",
+      "source": {
+        "title": "Apoorva Lakhia reacts to Salman Khan-starrer Maatrubhumi’s dismal Rs 55 crore box office haul",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/apoorva-lakhia-reacts-to-rs-55-crore-bombing-of-salman-khan-film-maatrubhumi-11024376/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "KALOTI",
+      "clue": "Maharashtra Charity Commissioner who issued an ultimatum to warring trustees",
+      "topic": "current_affairs",
+      "source": {
+        "title": "End power struggle by January 15 or face action: Ultimatum to Tata Trusts",
+        "url": "https://indianexpress.com/article/business/maharashtra-charity-commissioner-ultimatum-tata-trusts-srtt-sdtt-january-15-settlement-11024582/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "MAAERI",
+      "clue": "Hit track by singer Palash Sen",
+      "topic": "entertainment",
+      "source": {
+        "title": "Palash Sen’s UCLA-educated son is a ‘struggling actor’ in Hollywood; what Shah Rukh Khan told him",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/palash-sens-ucla-educated-son-is-a-struggling-actor-in-hollywood-what-shah-rukh-khan-told-him-11024364/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "NEVILLE"
+        },
+        {
+          "word": "4D",
+          "guess": "AKRAM"
+        },
+        {
+          "word": "1D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "5A",
+          "guess": "APOORVA"
+        },
+        {
+          "word": "1A",
+          "guess": "HACKERS"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "1D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "3D",
+          "guess": "NEVILLE"
+        },
+        {
+          "word": "4D",
+          "guess": "WASIM"
+        },
+        {
+          "word": "5A",
+          "guess": "APOORVA"
+        },
+        {
+          "word": "1A",
+          "guess": "HACKERS"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "4D",
+          "guess": "WASIM"
+        },
+        {
+          "word": "6A",
+          "guess": "KALOTI"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "3D",
+          "guess": "NEVILLE"
+        },
+        {
+          "word": "5A",
+          "guess": "APOORVA"
+        },
+        {
+          "word": "1A",
+          "guess": "HACKERS"
+        },
+        {
+          "word": "7A",
+          "guess": "SONEYA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sround-1",
+  "news_date": "2026-12-22",
+  "grid": [
+    "GYANESH#W",
+    "######E#R",
+    "BACKSPACE",
+    "#M####D#S",
+    "RAJKOT##T",
+    "#Z######L",
+    "ROVANIEMI",
+    "#N######N",
+    "##ALIBAUG"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "GYANESH",
+      "clue": "Chief Election Commissioner who was the target of an October demonstration in Mumbai",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Foreigners in India can no longer join protests against the State. What new rules say",
+        "url": "https://indianexpress.com/article/explained/mha-new-immigration-rules-foreigners-protests-india-11016288/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "HEAD",
+      "clue": "Australian World Cup winner targeted with a massive 15 million dollar offer",
+      "topic": "sports",
+      "source": {
+        "title": "‘It’s almost like the LIV Golf situation…’: Buttler’s take on PSL-IPL tussle",
+        "url": "https://indianexpress.com/article/sports/cricket/jos-buttler-psl-ipl-tussle-stuart-broad-liv-golf-situation-11016773/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "WRESTLING",
+      "clue": "Combat sport governed by a national federation cracking down on age cheats",
+      "topic": "sports",
+      "source": {
+        "title": "Crackdown on age fraud hits 45 wrestlers; total number for the year at 700-plus",
+        "url": "https://indianexpress.com/article/sports/crackdown-age-fraud-45-wrestlers-total-number-year-700-plus-wfi-11016934/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "BACKSPACE",
+      "clue": "Lower Parel venue where shows were scheduled",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Goons have won’: Kunal Kamra pulls out of Mumbai shows after Shiv Sena threat",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/kunal-kamra-cancels-mumbai-shows-of-his-comedy-special-standing-up-11017025/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "AMAZON",
+      "clue": "E-commerce giant opening its product catalog to a third-party AI agent",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Amazon makes rare exception to let Instinct AI agent browse listings: What it means for users",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/amazon-instinct-ai-agent-browse-products-what-it-means-for-users-11016513/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "RAJKOT",
+      "clue": "Gujarat stadium city hosting the opening T20I match between India and Sri Lanka",
+      "topic": "sports",
+      "source": {
+        "title": "India vs Sri Lanka highlights, 1st T20I: IND beat SL by 5 wickets and take 1-0 lead in Rajkot",
+        "url": "https://indianexpress.com/article/sports/cricket/ind-vs-sl-1st-t20i-live-cricket-score-india-vs-sri-lanka-match-scorecard-rajkot-11016504/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "ROVANIEMI",
+      "clue": "The town in Finland where the proposal took place",
+      "topic": "entertainment",
+      "source": {
+        "title": "Ranveer Allahbadia gets engaged to Juhi Bhatt in Finland: ‘Picked me up in my lowest moment’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/ranveer-allahbadia-gets-engaged-to-juhi-bhatt-in-finland-see-photos-11017040/",
+        "published_date": "2026-12-22"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 3,
+      "answer": "ALIBAUG",
+      "clue": "Coastal getaway destination for the celebrity couple",
+      "topic": "entertainment",
+      "source": {
+        "title": "Anushka Sharma twins with Virat Kohli as they head to Alibaug for a getaway, shares adorable selfie",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/anushka-sharma-twins-with-virat-kohli-as-they-head-to-alibaug-for-a-getaway-11016758/",
+        "published_date": "2026-12-22"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "6A",
+          "guess": "RAJKOT"
+        },
+        {
+          "word": "2D",
+          "guess": "HEAD"
+        },
+        {
+          "word": "3D",
+          "guess": "WRESTLING"
+        },
+        {
+          "word": "5D",
+          "guess": "AMAZON"
+        },
+        {
+          "word": "8A",
+          "guess": "ALIBAUG"
+        },
+        {
+          "word": "7A",
+          "guess": "ROVANIEMI"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4A",
+          "guess": "BACKSPACE"
+        },
+        {
+          "word": "7A",
+          "guess": "ROVANIEMI"
+        },
+        {
+          "word": "8A",
+          "guess": "ALIBAUG"
+        },
+        {
+          "word": "6A",
+          "guess": "RAJKOT"
+        },
+        {
+          "word": "3D",
+          "guess": "WRESTLING"
+        },
+        {
+          "word": "5D",
+          "guess": "AMAZON"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "1A",
+          "guess": "ANILDEV"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "AMAZON"
+        },
+        {
+          "word": "6A",
+          "guess": "RAJKOT"
+        },
+        {
+          "word": "8A",
+          "guess": "ALIBAUG"
+        },
+        {
+          "word": "7A",
+          "guess": "ROVANIEMI"
+        },
+        {
+          "word": "3D",
+          "guess": "WRESTLING"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "PONT"
+        },
+        {
+          "word": "1A",
+          "guess": "GYANESH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}

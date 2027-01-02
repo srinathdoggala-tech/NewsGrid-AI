@@ -1122,7 +1122,7 @@
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval, zipfTable] = await Promise.all([
       fetchJSON("archive/rule_v1/metrics.json"),
       fetchJSON("archive/rule_v1/learning_memory.json"),
       fetchJSON("archive/rule_v1/run_config.json"),
@@ -1130,6 +1130,7 @@
       fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
       fetchJSON("archive/surrogate_v1/surrogate_eval.json"),
+      fetchJSON("news_zipf.json"),
     ]);
 
     if (!metrics && !surrogateEval) {
@@ -1177,6 +1178,11 @@
     renderCharts();
     renderTimeline();
     buildPicker();
+    window.NewsGridDPSandbox?.mount({
+      surrogateEval,
+      puzzles: app.puzzles,
+      zipfTable,
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);

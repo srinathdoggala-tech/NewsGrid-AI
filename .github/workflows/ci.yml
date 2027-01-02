@@ -33,9 +33,10 @@ jobs:
       - run: python bench.py --fast
       - run: python build_pdf.py
       - run: python build_site.py
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: "22"
       - run: |
           node --check dashboard/dashboard.js
           node --check dashboard/crossword-figure.js
+          node --check dashboard/dp-sandbox.js
