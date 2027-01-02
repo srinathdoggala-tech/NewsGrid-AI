@@ -8,7 +8,7 @@
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0%20(stdlib%20only)-10b981?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/check__puzzle.py-57%2F57%20PASS-22c55e?style=flat-square" alt="57/57 puzzles pass check_puzzle.py" />
-  <img src="https://img.shields.io/badge/Filter%20%26%20Grid%20Errors-0%20%2F%200-fbbf24?style=flat-square" alt="0 filter and 0 constraint violations" />
+  <img src="https://img.shields.io/badge/Active%20Filter%20%2F%20Grid%20Errors-0%20%2F%200-fbbf24?style=flat-square" alt="0 active filter and 0 grid constraint violations" />
   <img src="https://img.shields.io/badge/LLM%20Cache-578%20files-8b5cf6?style=flat-square" alt="578 cached LLM responses" />
 </p>
 
@@ -39,10 +39,16 @@
 | **One-page report (vector 9×9 grid + 3-arm chart)** | [`REPORT.pdf`](REPORT.pdf) · [`REPORT.md`](REPORT.md) |
 | **`$0` offline verification** | `python surrogate_run.py --replay` *(verified in CI, 0 HTTP calls)* |
 
-> **Why this repo stands apart — radical scientific honesty across 57 verified puzzles:**
-> 1. **Primary 6-day hardened 3-arm evaluation (`2026-12-22..26` → `2026-12-27..2027-01-01` IST, `gemini-3.5-flash-lite`, `temp=0.2`, `0/23` clue-filter violations):** Isolating **word/layout selection (`sword`)** vs **clue-tier switching (`sfinal`)** across 6 consecutive unseen days (`18` plays/arm) proved that **`sword` (`w_map`, tier 1 only) beat both baseline and full tier switching** (`2.50 [44%] → 1.83 [50%] → 2.17 [39%]`), with **`BSS +27.8%`** OOD calibration on tier-1 baseline puzzles and **`0`** cross-day/train repeats.
-> 2. **Cross-run discovery (what `n = 3` hides vs `n = 6`):** In our archived pre-hardening 3-day run ([`results/archive/surrogate_v1/`](results/archive/surrogate_v1/)), the surrogate hit **`2.33 → 0.67` (`44% → 78%`, `BSS +47.7%`)** — yet doubling unseen days to `n = 6` and comparing two independent `n ≈ 120` fits exposed **which 4 features generalize robustly** vs **which 3 flip sign at small `n`**.
-> 3. **1,500-puzzle 4-arm synthetic benchmark (`bench.py`, 2-pass MC):** `surrogate_9feat` (**`1.433`**, `61.3%`, Brier **`0.1404`**, **`BSS +31.2%`**) beat **both** baseline (`2.455`, `39.9%`) **and** our repo's own 6-cell `learner.py` table (`1.852`, `52.2%`, `0.1543`, `BSS +12.7%`).
+> **At a glance (zero cherry-picking, 57 verified puzzles):**
+> - **Primary 6-day hardened run (`Dec 27–Jan 1` IST, `0/23` filter violations):** `sword` (word/layout selection, tier 1) beat both `sbase` and tier-switching `sfinal` (**`2.50 [44%] → 1.83 [50%] → 2.17 [39%]`**), with **`BSS +27.8%`** OOD calibration on tier-1 puzzles.
+> - **Cross-run insight (`n = 3 → 6`):** Archived pre-hardening `surrogate_v1` hit `2.33 → 0.67` (`78%`), while doubling to `n = 6` exposed **which 4 features stay rock-solid positive** vs. **which 3 flip sign at `n ≈ 120`**.
+> - **1,500-puzzle synthetic proof (`bench.py`):** 9-feature Bayesian surrogate (**`1.433`**, `61.3%`, **`BSS +31.2%`**) beat both baseline (`2.455`) and our repo's own 6-cell `learner.py` table (`1.852`, `52.2%`).
+
+```bash
+# Instant $0 offline check (no API key, no pip install)
+python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliverables/final-3.json
+python surrogate_run.py --replay
+```
 
 ---
 
@@ -75,6 +81,10 @@ Kept transparently for auditability without cluttering top-level `results/`:
 
 <a id="insight"></a>
 ## 🔬 Cross-Run Feature Stability Discovery (`n ≈ 120` × 2 Independent Runs)
+
+<p align="center">
+  <img src="assets/cross-run-stability.svg" alt="Diverging bar chart comparing Run 1 and Run 2 Newton-Raphson MAP weights" width="100%" />
+</p>
 
 Comparing the frozen Newton-Raphson MAP weights across two completely independent training windows explains *exactly* why `sword` (tier 1) beat `sfinal` (tiers 1–3) on `n = 6`:
 
@@ -168,10 +178,14 @@ All **6** prior pre-hardening clue warts (`KANGANA`/`VIRAT` alt-name leaks, `KNZ
 - **Zero-server local file:** Double-click [`deliverables/play.html`](deliverables/play.html) directly in any browser (no server, no API key).
 
 <p align="center">
-  <img src="assets/dashboard-preview.png" alt="NewsGrid AI interactive Almanac dashboard showing the Hairline isometric grid, evaluation ledger, and crossword player" width="100%" />
+  <img src="assets/dashboard-preview.png" alt="NewsGrid AI Almanac dashboard showing the Hairline isometric grid, 6-day 3-arm surrogate evaluation, and 4-arm archived rule ablation" width="100%" />
 </p>
 
-Includes the **3-arm Bayesian surrogate table**, **OOD Brier & BSS**, **4-arm archived rule ablation**, **interactive 9×9 keyboard player** (defaults to `sfinal-6` / `final-3`, covers primary + archived puzzles with safe-URL source links and `localStorage` **manual human playtest recorder**), and the **Hairline isometric 9×9 figure** built from `sfinal-6` (`2027-01-01`).
+<p align="center">
+  <img src="assets/player-preview.png" alt="NewsGrid AI interactive 9×9 crossword player loaded with sfinal-6 (final-3) clues, safe-URL news links, and persona plays" width="100%" />
+</p>
+
+Includes the **3-arm Bayesian surrogate table**, **OOD Brier & BSS**, **4-arm archived rule ablation**, **interactive 9×9 keyboard player** (defaults to `sfinal-6` / `final-3`, covers **43** loaded primary + archived puzzles with safe-URL source links and `localStorage` **manual human playtest recorder**; the remaining 14 `surrogate_v1`/duplicate deliverable files live in `results/archive/surrogate_v1/` & `deliverables/`), and the **Hairline isometric 9×9 figure** built from `sfinal-6` (`2027-01-01`).
 
 ---
 
@@ -186,13 +200,14 @@ flowchart LR
     C --> E["Stage-A Poisson-Binomial (24 layouts)<br/>→ Stage-B 2-pass MC (top 6 × 300)"]
     E --> F["Two-Pass Play<br/>&amp; check_puzzle.py gate"]
     D --> F
-    F --> G["surrogate.py<br/>9-feat Bayes LR + Laplace + Thompson<br/>(+ causal wordfreq_in.py)"]
+    F --> G["surrogate.py<br/>9-feat Bayes LR + Laplace + Thompson"]
     G --> H["data/llm_cache/ (578 files)<br/>&amp; $0 surrogate_run.py --replay"]
     G --> C
+    W["wordfreq_in.py (standalone)<br/>data/news_zipf.json (182 train docs)"] -. "optional feat #10" .-> G
 ```
 
 ### Pure-Stdlib Technical Upgrades (Zero Pip Dependencies)
-- **Causal Indian-news Zipf familiarity (`wordfreq_in.py` → `data/news_zipf.json`):** Unlike US-centric `wordfreq` packages, computes integer document frequencies strictly from **`182` training-only Indian journalism articles** (`2026-12-22..26`, `5,882` tokens, zero article text redistributed, zero leakage past `Dec 26`). Properly ranks `INDIA` (`0.930`), `CRICKET` (`0.730`), `MUMBAI` (`0.702`), `ROHIT` (`0.454`) ahead of `SUBSTRATE` (`0.309`) and `XZQJKV` (`0.057`).
+- **Causal Indian-news Zipf familiarity (`wordfreq_in.py` → `data/news_zipf.json`, *standalone / optional feature #10*):** Not included inside the completed 6-day live 9-feature vector (`surrogate.FEATURE_NAMES`); built and tested independently as a zero-dep replacement for US-centric `wordfreq` packages using integer document frequencies strictly from **`182` training-only Indian journalism articles** (`2026-12-22..26`, `5,882` tokens, zero article text redistributed, zero leakage past `Dec 26`). Properly ranks `INDIA` (`0.930`), `CRICKET` (`0.730`), `MUMBAI` (`0.702`), `ROHIT` (`0.454`) ahead of `SUBSTRATE` (`0.309`) and `XZQJKV` (`0.057`).
 - **Two-stage Stage-A → Stage-B layout optimizer (`surrogate.py`, `creator.py`):** Closed-form Poisson-Binomial normal approximation screens up to `24` diverse 9×9 layouts instantly (Stage A), then runs exact `300`-rollout 2-pass crossing-aware MC (Stage B) on the top `6` — zero NumPy required.
 - **Deterministic creator safety & taste stack (`creator.py`):** `_leaks`, `_leaks_alt_name`, `_is_abbreviation`, death/bereavement `TASTE_BLOCKLIST`, expanded `LAZY` (`family name`, `given name`, `nickname`), `GENERIC_ANSWERS`, `PARTIAL_PROPER_NOUNS`, `_too_much_headline_copy`, plus blind ambiguity checking without revealing the target answer.
 - **Clean archive layout (`results/archive/`):** Active `results/` holds only the winning 6-day hardened 3-arm experiment (`sround-1..5`, `sbase-1..6`, `sword-1..6`, `sfinal-1..6`, `surrogate_eval.*`, `bench_report.json`, `retrieval_check.json`, `SHA256SUMS.json`); superseded runs live neatly under `results/archive/surrogate_v1/` and `results/archive/rule_v1/`.
@@ -246,6 +261,41 @@ NEWS_TIMEZONE=IST GEMINI_MODEL=gemini-3.5-flash-lite GEMINI_TEMPERATURE=0.2 pyth
 # 5. Rebuild REPORT.pdf, deliverables/play.html, docs/index.html, and results/SHA256SUMS.json
 python build_pdf.py && python build_site.py
 ```
+
+### Environment Variables
+
+Copy `.env.example` to `.env` (never commit `.env`). Offline checks and `--replay` require **no key**.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `GEMINI_API_KEY` | *(live runs only)* | Gemini API key (header auth, redacted, never logged) |
+| `GEMINI_MODEL` | `gemini-3.1-flash-lite` | Primary Gemini model (`surrogate_run.py` live runs used `gemini-3.5-flash-lite`) |
+| `GEMINI_REVIEW_MODEL` | *(same as `GEMINI_MODEL`)* | Optional separate model for editor + blind ambiguity checks |
+| `GEMINI_THINKING_LEVEL` | `low` | Thinking level (`none` disables) |
+| `GEMINI_TEMPERATURE` | *(provider default)* | Optional pinned sampling temperature (`0.2` in surrogate runs) |
+| `GEMINI_MAX_CALLS` | `800` | Safety cap per run (`calls` includes transient retries) |
+| `LLM_CACHE_MODE` | `auto` | Content-addressed cache mode (`auto`, `record`, `replay`, `off`) |
+| `CREATOR_BLIND_CHECK` | `1` | Blind ambiguity check without revealing target answer (`0` disables) |
+| `NEWS_PROVIDER` | `auto` | `auto`, `rss`, or `worldnewsapi` |
+| `NEWS_TIMEZONE` | `UTC` | Date bucketing (`UTC` or `IST`; live runs used `IST`) |
+| `WORLD_NEWS_API_KEY` | *(optional)* | Used only when `NEWS_PROVIDER` is `worldnewsapi` / `auto` |
+
+### Repository Layout
+
+| Path | Responsibility |
+|---|---|
+| `deliverables/` | Exact submission packet (`final-1..3.json`, `improvement_log.md`, `play.html`, `README.md`) |
+| `surrogate.py`, `surrogate_run.py` | 9-feature Bayesian LR (Newton MAP + Laplace + Thompson + 2-pass MC), Stage-A/B selector, 3-arm ablation, `$0` `--replay` |
+| `wordfreq_in.py`, `data/news_zipf.json` | Standalone causal Indian-news Zipf familiarity table (`182` training-only docs, `5,882` integer-DF tokens) |
+| `creator.py`, `grid.py` | Quote-grounded clues, `PER_ARTICLE=1`, alt-name/acronym/death/lazy/headline-copy guards, blind ambiguity gate, 9×9 packer |
+| `player.py` | Isolated 3-persona solver with hard length & crossing enforcement + constrained retry + SHA-256 lock |
+| `news.py`, `label.py`, `gemini.py` | RSS + JSON-LD ingestion (5 MB cap), topic dedupe, stdlib Gemini client (2 MB cap, retry/backoff, `error_details`, LLM cache) |
+| `run.py`, `learner.py`, `metrics.py` | Earlier rule-based loop, empirical-Bayes DP mix optimizer, bootstrap CI & exact sign-flip stats |
+| `bench.py`, `retrieval_check.py` | 1,500-puzzle 4-arm synthetic benchmark + deterministic non-LLM TF-IDF retrieval check |
+| `build_pdf.py`, `build_site.py`, `charts_hallmark.py` | Vector stdlib `REPORT.pdf`, standalone `play.html` + GitHub Pages `docs/index.html`, `SHA256SUMS.json`, SVG generators |
+| `dashboard/`, `docs/`, `tokens.css` | Almanac workbench, Hairline isometric `sfinal-6` tray, GitHub Pages mirror |
+| `results/`, `results/archive/` | Active 6-day hardened run + cleanly archived `surrogate_v1/` & `rule_v1/` |
+| `check_puzzle.py`, `test_*.py` | Unmodified dubdub validator + **10** offline test suites (`creator`, `grid`, `leakage`, `learner`, `metrics`, `news`, `player`, `run_e2e`, `surrogate`, `wordfreq`) |
 
 ---
 
