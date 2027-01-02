@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "sword-2",
+  "news_date": "2026-12-28",
+  "grid": [
+    "MAAERI###",
+    "##B###H#B",
+    "KARWARIYA",
+    "A#A#P#N#C",
+    "L#H#O#T#H",
+    "O#A#O#O#C",
+    "T#M#R#N#H",
+    "I###V###A",
+    "#TILAK##N"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "MAAERI",
+      "clue": "Hit track by singer Palash Sen",
+      "topic": "entertainment",
+      "source": {
+        "title": "Palash Sen’s UCLA-educated son is a ‘struggling actor’ in Hollywood; what Shah Rukh Khan told him",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/palash-sens-ucla-educated-son-is-a-struggling-actor-in-hollywood-what-shah-rukh-khan-told-him-11024364/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 3,
+      "answer": "ABRAHAM",
+      "clue": "Actor who confessed about his mother's dementia battle",
+      "topic": "entertainment",
+      "source": {
+        "title": "John Abraham says his mother doesn’t recognise him amid dementia battle: ‘Heartbreaking’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/john-abraham-heartbreaking-iranian-mother-does-not-recognize-him-dementia-11023634/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 7,
+      "answer": "HINTON",
+      "clue": "Nobel laureate known as the godfather of artificial intelligence",
+      "topic": "current_affairs",
+      "source": {
+        "title": "AI takeover in 2027? Geoffrey Hinton warns of ‘very bleak future’ if risks go unchecked",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/ai-takeover-2027-geoffrey-hinton-bleak-future-11024243/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "BACHCHAN",
+      "clue": "Host of Kaun Banega Crorepati who wondered why a cake was needed",
+      "topic": "entertainment",
+      "source": {
+        "title": "KBC 18 completes 100 episodes, Amitabh Bachchan puzzled by celebrations: ‘Why the cake?",
+        "url": "https://indianexpress.com/article/entertainment/television/kaun-banega-crorepati-18-completes-100-episodes-amitabh-bachchan-puzzled-by-celebrations-11024438/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "KARWARIYA",
+      "clue": "Former BJP MLA who called for a reservation-free country at a Lucknow event",
+      "topic": "current_affairs",
+      "source": {
+        "title": "‘Blessing in disguise’: Opposition finds brief common cause in ‘anti-quota remarks’",
+        "url": "https://indianexpress.com/article/political-pulse/parliament-opposition-protest-anti-reservation-remarks-bjp-leader-high-court-judge-congress-dmk-sp-11024565/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "KALOTI",
+      "clue": "Maharashtra Charity Commissioner who issued an ultimatum to warring trustees",
+      "topic": "current_affairs",
+      "source": {
+        "title": "End power struggle by January 15 or face action: Ultimatum to Tata Trusts",
+        "url": "https://indianexpress.com/article/business/maharashtra-charity-commissioner-ultimatum-tata-trusts-srtt-sdtt-january-15-settlement-11024582/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 3,
+      "col": 5,
+      "answer": "APOORVA",
+      "clue": "Director who spoke about the commercial failure of Maatrubhumi",
+      "topic": "entertainment",
+      "source": {
+        "title": "Apoorva Lakhia reacts to Salman Khan-starrer Maatrubhumi’s dismal Rs 55 crore box office haul",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/apoorva-lakhia-reacts-to-rs-55-crore-bombing-of-salman-khan-film-maatrubhumi-11024376/",
+        "published_date": "2026-12-28"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 2,
+      "answer": "TILAK",
+      "clue": "Left-handed Indian batsman praised for his composure and versatility",
+      "topic": "sports",
+      "source": {
+        "title": "Tilak Varma is ‘a proper, complete package’, says Mohammad Kaif",
+        "url": "https://indianexpress.com/article/sports/cricket/tilak-varma-complete-package-india-middle-order-mohammad-kaif-11024558/",
+        "published_date": "2026-12-28"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "3D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "7A",
+          "guess": "TILAK"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "APOORVA"
+        },
+        {
+          "word": "7A",
+          "guess": "TILAK"
+        },
+        {
+          "word": "5A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
+          "word": "5D",
+          "guess": "KALOTI"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "5A",
+          "guess": "KARVARIYA"
+        },
+        {
+          "word": "7A",
+          "guess": "TILAK"
+        },
+        {
+          "word": "6D",
+          "guess": "APOORVA"
+        },
+        {
+          "word": "1A",
+          "guess": "ORANGA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

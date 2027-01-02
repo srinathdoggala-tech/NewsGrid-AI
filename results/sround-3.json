@@ -1,30 +1,30 @@
 {
   "puzzle_id": "sround-3",
-  "news_date": "2026-12-27",
+  "news_date": "2026-12-24",
   "grid": [
-    "I###I#S##",
-    "N#T#N#H#P",
-    "F#H#T#A#U",
-    "O#U#EPSON",
-    "S#S#N#H#E",
-    "Y#H#T#I##",
-    "SHAMI####",
-    "##R#O####",
-    "KHALNAYAK"
+    "##W#K####",
+    "#JANARDAN",
+    "D#R#N##N#",
+    "H#N#G##A#",
+    "OPENAI#S#",
+    "N#R#N##W#",
+    "I##VARMA#",
+    "#######R#",
+    "##JOURNAL"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 1,
-      "answer": "INFOSYS",
-      "clue": "Technology enterprise with registrations falling under the FY-2027 cap",
-      "topic": "current_affairs",
+      "col": 3,
+      "answer": "WARNER",
+      "clue": "Australian cricketer reported to join a Pakistan franchise and take over captaincy",
+      "topic": "sports",
       "source": {
-        "title": "Amazon, Google, Infosys get most H-1B visa approvals in FY 2026: report",
-        "url": "https://www.thehindu.com/news/international/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-report/article71861311.ece",
-        "published_date": "2026-12-27"
+        "title": "David Warner likely to move to PSL, could replace Rizwan as Pindiz captain",
+        "url": "https://indianexpress.com/article/sports/cricket/david-warner-pakistan-super-league-replace-rizwan-pindiz-11019695/",
+        "published_date": "2026-12-24"
       }
     },
     {
@@ -32,97 +32,97 @@
       "direction": "down",
       "row": 1,
       "col": 5,
-      "answer": "INTENTION",
-      "clue": "Sentiment expressed in SRK's post about why the film was made",
+      "answer": "KANGANA",
+      "clue": "Celebrity who penned a heartfelt note praising an Instagram Story portrait",
       "topic": "entertainment",
       "source": {
-        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
-        "published_date": "2026-12-27"
+        "title": "‘Your time is now my friend’: Kangana Ranaut praises ‘beautiful’ Shraddha Kapoor’s performance in Eetha",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/kangana-ranaut-praises-beautiful-shraddha-kapoors-performance-in-eetha-11020076/",
+        "published_date": "2026-12-24"
       }
     },
     {
-      "id": "3D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "SHASHI",
-      "clue": "Board chief who took over office from lyricist Prasoon Joshi",
-      "topic": "entertainment",
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "JANARDAN",
+      "clue": "Uncle whose insistence led the national champion to move to Delhi for training",
+      "topic": "sports",
       "source": {
-        "title": "‘Nearly 20% films undergo post-certification modifications’: CBFC chief after King row",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/nearly-20-films-undergo-post-certification-modifications-cbfc-chief-after-king-row-11022738/",
-        "published_date": "2026-12-27"
+        "title": "‘UP families don’t support girls in wrestling much, unlike in Haryana’ – Mathura’s Neelam",
+        "url": "https://indianexpress.com/article/sports/neelam-sirohi-wrestling-nationals-mathura-up-haryana-support-11019666/",
+        "published_date": "2026-12-24"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 2,
-      "col": 3,
-      "answer": "THUSHARA",
-      "clue": "Bowler whose first ball was sent soaring",
-      "topic": "sports",
+      "col": 8,
+      "answer": "ANASWARA",
+      "clue": "Performer listed in the cast of Bobby Kolli's directorial project",
+      "topic": "entertainment",
       "source": {
-        "title": "Vaibhav Sooryavanshi has the shots, but the real deal is his temperament",
-        "url": "https://indianexpress.com/article/sports/cricket/vaibhav-sooryavanshi-shots-but-real-deal-temperament-11023133/",
-        "published_date": "2026-12-27"
+        "title": "Chiranjeevi’s Kaaka raises action stakes with Anurag Kashyap as Anwar Malik, watch",
+        "url": "https://indianexpress.com/article/entertainment/telugu/chiranjeevi-film-kaaka-raises-action-pitch-with-anurag-kashyap-as-anwar-malik-11019944/",
+        "published_date": "2026-12-24"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "PUNE",
-      "clue": "City where India completed the clean sweep",
+      "row": 3,
+      "col": 1,
+      "answer": "DHONI",
+      "clue": "Legendary former India captain who starred in a viral electric cycle advertisement",
       "topic": "sports",
       "source": {
-        "title": "India vs Sri Lanka 3rd T20I Highlights: IND beat SL by 17 runs, complete 3-0 clean sweep in Pune",
-        "url": "https://indianexpress.com/article/sports/cricket/india-vs-sri-lanka-3rd-t20i-live-score-ind-sl-pune-sooryavanshi-11020175/",
-        "published_date": "2026-12-27"
+        "title": "‘Yeh karwarahe ho!’: How MS Dhoni’s viral ‘Bole Jo Koyal’ ad almost didn’t happen",
+        "url": "https://indianexpress.com/article/sports/cricket/how-ms-dhonis-viral-bole-jo-koyal-ad-almost-didnt-happen-11020059/",
+        "published_date": "2026-12-24"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 4,
-      "col": 5,
-      "answer": "EPSON",
-      "clue": "Company behind the Wi-Fi printer featured in productivity upgrades",
+      "row": 5,
+      "col": 1,
+      "answer": "OPENAI",
+      "clue": "Company that disclosed an incident involving agents going rogue",
       "topic": "current_affairs",
       "source": {
-        "title": "Asus Nvidia laptop, Logitech MX Keypad, Epson printer and Ledger Nano: 4 devices to boost productivity",
-        "url": "https://indianexpress.com/article/technology/gadgets/nvidia-laptop-logitech-mx-keypad-epson-printer-and-ledger-nano-4-devices-to-boost-productivity-11022818/",
-        "published_date": "2026-12-27"
+        "title": "OpenAI’s AI agents went ‘rogue’ (again): How much of it was prompted by an employee?",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/openai-agents-latest-rogue-incident-key-takeaways-11019582/",
+        "published_date": "2026-12-24"
       }
     },
     {
       "id": "7A",
       "direction": "across",
       "row": 7,
-      "col": 1,
-      "answer": "SHAMI",
-      "clue": "Athlete whose political entry coincided with Jayant Chaudhary’s birthday",
-      "topic": "current_affairs",
+      "col": 4,
+      "answer": "VARMA",
+      "clue": "Filmmaker who described Suhana Khan as intensity personified",
+      "topic": "entertainment",
       "source": {
-        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
-        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
-        "published_date": "2026-12-27"
+        "title": "Karan Johar praises King; calls Suhana Khan a worthy successor to Shah Rukh Khan",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-praises-king-calls-suhana-khan-a-worthy-successor-to-shah-rukh-khan-11019842/",
+        "published_date": "2026-12-24"
       }
     },
     {
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 1,
-      "answer": "KHALNAYAK",
-      "clue": "Famous movie quote used by a reality runner-up to caption his photo",
-      "topic": "entertainment",
+      "col": 3,
+      "answer": "JOURNAL",
+      "clue": "Publication whose interview featured Trump's trade war warnings",
+      "topic": "current_affairs",
       "source": {
-        "title": "Bigg Boss 20 runner-up Qazi Touqeer meets Sanjay Dutt, says ‘Khalnayak hain hum’",
-        "url": "https://indianexpress.com/article/entertainment/television/bigg-boss-20-runner-up-qazi-touqeer-meets-sanjay-dutt-11022484/",
-        "published_date": "2026-12-27"
+        "title": "Trump says a new US Bill on AI chips could spark ‘large-scale’ trade war with China. Here’s why",
+        "url": "https://indianexpress.com/article/explained/explained-global/trump-new-us-bill-ai-chips-china-trade-war-tariff-11019998/",
+        "published_date": "2026-12-24"
       }
     }
   ],
@@ -132,104 +132,104 @@
       "attempts": [
         {
           "word": "5D",
-          "guess": "PUNE"
-        },
-        {
-          "word": "6A",
-          "guess": "EPSON"
-        },
-        {
-          "word": "4D",
-          "guess": "SOORYAVA"
-        },
-        {
-          "word": "7A",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "8A",
-          "guess": "KHALNAYAK"
-        },
-        {
-          "word": "2D",
-          "guess": "INTENTION"
+          "guess": "DHONI"
         },
         {
           "word": "1D",
-          "guess": "INFOSYS"
+          "guess": "WARNER"
         },
         {
-          "word": "3D",
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
+          "word": "2D",
+          "guess": "KANGANA"
+        },
+        {
+          "word": "3A",
+          "guess": "BALAKRAM"
+        },
+        {
+          "word": "4D",
           "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "REUTERS"
         }
       ],
-      "gave_up": false,
-      "words_solved": 6
+      "gave_up": true,
+      "words_solved": 4
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "PUNE"
-        },
-        {
-          "word": "8A",
-          "guess": "KHALNAYAK"
-        },
-        {
-          "word": "6A",
-          "guess": "EPSON"
-        },
-        {
-          "word": "7A",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "3D",
-          "guess": "SHASHI"
-        },
-        {
           "word": "1D",
-          "guess": "INFOSYS"
+          "guess": "WARNER"
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "KANGANA"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "ANURAGKA"
+        },
+        {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "6A",
+          "guess": "OPENAI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
+        },
+        {
+          "word": "3A",
+          "guess": "MAHARAJA"
+        },
+        {
+          "word": "8A",
+          "guess": "REUTERS"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "PUNE"
-        },
-        {
           "word": "6A",
-          "guess": "EPSON"
-        },
-        {
-          "word": "7A",
-          "guess": "SHAMI"
+          "guess": "OPENAI"
         },
         {
           "word": "1D",
-          "guess": "INFOSYS"
+          "guess": "WARNER"
+        },
+        {
+          "word": "5D",
+          "guess": "DHONI"
+        },
+        {
+          "word": "7A",
+          "guess": "KARAN"
         },
         {
           "word": "2D",
-          "guess": ""
+          "guess": "KANGANA"
         },
         {
-          "word": "3D",
+          "word": "3A",
           "guess": ""
         },
         {
@@ -238,11 +238,11 @@
         },
         {
           "word": "8A",
-          "guess": "KHALNAYAK"
+          "guess": "REUTERS"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

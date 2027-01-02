@@ -1,128 +1,128 @@
 {
   "puzzle_id": "sfinal-1",
-  "news_date": "2026-12-30",
+  "news_date": "2026-12-27",
   "grid": [
-    "##B#I#S##",
-    "#KHANDURI",
-    "M#A#F#D##",
-    "A#S#I#H#C",
-    "D#KANGANA",
-    "H#A#I#R#B",
-    "VIRAT#S#R",
-    "I###E#A#A",
-    "######N#L"
+    "#HAGRID##",
+    "##S######",
+    "##I######",
+    "##Y###V##",
+    "#VAMSHI#E",
+    "####H#D#P",
+    "DURGA#Y#S",
+    "####M#U#O",
+    "#PAKISTAN"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 3,
-      "answer": "BHASKAR",
-      "clue": "Trustee alongside Noel Tata and Neville Tata directed to submit meeting records",
-      "topic": "current_affairs",
+      "col": 2,
+      "answer": "HAGRID",
+      "clue": "Keeper whose recollection reveals a scurrying rat",
+      "topic": "entertainment",
       "source": {
-        "title": "Tata Trusts dispute: Charity Commissioner seeks documents from Noel Tata on Neville’s appointment",
-        "url": "https://indianexpress.com/article/business/tata-trusts-dispute-charity-commissioner-documents-noel-tata-nevilles-appointment-11027383/",
-        "published_date": "2026-12-30"
+        "title": "Harry Potter Easter eggs: Scabbers at Godric’s Hollow, tribute to JK Rowling’s first book",
+        "url": "https://indianexpress.com/article/entertainment/web-series/harry-potter-easter-eggs-scabbers-godrics-hollow-jk-rowlings-first-book-11022423/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "INFINITE",
-      "clue": "Adjective used for the root and expressions in the display",
+      "col": 3,
+      "answer": "ASIYA",
+      "clue": "Actor who finished as the first runner-up of Bigg Boss Kannada",
       "topic": "entertainment",
       "source": {
-        "title": "Infinite emotions find expression on canvas",
-        "url": "https://www.thehindu.com/entertainment/art/infinite-emotions-find-expression-on-canvas/article71868941.ece",
-        "published_date": "2026-12-30"
+        "title": "Bigg Boss Kannada Season 13 Winner Updates: Winner Dhanush never expected to reach finale, says mother; he addresses girlfriend’s allegations, Kichcha Sudeep’s gift",
+        "url": "https://indianexpress.com/article/entertainment/regional/bigg-boss-kannada-13-finale-winner-runner-up-live-updates-11022643/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 1,
+      "row": 4,
       "col": 7,
-      "answer": "SUDHARSAN",
-      "clue": "Tamil Nadu captain ruled out for the final two matches",
-      "topic": "sports",
+      "answer": "VIDYUT",
+      "clue": "Action star who criticised a popular song from Student of the Year",
+      "topic": "entertainment",
       "source": {
-        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
-        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
-        "published_date": "2026-12-30"
+        "title": "Vidyut Jammwal says ‘Kalyug is still here’ after high praise for Yash’s Ravana in Ramayana",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/vidyut-jammwal-says-kalyug-is-still-here-after-high-praise-for-yashs-ravana-in-ramayana-11022610/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "4A",
       "direction": "across",
-      "row": 2,
+      "row": 5,
       "col": 2,
-      "answer": "KHANDURI",
-      "clue": "Uttarakhand Assembly Speaker appointed as the chairperson of the BJP campaign committee",
-      "topic": "current_affairs",
+      "answer": "VAMSHI",
+      "clue": "Director of the film Monster",
+      "topic": "entertainment",
       "source": {
-        "title": "BJP’s big women push for Uttarakhand polls, appoints Ritu Khanduri as campaign panel head",
-        "url": "https://indianexpress.com/article/political-pulse/bjp-women-push-for-uttarakhand-polls-ritu-khanduri-campaign-panel-head-11027053/",
-        "published_date": "2026-12-30"
+        "title": "Salman Khan cuts birthday cake with Monster makers; Nayanthara calls him her ‘favourite human’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khan-cuts-birthday-cake-with-monster-makers-nayanthara-favourite-human-11022879/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 3,
-      "col": 1,
-      "answer": "MADHVI",
-      "clue": "Artist behind 'When God First Made Animals'",
-      "topic": "entertainment",
+      "row": 5,
+      "col": 5,
+      "answer": "SHAMI",
+      "clue": "Fast bowler who joined the RLD and was appointed national general secretary",
+      "topic": "current_affairs",
       "source": {
-        "title": "In Madhvi Parekh’s work all creatures find a place on one canvas",
-        "url": "https://www.thehindu.com/entertainment/art/in-madhvi-parekhs-work-all-creatures-find-a-place-on-one-canvas/article71865590.ece",
-        "published_date": "2026-12-30"
+        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
+        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 4,
+      "row": 5,
       "col": 9,
-      "answer": "CABRAL",
-      "clue": "Cape Verdean footballer who shocked the defending champions",
-      "topic": "sports",
+      "answer": "EPSON",
+      "clue": "Brand that makes the EcoTank business-class Wi-Fi printer mentioned for productivity",
+      "topic": "current_affairs",
       "source": {
-        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
-        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
-        "published_date": "2026-12-30"
+        "title": "Asus Nvidia laptop, Logitech MX Keypad, Epson printer and Ledger Nano: 4 devices to boost productivity",
+        "url": "https://indianexpress.com/article/technology/gadgets/nvidia-laptop-logitech-mx-keypad-epson-printer-and-ledger-nano-4-devices-to-boost-productivity-11022818/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 5,
-      "col": 3,
-      "answer": "KANGANA",
-      "clue": "Ranaut who made the iconic nepotism remark",
+      "row": 7,
+      "col": 1,
+      "answer": "DURGA",
+      "clue": "Festive celebration depicted in the removed movie sequence",
       "topic": "entertainment",
       "source": {
-        "title": "Karan Johar had the option to remove Kangana Ranaut’s ‘nepotism’ remark, chose not to",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-kangana-ranaut-nepotim-remark-koffee-with-karan-option-to-remove-it-11027351/",
-        "published_date": "2026-12-30"
+        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "published_date": "2026-12-27"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "VIRAT",
-      "clue": "Kohli whose spiritual side was recalled by the host",
-      "topic": "entertainment",
+      "row": 9,
+      "col": 2,
+      "answer": "PAKISTAN",
+      "clue": "Country whose super league spending raised ECB eyebrows",
+      "topic": "sports",
       "source": {
-        "title": "‘Virat Kohli has a spiritual side to him’: Amitabh Bachchan recalls their meeting in Rishikesh",
-        "url": "https://indianexpress.com/article/entertainment/television/virat-kohli-spiritual-side-amitabh-bachchan-meeting-in-rishikesh-kbc-11027223/",
-        "published_date": "2026-12-30"
+        "title": "‘No idea how Pakistan is funding that’: ECB chief on PSL’s spending spree",
+        "url": "https://indianexpress.com/article/sports/cricket/psl-spending-spree-ecb-chief-richard-gould-ipl-pakistan-india-11022843/",
+        "published_date": "2026-12-27"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "INFINITE"
-        },
-        {
-          "word": "3D",
-          "guess": "SUDHARSAN"
-        },
-        {
-          "word": "4A",
-          "guess": "KHANDURI"
+          "word": "8A",
+          "guess": "PAKISTAN"
         },
         {
           "word": "5D",
-          "guess": "MADHVI"
+          "guess": "SHAMI"
         },
         {
           "word": "6D",
-          "guess": "CABRAL"
+          "guess": "EPSON"
+        },
+        {
+          "word": "3D",
+          "guess": "VIDYUT"
+        },
+        {
+          "word": "2D",
+          "guess": "DHANU"
+        },
+        {
+          "word": "4A",
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "KANGANA"
+          "guess": "DURGA"
+        },
+        {
+          "word": "1A",
+          "guess": "SCABBE"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "3D",
+          "guess": "VIDYUT"
+        },
+        {
+          "word": "4A",
+          "guess": "VAMSHI"
+        },
+        {
+          "word": "5D",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "6D",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "DURGA"
         },
         {
           "word": "8A",
-          "guess": "VIRAT"
+          "guess": "PAKISTAN"
         },
         {
-          "word": "1D",
-          "guess": "CHHIKAR"
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": "ASIYA"
         }
       ],
       "gave_up": false,
       "words_solved": 7
     },
     {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "7A",
-          "guess": "KANGANA"
-        },
-        {
-          "word": "8A",
-          "guess": "VIRAT"
-        },
-        {
-          "word": "5D",
-          "guess": "MADHVI"
-        },
-        {
-          "word": "4A",
-          "guess": "KHANDURI"
-        },
-        {
-          "word": "1D",
-          "guess": ""
-        },
-        {
-          "word": "2D",
-          "guess": "INFINITE"
-        },
-        {
-          "word": "3D",
-          "guess": ""
-        },
-        {
-          "word": "6D",
-          "guess": "NANCIU"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 5
-    },
-    {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "KHANDURI"
-        },
-        {
-          "word": "7A",
-          "guess": "KANGANA"
-        },
-        {
-          "word": "8A",
-          "guess": "VIRAT"
-        },
-        {
-          "word": "1D",
-          "guess": "BHASKAR"
+          "word": "5D",
+          "guess": "SHAMI"
         },
         {
           "word": "6D",
-          "guess": "VARELA"
+          "guess": "EPSON"
         },
         {
-          "word": "5D",
-          "guess": "MADHVI"
+          "word": "7A",
+          "guess": "DURGA"
+        },
+        {
+          "word": "8A",
+          "guess": "PAKISTAN"
+        },
+        {
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
         },
         {
           "word": "2D",
           "guess": ""
         },
         {
-          "word": "3D",
-          "guess": "SUBRAMANI"
+          "word": "1A",
+          "guess": "SCABBR"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 4
     }
   ]
 }

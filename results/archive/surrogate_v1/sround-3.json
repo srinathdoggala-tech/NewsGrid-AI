@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sround-3",
+  "news_date": "2026-12-27",
+  "grid": [
+    "I###I#S##",
+    "N#T#N#H#P",
+    "F#H#T#A#U",
+    "O#U#EPSON",
+    "S#S#N#H#E",
+    "Y#H#T#I##",
+    "SHAMI####",
+    "##R#O####",
+    "KHALNAYAK"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 1,
+      "answer": "INFOSYS",
+      "clue": "Technology enterprise with registrations falling under the FY-2027 cap",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Amazon, Google, Infosys get most H-1B visa approvals in FY 2026: report",
+        "url": "https://www.thehindu.com/news/international/amazon-google-infosys-get-most-h-1b-visa-approvals-in-fy-2026-report/article71861311.ece",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 5,
+      "answer": "INTENTION",
+      "clue": "Sentiment expressed in SRK's post about why the film was made",
+      "topic": "entertainment",
+      "source": {
+        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 1,
+      "col": 7,
+      "answer": "SHASHI",
+      "clue": "Board chief who took over office from lyricist Prasoon Joshi",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Nearly 20% films undergo post-certification modifications’: CBFC chief after King row",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/nearly-20-films-undergo-post-certification-modifications-cbfc-chief-after-king-row-11022738/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "THUSHARA",
+      "clue": "Bowler whose first ball was sent soaring",
+      "topic": "sports",
+      "source": {
+        "title": "Vaibhav Sooryavanshi has the shots, but the real deal is his temperament",
+        "url": "https://indianexpress.com/article/sports/cricket/vaibhav-sooryavanshi-shots-but-real-deal-temperament-11023133/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "PUNE",
+      "clue": "City where India completed the clean sweep",
+      "topic": "sports",
+      "source": {
+        "title": "India vs Sri Lanka 3rd T20I Highlights: IND beat SL by 17 runs, complete 3-0 clean sweep in Pune",
+        "url": "https://indianexpress.com/article/sports/cricket/india-vs-sri-lanka-3rd-t20i-live-score-ind-sl-pune-sooryavanshi-11020175/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
+      "col": 5,
+      "answer": "EPSON",
+      "clue": "Company behind the Wi-Fi printer featured in productivity upgrades",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Asus Nvidia laptop, Logitech MX Keypad, Epson printer and Ledger Nano: 4 devices to boost productivity",
+        "url": "https://indianexpress.com/article/technology/gadgets/nvidia-laptop-logitech-mx-keypad-epson-printer-and-ledger-nano-4-devices-to-boost-productivity-11022818/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "SHAMI",
+      "clue": "Athlete whose political entry coincided with Jayant Chaudhary’s birthday",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
+        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "8A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "KHALNAYAK",
+      "clue": "Famous movie quote used by a reality runner-up to caption his photo",
+      "topic": "entertainment",
+      "source": {
+        "title": "Bigg Boss 20 runner-up Qazi Touqeer meets Sanjay Dutt, says ‘Khalnayak hain hum’",
+        "url": "https://indianexpress.com/article/entertainment/television/bigg-boss-20-runner-up-qazi-touqeer-meets-sanjay-dutt-11022484/",
+        "published_date": "2026-12-27"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "6A",
+          "guess": "EPSON"
+        },
+        {
+          "word": "4D",
+          "guess": "SOORYAVA"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "8A",
+          "guess": "KHALNAYAK"
+        },
+        {
+          "word": "2D",
+          "guess": "INTENTION"
+        },
+        {
+          "word": "1D",
+          "guess": "INFOSYS"
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "8A",
+          "guess": "KHALNAYAK"
+        },
+        {
+          "word": "6A",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "3D",
+          "guess": "SHASHI"
+        },
+        {
+          "word": "1D",
+          "guess": "INFOSYS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "5D",
+          "guess": "PUNE"
+        },
+        {
+          "word": "6A",
+          "guess": "EPSON"
+        },
+        {
+          "word": "7A",
+          "guess": "SHAMI"
+        },
+        {
+          "word": "1D",
+          "guess": "INFOSYS"
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "3D",
+          "guess": ""
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "8A",
+          "guess": "KHALNAYAK"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

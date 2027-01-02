@@ -1,16 +1,16 @@
 {
   "puzzle_id": "sfinal-3",
-  "news_date": "2027-01-01",
+  "news_date": "2026-12-29",
   "grid": [
-    "SUBSTRATE",
-    "###A#####",
-    "TRINAMOOL",
-    "#O#K#A###",
-    "#H#R#H#S#",
-    "#I#A#H#H#",
-    "#T#NOISE#",
-    "###T###R#",
-    "CHRISTMAS"
+    "VENKATESH",
+    "########A",
+    "CIRCUIT#R",
+    "R#####A#M",
+    "Y##MUMBAI",
+    "P#####L#L",
+    "TARIQUE#A",
+    "O#######N",
+    "SONAMARG#"
   ],
   "words": [
     {
@@ -18,27 +18,27 @@
       "direction": "across",
       "row": 1,
       "col": 1,
-      "answer": "SUBSTRATE",
-      "clue": "Paper material used for printing specific denomination banknotes",
-      "topic": "current_affairs",
+      "answer": "VENKATESH",
+      "clue": "Grandmaster who ended a legendary Norwegian's reign in Istanbul",
+      "topic": "sports",
       "source": {
-        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
-        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
-        "published_date": "2027-01-01"
+        "title": "Pranav Venkatesh: the making of India’s new World Rapid chess champion",
+        "url": "https://indianexpress.com/article/sports/chess/pranav-venkatesh-the-making-of-indias-new-world-rapid-chess-champion-11026030/",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 4,
-      "answer": "SANKRANTI",
-      "clue": "Festive timeframe hosting four specific film outings",
-      "topic": "entertainment",
+      "col": 9,
+      "answer": "HARMILAN",
+      "clue": "Daughter of prominent athletes who made a surprising reality TV and combat sports shift",
+      "topic": "sports",
       "source": {
-        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
-        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
-        "published_date": "2027-01-01"
+        "title": "Who is Harmilan Bains, double Asian Games medallist, selected for WWE tryouts",
+        "url": "https://indianexpress.com/article/sports/harmilan-bains-double-asian-games-medallist-profile-wwe-tryouts-11025663/",
+        "published_date": "2026-12-29"
       }
     },
     {
@@ -46,83 +46,83 @@
       "direction": "across",
       "row": 3,
       "col": 1,
-      "answer": "TRINAMOOL",
-      "clue": "Rebel MPs from this party voted with BJP and pushed for a ministry",
+      "answer": "CIRCUIT",
+      "clue": "Official roster of events granting ranking points toward world championship qualifications",
+      "topic": "sports",
+      "source": {
+        "title": "Tata Steel Chess India earns place in FIDE Circuit 2026–27",
+        "url": "https://indianexpress.com/article/sports/chess/tata-steel-chess-india-fide-circuit-2026-27-viswanathan-anand-11026086/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "CRYPTOS",
+      "clue": "Virtual currency instruments lacking a unified regulatory framework",
       "topic": "current_affairs",
       "source": {
-        "title": "Trinamool rebel MPs voted with BJP, now push for ministry. Bengal BJP split",
-        "url": "https://indianexpress.com/article/political-pulse/friends-in-delhi-not-so-in-bengal-the-curious-case-of-bjp-ncpi-relationship-11028829/",
-        "published_date": "2027-01-01"
+        "title": "India is not prepared for comprehensive regulation of cryptos, finds Parliamentary Standing Committee",
+        "url": "https://www.thehindu.com/business/Economy/india-is-not-prepared-for-comprehensive-regulation-of-cryptos-finds-parliamentary-standing-committee/article71868849.ece",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "4D",
       "direction": "down",
       "row": 3,
-      "col": 2,
-      "answer": "ROHIT",
-      "clue": "The Hitman playing his 300th ODI game",
+      "col": 7,
+      "answer": "TABLE",
+      "clue": "Standings chart reflecting the updated rankings after the recent Test match outcome",
       "topic": "sports",
       "source": {
-        "title": "Rohit returns to Eden to complete a love story",
-        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
-        "published_date": "2027-01-01"
+        "title": "Updated WTC Points Table after South Africa beat England in 2nd Test: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-england-south-africa-india-scenario-11025912/",
+        "published_date": "2026-12-29"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 6,
-      "answer": "MAHHI",
-      "clue": "Television performer formerly married to Jay Bhanushali",
-      "topic": "entertainment",
-      "source": {
-        "title": "Mahhi Vij’s father Vinod Vij dies; ex-husband Jay Bhanushali offers support",
-        "url": "https://indianexpress.com/article/entertainment/television/mahhi-vijs-father-vinod-vij-dies-ex-husband-jay-bhanushali-offers-support-11029763/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
+      "id": "5A",
+      "direction": "across",
       "row": 5,
-      "col": 8,
-      "answer": "SHERA",
-      "clue": "Bodyguard whose social media comment drew public attention",
-      "topic": "entertainment",
+      "col": 4,
+      "answer": "MUMBAI",
+      "clue": "Metropolitan team associated with an encounter involving Suryakumar",
+      "topic": "sports",
       "source": {
-        "title": "Salman Khan’s New Year photo with Iulia Vantur sparks fresh romance rumours",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-new-year-photo-with-mystery-woman-sparks-fresh-romance-rumours-11029566/",
-        "published_date": "2027-01-01"
+        "title": "Arzan Nagwaswalla lost his swing to injury. Now, he takes first fifer since 2023",
+        "url": "https://indianexpress.com/article/sports/cricket/arzan-nagwaswalla-lost-swing-injury-first-fifer-2023-11026067/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "TARIQUE",
+      "clue": "Bangladeshi leader calling for national unity against ousted forces",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tarique Rahman slams Sheikh Hasina return bid; India flags ‘gun-wielding miscreants’ at Bangladesh border",
+        "url": "https://indianexpress.com/article/world/bangladesh-pm-tarique-rahman-india-sheikh-hasina-border-bid-dinesh-trivedi-summoned-11026014/",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 4,
-      "answer": "NOISE",
-      "clue": "What the batting coach said is always there about batters",
-      "topic": "sports",
-      "source": {
-        "title": "Batting coach on concerns over Iyer’s short ball game: ‘Noise is always there’",
-        "url": "https://indianexpress.com/article/sports/cricket/shreyas-iyer-short-ball-kanitkar-india-zimbabwe-odi-eden-gardens-11029918/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
       "col": 1,
-      "answer": "CHRISTMAS",
-      "clue": "Festive date associated with Tribe's eye surgery",
-      "topic": "sports",
+      "answer": "SONAMARG",
+      "clue": "Tourist destination in the region experiencing severe weather isolation",
+      "topic": "current_affairs",
       "source": {
-        "title": "How a Christmas eve surgery saved England batter Asa Tribe from losing his eyesight",
-        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-eye-surgery-saved-eyesight-england-south-africa-test-11029698/",
-        "published_date": "2027-01-01"
+        "title": "As incessant snowfall takes a break, Kashmir stares at another ‘unusual’ problem",
+        "url": "https://indianexpress.com/article/india/kashmir-snowfall-death-toll-rises-tourists-evacuated-from-sonamarg-amid-rescue-ops-omar-abdullah-flags-waterlogging-concerns-11025995/",
+        "published_date": "2026-12-29"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "7A",
-          "guess": "NOISE"
-        },
-        {
-          "word": "3A",
-          "guess": "TRINAMOOL"
-        },
-        {
-          "word": "8A",
-          "guess": "CHRISTMAS"
-        },
-        {
-          "word": "5D",
-          "guess": "MAHHI"
-        },
-        {
-          "word": "6D",
-          "guess": ""
-        },
-        {
           "word": "1A",
-          "guess": ""
+          "guess": "PRANAVVEN"
         },
         {
           "word": "2D",
-          "guess": ""
-        }
-      ],
-      "gave_up": true,
-      "words_solved": 5
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "5D",
-          "guess": "MAHHI"
-        },
-        {
-          "word": "6D",
-          "guess": "SHERA"
-        },
-        {
-          "word": "4D",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "7A",
-          "guess": "NOISE"
-        },
-        {
-          "word": "1A",
-          "guess": "NEWSPAPER"
-        },
-        {
-          "word": "2D",
-          "guess": ""
+          "guess": "HARMILAN"
         },
         {
           "word": "3A",
-          "guess": "TRINAMOOL"
+          "guess": "CIRCUIT"
         },
         {
-          "word": "8A",
-          "guess": "CHRISTMAS"
+          "word": "3D",
+          "guess": "CRYPTOS"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
         }
       ],
       "gave_up": false,
       "words_solved": 6
     },
     {
-      "persona": "current_affairs_fan",
+      "persona": "entertainment_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": "HANSNIEMA"
+        },
+        {
           "word": "4D",
-          "guess": "ROHIT"
+          "guess": "TABLE"
         },
         {
-          "word": "5D",
-          "guess": "MAHHI"
+          "word": "3D",
+          "guess": "CRYPTOS"
         },
         {
-          "word": "7A",
-          "guess": "NOISE"
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
         },
         {
           "word": "3A",
-          "guess": "TRINAMOOL"
-        },
-        {
-          "word": "1A",
-          "guess": "BANKNOTES"
+          "guess": "CIRCUIT"
         },
         {
           "word": "2D",
           "guess": ""
         },
         {
-          "word": "6D",
-          "guess": ""
-        },
-        {
-          "word": "8A",
-          "guess": "CHRISTMAS"
+          "word": "7A",
+          "guess": "SRINAGAR"
         }
       ],
       "gave_up": false,
       "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PRANAVVEN"
+        },
+        {
+          "word": "3D",
+          "guess": "BITCOIN"
+        },
+        {
+          "word": "2D",
+          "guess": "SUCHITRA"
+        },
+        {
+          "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 4
     }
   ]
 }

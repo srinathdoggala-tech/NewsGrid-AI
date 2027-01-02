@@ -1,0 +1,248 @@
+{
+  "puzzle_id": "sword-3",
+  "news_date": "2026-12-29",
+  "grid": [
+    "VENKATESH",
+    "########A",
+    "CIRCUIT#R",
+    "R#####A#M",
+    "Y##MUMBAI",
+    "P#####L#L",
+    "TARIQUE#A",
+    "O#######N",
+    "SONAMARG#"
+  ],
+  "words": [
+    {
+      "id": "1A",
+      "direction": "across",
+      "row": 1,
+      "col": 1,
+      "answer": "VENKATESH",
+      "clue": "Young Chennai chess prodigy who claimed a stunning global rapid title",
+      "topic": "sports",
+      "source": {
+        "title": "Pranav Venkatesh: the making of India’s new World Rapid chess champion",
+        "url": "https://indianexpress.com/article/sports/chess/pranav-venkatesh-the-making-of-indias-new-world-rapid-chess-champion-11026030/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 1,
+      "col": 9,
+      "answer": "HARMILAN",
+      "clue": "Athletics star who transitioned from middle-distance running tracks to wrestling ring tryouts",
+      "topic": "sports",
+      "source": {
+        "title": "Who is Harmilan Bains, double Asian Games medallist, selected for WWE tryouts",
+        "url": "https://indianexpress.com/article/sports/harmilan-bains-double-asian-games-medallist-profile-wwe-tryouts-11025663/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 1,
+      "answer": "CIRCUIT",
+      "clue": "Competitive international network that added an elite Indian chess event to its schedule",
+      "topic": "sports",
+      "source": {
+        "title": "Tata Steel Chess India earns place in FIDE Circuit 2026–27",
+        "url": "https://indianexpress.com/article/sports/chess/tata-steel-chess-india-fide-circuit-2026-27-viswanathan-anand-11026086/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "CRYPTOS",
+      "clue": "Digital assets whose comprehensive rules are currently deemed unready",
+      "topic": "current_affairs",
+      "source": {
+        "title": "India is not prepared for comprehensive regulation of cryptos, finds Parliamentary Standing Committee",
+        "url": "https://www.thehindu.com/business/Economy/india-is-not-prepared-for-comprehensive-regulation-of-cryptos-finds-parliamentary-standing-committee/article71868849.ece",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 7,
+      "answer": "TABLE",
+      "clue": "Standings chart reflecting the updated rankings after the recent Test match outcome",
+      "topic": "sports",
+      "source": {
+        "title": "Updated WTC Points Table after South Africa beat England in 2nd Test: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-england-south-africa-india-scenario-11025912/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "MUMBAI",
+      "clue": "Domestic cricket powerhouse that Arzan Nagwaswalla's team was scheduled to play",
+      "topic": "sports",
+      "source": {
+        "title": "Arzan Nagwaswalla lost his swing to injury. Now, he takes first fifer since 2023",
+        "url": "https://indianexpress.com/article/sports/cricket/arzan-nagwaswalla-lost-swing-injury-first-fifer-2023-11026067/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "TARIQUE",
+      "clue": "Prime minister who criticized a deposed leader's return attempt",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Tarique Rahman slams Sheikh Hasina return bid; India flags ‘gun-wielding miscreants’ at Bangladesh border",
+        "url": "https://indianexpress.com/article/world/bangladesh-pm-tarique-rahman-india-sheikh-hasina-border-bid-dinesh-trivedi-summoned-11026014/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 1,
+      "answer": "SONAMARG",
+      "clue": "Central hill station cut off by heavy weekend snowfall",
+      "topic": "current_affairs",
+      "source": {
+        "title": "As incessant snowfall takes a break, Kashmir stares at another ‘unusual’ problem",
+        "url": "https://indianexpress.com/article/india/kashmir-snowfall-death-toll-rises-tourists-evacuated-from-sonamarg-amid-rescue-ops-omar-abdullah-flags-waterlogging-concerns-11025995/",
+        "published_date": "2026-12-29"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "VENKATESH"
+        },
+        {
+          "word": "2D",
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOO"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PRANAVVEN"
+        },
+        {
+          "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOS"
+        },
+        {
+          "word": "2D",
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1A",
+          "guess": "PRANAVVEN"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "3A",
+          "guess": "FIDESET"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOS"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "2D",
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    }
+  ]
+}

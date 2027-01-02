@@ -1,128 +1,128 @@
 {
   "puzzle_id": "sround-4",
-  "news_date": "2026-12-28",
+  "news_date": "2026-12-25",
   "grid": [
-    "#K####O#K",
-    "JAYASURYA",
-    "#I##P#W#R",
-    "#F##A#E#W",
-    "A#A#D#L#A",
-    "W#P#I#L#R",
-    "A#P#K###I",
-    "MULTAN##Y",
-    "I#E#M###A"
+    "####M###O",
+    "#ISTANBUL",
+    "R#M#L###Y",
+    "AMITABH#M",
+    "J#T#I#A#P",
+    "E#H#K#L#I",
+    "S###A#D#C",
+    "H#####I#S",
+    "#ADITYA##"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 2,
-      "answer": "KAIF",
-      "clue": "Former India batsman who praised Tilak Varma as a complete package",
-      "topic": "sports",
+      "col": 5,
+      "answer": "MALAIKA",
+      "clue": "Actress who married Arbaaz in 1998 before their eventual separation",
+      "topic": "entertainment",
       "source": {
-        "title": "Tilak Varma is ‘a proper, complete package’, says Mohammad Kaif",
-        "url": "https://indianexpress.com/article/sports/cricket/tilak-varma-complete-package-india-middle-order-mohammad-kaif-11024558/",
-        "published_date": "2026-12-28"
+        "title": "Salim Khan asked son Arbaaz to move out after marriage with Malaika: ‘Didn’t have much money’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salim-khan-asked-son-arbaaz-khan-move-out-marriage-with-malaika-arora-11020830/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 7,
-      "answer": "ORWELL",
-      "clue": "Author whose 1984 quotes were cited by Apoorva Lakhia",
-      "topic": "entertainment",
-      "source": {
-        "title": "Apoorva Lakhia reacts to Salman Khan-starrer Maatrubhumi’s dismal Rs 55 crore box office haul",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/apoorva-lakhia-reacts-to-rs-55-crore-bombing-of-salman-khan-film-maatrubhumi-11024376/",
-        "published_date": "2026-12-28"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 1,
       "col": 9,
-      "answer": "KARWARIYA",
-      "clue": "Former BJP MLA who called for a reservation-free India",
-      "topic": "current_affairs",
+      "answer": "OLYMPICS",
+      "clue": "Global multi-sport games that require extensive venues and funding",
+      "topic": "sports",
       "source": {
-        "title": "‘Blessing in disguise’: Opposition finds brief common cause in ‘anti-quota remarks’",
-        "url": "https://indianexpress.com/article/political-pulse/parliament-opposition-protest-anti-reservation-remarks-bjp-leader-high-court-judge-congress-dmk-sp-11024565/",
-        "published_date": "2026-12-28"
+        "title": "Hosting Olympics needs venues & money… winning needs a 10-year-old being coached well today",
+        "url": "https://indianexpress.com/article/sports/tejaswin-shankar-indian-athletics-roadmap-coaching-2036-olympics-11020613/",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "4A",
+      "id": "3A",
       "direction": "across",
       "row": 2,
-      "col": 1,
-      "answer": "JAYASURYA",
-      "clue": "Lead actor playing an NIA officer in Operation Tral",
-      "topic": "entertainment",
+      "col": 2,
+      "answer": "ISTANBUL",
+      "clue": "Turkish city hosting the FIDE World Rapid and Blitz Championship",
+      "topic": "sports",
       "source": {
-        "title": "Operation Tral trailer: Jayasurya, Ritika Singh go off-book as NIA officers in new actioner",
-        "url": "https://indianexpress.com/article/entertainment/malayalam/operation-tral-trailer-jayasurya-ritika-singh-go-off-book-as-nia-officers-in-new-actioner-11024555/",
-        "published_date": "2026-12-28"
+        "title": "No Gukesh, no issue! Arjun, Pragg and Nihal lead 22-player-strong Indian challenge to Magnus Carlsen",
+        "url": "https://indianexpress.com/article/sports/chess/gukesh-arjun-erigaisi-praggnanandhaa-nihal-sarin-magnus-carlsen-11021158/",
+        "published_date": "2026-12-25"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 3,
+      "answer": "SMITH",
+      "clue": "Wicketkeeper whose sudden illness opened the door for a debutant",
+      "topic": "sports",
+      "source": {
+        "title": "Why is England’s breakout Test debutant Asa Tribe out of the South Africa series?",
+        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-ruled-out-south-africa-test-series-emergency-eye-surgery-11021052/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "5D",
       "direction": "down",
-      "row": 2,
-      "col": 5,
-      "answer": "SPADIKAM",
-      "clue": "Adu Thoma's movie referenced for box-office re-release comparisons",
+      "row": 3,
+      "col": 1,
+      "answer": "RAJESH",
+      "clue": "Superstar whose tardiness and tantrums provoked a famous slap on set",
       "topic": "entertainment",
       "source": {
-        "title": "Siyad Koker’s ‘revenge’: How the producer made Malayalees applaud his flop Mohanlal film 24 years later",
-        "url": "https://indianexpress.com/article/entertainment/malayalam/siyad-koker-made-malayalees-applaud-flop-mohanlal-film-devadoothan-24-years-later-11023870/",
-        "published_date": "2026-12-28"
+        "title": "Angered by Rajesh Khanna’s tantrums, Mehmood slapped him: ‘Hoga star apne ghar pe’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/when-mehmood-slapped-rajesh-khanna-for-tardiness-11020853/",
+        "published_date": "2026-12-25"
       }
     },
     {
-      "id": "6D",
-      "direction": "down",
-      "row": 5,
+      "id": "6A",
+      "direction": "across",
+      "row": 4,
       "col": 1,
-      "answer": "AWAMI",
-      "clue": "Political party of Bangladesh whose activities are currently banned",
-      "topic": "sports",
+      "answer": "AMITABH",
+      "clue": "Legendary actor who was famously mentored by Mehmood",
+      "topic": "entertainment",
       "source": {
-        "title": "Former Bangladesh captain Mashrafe Mortaza, father arrested: Reports",
-        "url": "https://indianexpress.com/article/sports/cricket/former-bangladesh-captain-mashrafe-mortaza-father-arrested-reports-11024646/",
-        "published_date": "2026-12-28"
+        "title": "‘Drunk’ Mehmood wanted to make Rajiv Gandhi a hero, handed him Rs. 5,000 as signing amount",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/mehmood-wanted-to-rajiv-gandhi-an-actor-offered-him-rs-5000-11020937/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "7D",
       "direction": "down",
-      "row": 5,
-      "col": 3,
-      "answer": "APPLE",
-      "clue": "Tech company whose products face a critical vulnerability warning",
+      "row": 4,
+      "col": 7,
+      "answer": "HALDIA",
+      "clue": "Maritime gateway along the Ganga-Bhagirathi-Hooghly belt paired with Kolkata",
       "topic": "current_affairs",
       "source": {
-        "title": "CERT-In warns of Apple vulnerability for second time in a week",
-        "url": "https://www.thehindu.com/sci-tech/technology/cert-in-warns-of-apple-vulnerability-for-second-time-in-a-week/article71865753.ece",
-        "published_date": "2026-12-28"
+        "title": "To boost West Bengal manufacturing, ADB calls for $21-billion policy push",
+        "url": "https://indianexpress.com/article/business/west-bengal-manufacturing-adb-calls-policy-push-11020569/",
+        "published_date": "2026-12-25"
       }
     },
     {
       "id": "8A",
       "direction": "across",
-      "row": 8,
-      "col": 1,
-      "answer": "MULTAN",
-      "clue": "Sultans franchise team owner who believes PSL and IPL can co-exist",
-      "topic": "sports",
+      "row": 9,
+      "col": 2,
+      "answer": "ADITYA",
+      "clue": "Director whose film faced criticism from Naseeruddin",
+      "topic": "entertainment",
       "source": {
-        "title": "PSL and IPL can co-exist, says Multan Sultans owner",
-        "url": "https://indianexpress.com/article/sports/cricket/psl-ipl-co-exist-multan-sultans-owner-gohar-shah-11024540/",
-        "published_date": "2026-12-28"
+        "title": "Dalip Tahil mocks Naseeruddin Shah’s Dhurandhar remarks: ‘Senior actors nostalgia syndrome’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/dalip-tahil-mocks-naseeruddin-shahs-dhurandhar-remarks-senior-actors-nostalgia-syndrome-11020909/",
+        "published_date": "2026-12-25"
       }
     }
   ],
@@ -131,75 +131,75 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "3A",
+          "guess": "ISTANBUL"
+        },
+        {
           "word": "1D",
-          "guess": "KAIF"
-        },
-        {
-          "word": "4A",
-          "guess": "JAYASURYA"
-        },
-        {
-          "word": "7D",
-          "guess": "APPLE"
-        },
-        {
-          "word": "5D",
-          "guess": "SPADIKAM"
-        },
-        {
-          "word": "8A",
-          "guess": "MULTAN"
-        },
-        {
-          "word": "6D",
-          "guess": "AWAMI"
+          "guess": "MALAIKA"
         },
         {
           "word": "2D",
-          "guess": "ORWELL"
+          "guess": "OLYMPICS"
         },
         {
-          "word": "3D",
-          "guess": ""
+          "word": "4D",
+          "guess": "SMITH"
+        },
+        {
+          "word": "5D",
+          "guess": "RAJESH"
+        },
+        {
+          "word": "6A",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "7D",
+          "guess": "HALDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "ADITYA"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 8
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "JAYASURYA"
-        },
-        {
           "word": "1D",
-          "guess": "KAIF"
-        },
-        {
-          "word": "7D",
-          "guess": "APPLE"
+          "guess": "MALAIKA"
         },
         {
           "word": "5D",
-          "guess": "SPADIKAM"
-        },
-        {
-          "word": "8A",
-          "guess": "MULTAN"
+          "guess": "KHANNA"
         },
         {
           "word": "2D",
-          "guess": "ORWELL"
+          "guess": "OLYMPICS"
         },
         {
-          "word": "3D",
-          "guess": "RAJASINGH"
+          "word": "3A",
+          "guess": "ISTANBUL"
         },
         {
-          "word": "6D",
-          "guess": "AWAMI"
+          "word": "4D",
+          "guess": "SMITH"
+        },
+        {
+          "word": "6A",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "7D",
+          "guess": "HALDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "ADITYA"
         }
       ],
       "gave_up": false,
@@ -210,39 +210,39 @@
       "attempts": [
         {
           "word": "1D",
-          "guess": "KAIF"
-        },
-        {
-          "word": "7D",
-          "guess": "APPLE"
-        },
-        {
-          "word": "3D",
-          "guess": "KARWARIYA"
-        },
-        {
-          "word": "4A",
-          "guess": "JAYASURYA"
-        },
-        {
-          "word": "8A",
-          "guess": "MULTAN"
-        },
-        {
-          "word": "6D",
-          "guess": "AWAMI"
+          "guess": "MALAIKA"
         },
         {
           "word": "5D",
-          "guess": "SPADIKAM"
+          "guess": "RAJESH"
         },
         {
           "word": "2D",
-          "guess": "ORWELL"
+          "guess": "OLYMPICS"
+        },
+        {
+          "word": "3A",
+          "guess": "ANTAKYAL"
+        },
+        {
+          "word": "4D",
+          "guess": "BENFO"
+        },
+        {
+          "word": "6A",
+          "guess": "AMITABH"
+        },
+        {
+          "word": "7D",
+          "guess": "HALDIA"
+        },
+        {
+          "word": "8A",
+          "guess": "ADITYA"
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 6
     }
   ]
 }

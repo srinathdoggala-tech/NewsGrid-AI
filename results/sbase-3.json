@@ -1,30 +1,30 @@
 {
   "puzzle_id": "sbase-3",
-  "news_date": "2027-01-01",
+  "news_date": "2026-12-29",
   "grid": [
-    "######S#T",
-    "SUBSTRATE",
-    "######N#L",
-    "N#S###K#E",
-    "MAHHI#R#G",
-    "D#E###A#R",
-    "CARLSEN#A",
-    "##A###T#M",
-    "###ROHIT#"
+    "VENKATESH",
+    "########A",
+    "CIRCUIT#R",
+    "R#####A#M",
+    "Y##MUMBAI",
+    "P#####L#L",
+    "T##PUNE#A",
+    "O#######N",
+    "SONAMARG#"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
-      "col": 7,
-      "answer": "SANKRANTI",
-      "clue": "Festive period featuring four notable film releases in Telugu cinema",
-      "topic": "entertainment",
+      "col": 1,
+      "answer": "VENKATESH",
+      "clue": "Young Chennai chess prodigy who claimed a stunning global rapid title",
+      "topic": "sports",
       "source": {
-        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
-        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
-        "published_date": "2027-01-01"
+        "title": "Pranav Venkatesh: the making of India’s new World Rapid chess champion",
+        "url": "https://indianexpress.com/article/sports/chess/pranav-venkatesh-the-making-of-indias-new-world-rapid-chess-champion-11026030/",
+        "published_date": "2026-12-29"
       }
     },
     {
@@ -32,97 +32,97 @@
       "direction": "down",
       "row": 1,
       "col": 9,
-      "answer": "TELEGRAM",
-      "clue": "Messaging platform that started flagging abusive content to the I4C",
-      "topic": "current_affairs",
+      "answer": "HARMILAN",
+      "clue": "Athletics star who transitioned from middle-distance running tracks to wrestling ring tryouts",
+      "topic": "sports",
       "source": {
-        "title": "Parliamentary committee asks govt. to consider new law for women’s online safety",
-        "url": "https://www.thehindu.com/news/national/parliamentary-committee-asks-govt-to-consider-new-law-for-womens-online-safety/article71880369.ece",
-        "published_date": "2027-01-01"
+        "title": "Who is Harmilan Bains, double Asian Games medallist, selected for WWE tryouts",
+        "url": "https://indianexpress.com/article/sports/harmilan-bains-double-asian-games-medallist-profile-wwe-tryouts-11025663/",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "3A",
       "direction": "across",
-      "row": 2,
+      "row": 3,
       "col": 1,
-      "answer": "SUBSTRATE",
-      "clue": "Paper material used for printing specific denomination banknotes",
+      "answer": "CIRCUIT",
+      "clue": "Competitive international network that added an elite Indian chess event to its schedule",
+      "topic": "sports",
+      "source": {
+        "title": "Tata Steel Chess India earns place in FIDE Circuit 2026–27",
+        "url": "https://indianexpress.com/article/sports/chess/tata-steel-chess-india-fide-circuit-2026-27-viswanathan-anand-11026086/",
+        "published_date": "2026-12-29"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 1,
+      "answer": "CRYPTOS",
+      "clue": "Digital assets whose comprehensive rules are currently deemed unready",
       "topic": "current_affairs",
       "source": {
-        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
-        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
-        "published_date": "2027-01-01"
+        "title": "India is not prepared for comprehensive regulation of cryptos, finds Parliamentary Standing Committee",
+        "url": "https://www.thehindu.com/business/Economy/india-is-not-prepared-for-comprehensive-regulation-of-cryptos-finds-parliamentary-standing-committee/article71868849.ece",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "4D",
       "direction": "down",
-      "row": 4,
-      "col": 1,
-      "answer": "NMDC",
-      "clue": "State-owned miner whose iron ore output rose to 44 MT",
-      "topic": "current_affairs",
+      "row": 3,
+      "col": 7,
+      "answer": "TABLE",
+      "clue": "Standings chart reflecting the updated rankings after the recent Test match outcome",
+      "topic": "sports",
       "source": {
-        "title": "NMDC iron ore output rose 19.5% to 44 MT upto Q3",
-        "url": "https://www.thehindu.com/business/Economy/nmdc-iron-ore-output-rose-195-to-44-mt-upto-q3/article71881030.ece",
-        "published_date": "2027-01-01"
+        "title": "Updated WTC Points Table after South Africa beat England in 2nd Test: What it means for India",
+        "url": "https://indianexpress.com/article/sports/cricket/updated-wtc-points-table-england-south-africa-india-scenario-11025912/",
+        "published_date": "2026-12-29"
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
-      "row": 4,
-      "col": 3,
-      "answer": "SHERA",
-      "clue": "Long-standing bodyguard of Salman Khan who responded to his post",
-      "topic": "entertainment",
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 4,
+      "answer": "MUMBAI",
+      "clue": "Domestic cricket powerhouse that Arzan Nagwaswalla's team was scheduled to play",
+      "topic": "sports",
       "source": {
-        "title": "Salman Khan’s New Year photo with Iulia Vantur sparks fresh romance rumours",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-new-year-photo-with-mystery-woman-sparks-fresh-romance-rumours-11029566/",
-        "published_date": "2027-01-01"
+        "title": "Arzan Nagwaswalla lost his swing to injury. Now, he takes first fifer since 2023",
+        "url": "https://indianexpress.com/article/sports/cricket/arzan-nagwaswalla-lost-swing-injury-first-fifer-2023-11026067/",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "6A",
       "direction": "across",
-      "row": 5,
-      "col": 1,
-      "answer": "MAHHI",
-      "clue": "Bigg Boss 20 contestant and TV actor whose father passed away",
-      "topic": "entertainment",
+      "row": 7,
+      "col": 4,
+      "answer": "PUNE",
+      "clue": "Maharashtra city that recently hosted a blazing half-century knock by a young batting star",
+      "topic": "sports",
       "source": {
-        "title": "Mahhi Vij’s father Vinod Vij dies; ex-husband Jay Bhanushali offers support",
-        "url": "https://indianexpress.com/article/entertainment/television/mahhi-vijs-father-vinod-vij-dies-ex-husband-jay-bhanushali-offers-support-11029763/",
-        "published_date": "2027-01-01"
+        "title": "What goes on in Vaibhav Sooryavanshi’s head before facing first ball?",
+        "url": "https://indianexpress.com/article/sports/cricket/inside-vaibhav-sooryavanshi-head-facing-first-ball-india-crowd-feeling-11025409/",
+        "published_date": "2026-12-29"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 7,
-      "col": 1,
-      "answer": "CARLSEN",
-      "clue": "World No. 1 responding to an opponent's complaint",
-      "topic": "sports",
-      "source": {
-        "title": "Carlsen hits back at Hans Niemann’s swearing complaint: ‘Arbiter didn’t think it was anything’",
-        "url": "https://indianexpress.com/article/sports/chess/magnus-carlsen-reply-hans-niemann-swearing-complaint-world-blitz-11029871/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "8A",
-      "direction": "across",
       "row": 9,
-      "col": 4,
-      "answer": "ROHIT",
-      "clue": "Indian batsman returning to Eden Gardens",
-      "topic": "sports",
+      "col": 1,
+      "answer": "SONAMARG",
+      "clue": "Central hill station cut off by heavy weekend snowfall",
+      "topic": "current_affairs",
       "source": {
-        "title": "Rohit returns to Eden to complete a love story",
-        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
-        "published_date": "2027-01-01"
+        "title": "As incessant snowfall takes a break, Kashmir stares at another ‘unusual’ problem",
+        "url": "https://indianexpress.com/article/india/kashmir-snowfall-death-toll-rises-tourists-evacuated-from-sonamarg-amid-rescue-ops-omar-abdullah-flags-waterlogging-concerns-11025995/",
+        "published_date": "2026-12-29"
       }
     }
   ],
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "NMDC"
-        },
-        {
-          "word": "8A",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "7A",
-          "guess": "CARLSEN"
-        },
-        {
-          "word": "1D",
-          "guess": "SANKRANTI"
+          "word": "1A",
+          "guess": "PRANAVVEN"
         },
         {
           "word": "2D",
-          "guess": "WHATSAPP"
+          "guess": "HARMILAN"
         },
         {
           "word": "3A",
-          "guess": ""
+          "guess": "FIDESET"
         },
         {
-          "word": "5D",
-          "guess": "SHERA"
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
         },
         {
           "word": "6A",
-          "guess": "MAHHI"
+          "guess": "PUNE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        },
+        {
+          "word": "3D",
+          "guess": "BITCOIN"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 4
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "SHERA"
-        },
-        {
-          "word": "6A",
-          "guess": "MAHHI"
-        },
-        {
-          "word": "4D",
-          "guess": "NMDC"
-        },
-        {
-          "word": "8A",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "7A",
-          "guess": "CARLSEN"
+          "word": "1A",
+          "guess": "VENKATESH"
         },
         {
           "word": "3A",
-          "guess": "NEWSPAPER"
+          "guess": "CIRCUIT"
         },
         {
-          "word": "1D",
-          "guess": ""
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOS"
         },
         {
           "word": "2D",
-          "guess": "WHATSAPP"
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "PUNE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "NMDC"
+          "word": "1A",
+          "guess": "VENKATESH"
         },
         {
-          "word": "8A",
-          "guess": "ROHIT"
-        },
-        {
-          "word": "6A",
-          "guess": "MAHHI"
-        },
-        {
-          "word": "1D",
-          "guess": "SANKRANTI"
-        },
-        {
-          "word": "2D",
-          "guess": "TELEGRAM"
+          "word": "3D",
+          "guess": "CRYPTOS"
         },
         {
           "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "2D",
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "5A",
           "guess": ""
         },
         {
-          "word": "5D",
-          "guess": "SHERA"
+          "word": "6A",
+          "guess": ""
         },
         {
           "word": "7A",
-          "guess": "CARLSEN"
+          "guess": "SRINAGAR"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 5
     }
   ]
 }

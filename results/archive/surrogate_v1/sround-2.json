@@ -1,0 +1,244 @@
+{
+  "puzzle_id": "sround-2",
+  "news_date": "2026-12-26",
+  "grid": [
+    "#####K###",
+    "#S#SUHANA",
+    "#I#W#E##R",
+    "#J#I#R##Y",
+    "#I#M####A",
+    "#M#M##C#N",
+    "FARIDPUR#",
+    "#L#N##B##",
+    "#I#G#RAJU"
+  ],
+  "words": [
+    {
+      "id": "1D",
+      "direction": "down",
+      "row": 1,
+      "col": 6,
+      "answer": "KHER",
+      "clue": "Surnamed political figure alleging factional loyalties in candidate choices",
+      "topic": "current_affairs",
+      "source": {
+        "title": "How BJP kept its edge in Chandigarh’s 2026 civic polls: Know the 5 reasons",
+        "url": "https://indianexpress.com/article/political-pulse/chandigarh-municipal-corporation-2026-bjp-five-factors-aap-congress-11021861/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "2D",
+      "direction": "down",
+      "row": 2,
+      "col": 2,
+      "answer": "SIJIMALI",
+      "clue": "Proposed bauxite initiative in Odisha monitored by tribal welfare reports",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Ahead of House debate next week, Government preps its tribal welfare pitch",
+        "url": "https://indianexpress.com/article/india/parliament-debate-tribal-issues-forest-rights-act-claims-pm-janman-da-jgua-11022046/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 2,
+      "col": 4,
+      "answer": "SUHANA",
+      "clue": "Name of the young star facing cuts in her action scenes",
+      "topic": "entertainment",
+      "source": {
+        "title": "Shah Rukh Khan’s King gets 8 cuts: Durga Puja scene deleted, Suhana’s fight sequence trimmed",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/king-8-cuts-durga-puja-scene-deleted-shah-rukh-khan-suhana-khan-fight-scene-trimmed-11021947/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 2,
+      "col": 4,
+      "answer": "SWIMMING",
+      "clue": "Aquatic discipline where Indian juniors face burnout issues",
+      "topic": "sports",
+      "source": {
+        "title": "Why training 5 km for a 50m race in Jrs is an Indian Swimming problem",
+        "url": "https://indianexpress.com/article/sports/indian-swimming-overtraining-burnout-srihari-natraj-11021499/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 2,
+      "col": 9,
+      "answer": "ARYAN",
+      "clue": "Shah Rukh Khan's son who made his acting debut in King",
+      "topic": "entertainment",
+      "source": {
+        "title": "Aryan Khan was reluctant to act in King, came up with idea of burning Shah Rukh Khan’s photo",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/how-aryan-khan-planned-cameo-in-shah-rukh-khan-king-11021922/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 6,
+      "col": 7,
+      "answer": "CUBA",
+      "clue": "Island nation off whose coast a US Navy warship was spotted",
+      "topic": "current_affairs",
+      "source": {
+        "title": "US warship USS Hershel ‘Woody’ Williams, choppers spotted off Cuba as Trump weighs military action",
+        "url": "https://indianexpress.com/article/world/us-warship-spotted-off-cuba-trump-military-action-11022070/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "FARIDPUR",
+      "clue": "District area where a medical college hospital treated an injured supporter",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Bangladesh unrest: BNP attacked, vehicles torched ahead of Hasina’s Dec 28 return plan",
+        "url": "https://indianexpress.com/article/world/bangladesh-violence-bnp-activists-attacked-vehicles-torched-as-sheikh-hasinas-return-plan-sparks-tension-11021944/",
+        "published_date": "2026-12-26"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 9,
+      "col": 6,
+      "answer": "RAJU",
+      "clue": "Co-star of Tiku Talsania in a 2000 film",
+      "topic": "entertainment",
+      "source": {
+        "title": "Rishi Kapoor passed out in casino after placing a bet, won 4 times: ‘Is this mine?’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/rishi-kapoor-passed-out-casino-after-placing-bet-won-4-times-11021852/",
+        "published_date": "2026-12-26"
+      }
+    }
+  ],
+  "plays": [
+    {
+      "persona": "sports_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "3D",
+          "guess": "SWIMMING"
+        },
+        {
+          "word": "5D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "3A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "1D",
+          "guess": ""
+        },
+        {
+          "word": "2D",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": true,
+      "words_solved": 4
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "3A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "7A",
+          "guess": "RAJU"
+        },
+        {
+          "word": "5D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "3D",
+          "guess": "SWIMMING"
+        },
+        {
+          "word": "1D",
+          "guess": "SHAH"
+        },
+        {
+          "word": "2D",
+          "guess": "MININGOP"
+        },
+        {
+          "word": "6A",
+          "guess": ""
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 5
+    },
+    {
+      "persona": "current_affairs_fan",
+      "attempts": [
+        {
+          "word": "1D",
+          "guess": "KHER"
+        },
+        {
+          "word": "3D",
+          "guess": "SWIMMING"
+        },
+        {
+          "word": "5D",
+          "guess": "CUBA"
+        },
+        {
+          "word": "4D",
+          "guess": "ARYAN"
+        },
+        {
+          "word": "3A",
+          "guess": "SUHANA"
+        },
+        {
+          "word": "7A",
+          "guess": ""
+        },
+        {
+          "word": "6A",
+          "guess": "FARIDPUR"
+        },
+        {
+          "word": "2D",
+          "guess": "RAYAGADA"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 6
+    }
+  ]
+}
