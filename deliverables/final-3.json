@@ -2,20 +2,20 @@
   "puzzle_id": "final-3",
   "news_date": "2027-01-01",
   "grid": [
-    "C#SHARMA#",
-    "U###R#O##",
-    "S#J#R#T##",
-    "TRINAMOOL",
-    "O#O#K#R##",
-    "M#S#I#I#M",
-    "A#T#S#S#A",
-    "R#A###T#H",
-    "Y#R#MYSAA"
+    "CUSTOMARY",
+    "###R#####",
+    "S#NIEMANN",
+    "H##N#####",
+    "ARRAKIS#M",
+    "R##M####Y",
+    "MOTORISTS",
+    "A##O####A",
+    "###L#MAHA"
   ],
   "words": [
     {
-      "id": "1D",
-      "direction": "down",
+      "id": "1A",
+      "direction": "across",
       "row": 1,
       "col": 1,
       "answer": "CUSTOMARY",
@@ -28,66 +28,10 @@
       }
     },
     {
-      "id": "2A",
-      "direction": "across",
-      "row": 1,
-      "col": 3,
-      "answer": "SHARMA",
-      "clue": "Player reaching a major career milestone in Kolkata",
-      "topic": "sports",
-      "source": {
-        "title": "Rohit Sharma returns to Eden Gardens to complete a love story",
-        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "3D",
+      "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 5,
-      "answer": "ARRAKIS",
-      "clue": "Desert planet featured in a sci-fi epic",
-      "topic": "entertainment",
-      "source": {
-        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
-        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "MOTORISTS",
-      "clue": "Drivers facing potential premium changes for traffic offenses",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
-        "url": "https://indianexpress.com/article/business/frequent-traffic-offenders-higher-insurance-premiums-11029945/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "5D",
-      "direction": "down",
-      "row": 3,
-      "col": 3,
-      "answer": "JIOSTAR",
-      "clue": "Major network mentioned among the sports ministry committee representatives",
-      "topic": "sports",
-      "source": {
-        "title": "Sports Ministry invites IPL stakeholders for meeting",
-        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 4,
-      "col": 1,
+      "col": 4,
       "answer": "TRINAMOOL",
       "clue": "Party whose rebel MPs voted with the BJP and sought ministerial berths",
       "topic": "current_affairs",
@@ -98,16 +42,72 @@
       }
     },
     {
-      "id": "7D",
+      "id": "3D",
       "direction": "down",
-      "row": 6,
-      "col": 9,
-      "answer": "MAHA",
-      "clue": "First word of Allani Sreedhar's docudrama title",
+      "row": 3,
+      "col": 1,
+      "answer": "SHARMA",
+      "clue": "Indian batsman celebrating his three-hundredth ODI appearance",
+      "topic": "sports",
+      "source": {
+        "title": "Rohit Sharma returns to Eden Gardens to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 3,
+      "answer": "NIEMANN",
+      "clue": "Chess player who lodged a complaint about loud swearing",
+      "topic": "sports",
+      "source": {
+        "title": "Carlsen hits back at Hans Niemann’s swearing complaint: ‘Arbiter didn’t think it was anything’",
+        "url": "https://indianexpress.com/article/sports/chess/magnus-carlsen-reply-hans-niemann-swearing-complaint-world-blitz-11029871/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5A",
+      "direction": "across",
+      "row": 5,
+      "col": 1,
+      "answer": "ARRAKIS",
+      "clue": "Desert planet featured in a sci-fi epic",
       "topic": "entertainment",
       "source": {
-        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
-        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
+        "title": "Denis Villeneuve on directing Robert Pattinson’s James Bond film: ‘Won’t bring me awards or glory’",
+        "url": "https://indianexpress.com/article/entertainment/hollywood/denis-villeneuve-on-directing-james-bond-film-starring-robert-pattinson-11029516/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 5,
+      "col": 9,
+      "answer": "MYSAA",
+      "clue": "Film title featuring a tribal woman's quest",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
+        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 7,
+      "col": 1,
+      "answer": "MOTORISTS",
+      "clue": "Drivers facing potential premium changes for traffic offenses",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Frequent traffic offenders may face up to 2% higher insurance premiums",
+        "url": "https://indianexpress.com/article/business/frequent-traffic-offenders-higher-insurance-premiums-11029945/",
         "published_date": "2027-01-01"
       }
     },
@@ -115,13 +115,13 @@
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 5,
-      "answer": "MYSAA",
-      "clue": "Telugu movie revolving around the village of Bhaira",
+      "col": 6,
+      "answer": "MAHA",
+      "clue": "Prefix of the biographical film title featuring AI visuals",
       "topic": "entertainment",
       "source": {
-        "title": "‘Mysaa’ movie review: An undercooked action saga that milks a worn-out formula",
-        "url": "https://www.thehindu.com/entertainment/movies/mysaa-review-an-undercooked-action-saga-that-milks-a-worn-out-formula-rashmika-mandanna/article71876243.ece",
+        "title": "Telugu cinema in 2027: ‘Varanasi’, ‘Spirit’, ‘Dragon’ and other releases to look out for",
+        "url": "https://www.thehindu.com/entertainment/movies/telugu-cinema-in-2027-mahesh-babus-varanasi-prabhas-spirit-jr-ntr-dragon-and-other-releases-to-look-out-for/article71871981.ece",
         "published_date": "2027-01-01"
       }
     }
@@ -131,74 +131,74 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2A",
+          "word": "3D",
           "guess": "SHARMA"
         },
         {
-          "word": "1D",
-          "guess": "OPENINGOA"
+          "word": "4A",
+          "guess": "NIEMANN"
         },
         {
-          "word": "3D",
-          "guess": "ARRAKIS"
-        },
-        {
-          "word": "4D",
-          "guess": "MOTORISTS"
-        },
-        {
-          "word": "5D",
-          "guess": "KUNALKR"
-        },
-        {
-          "word": "6A",
+          "word": "2D",
           "guess": "TRINAMOOL"
         },
         {
-          "word": "7D",
-          "guess": "SURA"
+          "word": "7A",
+          "guess": "MOTORISTS"
+        },
+        {
+          "word": "5A",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "6D",
+          "guess": "MYSAA"
         },
         {
           "word": "8A",
-          "guess": "MASSA"
+          "guess": "MYSA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "8A",
-          "guess": "MYSAA"
-        },
-        {
-          "word": "2A",
-          "guess": "SHARMA"
-        },
-        {
-          "word": "3D",
-          "guess": "ARRAKIS"
-        },
-        {
-          "word": "4D",
-          "guess": "MOTORISTS"
-        },
-        {
-          "word": "6A",
+          "word": "2D",
           "guess": "TRINAMOOL"
         },
         {
-          "word": "7D",
-          "guess": "MAHA"
+          "word": "3D",
+          "guess": "SHARMA"
         },
         {
-          "word": "1D",
-          "guess": ""
+          "word": "4A",
+          "guess": "NIEMANN"
         },
         {
-          "word": "5D",
+          "word": "5A",
+          "guess": "ARRAKIS"
+        },
+        {
+          "word": "6D",
+          "guess": "MYSAA"
+        },
+        {
+          "word": "7A",
+          "guess": "MOTORISTS"
+        },
+        {
+          "word": "8A",
+          "guess": "MUSA"
+        },
+        {
+          "word": "1A",
           "guess": ""
         }
       ],
@@ -209,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "MOTORISTS"
+          "word": "2D",
+          "guess": "NCPIPARTY"
         },
         {
-          "word": "2A",
-          "guess": "SHARMA"
+          "word": "7A",
+          "guess": "OFFENDERS"
         },
         {
-          "word": "6A",
-          "guess": "TRINAMOOL"
+          "word": "4A",
+          "guess": "NIEMANN"
         },
         {
-          "word": "8A",
-          "guess": "VASIY"
-        },
-        {
-          "word": "1D",
-          "guess": ""
+          "word": "1A",
+          "guess": "RELIABLES"
         },
         {
           "word": "3D",
+          "guess": "SHARMA"
+        },
+        {
+          "word": "5A",
           "guess": "ARRAKIS"
         },
         {
-          "word": "5D",
-          "guess": "DISNEYP"
+          "word": "6D",
+          "guess": "ODIAN"
         },
         {
-          "word": "7D",
-          "guess": "DEYA"
+          "word": "8A",
+          "guess": "CYBE"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 3
     }
   ]
 }

@@ -6,222 +6,218 @@
 4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
 5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
 6 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Courier >> endobj
-7 0 obj << /Length 16687 >> stream
+7 0 obj << /Length 15875 >> stream
 0.14 0.44 0.34 rg 36 774 540 3 re f
 BT
 0.11 0.10 0.09 rg
 /F2 13 Tf 1 0 0 1 36 758 Tm (Engineering Decisions -- NewsGrid AI \(One-Page Report\)) Tj
 /F2 9.2 Tf 1 0 0 1 36 734 Tm (1. Key Choices) Tj
-/F1 7.7 Tf 1 0 0 1 36 722 Tm (- Zero-dependency Python 3.11 + strict verification: Stdlib only \(0 pip packages\). All 57/57 saved puzzles \(incl.) Tj
-/F1 7.7 Tf 1 0 0 1 36 711.8 Tm (  deliverables/final-1..3.json with compliant puzzle_id="final-1..3", 23 active hardened puzzles, 11 archived surrogate_v1, 20) Tj
-/F1 7.7 Tf 1 0 0 1 36 701.5999999999999 Tm (  archived rule_v1\) pass dubdub's unmodified check_puzzle.py. CI runs 10/10 test suites, surrogate_run.py --replay,) Tj
-/F1 7.7 Tf 1 0 0 1 36 691.3999999999999 Tm (  retrieval_check.py, bench.py --fast, build_pdf.py, build_site.py, and JS checks.) Tj
-/F1 7.7 Tf 1 0 0 1 36 681.1999999999998 Tm (- Date-verified Indian news \(news.py\) + isolated hard-constraint player \(player.py\): The Indian Express & The Hindu RSS +) Tj
-/F1 7.7 Tf 1 0 0 1 36 670.9999999999998 Tm (  JSON-LD \(IST/UTC, 5 MB cap, retry/backoff\). Personas read full articles strictly on their own topic before clues, headlines) Tj
-/F1 7.7 Tf 1 0 0 1 36 660.7999999999997 Tm (  elsewhere, zero cross-puzzle memory, zero answer access, miss limits 3/4/6, hard length + revealed-letter enforcement \(0/0) Tj
-/F1 7.7 Tf 1 0 0 1 36 650.5999999999997 Tm (  violations\), AST firewall \(test_leakage.py\), and SHA-256 frozen-player lock \(fed14288786c9bad...\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 640.3999999999996 Tm (- Hardened creator hygiene \(creator.py, grid.py\): PER_ARTICLE = 1, cross-day disjointness, leak/lazy/taste/generic/partial-) Tj
-/F1 7.7 Tf 1 0 0 1 36 630.1999999999996 Tm (  noun guards, blind ambiguity gate, plus _leaks_alt_name, _is_abbreviation, death/bereavement terms) Tj
-/F1 7.7 Tf 1 0 0 1 36 619.9999999999995 Tm (  \(dies|died|dying|obituar*\), expanded LAZY \(family name|nickname\), and _too_much_headline_copy. Result: 0 / 23 filter) Tj
-/F1 7.7 Tf 1 0 0 1 36 609.7999999999995 Tm (  violations across the entire active 6-day hardened run.) Tj
-/F1 7.7 Tf 1 0 0 1 36 599.5999999999995 Tm (- Pure-stdlib Bayesian surrogate + Stage-A/B optimizer + causal Indian-news Zipf \(surrogate.py, wordfreq_in.py\): Newton-) Tj
-/F1 7.7 Tf 1 0 0 1 36 589.3999999999994 Tm (  Raphson MAP logistic regression \(w ~ N\(0, 2I\)\), Laplace covariance, Cholesky Thompson sampling \(training\), 2-pass crossing-) Tj
-/F1 7.7 Tf 1 0 0 1 36 579.1999999999994 Tm (  aware MC, Stage-A Poisson-Binomial normal approximation screening up to 24 layouts -> Stage-B 300-rollout MC on top 6, and) Tj
-/F1 7.7 Tf 1 0 0 1 36 568.9999999999993 Tm (  wordfreq_in.py \(causal integer-DF table from 182 training-only articles, 5,882 tokens, zero US bias, zero article text\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 558.7999999999993 Tm (- Durable replay, telemetry & clean archive \(gemini.py, surrogate_run.py, results/archive/\): data/llm_cache/ \(578 files\) +) Tj
-/F1 7.7 Tf 1 0 0 1 36 548.5999999999992 Tm (  gitignored local data/news_cache/. python surrogate_run.py --replay re-fits the surrogate round-by-round, recomputes) Tj
-/F1 7.7 Tf 1 0 0 1 36 538.3999999999992 Tm (  Brier/BSS/MC, regenerates deliverables/final-1..3.json & machine-written deliverables/improvement_log.md, and checks) Tj
-/F1 7.7 Tf 1 0 0 1 36 528.1999999999991 Tm (  check_puzzle.py at $0. Active results/ holds only the winning 6-day run; prior runs are cleanly archived in) Tj
-/F1 7.7 Tf 1 0 0 1 36 517.9999999999991 Tm (  results/archive/.) Tj
-/F2 9.2 Tf 1 0 0 1 36 500.7999999999991 Tm (2. What I Rejected -- And What Doubling n = 3 -> 6 Taught Me) Tj
-/F1 7.7 Tf 1 0 0 1 36 488.7999999999991 Tm (- Free-text LLM rules \(results/archive/rule_v1/\): 4-arm ablation on gemini-3.1-flash-lite proved stale rules regressed once) Tj
-/F1 7.7 Tf 1 0 0 1 36 478.5999999999991 Tm (  ambiguity was fixed: first \(3H/5A\) 0.44 \(85%\), mix_only 1.56 \(67%\), rules_only 2.67 \(26%\), learned 3.11 \(26%\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 468.3999999999991 Tm (- Blind per-clue tier switching at n ~ 120: Doubling unseen days \(n = 3 -> 6\) and isolating words vs. tiers revealed the core) Tj
-/F1 7.7 Tf 1 0 0 1 36 458.19999999999914 Tm (  finding: sword \(surrogate layout/word selection + tier 1 only\) beat both sbase \(2.50 -> 1.83, -26.7%\) and tier-switching) Tj
-/F1 7.7 Tf 1 0 0 1 36 447.99999999999915 Tm (  sfinal \(2.17\), while tier2/tier3 and length_scaled flipped sign across independent runs \(+0.49/-0.56/-1.22 ->) Tj
-/F1 7.7 Tf 1 0 0 1 36 437.79999999999916 Tm (  -0.70/+0.26/+0.96\). In contrast, in_any_headline \(+1.67/+1.63\), in_reading_set \(+1.90/+1.07\), revealed_fraction) Tj
-/F1 7.7 Tf 1 0 0 1 36 427.59999999999917 Tm (  \(+0.42/+0.64\), and clue_headline_overlap \(+0.31/+0.36\) stayed robustly positive across both runs!) Tj
-/F1 7.7 Tf 1 0 0 1 36 417.3999999999992 Tm (- Hard monotonic projection: In bench.py \(1,500 puzzles\), unconstrained MAP beat hard projection \(1.433 vs 1.458, Brier 0.1404) Tj
-/F1 7.7 Tf 1 0 0 1 36 407.1999999999992 Tm (  vs 0.1412\).) Tj
-/F2 9.2 Tf 1 0 0 1 36 389.9999999999992 Tm (3. Primary 6-Day Hardened Evaluation \(2026-12-22..26 -> 2026-12-27..2027-01-01 IST, gemini-3.5-flash-lite\)) Tj
-/F3 5.8 Tf 1 0 0 1 38 373.9999999999992 Tm (Evaluation | sbase | sword | sfinal | Stats / Skill) Tj
-/F3 5.8 Tf 1 0 0 1 38 364.4999999999992 Tm (Live 6-day LLM \(18/arm\) | 2.50 \(44%, 5.67\) | 1.83 \(50%, 6.11\) | 2.17 \(39%, 5.44\) | ->sword -0.67 \(p=0.625\); ->sfinal -0.33 \(p=0.875\)) Tj
-/F3 5.8 Tf 1 0 0 1 38 354.9999999999992 Tm (OOD Brier \(w=0: 0.250\) | 0.1461 \(+27.8%\) | 0.1623 \(+8.6%\) | 0.1947 \(+10.5%\) | Base 0.202 / 0.178 / 0.217 \(tier-1 ~2.6x sharper\)) Tj
-/F3 5.8 Tf 1 0 0 1 38 345.4999999999992 Tm (Non-LLM TF-IDF \(6 days\) | 1.83 \(50%, 9/18\) | 2.17 \(44%, 8/18\) | 1.83 \(50%, 9/18\) | n=6 null \(v1 n=3: 3.00 -> 1.67\)) Tj
-/F3 5.8 Tf 1 0 0 1 38 335.9999999999992 Tm (Synth bench.py \(1,500\) | 2.455 \(6-cell: 1.852\) | -- | 1.433 \(61.3%, 0.140\) | -1.022 vs base, -0.419 vs 6-cell, +31.2%) Tj
-/F1 7.7 Tf 1 0 0 1 36 322.4999999999992 Tm (- Per-day off-target \(Dec 27..Jan 1\): sbase 2/1/2/3/1/6; sword 2/1/0/4/2/2; sfinal 2/2/1/5/1/2. 0 cross-day repeats, 0) Tj
-/F1 7.7 Tf 1 0 0 1 36 312.2999999999992 Tm (  train/final overlap, 0/23 filter violations, 14/14 transient ConnectionErrors retried \(0 fatal\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 302.0999999999992 Tm (- Training \(sround-1..5, n=120\): 6/6/6 \(0, 0.250\) | 8/8/8 \(6, 0.043\) | 4/4/4 \(3, 0.229\) | 8/7/6 \(3, 0.320\) | 4/5/4 \(2, 0.213\).) Tj
-/F1 7.7 Tf 1 0 0 1 36 291.89999999999924 Tm (- Prior pre-hardening archive \(results/archive/surrogate_v1/, n=3\): 2.33 -> 0.67 \(44% -> 78%, BSS +47.7%\) -- kept openly to show) Tj
-/F1 7.7 Tf 1 0 0 1 36 281.69999999999925 Tm (  why n=3 overstates effects vs n=6.) Tj
-/F2 9.2 Tf 1 0 0 1 36 264.49999999999926 Tm (4. Limitations, Player Gap & Deliverables) Tj
-/F1 7.7 Tf 1 0 0 1 36 252.49999999999926 Tm (- Residual polish & sample size: n = 6 days still yields wide CIs \(sword [-2.33, +0.67], p = 0.625\);) Tj
-/F1 7.7 Tf 1 0 0 1 36 242.29999999999927 Tm (  deliverables/final-1..3.json \(sfinal-4..6, Dec 30-Jan 1\) eliminated all 6 prior defects \(KANGANA/VIRAT, KNZM, SURVE, MAHHI,) Tj
-/F1 7.7 Tf 1 0 0 1 36 232.09999999999928 Tm (  NOISE\), with minor partial place names \(CAPE in final-1, ANGELES in final-2\) noted openly. Bullet notes beat human gist) Tj
-/F1 7.7 Tf 1 0 0 1 36 221.8999999999993 Tm (  memory; only correct guesses lock letters.) Tj
-/F1 7.7 Tf 1 0 0 1 36 211.6999999999993 Tm (- Deliverables: deliverables/final-1..3.json \(puzzle_id="final-1..3"\), deliverables/improvement_log.md, deliverables/play.html) Tj
-/F1 7.7 Tf 1 0 0 1 36 201.49999999999932 Tm (  \(live at srinathdoggala-tech.github.io/NewsGrid-AI/\), deliverables/README.md, REPORT.pdf, results/bench_report.json,) Tj
-/F1 7.7 Tf 1 0 0 1 36 191.29999999999933 Tm (  results/retrieval_check.json, results/SHA256SUMS.json.) Tj
+/F1 7.7 Tf 1 0 0 1 36 722 Tm (- Zero-dependency Python 3.11 + strict verification: Stdlib only \(0 pip packages\). All 80/80 saved puzzles \(incl.) Tj
+/F1 7.7 Tf 1 0 0 1 36 711.8 Tm (  deliverables/final-1..3.json, 23 active dual-model puzzles, archived surrogate_v1, surrogate_v2, and rule_v1\) pass dubdub's) Tj
+/F1 7.7 Tf 1 0 0 1 36 701.5999999999999 Tm (  unmodified check_puzzle.py. CI runs 11/11 test suites \(incl. AST isolation test_player_isolation.py\), $0 surrogate_run.py) Tj
+/F1 7.7 Tf 1 0 0 1 36 691.3999999999999 Tm (  --replay, retrieval_check.py, bench.py --fast, build_pdf.py, build_site.py, and JS syntax checks.) Tj
+/F1 7.7 Tf 1 0 0 1 36 681.1999999999998 Tm (- Dual-model split + AST-isolated blind player \(player.py\): Creator gemini-3.5-flash-lite != frozen blind player) Tj
+/F1 7.7 Tf 1 0 0 1 36 670.9999999999998 Tm (  gemini-3.1-flash-lite \(player_sha256 = 9c3b419cc1c8ca72...\). Personas read full articles strictly on their own topic before) Tj
+/F1 7.7 Tf 1 0 0 1 36 660.7999999999997 Tm (  clues, headlines elsewhere, zero cross-puzzle memory, zero answer access, miss limits 3/4/6, and hard length + revealed-) Tj
+/F1 7.7 Tf 1 0 0 1 36 650.5999999999997 Tm (  letter enforcement \(0/0 errors across all 23 active puzzles\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 640.3999999999996 Tm (- Date-verified Indian news + hardened creator \(news.py, creator.py, grid.py\): The Indian Express & The Hindu RSS + JSON-LD) Tj
+/F1 7.7 Tf 1 0 0 1 36 630.1999999999996 Tm (  \(IST\). PER_ARTICLE = 1, cross-day disjointness, leak/alt-name/acronym/death/lazy/generic/partial-noun guards, headline-copy) Tj
+/F1 7.7 Tf 1 0 0 1 36 619.9999999999995 Tm (  cap, and blind ambiguity gate. Active 23-puzzle hygiene audit: 0 crossing, 0 length, 0 generic, 0 partial-noun, 0 taste) Tj
+/F1 7.7 Tf 1 0 0 1 36 609.7999999999995 Tm (  violations.) Tj
+/F1 7.7 Tf 1 0 0 1 36 599.5999999999995 Tm (- 11-feature Bayesian surrogate + exact 256-state bitmask DP \(surrogate.py, wordfreq_in.py\): Newton-Raphson MAP logistic) Tj
+/F1 7.7 Tf 1 0 0 1 36 589.3999999999994 Tm (  regression \(w ~ N\(0, 2I\)\), Laplace covariance, Thompson sampling during training, and exact 256-state bitmask DP \(zero MC) Tj
+/F1 7.7 Tf 1 0 0 1 36 579.1999999999994 Tm (  variance, Python-vs-browser JS parity 4.64e-07 on p_in_band\). Adding hl_solvable \(blind headline solvability\) and zipf_in) Tj
+/F1 7.7 Tf 1 0 0 1 36 568.9999999999993 Tm (  \(causal Indian-news DF table from 182 training-only articles, 5,882 tokens, max date 2026-12-26\) deconfounded the difficulty) Tj
+/F1 7.7 Tf 1 0 0 1 36 558.7999999999993 Tm (  tiers cleanly.) Tj
+/F1 7.7 Tf 1 0 0 1 36 548.5999999999992 Tm (- Durable $0 replay \(gemini.py, surrogate_run.py\): data/llm_cache/ \(894 cached responses\). python surrogate_run.py --replay) Tj
+/F1 7.7 Tf 1 0 0 1 36 538.3999999999992 Tm (  reproduces the exact dual-model creator_model/player_model, final_w_map, Brier/BSS, deliverables/final-1..3.json, and) Tj
+/F1 7.7 Tf 1 0 0 1 36 528.1999999999991 Tm (  machine-written deliverables/improvement_log.md offline.) Tj
+/F2 9.2 Tf 1 0 0 1 36 510.9999999999991 Tm (2. What I Rejected -- And What Adding hl_solvable + zipf_in Fixed) Tj
+/F1 7.7 Tf 1 0 0 1 36 498.9999999999991 Tm (- Free-text LLM rules \(results/archive/rule_v1/\): 4-arm ablation showed stale prose rules regressed \(first 0.44, mix_only) Tj
+/F1 7.7 Tf 1 0 0 1 36 488.7999999999991 Tm (  1.56, rules_only 2.67, learned 3.11\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 478.5999999999991 Tm (- 9-feature single-model surrogate \(results/archive/surrogate_v2/\): Without hl_solvable and zipf_in, tier2/tier3/length_scaled) Tj
+/F1 7.7 Tf 1 0 0 1 36 468.3999999999991 Tm (  flipped sign between Run 1 \(n=119\) and Run 2 \(n=120\), so sword \(1.83\) beat tier-switching sfinal \(2.17\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 458.19999999999914 Tm (- Deconfounding fix \(current dual-model 11-feature run, n=120\): Adding hl_solvable \(+2.37\) and zipf_in \(+0.84\) snapped tier3) Tj
+/F1 7.7 Tf 1 0 0 1 36 447.99999999999915 Tm (  sharply negative \(-2.72\) while keeping in_any_headline \(+1.53\), in_reading_set \(+1.21\), and revealed_fraction \(+0.59\) rock-) Tj
+/F1 7.7 Tf 1 0 0 1 36 437.79999999999916 Tm (  solid positive across all 3 runs -- reversing the ablation so full sfinal \(1.83, 56%\) beat both sbase \(2.50, 50%\) and sword) Tj
+/F1 7.7 Tf 1 0 0 1 36 427.59999999999917 Tm (  \(2.83, 39%\).) Tj
+/F2 9.2 Tf 1 0 0 1 36 410.3999999999992 Tm (3. Primary 6-Day Dual-Model Evaluation \(2026-12-22..26 -> 2026-12-27..2027-01-01 IST\)) Tj
+/F3 5.8 Tf 1 0 0 1 38 394.3999999999992 Tm (Evaluation | sbase | sword | sfinal \(11-feat DP\) | Stats / Skill) Tj
+/F3 5.8 Tf 1 0 0 1 38 384.8999999999992 Tm (Dual-LLM \(18/arm\) | 2.50 \(50%, 6.56\) | 2.83 \(39%, 5.83\) | 1.83 \(56%, 5.78\) | ->sfinal -0.67 \(p=0.688\); sword-> -1.00) Tj
+/F3 5.8 Tf 1 0 0 1 38 375.3999999999992 Tm (Brier \(w=0: 0.250\) | 0.1177 \(+18.4%\) | 0.1580 \(+19.0%\) | 0.1548 \(+22.9%\) | Base 0.144 / 0.195 / 0.201) Tj
+/F3 5.8 Tf 1 0 0 1 38 365.8999999999992 Tm (Non-LLM TF-IDF \(6d\) | 2.83 \(28%, 5/18\) | 2.17 \(44%, 8/18\) | 1.17 \(72%, 13/18\) | -58.7% cross-solver drop) Tj
+/F3 5.8 Tf 1 0 0 1 38 356.3999999999992 Tm (Synth bench.py \(1,500\) | 2.455 \(6-cell: 1.852\) | -- | 1.433 \(61.3%, 0.140\) | -1.022 vs base, +31.2% BSS) Tj
+/F1 7.7 Tf 1 0 0 1 36 342.8999999999992 Tm (- Final days off-target \(Dec 27..Jan 1\): sbase 2/0/3/3/6/1, sword 5/2/3/1/5/1, sfinal 2/1/2/2/2/2.) Tj
+/F1 7.7 Tf 1 0 0 1 36 332.6999999999992 Tm (- Training \(sround-1..5, n=120\): 6/8/6 \(2, 0.250\) | 8/8/8 \(6, 0.005\) | 4/4/4 \(3, 0.156\) | 6/7/7 \(2, 0.177\) | 6/5/5 \(0, 0.027\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 322.4999999999992 Tm (- deliverables/final-1..3.json \(Dec 30..Jan 1\): final-1 [3,5,5] | final-2 [6,7,7] | final-3 [6,6,3] \(5/9 = 56%, 0.67/play; 0) Tj
+/F1 7.7 Tf 1 0 0 1 36 312.2999999999992 Tm (  repeats, 0 train overlap, 0 partial nouns\).) Tj
+/F2 9.2 Tf 1 0 0 1 36 295.0999999999992 Tm (4. Limitations & Deliverables) Tj
+/F1 7.7 Tf 1 0 0 1 36 283.0999999999992 Tm (- Honest gaps: n = 6 unseen LLM days still yields wide CIs \(sbase -> sfinal [-2.17, +0.50], p = 0.6875; sword -> sfinal -1.00,) Tj
+/F1 7.7 Tf 1 0 0 1 36 272.89999999999924 Tm (  p = 0.3438\). final-3 covers 2027-01-01 IST \(valid for 2 Jan submission; 2027-01-02 news is incomplete until midnight IST\).) Tj
+/F1 7.7 Tf 1 0 0 1 36 262.69999999999925 Tm (  Manual human playtests are left un-fabricated for reviewer/author scoring inside the live web UI.) Tj
+/F1 7.7 Tf 1 0 0 1 36 252.49999999999926 Tm (- Deliverables: deliverables/final-1..3.json, deliverables/improvement_log.md, deliverables/play.html \(live white Rag Paper) Tj
+/F1 7.7 Tf 1 0 0 1 36 242.29999999999927 Tm (  workbench + exact 256-state DP Calibration Lab at srinathdoggala-tech.github.io/NewsGrid-AI/\), REPORT.pdf,) Tj
+/F1 7.7 Tf 1 0 0 1 36 232.09999999999928 Tm (  results/bench_report.json, results/retrieval_check.json, results/SHA256SUMS.json.) Tj
 ET
 0.5 w 0.80 0.77 0.72 RG 36 131 m 576 131 l S
 0.6 w 0.25 0.22 0.20 RG
 0.99 0.98 0.95 rg 44.0 108.0 10.5 10.5 re B
 BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 45.1 114.9 Tm (1) Tj ET
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 110.7 Tm (C) Tj ET
-0.11 0.10 0.09 rg 54.5 108.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 54.5 108.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 57.8 110.7 Tm (U) Tj ET
 0.99 0.98 0.95 rg 65.0 108.0 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 66.1 114.9 Tm (2) Tj ET
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 110.7 Tm (S) Tj ET
 0.99 0.98 0.95 rg 75.5 108.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 110.7 Tm (H) Tj ET
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 76.6 114.9 Tm (2) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 110.7 Tm (T) Tj ET
 0.99 0.98 0.95 rg 86.0 108.0 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 87.1 114.9 Tm (3) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 110.7 Tm (A) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 110.7 Tm (O) Tj ET
 0.99 0.98 0.95 rg 96.5 108.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 110.7 Tm (R) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 110.7 Tm (M) Tj ET
 0.99 0.98 0.95 rg 107.0 108.0 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 108.1 114.9 Tm (4) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 110.7 Tm (M) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 110.7 Tm (A) Tj ET
 0.99 0.98 0.95 rg 117.5 108.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 110.7 Tm (A) Tj ET
-0.11 0.10 0.09 rg 128.0 108.0 10.5 10.5 re f
-0.99 0.98 0.95 rg 44.0 97.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 100.2 Tm (U) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 110.7 Tm (R) Tj ET
+0.99 0.98 0.95 rg 128.0 108.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 110.7 Tm (Y) Tj ET
+0.11 0.10 0.09 rg 44.0 97.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 54.5 97.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 65.0 97.5 10.5 10.5 re f
-0.11 0.10 0.09 rg 75.5 97.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 86.0 97.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 100.2 Tm (R) Tj ET
+0.99 0.98 0.95 rg 75.5 97.5 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 100.2 Tm (R) Tj ET
+0.11 0.10 0.09 rg 86.0 97.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 96.5 97.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 107.0 97.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 100.2 Tm (O) Tj ET
+0.11 0.10 0.09 rg 107.0 97.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 117.5 97.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 128.0 97.5 10.5 10.5 re f
 0.99 0.98 0.95 rg 44.0 87.0 10.5 10.5 re B
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 45.1 93.9 Tm (3) Tj ET
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 89.7 Tm (S) Tj ET
 0.11 0.10 0.09 rg 54.5 87.0 10.5 10.5 re f
 0.99 0.98 0.95 rg 65.0 87.0 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 66.1 93.9 Tm (5) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 89.7 Tm (J) Tj ET
-0.11 0.10 0.09 rg 75.5 87.0 10.5 10.5 re f
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 66.1 93.9 Tm (4) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 89.7 Tm (N) Tj ET
+0.99 0.98 0.95 rg 75.5 87.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 89.7 Tm (I) Tj ET
 0.99 0.98 0.95 rg 86.0 87.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 89.7 Tm (R) Tj ET
-0.11 0.10 0.09 rg 96.5 87.0 10.5 10.5 re f
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 89.7 Tm (E) Tj ET
+0.99 0.98 0.95 rg 96.5 87.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 89.7 Tm (M) Tj ET
 0.99 0.98 0.95 rg 107.0 87.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 89.7 Tm (T) Tj ET
-0.11 0.10 0.09 rg 117.5 87.0 10.5 10.5 re f
-0.11 0.10 0.09 rg 128.0 87.0 10.5 10.5 re f
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 89.7 Tm (A) Tj ET
+0.99 0.98 0.95 rg 117.5 87.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 89.7 Tm (N) Tj ET
+0.99 0.98 0.95 rg 128.0 87.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 89.7 Tm (N) Tj ET
 0.99 0.98 0.95 rg 44.0 76.5 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 45.1 83.4 Tm (6) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 79.2 Tm (T) Tj ET
-0.99 0.98 0.95 rg 54.5 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 57.8 79.2 Tm (R) Tj ET
-0.99 0.98 0.95 rg 65.0 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 79.2 Tm (I) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 79.2 Tm (H) Tj ET
+0.11 0.10 0.09 rg 54.5 76.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 65.0 76.5 10.5 10.5 re f
 0.99 0.98 0.95 rg 75.5 76.5 10.5 10.5 re B
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 79.2 Tm (N) Tj ET
-0.99 0.98 0.95 rg 86.0 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 79.2 Tm (A) Tj ET
-0.99 0.98 0.95 rg 96.5 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 79.2 Tm (M) Tj ET
-0.99 0.98 0.95 rg 107.0 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 79.2 Tm (O) Tj ET
-0.99 0.98 0.95 rg 117.5 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 79.2 Tm (O) Tj ET
-0.99 0.98 0.95 rg 128.0 76.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 79.2 Tm (L) Tj ET
+0.11 0.10 0.09 rg 86.0 76.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 96.5 76.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 107.0 76.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 117.5 76.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 128.0 76.5 10.5 10.5 re f
 0.99 0.98 0.95 rg 44.0 66.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 68.7 Tm (O) Tj ET
-0.11 0.10 0.09 rg 54.5 66.0 10.5 10.5 re f
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 45.1 72.9 Tm (5) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 68.7 Tm (A) Tj ET
+0.99 0.98 0.95 rg 54.5 66.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 57.8 68.7 Tm (R) Tj ET
 0.99 0.98 0.95 rg 65.0 66.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 68.7 Tm (O) Tj ET
-0.11 0.10 0.09 rg 75.5 66.0 10.5 10.5 re f
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 68.7 Tm (R) Tj ET
+0.99 0.98 0.95 rg 75.5 66.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 68.7 Tm (A) Tj ET
 0.99 0.98 0.95 rg 86.0 66.0 10.5 10.5 re B
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 68.7 Tm (K) Tj ET
-0.11 0.10 0.09 rg 96.5 66.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 96.5 66.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 68.7 Tm (I) Tj ET
 0.99 0.98 0.95 rg 107.0 66.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 68.7 Tm (R) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 68.7 Tm (S) Tj ET
 0.11 0.10 0.09 rg 117.5 66.0 10.5 10.5 re f
-0.11 0.10 0.09 rg 128.0 66.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 128.0 66.0 10.5 10.5 re B
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 129.1 72.9 Tm (6) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 68.7 Tm (M) Tj ET
 0.99 0.98 0.95 rg 44.0 55.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 58.2 Tm (M) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 58.2 Tm (R) Tj ET
 0.11 0.10 0.09 rg 54.5 55.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 65.0 55.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 58.2 Tm (S) Tj ET
-0.11 0.10 0.09 rg 75.5 55.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 86.0 55.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 58.2 Tm (I) Tj ET
+0.11 0.10 0.09 rg 65.0 55.5 10.5 10.5 re f
+0.99 0.98 0.95 rg 75.5 55.5 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 58.2 Tm (M) Tj ET
+0.11 0.10 0.09 rg 86.0 55.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 96.5 55.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 107.0 55.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 58.2 Tm (I) Tj ET
+0.11 0.10 0.09 rg 107.0 55.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 117.5 55.5 10.5 10.5 re f
 0.99 0.98 0.95 rg 128.0 55.5 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 129.1 62.4 Tm (7) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 58.2 Tm (M) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 58.2 Tm (Y) Tj ET
 0.99 0.98 0.95 rg 44.0 45.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 47.7 Tm (A) Tj ET
-0.11 0.10 0.09 rg 54.5 45.0 10.5 10.5 re f
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 45.1 51.9 Tm (7) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 47.7 Tm (M) Tj ET
+0.99 0.98 0.95 rg 54.5 45.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 57.8 47.7 Tm (O) Tj ET
 0.99 0.98 0.95 rg 65.0 45.0 10.5 10.5 re B
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 47.7 Tm (T) Tj ET
-0.11 0.10 0.09 rg 75.5 45.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 75.5 45.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 47.7 Tm (O) Tj ET
 0.99 0.98 0.95 rg 86.0 45.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 47.7 Tm (S) Tj ET
-0.11 0.10 0.09 rg 96.5 45.0 10.5 10.5 re f
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 47.7 Tm (R) Tj ET
+0.99 0.98 0.95 rg 96.5 45.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 47.7 Tm (I) Tj ET
 0.99 0.98 0.95 rg 107.0 45.0 10.5 10.5 re B
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 47.7 Tm (S) Tj ET
-0.11 0.10 0.09 rg 117.5 45.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 117.5 45.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 47.7 Tm (T) Tj ET
 0.99 0.98 0.95 rg 128.0 45.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 47.7 Tm (A) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 47.7 Tm (S) Tj ET
 0.99 0.98 0.95 rg 44.0 34.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 37.2 Tm (R) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 37.2 Tm (A) Tj ET
 0.11 0.10 0.09 rg 54.5 34.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 65.0 34.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 37.2 Tm (A) Tj ET
-0.11 0.10 0.09 rg 75.5 34.5 10.5 10.5 re f
+0.11 0.10 0.09 rg 65.0 34.5 10.5 10.5 re f
+0.99 0.98 0.95 rg 75.5 34.5 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 37.2 Tm (O) Tj ET
 0.11 0.10 0.09 rg 86.0 34.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 96.5 34.5 10.5 10.5 re f
-0.99 0.98 0.95 rg 107.0 34.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 37.2 Tm (T) Tj ET
+0.11 0.10 0.09 rg 107.0 34.5 10.5 10.5 re f
 0.11 0.10 0.09 rg 117.5 34.5 10.5 10.5 re f
 0.99 0.98 0.95 rg 128.0 34.5 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 37.2 Tm (H) Tj ET
-0.99 0.98 0.95 rg 44.0 24.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 47.3 26.7 Tm (Y) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 37.2 Tm (A) Tj ET
+0.11 0.10 0.09 rg 44.0 24.0 10.5 10.5 re f
 0.11 0.10 0.09 rg 54.5 24.0 10.5 10.5 re f
-0.99 0.98 0.95 rg 65.0 24.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 68.3 26.7 Tm (R) Tj ET
-0.11 0.10 0.09 rg 75.5 24.0 10.5 10.5 re f
-0.99 0.98 0.95 rg 86.0 24.0 10.5 10.5 re B
-BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 87.1 30.9 Tm (8) Tj ET
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 89.3 26.7 Tm (M) Tj ET
+0.11 0.10 0.09 rg 65.0 24.0 10.5 10.5 re f
+0.99 0.98 0.95 rg 75.5 24.0 10.5 10.5 re B
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 78.8 26.7 Tm (L) Tj ET
+0.11 0.10 0.09 rg 86.0 24.0 10.5 10.5 re f
 0.99 0.98 0.95 rg 96.5 24.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 26.7 Tm (Y) Tj ET
+BT /F1 3.3 Tf 0.42 0.36 0.30 rg 1 0 0 1 97.6 30.9 Tm (8) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 99.8 26.7 Tm (M) Tj ET
 0.99 0.98 0.95 rg 107.0 24.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 26.7 Tm (S) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 110.3 26.7 Tm (A) Tj ET
 0.99 0.98 0.95 rg 117.5 24.0 10.5 10.5 re B
-BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 26.7 Tm (A) Tj ET
+BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 120.8 26.7 Tm (H) Tj ET
 0.99 0.98 0.95 rg 128.0 24.0 10.5 10.5 re B
 BT /F2 6.0 Tf 0.11 0.10 0.09 rg 1 0 0 1 131.3 26.7 Tm (A) Tj ET
 BT /F2 6.5 Tf 0.11 0.10 0.09 rg 1 0 0 1 44.0 122.5 Tm (final-3 | 2027-01-01) Tj ET
-BT /F1 5.6 Tf 0.35 0.30 0.26 rg 1 0 0 1 44.0 16.5 Tm (Scores: 4 / 6 / 4 of 8) Tj ET
+BT /F1 5.6 Tf 0.35 0.30 0.26 rg 1 0 0 1 44.0 16.5 Tm (Scores: 6 / 6 / 3 of 8) Tj ET
 BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 210.0 116.0 Tm (Mean off-target per puzzle \(lower is better\)) Tj ET
 0.4 w 0.72 0.68 0.62 RG 210.0 36.0 m 410.0 36.0 l S
-0.62 0.56 0.50 rg 226.3 36.5 34.0 47.5 re f
-BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 236.3 86.5 Tm (2.50) Tj ET
+0.62 0.56 0.50 rg 226.3 36.5 34.0 41.9 re f
+BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 236.3 80.9 Tm (2.50) Tj ET
 BT /F1 5.8 Tf 0.25 0.22 0.20 rg 1 0 0 1 231.7 28.0 Tm (Baseline) Tj ET
-0.14 0.44 0.34 rg 293.0 36.5 34.0 34.8 re f
-BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 303.0 73.8 Tm (1.83) Tj ET
+0.14 0.44 0.34 rg 293.0 36.5 34.0 47.5 re f
+BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 303.0 86.5 Tm (2.83) Tj ET
 BT /F1 5.8 Tf 0.25 0.22 0.20 rg 1 0 0 1 295.5 28.0 Tm (Words only) Tj ET
-0.76 0.52 0.24 rg 359.7 36.5 34.0 41.1 re f
-BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 369.7 80.1 Tm (2.17) Tj ET
+0.76 0.52 0.24 rg 359.7 36.5 34.0 30.7 re f
+BT /F2 6.8 Tf 0.11 0.10 0.09 rg 1 0 0 1 369.7 69.7 Tm (1.83) Tj ET
 BT /F1 5.8 Tf 0.25 0.22 0.20 rg 1 0 0 1 363.6 28.0 Tm (Tiers 1-3) Tj ET
-BT /F1 5.4 Tf 0.35 0.30 0.26 rg 1 0 0 1 210.0 19.0 Tm (Brier 0.195 vs base-rate 0.217 \(BSS +10.5%\)) Tj ET
+BT /F1 5.4 Tf 0.35 0.30 0.26 rg 1 0 0 1 210.0 19.0 Tm (Brier 0.155 vs base-rate 0.201 \(BSS +22.9%\)) Tj ET
 BT /F2 6.8 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 108 Tm (Verification snapshot:) Tj ET
 BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 97.5 Tm (Model: gemini-3.5-flash-lite) Tj ET
 BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 87.0 Tm (Unseen days: n=6) Tj ET
-BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 76.5 Tm (Player SHA-256: fed14288786c...) Tj ET
+BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 76.5 Tm (Player SHA-256: 9c3b419cc1c8...) Tj ET
 BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 66.0 Tm (Cross-day repeats: 0) Tj ET
-BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 55.5 Tm (Tier2=-0.696 | Tier3=0.2647) Tj ET
+BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 55.5 Tm (Tier2=0.5441 | Tier3=-2.7162) Tj ET
 BT /F1 6.2 Tf 0.18 0.16 0.14 rg 1 0 0 1 434 45.0 Tm (Zero pip dependencies \(stdlib only\)) Tj ET
 endstream endobj
 xref
@@ -236,5 +232,5 @@ xref
 0000000480 00000 n 
 trailer << /Size 8 /Root 1 0 R >>
 startxref
-17220
+16408
 %%EOF

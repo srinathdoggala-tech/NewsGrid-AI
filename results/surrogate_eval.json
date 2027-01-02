@@ -1,6 +1,9 @@
 {
-  "player_sha256": "fed14288786c9badc3043f57251092ef064d214530a3375e117c240692ef775a",
+  "player_sha256": "9c3b419cc1c8ca7249ee7a7812b2368066e4c9dbac21c7c7e5fc9a833b9d8108",
   "model": "gemini-3.5-flash-lite",
+  "creator_model": "gemini-3.5-flash-lite",
+  "player_model": "gemini-3.1-flash-lite",
+  "scorer": "exact_256_dp",
   "replay_mode": true,
   "train_days": [
     "2026-12-22",
@@ -26,24 +29,28 @@
     "tier3",
     "length_scaled",
     "revealed_fraction",
-    "clue_headline_overlap"
+    "clue_headline_overlap",
+    "hl_solvable",
+    "zipf_in"
   ],
   "final_w_map": [
-    -0.683,
-    0.4639,
-    1.0718,
-    1.633,
-    -0.696,
-    0.2647,
-    0.9614,
-    0.6389,
-    0.3593
+    -0.5938,
+    -0.206,
+    1.2109,
+    1.5298,
+    0.5441,
+    -2.7162,
+    0.2638,
+    0.5913,
+    -0.1964,
+    2.3707,
+    0.8442
   ],
   "tier_diagnostics": {
-    "tier2_weight": -0.696,
-    "tier3_weight": 0.2647,
-    "tier2_sign_inverted": false,
-    "tier3_harder_than_tier2": false,
+    "tier2_weight": 0.5441,
+    "tier3_weight": -2.7162,
+    "tier2_sign_inverted": true,
+    "tier3_harder_than_tier2": true,
     "strict_monotonic": false
   },
   "n_obs_train": 120,
@@ -53,33 +60,45 @@
       "day": "2026-12-22",
       "scores": {
         "sports_fan": 6,
-        "entertainment_fan": 6,
+        "entertainment_fan": 8,
         "current_affairs_fan": 6
       },
-      "off_target": 0,
+      "off_target": 2,
       "pre_play_brier": 0.25,
       "n_obs_total": 24,
       "tiers_used": {
         "1A": 1,
         "2D": 1,
         "3D": 1,
-        "4A": 1,
-        "5D": 1,
-        "6A": 1,
+        "4D": 1,
+        "5A": 1,
+        "6D": 1,
         "7A": 1,
         "8A": 1
       },
       "w_map": [
-        -0.6232,
-        1.1992,
-        1.1752,
-        0.7167,
+        0.4181,
+        0.1044,
+        0.6371,
+        0.7764,
         0.0,
         0.0,
-        1.3252,
-        -0.1455,
-        0.3093
-      ]
+        -0.7556,
+        0.1352,
+        0.0956,
+        1.6224,
+        0.6841
+      ],
+      "hl_solvable": {
+        "1A": 0.0,
+        "2D": 0.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5A": 0.0,
+        "6D": 1.0,
+        "7A": 1.0,
+        "8A": 1.0
+      }
     },
     {
       "round": 2,
@@ -90,29 +109,41 @@
         "current_affairs_fan": 8
       },
       "off_target": 6,
-      "pre_play_brier": 0.0432,
+      "pre_play_brier": 0.011,
       "n_obs_total": 48,
       "tiers_used": {
-        "1A": 3,
-        "2D": 3,
-        "3D": 3,
-        "4A": 3,
-        "5A": 3,
-        "6D": 3,
+        "1A": 2,
+        "2D": 2,
+        "3D": 1,
+        "4A": 2,
+        "5A": 2,
+        "6D": 1,
         "7A": 2,
-        "8A": 3
+        "8A": 1
       },
       "w_map": [
-        -0.5812,
-        1.1494,
-        1.3514,
-        0.9496,
-        0.1834,
-        1.4671,
-        1.2923,
-        -0.0142,
-        0.2366
-      ]
+        0.4534,
+        0.0144,
+        0.8759,
+        1.2888,
+        0.6605,
+        0.0,
+        -0.638,
+        0.1599,
+        0.0643,
+        1.607,
+        0.6587
+      ],
+      "hl_solvable": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4A": 0.0,
+        "5A": 1.0,
+        "6D": 1.0,
+        "7A": 1.0,
+        "8A": 1.0
+      }
     },
     {
       "round": 3,
@@ -123,95 +154,131 @@
         "current_affairs_fan": 4
       },
       "off_target": 3,
-      "pre_play_brier": 0.2294,
+      "pre_play_brier": 0.1865,
       "n_obs_total": 72,
       "tiers_used": {
         "1D": 1,
         "2D": 2,
         "3A": 1,
-        "4D": 2,
+        "4D": 3,
+        "5D": 1,
+        "6A": 1,
+        "7A": 3,
+        "8A": 1
+      },
+      "w_map": [
+        -0.3695,
+        -0.2836,
+        0.7919,
+        1.7831,
+        0.9192,
+        -1.6325,
+        -0.8376,
+        0.3165,
+        -0.1676,
+        2.1945,
+        0.8314
+      ],
+      "hl_solvable": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "3A": 0.0,
+        "4D": 0.0,
+        "5D": 1.0,
+        "6A": 1.0,
+        "7A": 0.0,
+        "8A": 0.0
+      }
+    },
+    {
+      "round": 4,
+      "day": "2026-12-25",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
+      },
+      "off_target": 2,
+      "pre_play_brier": 0.1975,
+      "n_obs_total": 96,
+      "tiers_used": {
+        "1D": 3,
+        "2D": 1,
+        "3A": 1,
+        "4D": 1,
+        "5D": 3,
+        "6A": 3,
+        "7D": 1,
+        "8A": 3
+      },
+      "w_map": [
+        -0.0972,
+        -0.1882,
+        0.7837,
+        0.7816,
+        0.9427,
+        -2.2155,
+        -0.0787,
+        0.8315,
+        -0.31,
+        2.3986,
+        1.2979
+      ],
+      "hl_solvable": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "3A": 0.0,
+        "4D": 1.0,
+        "5D": 1.0,
+        "6A": 1.0,
+        "7D": 1.0,
+        "8A": 1.0
+      }
+    },
+    {
+      "round": 5,
+      "day": "2026-12-26",
+      "scores": {
+        "sports_fan": 6,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 5
+      },
+      "off_target": 0,
+      "pre_play_brier": 0.035,
+      "n_obs_total": 120,
+      "tiers_used": {
+        "1D": 1,
+        "2A": 3,
+        "3D": 1,
+        "4D": 3,
         "5D": 1,
         "6A": 1,
         "7A": 1,
         "8A": 1
       },
       "w_map": [
-        -1.6108,
-        0.2082,
-        1.0626,
-        2.8363,
-        -0.8299,
-        1.3205,
-        1.6149,
-        -0.1156,
-        0.0787
-      ]
-    },
-    {
-      "round": 4,
-      "day": "2026-12-25",
-      "scores": {
-        "sports_fan": 8,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 6
-      },
-      "off_target": 3,
-      "pre_play_brier": 0.3196,
-      "n_obs_total": 96,
-      "tiers_used": {
-        "1D": 1,
-        "2D": 1,
-        "3A": 1,
-        "4D": 1,
-        "5D": 1,
-        "6A": 1,
-        "7D": 1,
-        "8A": 1
-      },
-      "w_map": [
-        -0.4086,
-        0.0355,
-        1.025,
-        1.6794,
-        -0.8788,
-        1.1425,
-        0.6955,
-        0.9136,
-        -0.0479
-      ]
-    },
-    {
-      "round": 5,
-      "day": "2026-12-26",
-      "scores": {
-        "sports_fan": 4,
-        "entertainment_fan": 5,
-        "current_affairs_fan": 4
-      },
-      "off_target": 2,
-      "pre_play_brier": 0.2131,
-      "n_obs_total": 120,
-      "tiers_used": {
-        "1D": 1,
-        "2D": 1,
-        "3A": 1,
-        "4A": 1,
-        "5D": 1,
-        "6D": 2,
-        "7A": 3,
-        "8A": 1
-      },
-      "w_map": [
-        -0.683,
-        0.4639,
-        1.0718,
-        1.633,
-        -0.696,
-        0.2647,
-        0.9614,
-        0.6389,
-        0.3593
-      ]
+        -0.1818,
+        -0.1618,
+        1.0169,
+        1.038,
+        0.7081,
+        -2.5111,
+        0.1563,
+        0.6964,
+        -0.2805,
+        2.5294,
+        1.5703
+      ],
+      "hl_solvable": {
+        "1D": 1.0,
+        "2A": 0.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5D": 1.0,
+        "6A": 1.0,
+        "7A": 0.0,
+        "8A": 0.0
+      }
     }
   ],
   "final_days_detail": [
@@ -221,84 +288,148 @@
         {
           "sports_fan": 6,
           "entertainment_fan": 8,
-          "current_affairs_fan": 5
+          "current_affairs_fan": 6
         }
       ],
       "learned": [
         {
           "sports_fan": 5,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 4
+          "entertainment_fan": 8,
+          "current_affairs_fan": 5
         }
       ],
-      "shared_base_vs_final": 1,
+      "shared_base_vs_final": 3,
       "brier_zero": 0.25,
-      "brier_base_rate": 0.2222,
-      "brier_surrogate": 0.0824,
+      "brier_base_rate": 0.1875,
+      "brier_surrogate": 0.1008,
       "brier_zero_sbase": 0.25,
-      "brier_base_rate_sbase": 0.1649,
-      "brier_surrogate_sbase": 0.0681,
+      "brier_base_rate_sbase": 0.1389,
+      "brier_surrogate_sbase": 0.0392,
       "tiers_surrogate": {
-        "1A": 2,
+        "1D": 1,
         "2D": 1,
-        "3D": 3,
-        "4A": 1,
-        "5D": 1,
+        "3A": 3,
+        "4D": 3,
+        "5A": 1,
         "6D": 1,
         "7A": 3,
         "8A": 1
       },
-      "mc_predicted_in_band": 0.6133,
-      "mc_predicted_in_band_one_pass": 0.6133,
+      "dp_predicted_in_band": 0.9049,
+      "dp_predicted_off_target": 0.3862,
+      "mc_predicted_in_band": 0.9111,
+      "mc_predicted_in_band_one_pass": 0.9111,
+      "hl_solvable_sbase": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "6D": 1.0,
+        "7A": 1.0,
+        "8A": 1.0
+      },
+      "hl_solvable_sword": {
+        "1A": 1.0,
+        "2D": 0.0,
+        "3D": 1.0,
+        "4A": 1.0,
+        "5D": 0.0,
+        "6A": 0.0,
+        "7A": 1.0,
+        "8A": 0.0
+      },
+      "hl_solvable_sfinal": {
+        "1D": 1.0,
+        "2D": 1.0,
+        "3A": 0.0,
+        "4D": 0.0,
+        "5A": 1.0,
+        "6D": 1.0,
+        "7A": 0.0,
+        "8A": 1.0
+      },
       "word_only": [
         {
-          "sports_fan": 5,
-          "entertainment_fan": 8,
-          "current_affairs_fan": 6
+          "sports_fan": 3,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 3
         }
       ],
-      "shared_word_vs_final": 8
+      "shared_word_vs_final": 4
     },
     {
       "day": "2026-12-28",
       "first": [
         {
-          "sports_fan": 5,
+          "sports_fan": 6,
           "entertainment_fan": 6,
-          "current_affairs_fan": 7
+          "current_affairs_fan": 6
         }
       ],
       "learned": [
         {
-          "sports_fan": 4,
-          "entertainment_fan": 4,
-          "current_affairs_fan": 6
+          "sports_fan": 6,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 7
         }
       ],
       "shared_base_vs_final": 5,
       "brier_zero": 0.25,
-      "brier_base_rate": 0.2431,
-      "brier_surrogate": 0.195,
+      "brier_base_rate": 0.1875,
+      "brier_surrogate": 0.1051,
       "brier_zero_sbase": 0.25,
       "brier_base_rate_sbase": 0.1875,
-      "brier_surrogate_sbase": 0.1162,
+      "brier_surrogate_sbase": 0.129,
       "tiers_surrogate": {
         "1A": 1,
         "2D": 1,
-        "3D": 1,
+        "3D": 2,
         "4D": 1,
-        "5A": 1,
-        "5D": 2,
+        "5A": 3,
+        "5D": 3,
         "6D": 1,
         "7A": 2
       },
-      "mc_predicted_in_band": 0.56,
-      "mc_predicted_in_band_one_pass": 0.56,
+      "dp_predicted_in_band": 0.8794,
+      "dp_predicted_off_target": 0.4268,
+      "mc_predicted_in_band": 0.8667,
+      "mc_predicted_in_band_one_pass": 0.8667,
+      "hl_solvable_sbase": {
+        "1A": 1.0,
+        "1D": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 1.0,
+        "6A": 0.0,
+        "7A": 0.0
+      },
+      "hl_solvable_sword": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "5D": 0.0,
+        "6D": 1.0,
+        "7A": 1.0
+      },
+      "hl_solvable_sfinal": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "5D": 0.0,
+        "6D": 1.0,
+        "7A": 1.0
+      },
       "word_only": [
         {
-          "sports_fan": 4,
+          "sports_fan": 6,
           "entertainment_fan": 5,
-          "current_affairs_fan": 5
+          "current_affairs_fan": 8
         }
       ],
       "shared_word_vs_final": 8
@@ -307,42 +438,74 @@
       "day": "2026-12-29",
       "first": [
         {
-          "sports_fan": 4,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 5
+          "sports_fan": 7,
+          "entertainment_fan": 6,
+          "current_affairs_fan": 8
         }
       ],
       "learned": [
         {
-          "sports_fan": 6,
-          "entertainment_fan": 5,
-          "current_affairs_fan": 4
+          "sports_fan": 7,
+          "entertainment_fan": 7,
+          "current_affairs_fan": 6
         }
       ],
-      "shared_base_vs_final": 7,
+      "shared_base_vs_final": 8,
       "brier_zero": 0.25,
-      "brier_base_rate": 0.2344,
-      "brier_surrogate": 0.2996,
+      "brier_base_rate": 0.1389,
+      "brier_surrogate": 0.126,
       "brier_zero_sbase": 0.25,
-      "brier_base_rate_sbase": 0.2222,
-      "brier_surrogate_sbase": 0.2225,
+      "brier_base_rate_sbase": 0.1094,
+      "brier_surrogate_sbase": 0.0766,
       "tiers_surrogate": {
-        "1A": 2,
+        "1A": 3,
         "2D": 2,
         "3A": 2,
         "3D": 2,
         "4D": 1,
-        "5A": 2,
+        "5A": 3,
         "6A": 2,
-        "7A": 2
+        "7A": 3
       },
-      "mc_predicted_in_band": 0.5511,
-      "mc_predicted_in_band_one_pass": 0.5511,
+      "dp_predicted_in_band": 0.7926,
+      "dp_predicted_off_target": 0.6548,
+      "mc_predicted_in_band": 0.8,
+      "mc_predicted_in_band_one_pass": 0.8,
+      "hl_solvable_sbase": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3A": 1.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5A": 0.0,
+        "6A": 1.0,
+        "7A": 0.0
+      },
+      "hl_solvable_sword": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3A": 1.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5A": 0.0,
+        "6A": 1.0,
+        "7A": 0.0
+      },
+      "hl_solvable_sfinal": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3A": 1.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5A": 1.0,
+        "6A": 1.0,
+        "7A": 0.0
+      },
       "word_only": [
         {
-          "sports_fan": 6,
+          "sports_fan": 7,
           "entertainment_fan": 6,
-          "current_affairs_fan": 5
+          "current_affairs_fan": 8
         }
       ],
       "shared_word_vs_final": 8
@@ -351,42 +514,74 @@
       "day": "2026-12-30",
       "first": [
         {
-          "sports_fan": 8,
+          "sports_fan": 7,
           "entertainment_fan": 6,
-          "current_affairs_fan": 7
+          "current_affairs_fan": 8
         }
       ],
       "learned": [
         {
-          "sports_fan": 8,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 8
+          "sports_fan": 3,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 5
         }
       ],
-      "shared_base_vs_final": 8,
+      "shared_base_vs_final": 4,
       "brier_zero": 0.25,
-      "brier_base_rate": 0.0399,
-      "brier_surrogate": 0.1089,
+      "brier_base_rate": 0.2483,
+      "brier_surrogate": 0.191,
       "brier_zero_sbase": 0.25,
       "brier_base_rate_sbase": 0.1094,
-      "brier_surrogate_sbase": 0.1108,
+      "brier_surrogate_sbase": 0.0762,
       "tiers_surrogate": {
-        "1A": 1,
-        "2D": 1,
+        "1A": 3,
+        "2D": 2,
+        "3A": 1,
         "3D": 2,
         "4D": 2,
-        "5A": 2,
-        "6A": 2,
-        "6D": 1,
+        "5D": 2,
+        "6A": 3,
         "7A": 1
       },
-      "mc_predicted_in_band": 0.57,
-      "mc_predicted_in_band_one_pass": 0.5678,
+      "dp_predicted_in_band": 0.8825,
+      "dp_predicted_off_target": 0.392,
+      "mc_predicted_in_band": 0.8989,
+      "mc_predicted_in_band_one_pass": 0.8989,
+      "hl_solvable_sbase": {
+        "1A": 1.0,
+        "1D": 1.0,
+        "2D": 0.0,
+        "3D": 0.0,
+        "4A": 1.0,
+        "5A": 1.0,
+        "6A": 1.0,
+        "7A": 0.0
+      },
+      "hl_solvable_sword": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3A": 0.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5D": 1.0,
+        "6A": 0.0,
+        "7A": 1.0
+      },
+      "hl_solvable_sfinal": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3A": 0.0,
+        "3D": 1.0,
+        "4D": 1.0,
+        "5D": 1.0,
+        "6A": 0.0,
+        "7A": 1.0
+      },
       "word_only": [
         {
-          "sports_fan": 8,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 7
+          "sports_fan": 5,
+          "entertainment_fan": 4,
+          "current_affairs_fan": 6
         }
       ],
       "shared_word_vs_final": 8
@@ -395,42 +590,74 @@
       "day": "2026-12-31",
       "first": [
         {
-          "sports_fan": 6,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 6
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 8
         }
       ],
       "learned": [
         {
           "sports_fan": 6,
-          "entertainment_fan": 6,
-          "current_affairs_fan": 4
+          "entertainment_fan": 7,
+          "current_affairs_fan": 7
         }
       ],
       "shared_base_vs_final": 2,
       "brier_zero": 0.25,
-      "brier_base_rate": 0.2222,
-      "brier_surrogate": 0.2504,
+      "brier_base_rate": 0.1389,
+      "brier_surrogate": 0.2593,
       "brier_zero_sbase": 0.25,
-      "brier_base_rate_sbase": 0.1649,
-      "brier_surrogate_sbase": 0.1878,
+      "brier_base_rate_sbase": 0.0,
+      "brier_surrogate_sbase": 0.0545,
       "tiers_surrogate": {
         "1A": 1,
-        "2D": 3,
-        "3A": 1,
-        "3D": 1,
-        "4A": 1,
-        "4D": 2,
-        "5A": 2,
-        "6A": 3
+        "2D": 1,
+        "3D": 2,
+        "4D": 3,
+        "5A": 1,
+        "6A": 2,
+        "6D": 2,
+        "7A": 3
       },
-      "mc_predicted_in_band": 0.6144,
-      "mc_predicted_in_band_one_pass": 0.6167,
+      "dp_predicted_in_band": 0.8804,
+      "dp_predicted_off_target": 0.3939,
+      "mc_predicted_in_band": 0.8589,
+      "mc_predicted_in_band_one_pass": 0.8589,
+      "hl_solvable_sbase": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4A": 1.0,
+        "5A": 0.0,
+        "6D": 0.0,
+        "7A": 1.0,
+        "8A": 0.0
+      },
+      "hl_solvable_sword": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "6A": 1.0,
+        "6D": 1.0,
+        "7A": 0.0
+      },
+      "hl_solvable_sfinal": {
+        "1A": 1.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "6A": 1.0,
+        "6D": 1.0,
+        "7A": 0.0
+      },
       "word_only": [
         {
-          "sports_fan": 7,
-          "entertainment_fan": 7,
-          "current_affairs_fan": 5
+          "sports_fan": 8,
+          "entertainment_fan": 8,
+          "current_affairs_fan": 7
         }
       ],
       "shared_word_vs_final": 8
@@ -439,45 +666,77 @@
       "day": "2027-01-01",
       "first": [
         {
-          "sports_fan": 3,
-          "entertainment_fan": 4,
-          "current_affairs_fan": 2
+          "sports_fan": 4,
+          "entertainment_fan": 5,
+          "current_affairs_fan": 5
         }
       ],
       "learned": [
         {
-          "sports_fan": 4,
+          "sports_fan": 6,
           "entertainment_fan": 6,
+          "current_affairs_fan": 3
+        }
+      ],
+      "shared_base_vs_final": 2,
+      "brier_zero": 0.25,
+      "brier_base_rate": 0.2344,
+      "brier_surrogate": 0.1205,
+      "brier_zero_sbase": 0.25,
+      "brier_base_rate_sbase": 0.2382,
+      "brier_surrogate_sbase": 0.27,
+      "tiers_surrogate": {
+        "1A": 3,
+        "2D": 1,
+        "3D": 2,
+        "4A": 2,
+        "5A": 2,
+        "6D": 2,
+        "7A": 1,
+        "8A": 3
+      },
+      "dp_predicted_in_band": 0.8221,
+      "dp_predicted_off_target": 0.5796,
+      "mc_predicted_in_band": 0.8056,
+      "mc_predicted_in_band_one_pass": 0.8056,
+      "hl_solvable_sbase": {
+        "1D": 0.0,
+        "2A": 0.0,
+        "3D": 0.0,
+        "4D": 0.0,
+        "5A": 0.0,
+        "6D": 0.0,
+        "7A": 1.0,
+        "8A": 1.0
+      },
+      "hl_solvable_sword": {
+        "1D": 1.0,
+        "2A": 1.0,
+        "3D": 0.0,
+        "4A": 0.0,
+        "5D": 0.0,
+        "6D": 0.0,
+        "7A": 1.0,
+        "8A": 0.0
+      },
+      "hl_solvable_sfinal": {
+        "1A": 0.0,
+        "2D": 1.0,
+        "3D": 1.0,
+        "4A": 0.0,
+        "5A": 1.0,
+        "6D": 0.0,
+        "7A": 0.0,
+        "8A": 0.0
+      },
+      "word_only": [
+        {
+          "sports_fan": 5,
+          "entertainment_fan": 5,
           "current_affairs_fan": 4
         }
       ],
-      "shared_base_vs_final": 3,
-      "brier_zero": 0.25,
-      "brier_base_rate": 0.2431,
-      "brier_surrogate": 0.2317,
-      "brier_zero_sbase": 0.25,
-      "brier_base_rate_sbase": 0.2417,
-      "brier_surrogate_sbase": 0.1737,
-      "tiers_surrogate": {
-        "1D": 3,
-        "2A": 3,
-        "3D": 2,
-        "4D": 1,
-        "5D": 2,
-        "6A": 1,
-        "7D": 1,
-        "8A": 3
-      },
-      "mc_predicted_in_band": 0.6256,
-      "mc_predicted_in_band_one_pass": 0.6244,
-      "word_only": [
-        {
-          "sports_fan": 7,
-          "entertainment_fan": 5,
-          "current_affairs_fan": 7
-        }
-      ],
-      "shared_word_vs_final": 1
+      "shared_word_vs_final": 2
     }
   ],
   "comparison": {
@@ -486,25 +745,10 @@
         "sports_fan": {
           "scores": [
             6,
-            5,
-            4,
-            8,
-            6,
-            3
-          ],
-          "mean": 5.333,
-          "target_hits": 3,
-          "total": 6,
-          "target_hit_rate": 0.5,
-          "mae_from_midpoint": 1.333
-        },
-        "entertainment_fan": {
-          "scores": [
-            8,
             6,
             7,
-            6,
             7,
+            8,
             4
           ],
           "mean": 6.333,
@@ -513,90 +757,105 @@
           "target_hit_rate": 0.333,
           "mae_from_midpoint": 1.333
         },
+        "entertainment_fan": {
+          "scores": [
+            8,
+            6,
+            6,
+            6,
+            8,
+            5
+          ],
+          "mean": 6.5,
+          "target_hits": 4,
+          "total": 6,
+          "target_hit_rate": 0.667,
+          "mae_from_midpoint": 1.167
+        },
         "current_affairs_fan": {
           "scores": [
-            5,
-            7,
-            5,
-            7,
             6,
-            2
+            6,
+            8,
+            8,
+            8,
+            5
           ],
-          "mean": 5.333,
+          "mean": 6.833,
           "target_hits": 3,
           "total": 6,
           "target_hit_rate": 0.5,
-          "mae_from_midpoint": 1.333
+          "mae_from_midpoint": 1.5
         }
       },
-      "total_target_hits": 8,
+      "total_target_hits": 9,
       "total_persona_plays": 18,
-      "target_hit_rate": 0.444,
+      "target_hit_rate": 0.5,
       "mean_off_target_per_puzzle": 2.5,
-      "mean_words_solved": 5.667
+      "mean_words_solved": 6.556
     },
     "learned": {
       "by_persona": {
         "sports_fan": {
           "scores": [
             5,
-            4,
             6,
+            7,
+            3,
+            6,
+            6
+          ],
+          "mean": 5.5,
+          "target_hits": 4,
+          "total": 6,
+          "target_hit_rate": 0.667,
+          "mae_from_midpoint": 1.0
+        },
+        "entertainment_fan": {
+          "scores": [
             8,
+            5,
+            7,
+            5,
+            7,
+            6
+          ],
+          "mean": 6.333,
+          "target_hits": 3,
+          "total": 6,
+          "target_hit_rate": 0.5,
+          "mae_from_midpoint": 1.167
+        },
+        "current_affairs_fan": {
+          "scores": [
+            5,
+            7,
             6,
-            4
+            5,
+            7,
+            3
           ],
           "mean": 5.5,
           "target_hits": 3,
           "total": 6,
           "target_hit_rate": 0.5,
           "mae_from_midpoint": 1.167
-        },
-        "entertainment_fan": {
-          "scores": [
-            7,
-            4,
-            5,
-            7,
-            6,
-            6
-          ],
-          "mean": 5.833,
-          "target_hits": 3,
-          "total": 6,
-          "target_hit_rate": 0.5,
-          "mae_from_midpoint": 1.0
-        },
-        "current_affairs_fan": {
-          "scores": [
-            4,
-            6,
-            4,
-            8,
-            4,
-            4
-          ],
-          "mean": 5,
-          "target_hits": 1,
-          "total": 6,
-          "target_hit_rate": 0.167,
-          "mae_from_midpoint": 1.5
         }
       },
-      "total_target_hits": 7,
+      "total_target_hits": 10,
       "total_persona_plays": 18,
-      "target_hit_rate": 0.389,
-      "mean_off_target_per_puzzle": 2.167,
-      "mean_words_solved": 5.444
+      "target_hit_rate": 0.556,
+      "mean_off_target_per_puzzle": 1.833,
+      "mean_words_solved": 5.778
     },
     "delta": {
-      "off_target_per_puzzle": -0.333,
-      "target_hit_rate": -0.055,
+      "off_target_per_puzzle": -0.667,
+      "target_hit_rate": 0.056,
       "significance": {
-        "mean_diff": -0.333,
-        "ci95_low": -2,
-        "ci95_high": 1,
-        "permutation_p": 0.875,
+        "mean_diff": -0.667,
+        "ci95_low": -2.167,
+        "ci95_high": 0.5,
+        "permutation_p": 0.6875,
         "n_pairs": 6
       }
     },
@@ -611,145 +870,120 @@
         },
         {
           "day": "2026-12-28",
-          "first_mean": 1,
-          "learned_mean": 2,
+          "first_mean": 0,
+          "learned_mean": 1,
           "diff": 1
         },
         {
           "day": "2026-12-29",
-          "first_mean": 2,
-          "learned_mean": 1,
+          "first_mean": 3,
+          "learned_mean": 2,
           "diff": -1
         },
         {
           "day": "2026-12-30",
           "first_mean": 3,
-          "learned_mean": 5,
-          "diff": 2
+          "learned_mean": 2,
+          "diff": -1
         },
         {
           "day": "2026-12-31",
-          "first_mean": 1,
-          "learned_mean": 1,
-          "diff": 0
-        },
-        {
-          "day": "2027-01-01",
           "first_mean": 6,
           "learned_mean": 2,
           "diff": -4
+        },
+        {
+          "day": "2027-01-01",
+          "first_mean": 1,
+          "learned_mean": 2,
+          "diff": 1
         }
       ],
-      "mean_day_diff": -0.333
+      "mean_day_diff": -0.667
     }
   },
   "ablation_3arm": {
     "sbase": {
       "n_puzzles": 6,
       "mean_off_target": 2.5,
-      "in_band_rate": 0.444,
-      "target_hits": 8,
-      "total_plays": 18,
-      "mean_solved": 5.667
-    },
-    "sword": {
-      "n_puzzles": 6,
-      "mean_off_target": 1.833,
       "in_band_rate": 0.5,
       "target_hits": 9,
       "total_plays": 18,
-      "mean_solved": 6.111
+      "mean_solved": 6.556
     },
-    "sfinal": {
+    "sword": {
       "n_puzzles": 6,
-      "mean_off_target": 2.167,
+      "mean_off_target": 2.833,
       "in_band_rate": 0.389,
       "target_hits": 7,
       "total_plays": 18,
-      "mean_solved": 5.444
+      "mean_solved": 5.833
     },
-    "brier_sword_ood": 0.1623,
-    "brier_base_rate_sword": 0.1775,
-    "bss_sword": 0.0858,
+    "sfinal": {
+      "n_puzzles": 6,
+      "mean_off_target": 1.833,
+      "in_band_rate": 0.556,
+      "target_hits": 10,
+      "total_plays": 18,
+      "mean_solved": 5.778
+    },
+    "brier_sword_ood": 0.158,
+    "brier_base_rate_sword": 0.1951,
+    "bss_sword": 0.1905,
     "sbase_vs_sword": {
-      "off_target_per_puzzle": -0.667,
-      "target_hit_rate": 0.056,
+      "off_target_per_puzzle": 0.333,
+      "target_hit_rate": -0.111,
       "significance": {
-        "mean_diff": -0.667,
-        "ci95_low": -2.333,
-        "ci95_high": 0.667,
-        "permutation_p": 0.625,
+        "mean_diff": 0.333,
+        "ci95_low": -1,
+        "ci95_high": 1.667,
+        "permutation_p": 0.875,
         "n_pairs": 6
       }
     },
     "sword_vs_sfinal": {
-      "off_target_per_puzzle": 0.334,
-      "target_hit_rate": -0.111,
+      "off_target_per_puzzle": -1.0,
+      "target_hit_rate": 0.167,
       "significance": {
-        "mean_diff": 0.333,
-        "ci95_low": -0.333,
-        "ci95_high": 0.833,
-        "permutation_p": 0.625,
+        "mean_diff": -1,
+        "ci95_low": -2.333,
+        "ci95_high": 0.333,
+        "permutation_p": 0.3438,
         "n_pairs": 6
       }
     }
   },
   "mean_brier_zero": 0.25,
-  "mean_brier_base_rate_sfinal": 0.2174,
-  "mean_brier_surrogate": 0.1947,
-  "brier_skill_vs_base_rate": 0.1046,
-  "mean_brier_base_rate_sbase": 0.2023,
-  "mean_brier_surrogate_sbase": 0.1461,
-  "brier_skill_vs_base_rate_sbase": 0.2777,
+  "mean_brier_base_rate_sfinal": 0.2006,
+  "mean_brier_surrogate": 0.1548,
+  "brier_skill_vs_base_rate": 0.2286,
+  "mean_brier_base_rate_sbase": 0.1443,
+  "mean_brier_surrogate_sbase": 0.1177,
+  "brier_skill_vs_base_rate_sbase": 0.1843,
   "cross_day_repeats_final": {},
   "train_final_overlap": [],
   "gemini_usage": {
-    "calls": 106,
-    "cache_hits": 44,
-    "input_tokens": 268512,
-    "output_tokens": 32009,
-    "errors": 14,
+    "calls": 29,
+    "cache_hits": 27,
+    "input_tokens": 48291,
+    "output_tokens": 239863,
+    "errors": 3,
     "error_details": {
-      "retried": 14,
+      "retried": 3,
       "fatal": 0,
       "by_type": {
-        "ConnectionError": 14
+        "ConnectionError": 3
       }
     },
     "by_role": {
       "player_solve": {
-        "calls": 85,
-        "input_tokens": 153089,
-        "output_tokens": 5487
-      },
-      "label": {
-        "calls": 2,
-        "input_tokens": 8233,
-        "output_tokens": 2503
-      },
-      "player_read": {
-        "calls": 5,
-        "input_tokens": 27615,
-        "output_tokens": 3335
-      },
-      "creator_write": {
-        "calls": 9,
-        "input_tokens": 69210,
-        "output_tokens": 19094
-      },
-      "creator_review": {
-        "calls": 2,
-        "input_tokens": 7741,
-        "output_tokens": 245
-      },
-      "creator_ambiguity": {
-        "calls": 3,
-        "input_tokens": 2624,
-        "output_tokens": 1345
+        "calls": 29,
+        "input_tokens": 48291,
+        "output_tokens": 239863
       }
     },
     "by_model": {
-      "gemini-3.5-flash-lite": 106
+      "gemini-3.1-flash-lite": 29
     }
   },
   "exported_deliverables": [
@@ -759,11 +993,11 @@
       "source_id": "sfinal-4",
       "news_date": "2026-12-30",
       "scores": {
-        "sports_fan": 8,
-        "entertainment_fan": 7,
-        "current_affairs_fan": 8
+        "sports_fan": 3,
+        "entertainment_fan": 5,
+        "current_affairs_fan": 5
       },
-      "off_target": 5
+      "off_target": 2
     },
     {
       "file": "deliverables/final-2.json",
@@ -772,10 +1006,10 @@
       "news_date": "2026-12-31",
       "scores": {
         "sports_fan": 6,
-        "entertainment_fan": 6,
-        "current_affairs_fan": 4
+        "entertainment_fan": 7,
+        "current_affairs_fan": 7
       },
-      "off_target": 1
+      "off_target": 2
     },
     {
       "file": "deliverables/final-3.json",
@@ -783,9 +1017,9 @@
       "source_id": "sfinal-6",
       "news_date": "2027-01-01",
       "scores": {
-        "sports_fan": 4,
+        "sports_fan": 6,
         "entertainment_fan": 6,
-        "current_affairs_fan": 4
+        "current_affairs_fan": 3
       },
       "off_target": 2
     }

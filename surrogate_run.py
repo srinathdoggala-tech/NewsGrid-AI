@@ -162,7 +162,7 @@ def _build_improvement_log(train_log, final_rows, report):
         "## Frozen Unseen Evaluation Summary",
         "",
         f"- **Unseen days (`n = {len(final_rows)}`):** `{report['final_days'][0]}` to `{report['final_days'][-1]}`",
-        f"- **Baseline (`w=0`, tier 1) → Surrogate (`w_map`, tiers 1–3 + 2-pass MC):** "
+        f"- **Baseline (`w=0`, tier 1) → Surrogate (`w_map`, tiers 1–3 + exact 256-state DP):** "
         f"`{comp['first']['mean_off_target_per_puzzle']:.2f}` → **`{comp['learned']['mean_off_target_per_puzzle']:.2f}`** off-target "
         f"(`{comp['first']['target_hit_rate']:.0%}` → **`{comp['learned']['target_hit_rate']:.0%}`** on-target)",
         f"- **Calibration on `sfinal`:** Brier `{report['mean_brier_surrogate']:.4f}` vs constant base-rate `{report['mean_brier_base_rate_sfinal']:.4f}` "
@@ -208,7 +208,7 @@ def _hl_map_for_puzzle(puzzle, pool, tier_map):
     }
 
 
-def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles, word_puzzles, final_puzzles, fp, usage, replay_mode=False):
+def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles, word_puzzles, final_puzzles, fp, usage, replay_mode=False, creator_model=None, player_model=None):
     summary = metrics.summarize_comparison(comp_rows)
     all_xb, all_yb = [], []
     all_xs, all_ys = [], []
@@ -268,9 +268,9 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
 
     report = {
         "player_sha256": fp,
-        "model": usage.get("by_model") and next(iter(usage["by_model"])) or gemini.get_model(),
-        "creator_model": gemini.get_model(),
-        "player_model": gemini.get_player_model(),
+        "model": creator_model or (usage.get("by_model") and next(iter(usage["by_model"]))) or gemini.get_model(),
+        "creator_model": creator_model or gemini.get_model(),
+        "player_model": player_model or gemini.get_player_model(),
         "scorer": "exact_256_dp",
         "replay_mode": replay_mode,
         "train_days": train_days,
@@ -302,7 +302,8 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
     sig = summary["delta"]["significance"]
     lines = [
         "# Bayesian Surrogate + Clue-Tier Evaluation\n",
-        f"Model: `{report['model']}` · Player SHA-256: `{fp[:16]}...` · Days: `n={len(final_days)}` unseen · "
+        f"Creator model: `{report['creator_model']}` · Player model: `{report['player_model']}` · Scorer: `{report['scorer']}` · "
+        f"Player SHA-256: `{fp[:16]}...` · Days: `n={len(final_days)}` unseen · "
         f"LLM cache files: `{sum(1 for f in gemini.CACHE_DIR.rglob('*.json')) if gemini.CACHE_DIR.exists() else 0}` · "
         f"Replay: `{replay_mode}`\n",
         "| Arm | Mean off-target | On-target rate | Mean solved | Held-out Brier | Base-rate Brier | BSS |",
@@ -313,7 +314,7 @@ def _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles,
         sw = ablation_3arm["sword"]
         lines.append(f"| Surrogate words only (`w_map`, tier 1) | **{sw['mean_off_target']:.2f}** | {sw['in_band_rate']:.0%} ({sw['target_hits']}/{sw['total_plays']}) | {sw['mean_solved']:.2f} | {brier_sword:.4f} (OOD `w_map`) | {brier_base_rate_sword:.4f} | {bss_sword:+.1%} |")
     lines.append(
-        f"| Surrogate full (`w_map`, tiers 1–3 + 2-pass MC) | **{summary['learned']['mean_off_target_per_puzzle']:.2f}** | {summary['learned']['target_hit_rate']:.0%} ({summary['learned']['total_target_hits']}/{summary['learned']['total_persona_plays']}) | {summary['learned']['mean_words_solved']:.2f} | **{brier_sfinal:.4f}** | {brier_base_rate_sfinal:.4f} | **{bss_sfinal:+.1%}** |"
+        f"| Surrogate full (`w_map`, tiers 1–3 + exact 256-state DP) | **{summary['learned']['mean_off_target_per_puzzle']:.2f}** | {summary['learned']['target_hit_rate']:.0%} ({summary['learned']['total_target_hits']}/{summary['learned']['total_persona_plays']}) | {summary['learned']['mean_words_solved']:.2f} | **{brier_sfinal:.4f}** | {brier_base_rate_sfinal:.4f} | **{bss_sfinal:+.1%}** |"
     )
     lines.extend([
         "",
@@ -425,11 +426,16 @@ def run_replay():
             row["shared_word_vs_final"] = _shared_words(p_word, p_surr)
         comp_rows.append(row)
 
+    # Preserve exact live-run training observations (computed over full daily corpus) when saved in state
+    if meta.get("X_all") and meta.get("y_all") and len(meta["X_all"]) == len(meta["y_all"]):
+        model = surrogate.fit_map(meta["X_all"], meta["y_all"])
     prev_ev = _load_json(ev_path) if ev_path.exists() else {}
-    usage = prev_ev.get("gemini_usage", {"calls": 0, "cache_hits": 0, "errors": 0, "by_model": {meta.get("model", gemini.get_model()): 0}})
+    saved_creator = meta.get("model") or prev_ev.get("creator_model") or gemini.get_model()
+    saved_player = meta.get("player_model") or prev_ev.get("player_model") or gemini.get_player_model()
+    usage = prev_ev.get("gemini_usage", {"calls": 0, "cache_hits": 0, "errors": 0, "by_model": {saved_creator: 0}})
     fp = prev_ev.get("player_sha256") or player_fingerprint()
     print(f"=== OFFLINE REPLAY ($0, 0 HTTP calls, {cache_files} files in data/llm_cache/, player_sha256={fp[:12]}...) ===", flush=True)
-    _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles, word_puzzles, final_puzzles, fp, usage, replay_mode=True)
+    _finalize(model, train_days, final_days, train_log, comp_rows, base_puzzles, word_puzzles, final_puzzles, fp, usage, replay_mode=True, creator_model=saved_creator, player_model=saved_player)
     print(f"Replay complete: verified {len(train_log)} train + {len(base_puzzles)} base + {len(word_puzzles)} word-only + {len(final_puzzles)} final puzzles, plus deliverables/final-1..3.json.", flush=True)
 
 

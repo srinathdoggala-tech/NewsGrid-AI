@@ -2,15 +2,15 @@
   "puzzle_id": "sword-1",
   "news_date": "2026-12-27",
   "grid": [
-    "#HAGRID##",
-    "##S######",
-    "##I######",
-    "##Y###V##",
-    "#VAMSHI#E",
-    "####H#D#P",
-    "DURGA#Y#S",
-    "####M#U#O",
-    "#PAKISTAN"
+    "#QAZI####",
+    "##S##G###",
+    "#VIDYUT##",
+    "##Y##K#V#",
+    "#JAZEERA#",
+    "#####S#M#",
+    "PIYUSH#S#",
+    "#######H#",
+    "##SHASHI#"
   ],
   "words": [
     {
@@ -18,12 +18,12 @@
       "direction": "across",
       "row": 1,
       "col": 2,
-      "answer": "HAGRID",
-      "clue": "Hogwarts gatekeeper recalling events of a fateful night",
+      "answer": "QAZI",
+      "clue": "Kashmir-based singer meeting veteran actor Sanjay Dutt",
       "topic": "entertainment",
       "source": {
-        "title": "Harry Potter Easter eggs: Scabbers at Godric’s Hollow, tribute to JK Rowling’s first book",
-        "url": "https://indianexpress.com/article/entertainment/web-series/harry-potter-easter-eggs-scabbers-godrics-hollow-jk-rowlings-first-book-11022423/",
+        "title": "Bigg Boss 20 runner-up Qazi Touqeer meets Sanjay Dutt, says ‘Khalnayak hain hum’",
+        "url": "https://indianexpress.com/article/entertainment/television/bigg-boss-20-runner-up-qazi-touqeer-meets-sanjay-dutt-11022484/",
         "published_date": "2026-12-27"
       }
     },
@@ -44,8 +44,22 @@
     {
       "id": "3D",
       "direction": "down",
-      "row": 4,
-      "col": 7,
+      "row": 2,
+      "col": 6,
+      "answer": "GUKESH",
+      "clue": "Former world chess champion from Chennai earning big",
+      "topic": "sports",
+      "source": {
+        "title": "Gukesh out-earned Magnus Carlsen, Pragg to end 2nd in 2026 prize money list",
+        "url": "https://indianexpress.com/article/sports/chess/gukesh-out-earned-magnus-carlsen-pragg-2026-prize-money-list-11023117/",
+        "published_date": "2026-12-27"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
       "answer": "VIDYUT",
       "clue": "Actor who lamented the excessive praise for Ravana in Ramayana",
       "topic": "entertainment",
@@ -56,10 +70,10 @@
       }
     },
     {
-      "id": "4A",
-      "direction": "across",
-      "row": 5,
-      "col": 2,
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 8,
       "answer": "VAMSHI",
       "clue": "Director of the film Monster",
       "topic": "entertainment",
@@ -70,30 +84,16 @@
       }
     },
     {
-      "id": "5D",
-      "direction": "down",
+      "id": "6A",
+      "direction": "across",
       "row": 5,
-      "col": 5,
-      "answer": "SHAMI",
-      "clue": "Fast bowler who joined the RLD and was appointed national general secretary",
+      "col": 2,
+      "answer": "JAZEERA",
+      "clue": "Qatari news network whose operations were recently banned in Pakistan over coverage",
       "topic": "current_affairs",
       "source": {
-        "title": "Mohammad Shami begins new innings, joins RLD days after attending PM Modi’s rally",
-        "url": "https://indianexpress.com/article/political-pulse/mohammed-shami-joins-rld-jayant-chaudhary-amroha-2027-uttar-pradesh-polls-bjp-nda-11022797/",
-        "published_date": "2026-12-27"
-      }
-    },
-    {
-      "id": "6D",
-      "direction": "down",
-      "row": 5,
-      "col": 9,
-      "answer": "EPSON",
-      "clue": "Brand that makes the EcoTank business-class Wi-Fi printer mentioned for productivity",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Asus Nvidia laptop, Logitech MX Keypad, Epson printer and Ledger Nano: 4 devices to boost productivity",
-        "url": "https://indianexpress.com/article/technology/gadgets/nvidia-laptop-logitech-mx-keypad-epson-printer-and-ledger-nano-4-devices-to-boost-productivity-11022818/",
+        "title": "Why Pakistan banned Al Jazeera: The trouble began well before Reko Diq attack",
+        "url": "https://indianexpress.com/article/explained/explained-global/why-pakistan-banned-al-jazeera-reko-diq-rules-11022973/",
         "published_date": "2026-12-27"
       }
     },
@@ -102,12 +102,12 @@
       "direction": "across",
       "row": 7,
       "col": 1,
-      "answer": "DURGA",
-      "clue": "Festival featuring in the controversial film pandal scene",
+      "answer": "PIYUSH",
+      "clue": "Actor hosted on The Great Indian Kapil Show alongside Deven and Rajpal",
       "topic": "entertainment",
       "source": {
-        "title": "Durga Puja pandal scene cut from King after controversy, SRK says, ‘Only intention was to entertain you’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/durga-puja-pandal-scene-cut-from-srk-starrer-king-after-controversy-11022220/",
+        "title": "Piyush Mishra on why he quit theatre after 20 years: ‘Left ideology ruined my mind’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/the-great-indian-kapil-show-piyush-mishra-on-why-he-quit-theatre-after-20-years-11022627/",
         "published_date": "2026-12-27"
       }
     },
@@ -115,13 +115,13 @@
       "id": "8A",
       "direction": "across",
       "row": 9,
-      "col": 2,
-      "answer": "PAKISTAN",
-      "clue": "Country whose super league spending raised ECB eyebrows",
-      "topic": "sports",
+      "col": 3,
+      "answer": "SHASHI",
+      "clue": "CBFC chairperson who issued a clarification",
+      "topic": "entertainment",
       "source": {
-        "title": "‘No idea how Pakistan is funding that’: ECB chief on PSL’s spending spree",
-        "url": "https://indianexpress.com/article/sports/cricket/psl-spending-spree-ecb-chief-richard-gould-ipl-pakistan-india-11022843/",
+        "title": "‘Nearly 20% films undergo post-certification modifications’: CBFC chief after King row",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/nearly-20-films-undergo-post-certification-modifications-cbfc-chief-after-king-row-11022738/",
         "published_date": "2026-12-27"
       }
     }
@@ -131,118 +131,114 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "6D",
-          "guess": "EPSON"
-        },
-        {
-          "word": "3D",
-          "guess": "VIYRAT"
-        },
-        {
-          "word": "8A",
-          "guess": "PAKISTAN"
-        },
-        {
-          "word": "7A",
-          "guess": "DURGA"
-        },
-        {
-          "word": "2D",
-          "guess": "DHANU"
-        },
-        {
           "word": "1A",
-          "guess": "HAGRID"
+          "guess": "QAZI"
         },
         {
           "word": "4A",
+          "guess": "VIDYUT"
+        },
+        {
+          "word": "2D",
+          "guess": "ANISH"
+        },
+        {
+          "word": "3D",
+          "guess": "GUKESH"
+        },
+        {
+          "word": "5D",
+          "guess": "VISHNU"
+        },
+        {
+          "word": "6A",
           "guess": ""
+        },
+        {
+          "word": "7A",
+          "guess": "PARESH"
         }
       ],
-      "gave_up": false,
-      "words_solved": 5
+      "gave_up": true,
+      "words_solved": 3
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4A",
-          "guess": "VAMSHI"
+          "word": "1A",
+          "guess": "QAZI"
         },
         {
           "word": "2D",
           "guess": "ASIYA"
         },
         {
-          "word": "3D",
+          "word": "4A",
           "guess": "VIDYUT"
         },
         {
           "word": "5D",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "6D",
-          "guess": "EPSON"
+          "guess": "VAMSHI"
         },
         {
           "word": "7A",
-          "guess": "DURGA"
+          "guess": "PIYUSH"
         },
         {
           "word": "8A",
-          "guess": "PAKISTAN"
+          "guess": "SHASHI"
         },
         {
-          "word": "1A",
-          "guess": "HAGRID"
+          "word": "3D",
+          "guess": "GUKESH"
+        },
+        {
+          "word": "6A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "5D",
-          "guess": "SHAMI"
-        },
-        {
-          "word": "6D",
-          "guess": "EPSON"
-        },
-        {
-          "word": "7A",
-          "guess": "DURGA"
-        },
-        {
           "word": "1A",
-          "guess": "HAGRID"
+          "guess": "QAZI"
         },
         {
-          "word": "3D",
-          "guess": "VIDYUT"
-        },
-        {
-          "word": "8A",
-          "guess": "PAKISTAN"
-        },
-        {
-          "word": "2D",
-          "guess": "ANUSH"
+          "word": "6A",
+          "guess": "ALJAZEE"
         },
         {
           "word": "4A",
-          "guess": ""
+          "guess": "VIDYUT"
+        },
+        {
+          "word": "3D",
+          "guess": "GUKESH"
+        },
+        {
+          "word": "2D",
+          "guess": "ANISH"
+        },
+        {
+          "word": "5D",
+          "guess": "VYSAKH"
+        },
+        {
+          "word": "7A",
+          "guess": "PARESH"
+        },
+        {
+          "word": "8A",
+          "guess": "PRASUN"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 3
     }
   ]
 }

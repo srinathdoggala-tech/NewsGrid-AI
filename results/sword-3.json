@@ -131,6 +131,45 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOS"
+        },
+        {
+          "word": "2D",
+          "guess": "HARMILAN"
+        },
+        {
+          "word": "5A",
+          "guess": "MUMBAI"
+        },
+        {
+          "word": "6A",
+          "guess": "TARIQUE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
+        },
+        {
+          "word": "1A",
+          "guess": "VENKATESH"
+        }
+      ],
+      "gave_up": false,
+      "words_solved": 7
+    },
+    {
+      "persona": "entertainment_fan",
+      "attempts": [
+        {
           "word": "1A",
           "guess": "VENKATESH"
         },
@@ -143,51 +182,16 @@
           "guess": "CIRCUIT"
         },
         {
-          "word": "4D",
-          "guess": "TABLE"
-        },
-        {
-          "word": "5A",
-          "guess": "MUMBAI"
-        },
-        {
-          "word": "6A",
-          "guess": "TARIQUE"
-        },
-        {
-          "word": "7A",
-          "guess": "SRINAGAR"
-        },
-        {
-          "word": "3D",
-          "guess": "CRYPTOO"
-        }
-      ],
-      "gave_up": false,
-      "words_solved": 6
-    },
-    {
-      "persona": "entertainment_fan",
-      "attempts": [
-        {
-          "word": "1A",
-          "guess": "PRANAVVEN"
-        },
-        {
-          "word": "3A",
-          "guess": "CIRCUIT"
-        },
-        {
-          "word": "4D",
-          "guess": "TABLE"
-        },
-        {
           "word": "3D",
           "guess": "CRYPTOS"
         },
         {
-          "word": "2D",
-          "guess": "HARMILAN"
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
         },
         {
           "word": "5A",
@@ -195,11 +199,7 @@
         },
         {
           "word": "6A",
-          "guess": "TARIQUE"
-        },
-        {
-          "word": "7A",
-          "guess": "SRINAGAR"
+          "guess": ""
         }
       ],
       "gave_up": false,
@@ -210,15 +210,15 @@
       "attempts": [
         {
           "word": "1A",
-          "guess": "PRANAVVEN"
+          "guess": "VENKATESH"
         },
         {
-          "word": "6A",
-          "guess": "TARIQUE"
+          "word": "2D",
+          "guess": "HARMILAN"
         },
         {
           "word": "3A",
-          "guess": "FIDESET"
+          "guess": "CIRCUIT"
         },
         {
           "word": "3D",
@@ -229,20 +229,20 @@
           "guess": "TABLE"
         },
         {
-          "word": "2D",
-          "guess": "HARMILAN"
+          "word": "7A",
+          "guess": "SONAMARG"
         },
         {
           "word": "5A",
           "guess": "MUMBAI"
         },
         {
-          "word": "7A",
-          "guess": "SRINAGAR"
+          "word": "6A",
+          "guess": "TARIQUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     }
   ]
 }

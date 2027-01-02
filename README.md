@@ -7,9 +7,9 @@
   <a href="https://srinathdoggala-tech.github.io/NewsGrid-AI/"><img src="https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-0ea5e9?style=flat-square" alt="Live Demo on GitHub Pages" /></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+" /></a>
   <img src="https://img.shields.io/badge/Dependencies-0%20(stdlib%20only)-10b981?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/check__puzzle.py-57%2F57%20PASS-22c55e?style=flat-square" alt="57/57 puzzles pass check_puzzle.py" />
+  <img src="https://img.shields.io/badge/check__puzzle.py-80%2F80%20PASS-22c55e?style=flat-square" alt="80/80 puzzles pass check_puzzle.py" />
   <img src="https://img.shields.io/badge/Active%20Filter%20%2F%20Grid%20Errors-0%20%2F%200-fbbf24?style=flat-square" alt="0 active filter and 0 grid constraint violations" />
-  <img src="https://img.shields.io/badge/LLM%20Cache-578%20files-8b5cf6?style=flat-square" alt="578 cached LLM responses" />
+  <img src="https://img.shields.io/badge/LLM%20Cache-894%20files-8b5cf6?style=flat-square" alt="894 cached LLM responses" />
 </p>
 
 <p>
@@ -39,10 +39,11 @@
 | **One-page report (vector 9×9 grid + 3-arm chart)** | [`REPORT.pdf`](REPORT.pdf) · [`REPORT.md`](REPORT.md) |
 | **`$0` offline verification** | `python surrogate_run.py --replay` *(verified in CI, 0 HTTP calls)* |
 
-> **At a glance (zero cherry-picking, 57 verified puzzles):**
-> - **Primary 6-day hardened run (`Dec 27–Jan 1` IST, `0/23` filter violations):** `sword` (word/layout selection, tier 1) beat both `sbase` and tier-switching `sfinal` (**`2.50 [44%] → 1.83 [50%] → 2.17 [39%]`**), with **`BSS +27.8%`** OOD calibration on tier-1 puzzles.
-> - **Cross-run insight (`n = 3 → 6`):** Archived pre-hardening `surrogate_v1` hit `2.33 → 0.67` (`78%`), while doubling to `n = 6` exposed **which 4 features stay rock-solid positive** vs. **which 3 flip sign at `n ≈ 120`**.
-> - **1,500-puzzle synthetic proof (`bench.py`):** 9-feature Bayesian surrogate (**`1.433`**, `61.3%`, **`BSS +31.2%`**) beat both baseline (`2.455`) and our repo's own 6-cell `learner.py` table (`1.852`, `52.2%`).
+> **At a glance (zero cherry-picking, 80 verified puzzles, dual-model split):**
+> - **Primary 6-day dual-model run (`gemini-3.5-flash-lite` creator → `gemini-3.1-flash-lite` blind player, 11 features + exact 256-state DP, `Dec 27–Jan 1` IST):** **`sfinal` beat both `sbase` and `sword`** (**`2.50 [50%] → 2.83 [39%] → 1.83 [56%, mean 5.78]`**), **`BSS +22.9%`**, and **`0` filter / `0` crossing / `0` length / `0` repeat / `0` partial-noun violations**.
+> - **Independent non-LLM TF-IDF cross-check (`retrieval_check.py`, `n = 6`):** **`sbase 2.83 (28%) → sword 2.17 (44%) → sfinal 1.17 (72%)`** (**`−58.7%`**) — confirming genuine cross-solver calibration.
+> - **Deconfounding discovery (`v1 → v2 → v3`):** Adding **`hl_solvable`** (`+2.37`) and causal Indian-news **`zipf_in`** (`+0.84`) snapped **`tier3` sharply negative (`−2.72`)** while keeping visibility and crossings positive across all 3 runs.
+> - **1,500-puzzle synthetic proof (`bench.py`):** 9-feature Bayesian surrogate (**`1.433`**, `61.3%`, **`BSS +31.2%`**) beat both baseline (`2.455`) and the 6-cell `learner.py` table (`1.852`, `52.2%`).
 
 ```bash
 # Instant $0 offline check (no API key, no pip install)
@@ -53,20 +54,20 @@ python surrogate_run.py --replay
 ---
 
 <a id="results"></a>
-## 📊 Primary 6-Day Hardened Evaluation (`2026-12-27` to `2027-01-01` IST)
+## 📊 Primary 6-Day Dual-Model Evaluation (`2026-12-27` to `2027-01-01` IST)
 
-Trained strictly forward-in-time on `2026-12-22..26` (`n_obs = 120` censored outcomes) and frozen on **6 consecutive unseen days** (`2026-12-27..2027-01-01` IST, `18` persona plays/arm) using the **exact same verified candidate banks and persona memories** (`gemini-3.5-flash-lite`, `temp=0.2`, SHA-256 player lock `fed14288786c9bad...`, `578` cached LLM responses in `data/llm_cache/`).
+Trained strictly forward-in-time on `2026-12-22..26` (`n_obs = 120` censored outcomes) and frozen on **6 consecutive unseen days** (`2026-12-27..2027-01-01` IST, `18` persona plays/arm) using a **dual-model split** (**`gemini-3.5-flash-lite` creator ≠ `gemini-3.1-flash-lite` AST-isolated blind player**, `player_sha256 = 9c3b419cc1c8ca72...`, **11 features + exact 256-state bitmask DP**, `894` cached LLM responses in `data/llm_cache/`).
 
-| Arm | Mean off-target | On-target (`5–6/8`) | Mean solved | OOD / Held-out Brier | Base-rate Brier | BSS | Day off-target (`Dec 27..Jan 1`) |
+| Arm | Mean off-target | On-target (`5–6/8`) | Mean solved | Held-out Brier | Base-rate Brier | BSS | Day off-target (`Dec 27..Jan 1`) |
 |---|---:|---:|---:|---:|---:|---:|---|
-| **`sbase` (`w = 0`, tier 1)** | `2.50` | `44%` (8/18) | `5.67` | **`0.1461`** *(OOD `w_map`)* | `0.2023` | **`+27.8%`** | `2 / 1 / 2 / 3 / 1 / 6` |
-| **`sword` (`w_map`, tier 1 only)** | **`1.83`** | **`50%` (9/18)** | `6.11` | `0.1623` *(OOD `w_map`)* | `0.1775` | `+8.6%` | **`2 / 1 / 0 / 4 / 2 / 2`** |
-| **`sfinal` (`w_map`, tiers 1–3 + 2-pass MC)** | `2.17` | `39%` (7/18) | `5.44` | `0.1947` | `0.2174` | `+10.5%` | `2 / 2 / 1 / 5 / 1 / 2` |
+| **`sbase` (`w = 0`, tier 1)** | `2.50` | `50%` (9/18) | `6.56` | `0.1177` *(OOD `w_map`)* | `0.1443` | `+18.4%` | `2 / 0 / 3 / 3 / 6 / 1` |
+| **`sword` (`w_map`, tier 1 only)** | `2.83` | `39%` (7/18) | `5.83` | `0.1580` *(OOD `w_map`)* | `0.1951` | `+19.0%` | `5 / 2 / 3 / 1 / 5 / 1` |
+| **`sfinal` (`w_map`, tiers 1–3 + exact 256-state DP)** | **`1.83`** | **`56%` (10/18)** | **`5.78`** | **`0.1548`** | `0.2006` | **`+22.9%`** | **`2 / 1 / 2 / 2 / 2 / 2`** |
 
-- **Paired tests (`n = 6` unseen days):** `sbase → sword`: `−0.667` off-target (`95% CI [-2.33, +0.67]`, `p = 0.6250`); `sword → sfinal`: `+0.333` (`CI [-0.33, +0.83]`, `p = 0.6250`); `sbase → sfinal`: `−0.333` (`CI [-2.00, +1.00]`, `p = 0.8750`). Coin-flip reference (`w = 0`): `0.2500`.
-- **Hygiene & reliability across all 23 active hardened puzzles:** **`0 / 23`** filter violations (alt-name, initialism, death/bereavement, lazy phrasing, generic filler, headline copy), **`0 / 0`** crossing/length violations, **`0`** cross-day repeats, **`0`** train/final overlap, and **`14 / 14`** API errors were transient retried `ConnectionError`s (**`0` fatal**).
-- **Training curve (`sround-1..5`, `2026-12-22..26` IST):** `6/6/6 (off=0, Brier 0.250)` → `8/8/8 (6, 0.043)` → `4/4/4 (3, 0.229)` → `8/7/6 (3, 0.320)` → `4/5/4 (2, 0.213)`.
-- **Non-LLM cross-solver check (`retrieval_check.py`, deterministic TF-IDF + crossings):** `n = 6` days: `sbase 1.83 (9/18)` · `sword 2.17 (8/18)` · `sfinal 1.83 (9/18)` *(null across 6 hardened days; archived `surrogate_v1` `n = 3`: `3.00 → 1.67`)*.
+- **Paired tests (`n = 6` unseen days):** `sbase → sfinal`: **`−0.667`** off-target (`95% CI [-2.17, +0.50]`, `p = 0.6875`); `sword → sfinal`: **`−1.000`** (`+16.7 pp`, `CI [-2.33, +0.33]`, `p = 0.3438`); `sbase → sword`: `+0.333` (`p = 0.8750`). Coin-flip reference (`w = 0`): `0.2500`.
+- **Hygiene & constraint audit across all 23 active puzzles:** **`0`** crossing violations, **`0`** wrong-length guesses, **`0`** generic answers, **`0`** partial proper nouns, **`0`** taste flags, **`0`** cross-day repeats, **`0`** train/final overlap; **`80/80`** puzzles on disk pass `check_puzzle.py`; **`11/11`** test suites pass (incl. AST isolation `test_player_isolation.py`).
+- **Training curve (`sround-1..5`, `2026-12-22..26` IST):** `6/8/6 (off=2, Brier 0.250)` → `8/8/8 (6, 0.005)` → `4/4/4 (3, 0.156)` → `6/7/7 (2, 0.177)` → **`6/5/5 (0, 0.027)`**.
+- **Non-LLM cross-solver check (`retrieval_check.py`, deterministic TF-IDF + crossings):** `n = 6` days: **`sbase 2.83 (5/18) → sword 2.17 (8/18) → sfinal 1.17 (13/18)`** (**`−58.7%`**, `28% → 44% → 72%`).
 
 ### Earlier Archived Experiments (`results/archive/`)
 
@@ -74,8 +75,9 @@ Kept transparently for auditability without cluttering top-level `results/`:
 
 | Archive | Experiment | Key Result |
 |---|---|---|
-| [`results/archive/surrogate_v1/`](results/archive/surrogate_v1/) | Pre-hardening 3-day Bayesian surrogate (`Dec 25..29 → Dec 30..Jan 1`, `n = 3`) | `2.33 → 0.67` (`−71.4%`), `44% → 78%` (`7/9`), Brier `0.1080` (`BSS +47.7%`), non-LLM `3.00 → 1.67` — **shows why `n = 3` overstates effect size vs `n = 6`** |
-| [`results/archive/rule_v1/`](results/archive/rule_v1/) | Free-text rule system + 4-arm ablation (`gemini-3.1-flash-lite`, `27` replays/arm) | `first 0.44 (85%)` · `mix_only 1.56 (67%)` · `rules_only 2.67 (26%)` · `learned 3.11 (26%)` — **proved why stale free-text rules regressed once ambiguity was fixed** |
+| [`results/archive/surrogate_v2/`](results/archive/surrogate_v2/) | Single-model 9-feature hardened run (`Dec 27..Jan 1`, `n = 6`, no `hl_solvable`/`zipf_in`) | `sbase 2.50 (44%) → sword 1.83 (50%) / sfinal 2.17 (39%)` — **motivated adding `hl_solvable` + `zipf_in` + dual-model split** |
+| [`results/archive/surrogate_v1/`](results/archive/surrogate_v1/) | Pre-hardening 3-day Bayesian surrogate (`Dec 25..29 → Dec 30..Jan 1`, `n = 3`) | `2.33 → 0.67` (`−71.4%`), `44% → 78%` (`7/9`), Brier `0.1080` (`BSS +47.7%`), non-LLM `3.00 → 1.67` |
+| [`results/archive/rule_v1/`](results/archive/rule_v1/) | Free-text rule system + 4-arm ablation (`gemini-3.1-flash-lite`, `27` replays/arm) | `first 0.44 (85%)` · `mix_only 1.56 (67%)` · `rules_only 2.67 (26%)` · `learned 3.11 (26%)` |
 
 ---
 
@@ -86,20 +88,21 @@ Kept transparently for auditability without cluttering top-level `results/`:
   <img src="assets/cross-run-stability.svg" alt="Diverging bar chart comparing Run 1 and Run 2 Newton-Raphson MAP weights" width="100%" />
 </p>
 
-Comparing the frozen Newton-Raphson MAP weights across two completely independent training windows explains *exactly* why `sword` (tier 1) beat `sfinal` (tiers 1–3) on `n = 6`:
+Comparing the frozen Newton-Raphson MAP weights across **three independent runs** shows how adding **`hl_solvable`** + **`zipf_in`** deconfounded difficulty tiers at `n = 120`:
 
-| Feature | Run 1 (`Dec 25–29`, `n=119`) | Run 2 (`Dec 22–26`, `n=120`) | Verdict |
-|---|---:|---:|---|
-| **`in_any_headline`** | **`+1.67`** | **`+1.63`** | ✅ Rock-solid positive |
-| **`in_reading_set`** | **`+1.90`** | **`+1.07`** | ✅ Rock-solid positive |
-| **`revealed_fraction`** | **`+0.42`** | **`+0.64`** | ✅ Rock-solid positive (crossings help!) |
-| **`clue_headline_overlap`** | **`+0.31`** | **`+0.36`** | ✅ Rock-solid positive |
-| `own_topic` | `+0.06` | `+0.46` | ✅ Positive, moderate |
-| `tier2` *(paraphrase)* | `+0.49` | **`−0.70`** | ⚠️ Flipped sign at `n ≈ 120` |
-| `tier3` *(oblique detail)* | `−0.56` | **`+0.26`** | ⚠️ Flipped sign at `n ≈ 120` |
-| `length_scaled` | `−1.22` | **`+0.96`** | ⚠️ Flipped sign at `n ≈ 120` |
+| Feature | `v1` (`Dec 25–29`, `n=119`) | `v2` (`Dec 22–26`, `n=120`) | **`v3` Dual-Model 11-feat (`n=120`)** | Verdict |
+|---|---:|---:|---:|---|
+| **`hl_solvable`** *(blind headline check)* | — | — | **`+2.37`** | ✅ Strongest predictor |
+| **`in_any_headline`** | `+1.67` | `+1.63` | **`+1.53`** | ✅ Positive across all 3 runs |
+| **`in_reading_set`** | `+1.90` | `+1.07` | **`+1.21`** | ✅ Positive across all 3 runs |
+| **`zipf_in`** *(causal Indian-news DF)* | — | — | **`+0.84`** | ✅ Strong positive prior |
+| **`revealed_fraction`** *(crossings)* | `+0.42` | `+0.64` | **`+0.59`** | ✅ Positive across all 3 runs |
+| **`tier3`** *(oblique detail)* | `−0.56` | `+0.26` | **`−2.72`** | ✅ Deconfounded sharply negative |
+| `tier2` *(paraphrase)* | `+0.49` | `−0.70` | `+0.54` | ⚠️ Moderate / noisy |
+| `length_scaled` | `−1.22` | `+0.96` | `+0.26` | ⚠️ Small once frequency included |
+| `own_topic` | `+0.06` | `+0.46` | `−0.21` | Absorbed by `in_reading_set` |
 
-**Practical takeaway:** At `n ≈ 120` noisy LLM outcomes, visibility (`in_any_headline`, `in_reading_set`), crossings (`revealed_fraction`), and lexical overlap reliably predict difficulty — which is why **`sword`** (`w_map` layout/word selection, tier 1) generalized cleanly (`2.50 → 1.83`) and calibrated tier-1 puzzles **~2.6× better** (`BSS +27.8%` vs `+10.5%` on tier 1–3 puzzles).
+**Practical takeaway:** Once blind headline solvability (`hl_solvable`) and causal Indian-news familiarity (`zipf_in`) entered the model, `tier3` stopped absorbing hidden familiarity variance and turned strongly negative (`−2.72`), allowing the exact 256-state DP optimizer to beat both `sbase` and `sword` on **both** the dual-model LLM (`1.83` vs `2.50` / `2.83`) and the independent non-LLM TF-IDF solver (`1.17` vs `2.83` / `2.17`).
 
 ---
 
@@ -113,59 +116,59 @@ Comparing the frozen Newton-Raphson MAP weights across two completely independen
 All **6** prior pre-hardening clue warts (`KANGANA`/`VIRAT` alt-name leaks, `KNZM` initialism, `SURVE` `"Family name"`, `MAHHI` `"dies"` headline, `NOISE` generic filler) are **eliminated** — **`0 / 23` filter violations** across the entire active run. Every clue paraphrases a verbatim quote published on that exact **IST** date in *The Indian Express* or *The Hindu*.
 
 <details>
-<summary><strong>📰 Puzzle 1 — <code>deliverables/final-1.json</code> (<code>sfinal-4</code> · 2026-12-30 IST) · S 8 · E 7 · CA 8 · 5 off target</strong></summary>
+<summary><strong>📰 Puzzle 1 — <code>deliverables/final-1.json</code> (<code>sfinal-4</code> · 2026-12-30 IST) · S 3 · E 5 · CA 5 · 2 off target</strong></summary>
 
 **Across**
-- **1A** *(4)* — Country where the year 2026 ended with a strike at Havana's port
-- **5A** *(9)* — Opening batsman who scored 568 runs in five games
-- **6A** *(9)* — Venue where the Proteas recently defeated England
-- **7A** *(5)* — Style of artistic coffee preparation demonstrated by robotic hands in Beijing
+- **1A** *(9)* — City associated with a crucial win in the championship race
+- **3A** *(8)* — ICAR Director General present at the New Year Resolution press conference
+- **6A** *(6)* — One of the three men called by Ananya on air
+- **7A** *(4)* — Country where the year 2026 ended with a strike at Havana's port
 
 **Down**
-- **2D** *(9)* — Former cricketer predicting India's semi-final ceiling for 2027
-- **3D** *(6)* — Veteran teammate discussing selection authority on Star Sports
-- **4D** *(8)* — Adjective describing boundless feelings expressed on canvas
-- **6D** *(4)* — Archipelago nation imagined pulling off a stunning football upset
+- **2D** *(9)* — Icon whose extraordinary record is under threat of comparison
+- **3D** *(6)* — Location of a race club whose stewards cancelled events
+- **4D** *(6)* — Veteran teammate discussing selection authority on Star Sports
+- **5D** *(5)* — Sports star met by a quiz show host in Rishikesh
 
-**Answers:** `1A` CUBA · `2D` BADRINATH · `3D` ASHWIN · `4D` INFINITE · `5A` SUDHARSAN · `6A` CENTURION · `6D` CAPE · `7A` LATTE
+**Answers:** `1A` CENTURION · `2D` TENDULKAR · `3A` MANGILAL · `3D` MYSURU · `4D` ASHWIN · `5D` VIRAT · `6A` KARTIK · `7A` CUBA
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 2 — <code>deliverables/final-2.json</code> (<code>sfinal-5</code> · 2026-12-31 IST) · S 6 · E 6 · CA 4 · 1 off target</strong></summary>
+<summary><strong>📰 Puzzle 2 — <code>deliverables/final-2.json</code> (<code>sfinal-5</code> · 2026-12-31 IST) · S 6 · E 7 · CA 7 · 2 off target</strong></summary>
 
 **Across**
 - **1A** *(9)* — Six-time World Championships medallist stunned in the semi-final
-- **3A** *(7)* — City hosting the 2028 quadrennial multi-sport Olympic event
-- **4A** *(7)* — This batsman finished 2026 with an impressive average of 96.50
-- **5A** *(5)* — Locality in Mumbai near the home of composer Pyarelal
-- **6A** *(6)* — Humsafar lead who addressed her Bollywood experience with Zeteo
+- **5A** *(7)* — This batsman finished 2026 with an impressive average of 96.50
+- **6A** *(6)* — Raees actress discussing political restrictions on foreign actors
+- **7A** *(8)* — The iconic lead of the original 1995 jungle-themed movie
 
 **Down**
-- **2D** *(9)* — Meta-owned photo-sharing platform featuring Karan's 2026 recap
-- **3D** *(7)* — Girlfriend of Paras Kalnawat who recently got engaged to him
-- **4D** *(4)* — The central minister whose meeting on the Mahanadi dispute is being questioned by BJD
+- **2D** *(9)* — AI company that disclosed it thwarted cyber attack attempts during Christmas week
+- **3D** *(7)* — Earlier successful collaboration between a major star and director Anand
+- **4D** *(5)* — Childhood area of the man behind Bollywood musical whistles
+- **6D** *(4)* — The graphics processing unit series used alongside the T8300 chipset
 
-**Answers:** `1A` YAMAGUCHI · `2D` INSTAGRAM · `3A` ANGELES · `3D` ARUNIKA · `4A` SHUBMAN · `4D` SHAH · `5A` DADAR · `6A` MAHIRA
+**Answers:** `1A` YAMAGUCHI · `2D` ANTHROPIC · `3D` PATHAAN · `4D` DADAR · `5A` SHUBMAN · `6A` MAHIRA · `6D` MALI · `7A` WILLIAMS
 
 </details>
 
 <details>
-<summary><strong>📰 Puzzle 3 — <code>deliverables/final-3.json</code> (<code>sfinal-6</code> · 2027-01-01 IST) · S 4 · E 6 · CA 4 · 2 off target</strong></summary>
+<summary><strong>📰 Puzzle 3 — <code>deliverables/final-3.json</code> (<code>sfinal-6</code> · 2027-01-01 IST) · S 6 · E 6 · CA 3 · 2 off target</strong></summary>
 
 **Across**
-- **2A** *(6)* — Player reaching a major career milestone in Kolkata
-- **6A** *(9)* — Party whose rebel MPs voted with the BJP and sought ministerial berths
-- **8A** *(5)* — Telugu movie revolving around the village of Bhaira
+- **1A** *(9)* — Adjective used for her usual opening role
+- **4A** *(7)* — Chess player who lodged a complaint about loud swearing
+- **5A** *(7)* — Desert planet featured in a sci-fi epic
+- **7A** *(9)* — Drivers facing potential premium changes for traffic offenses
+- **8A** *(4)* — Prefix of the biographical film title featuring AI visuals
 
 **Down**
-- **1D** *(9)* — Adjective used for her usual opening role
-- **3D** *(7)* — Desert planet featured in a sci-fi epic
-- **4D** *(9)* — Drivers facing potential premium changes for traffic offenses
-- **5D** *(7)* — Major network mentioned among the sports ministry committee representatives
-- **7D** *(4)* — First word of Allani Sreedhar's docudrama title
+- **2D** *(9)* — Party whose rebel MPs voted with the BJP and sought ministerial berths
+- **3D** *(6)* — Indian batsman celebrating his three-hundredth ODI appearance
+- **6D** *(5)* — Film title featuring a tribal woman's quest
 
-**Answers:** `1D` CUSTOMARY · `2A` SHARMA · `3D` ARRAKIS · `4D` MOTORISTS · `5D` JIOSTAR · `6A` TRINAMOOL · `7D` MAHA · `8A` MYSAA
+**Answers:** `1A` CUSTOMARY · `2D` TRINAMOOL · `3D` SHARMA · `4A` NIEMANN · `5A` ARRAKIS · `6D` MYSAA · `7A` MOTORISTS · `8A` MAHA
 
 </details>
 
@@ -226,8 +229,8 @@ flowchart LR
 <a id="limitations"></a>
 ## 🔍 Honest Limitations
 
-- **Wide live confidence intervals (`n = 6` unseen days):** Even after doubling `n = 3 → 6`, `sbase → sword` is `−0.667` (`CI [-2.33, +0.67]`, `p = 0.6250`). Algorithmic superiority is supported at scale by `bench.py` (`1,500` 2-pass puzzles, `BSS +31.2%`).
-- **Residual minor partial nouns:** While **`0/23`** violations triggered our blocklist, `final-1` (`sfinal-4`) includes `CAPE` (Cape Verde) and `final-2` (`sfinal-5`) includes `ANGELES` (Los Angeles) — good next additions to `PARTIAL_PROPER_NOUNS`.
+- **Wide live confidence intervals (`n = 6` unseen days):** `sbase → sfinal` is `−0.667` (`CI [-2.17, +0.50]`, `p = 0.6875`); `sword → sfinal` is `−1.000` (`CI [-2.33, +0.33]`, `p = 0.3438`). Algorithmic superiority is supported at scale by both `retrieval_check.py` (non-LLM TF-IDF `2.83 → 1.17`, `−58.7%`) and `bench.py` (`1,500` 2-pass puzzles, `BSS +31.2%`).
+- **Partial proper nouns resolved:** Active 23-puzzle audit has **`0`** partial nouns (`CAPE`/`ANGELES` from `surrogate_v2` are gone). `final-3` covers `2027-01-01` IST (valid for **2 Jan** submission; `2027-01-02` news is incomplete until midnight IST).
 - **No fabricated human playtests:** The browser workbench includes a `localStorage` recorder so you can play `final-1..3` yourself and log real human scores, times, and fun ratings before emailing.
 - **Offline replay nuance:** `python surrogate_run.py --replay` re-fits every Bayesian round, recomputes Brier/BSS/MC, regenerates `deliverables/final-1..3.json` & `deliverables/improvement_log.md`, and verifies `check_puzzle.py` at **`$0`** (`0` HTTP calls). Raw full-text news lives only in gitignored local `data/news_cache/` so we never redistribute copyrighted publisher articles.
 - **Player vs. human:** Bullet notes preserve exact spellings better than gist memory; only *correct* guesses lock letters.

@@ -2,28 +2,28 @@
 const { Cam, clamp, disposer, facing, fit, flatDot, mk, place, pointer, prism, proj, put, register, rings, seg, solid, tdone, tset, tval, tween, unproj } = HL;
 
 const GRID = [
-  "C#SHARMA#", "U###R#O##", "S#J#R#T##", "TRINAMOOL", "O#O#K#R##",
-  "M#S#I#I#M", "A#T#S#S#A", "R#A###T#H", "Y#R#MYSAA",
+  "CUSTOMARY", "###R#####", "S#NIEMANN", "H##N#####", "ARRAKIS#M",
+  "R##M####Y", "MOTORISTS", "A##O####A", "###L#MAHA",
 ];
 const WORDS = [
-  { id: "1D", dir: "d", r: 0, c: 0, len: 9 }, { id: "2A", dir: "a", r: 0, c: 2, len: 6 },
-  { id: "3D", dir: "d", r: 0, c: 4, len: 7 }, { id: "4D", dir: "d", r: 0, c: 6, len: 9 },
-  { id: "5D", dir: "d", r: 2, c: 2, len: 7 }, { id: "6A", dir: "a", r: 3, c: 0, len: 9 },
-  { id: "7D", dir: "d", r: 5, c: 8, len: 4 }, { id: "8A", dir: "a", r: 8, c: 4, len: 5 },
+  { id: "1A", dir: "a", r: 0, c: 0, len: 9 }, { id: "2D", dir: "d", r: 0, c: 3, len: 9 },
+  { id: "3D", dir: "d", r: 2, c: 0, len: 6 }, { id: "4A", dir: "a", r: 2, c: 2, len: 7 },
+  { id: "5A", dir: "a", r: 4, c: 0, len: 7 }, { id: "6D", dir: "d", r: 4, c: 8, len: 5 },
+  { id: "7A", dir: "a", r: 6, c: 0, len: 9 }, { id: "8A", dir: "a", r: 8, c: 5, len: 4 },
 ];
 const PERSONA_SOLVES = {
-  sports_fan: ["2A", "3D", "4D", "6A"],
-  entertainment_fan: ["2A", "3D", "4D", "6A", "7D", "8A"],
-  current_affairs_fan: ["2A", "3D", "4D", "6A"],
+  sports_fan: ["2D", "3D", "4A", "5A", "6D", "7A"],
+  entertainment_fan: ["2D", "3D", "4A", "5A", "6D", "7A"],
+  current_affairs_fan: ["3D", "4A", "5A"],
 };
 const PERSONA_NAMES = {
-  sports_fan: "sports 4 / 8 solved",
+  sports_fan: "sports 6 / 8 solved",
   entertainment_fan: "entertainment 6 / 8 solved",
-  current_affairs_fan: "current affairs 4 / 8 solved",
+  current_affairs_fan: "current affairs 3 / 8 solved",
 };
 
 const N = 9, CELL = 16, GAP = 1.6, PAD = 8, BASE_H = 7, T1 = N * CELL, X0 = -PAD, X1 = T1 + PAD;
-const REST_FOCUS = "6A";
+const REST_FOCUS = "2D";
 
 const WORD_OF = new Map();
 for (const w of WORDS) {
@@ -191,6 +191,6 @@ hairline({
   means: "Isometric 9×9 grid of sfinal-6 (2027-01-01): hover lifts the clue run, press toggles crossings, lenses show persona solves.",
   rules: [1, 2, 4, 5, 9, 10],
   range: [4, 9, 14],
-  tour: [[284, 146], [217, 163], [167, 221], null],
+  tour: [[267, 138], [200, 175], [167, 213], null],
   mount,
 });

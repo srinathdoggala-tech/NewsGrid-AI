@@ -262,23 +262,29 @@
     if (se?.comparison) {
       const sc = se.comparison;
       const ab3 = se.ablation_3arm;
-      const bestOt = ab3?.sword ? ab3.sword.mean_off_target : sc.learned.mean_off_target_per_puzzle;
+      const fullOt = sc.learned.mean_off_target_per_puzzle;
+      const wordOt = ab3?.sword?.mean_off_target;
+      const fullWins = wordOt == null || fullOt <= wordOt;
+      const bestOt = fullWins ? fullOt : wordOt;
       if ($("hero-off-target")) $("hero-off-target").textContent = bestOt.toFixed(2);
       if ($("hero-off-target-label")) {
-        $("hero-off-target-label").textContent = ab3?.sword
-          ? `Words-only off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`
-          : `Surrogate off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
+        $("hero-off-target-label").textContent = fullWins
+          ? `Full 11-feat off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`
+          : `Words-only off-target (base ${sc.first.mean_off_target_per_puzzle.toFixed(2)})`;
       }
-      const heroB = se.mean_brier_surrogate_sbase ?? se.mean_brier_surrogate;
-      const bssHero = se.brier_skill_vs_base_rate_sbase ?? se.brier_skill_vs_base_rate;
+      const heroB = fullWins ? se.mean_brier_surrogate : (se.mean_brier_surrogate_sbase ?? se.mean_brier_surrogate);
+      const bssHero = fullWins ? se.brier_skill_vs_base_rate : (se.brier_skill_vs_base_rate_sbase ?? se.brier_skill_vs_base_rate);
       if ($("hero-brier")) $("hero-brier").textContent = heroB.toFixed(3);
       if ($("hero-brier-label") && bssHero != null) {
-        $("hero-brier-label").textContent = `OOD Brier (BSS ${bssHero >= 0 ? "+" : ""}${(bssHero * 100).toFixed(1)}%)`;
+        $("hero-brier-label").textContent = `${fullWins ? "Held-out" : "OOD"} Brier (BSS ${bssHero >= 0 ? "+" : ""}${(bssHero * 100).toFixed(1)}%)`;
       }
       const sm = $("surrogate-meta");
       if (sm) {
         const fd = se.final_days || [];
-        sm.textContent = `${fmtDate(fd[0])} to ${fmtDate(fd[fd.length - 1])} (n=${fd.length} unseen), ${se.model}, lock ${(se.player_sha256 || "").slice(0, 12)}`;
+        const cm = se.creator_model || se.model;
+        const pm = se.player_model || cm;
+        const modelStr = pm && pm !== cm ? `${cm} -> ${pm}` : cm;
+        sm.textContent = `${fmtDate(fd[0])} to ${fmtDate(fd[fd.length - 1])} (n=${fd.length} unseen), ${modelStr}, lock ${(se.player_sha256 || "").slice(0, 12)}`;
       }
       const sb = $("surrogate-body");
       if (sb) {
@@ -288,7 +294,7 @@
           if (!r) return "-";
           return Math.max(5 - r.sports_fan, r.sports_fan - 6, 0) + Math.max(5 - r.entertainment_fan, r.entertainment_fan - 6, 0) + Math.max(5 - r.current_affairs_fan, r.current_affairs_fan - 6, 0);
         }).join("/");
-        const maxOt = Math.max(sc.first.mean_off_target_per_puzzle, sc.learned.mean_off_target_per_puzzle, ab3?.sword?.mean_off_target || 0, 1);
+        const maxOt = Math.max(sc.first.mean_off_target_per_puzzle, fullOt, wordOt || 0, 1);
         const mkBarCell = (val, cls) => `<div class="cell-bar-wrap"><span class="cell-bar" aria-hidden="true"><span class="cell-bar-fill ${cls}" style="transform:scaleX(${(val / maxOt).toFixed(3)})"></span></span><span>${val.toFixed(2)}</span></div>`;
 
         const rowsHtml = [`<tr>
@@ -300,18 +306,18 @@
           <td class="num">${esc(fmtArmOffs("first"))}</td>
         </tr>`];
         if (ab3?.sword) {
-          rowsHtml.push(`<tr class="is-highlight">
+          rowsHtml.push(`<tr${!fullWins ? ' class="is-highlight"' : ""}>
             <td>Words only (w_map, tier 1)</td>
-            <td class="num">${mkBarCell(ab3.sword.mean_off_target, "cell-bar-fill--accent")}</td>
+            <td class="num">${mkBarCell(ab3.sword.mean_off_target, !fullWins ? "cell-bar-fill--accent" : "")}</td>
             <td class="num">${Math.round(ab3.sword.in_band_rate * 100)}% (${ab3.sword.target_hits} / ${ab3.sword.total_plays})</td>
             <td class="num">${ab3.sword.mean_solved.toFixed(2)}</td>
             <td class="num">${ab3.brier_sword_ood != null ? `${ab3.brier_sword_ood.toFixed(4)} (BSS +${(ab3.bss_sword * 100).toFixed(1)}%)` : "-"}</td>
             <td class="num">${esc(fmtArmOffs("word_only"))}</td>
           </tr>`);
         }
-        rowsHtml.push(`<tr>
-          <td>Surrogate (w_map, tiers 1 to 3 + 2-pass MC)</td>
-          <td class="num">${mkBarCell(sc.learned.mean_off_target_per_puzzle, "cell-bar-fill--tier")}</td>
+        rowsHtml.push(`<tr${fullWins ? ' class="is-highlight"' : ""}>
+          <td>Surrogate (w_map, tiers 1 to 3 + exact 256-state DP)</td>
+          <td class="num">${mkBarCell(fullOt, fullWins ? "cell-bar-fill--accent" : "cell-bar-fill--tier")}</td>
           <td class="num">${Math.round(sc.learned.target_hit_rate * 100)}% (${sc.learned.total_target_hits} / ${sc.learned.total_persona_plays})</td>
           <td class="num">${sc.learned.mean_words_solved.toFixed(2)}</td>
           <td class="num">${se.mean_brier_surrogate.toFixed(4)}${se.brier_skill_vs_base_rate != null ? ` (BSS ${se.brier_skill_vs_base_rate >= 0 ? "+" : ""}${(se.brier_skill_vs_base_rate * 100).toFixed(1)}%)` : ""}</td>
@@ -519,15 +525,23 @@
       host.innerHTML = '<p class="caption">Archived Run 1 weights unavailable.</p>';
       return;
     }
+    const names1 = ev1.feature_names || [];
+    const map1 = new Map(names1.map((n, i) => [n, ev1.final_w_map[i]]));
     const names = ev2.feature_names || [];
-    const rows = names.map((n, i) => ({ name: n, w1: ev1.final_w_map[i], w2: ev2.final_w_map[i] })).filter((r) => r.name !== "bias");
-    const W = 960, H = 368, L = 190, R = 56, T = 20, B = 38;
+    const rows = names.map((n, i) => ({
+      name: n,
+      w1: map1.has(n) && Number.isFinite(map1.get(n)) ? map1.get(n) : null,
+      w2: ev2.final_w_map[i],
+    })).filter((r) => r.name !== "bias" && Number.isFinite(r.w2));
+    const maxAbs = Math.max(2.0, ...rows.flatMap((r) => [Math.abs(r.w2), r.w1 == null ? 0 : Math.abs(r.w1)]));
+    const lim = Math.ceil(maxAbs);
+    const W = 960, H = 416, L = 196, R = 56, T = 20, B = 38;
     const pw = W - L - R;
-    const zeroX = L + pw * 0.44;
-    const scale = (pw * 0.48) / 2.1;
+    const zeroX = L + pw * 0.5;
+    const scale = (pw * 0.44) / lim;
     const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Cross-run MAP feature weight stability" }, host);
 
-    for (const tick of [-1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]) {
+    for (let tick = -lim; tick <= lim; tick += 1) {
       const x = zeroX + tick * scale;
       svgEl("line", {
         x1: x, y1: T, x2: x, y2: H - B,
@@ -538,20 +552,27 @@
       ax.textContent = tick === 0 ? "0.0" : (tick > 0 ? `+${tick.toFixed(1)}` : tick.toFixed(1));
     }
 
-    const rowH = (H - T - B) / rows.length;
+    const rowH = (H - T - B) / Math.max(1, rows.length);
     rows.forEach((r, idx) => {
       const yMid = T + (idx + 0.5) * rowH;
-      const stable = (r.w1 >= 0) === (r.w2 >= 0);
-      const lbl = svgEl("text", { x: L - 14, y: yMid + 4, "text-anchor": "end", fill: stable ? "var(--color-ink)" : "var(--color-series-tier)", "font-family": "var(--font-mono)", "font-size": 11 }, svg);
+      const hasV1 = r.w1 != null;
+      const stable = hasV1 && (r.w1 >= 0) === (r.w2 >= 0);
+      const lblColor = !hasV1 ? "var(--color-ink)" : (stable ? "var(--color-ink)" : "var(--color-series-tier)");
+      const lbl = svgEl("text", { x: L - 14, y: yMid + 4, "text-anchor": "end", fill: lblColor, "font-family": "var(--font-mono)", "font-size": 11 }, svg);
       lbl.textContent = r.name;
-      [
-        { off: -10, val: r.w1, fill: "var(--color-series-first)", run: "Run 1" },
-        { off: 2, val: r.w2, fill: stable ? "var(--color-series-stable)" : "var(--color-series-tier)", run: "Run 2" },
-      ].forEach((b) => {
+      const bars = hasV1
+        ? [
+            { off: -10, val: r.w1, fill: "var(--color-series-first)" },
+            { off: 2, val: r.w2, fill: stable ? "var(--color-series-stable)" : "var(--color-series-tier)" },
+          ]
+        : [{ off: -4, val: r.w2, fill: "var(--color-series-learned)" }];
+      bars.forEach((b) => {
         const x = b.val >= 0 ? zeroX : zeroX + b.val * scale;
         const bw = Math.max(2, Math.abs(b.val) * scale);
         const rect = svgEl("rect", { x, y: yMid + b.off, width: bw, height: 8, rx: 1.5, fill: b.fill }, svg);
-        const msg = `${r.name}: Run 1 ${r.w1 >= 0 ? "+" : ""}${r.w1.toFixed(2)}, Run 2 ${r.w2 >= 0 ? "+" : ""}${r.w2.toFixed(2)} (${stable ? "stable sign" : "sign flipped"})`;
+        const msg = hasV1
+          ? `${r.name}: v1 ${r.w1 >= 0 ? "+" : ""}${r.w1.toFixed(2)}, v3 ${r.w2 >= 0 ? "+" : ""}${r.w2.toFixed(2)} (${stable ? "stable sign" : "sign flipped"})`
+          : `${r.name}: v3 dual-model only ${r.w2 >= 0 ? "+" : ""}${r.w2.toFixed(2)}`;
         const tt = svgEl("title", {}, rect);
         tt.textContent = msg;
         rect.addEventListener("mouseenter", () => { if (ro) ro.textContent = msg; });

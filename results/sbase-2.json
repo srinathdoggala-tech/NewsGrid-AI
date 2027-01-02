@@ -131,6 +131,18 @@
       "persona": "sports_fan",
       "attempts": [
         {
+          "word": "1A",
+          "guess": "HACKERS"
+        },
+        {
+          "word": "1D",
+          "guess": "HINTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
+        },
+        {
           "word": "3D",
           "guess": "NEVILLE"
         },
@@ -139,43 +151,35 @@
           "guess": "AKRAM"
         },
         {
-          "word": "1D",
-          "guess": "HINTON"
-        },
-        {
-          "word": "2D",
-          "guess": "ABRAHAM"
-        },
-        {
           "word": "5A",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": "HACKERS"
-        },
-        {
           "word": "6A",
-          "guess": ""
+          "guess": "SALUNK"
         },
         {
           "word": "7A",
-          "guess": ""
+          "guess": "MAAERI"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "ABRAHAM"
+          "word": "1A",
+          "guess": "HACKERS"
         },
         {
           "word": "1D",
           "guess": "HINTON"
+        },
+        {
+          "word": "2D",
+          "guess": "ABRAHAM"
         },
         {
           "word": "3D",
@@ -183,22 +187,18 @@
         },
         {
           "word": "4D",
-          "guess": "WASIM"
+          "guess": "AKRAM"
         },
         {
           "word": "5A",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": "HACKERS"
+          "word": "7A",
+          "guess": "MAAERI"
         },
         {
           "word": "6A",
-          "guess": ""
-        },
-        {
-          "word": "7A",
           "guess": ""
         }
       ],
@@ -213,12 +213,8 @@
           "guess": "HINTON"
         },
         {
-          "word": "4D",
-          "guess": "WASIM"
-        },
-        {
-          "word": "6A",
-          "guess": "KALOTI"
+          "word": "1A",
+          "guess": "HACKERS"
         },
         {
           "word": "2D",
@@ -229,12 +225,16 @@
           "guess": "NEVILLE"
         },
         {
+          "word": "4D",
+          "guess": "AKRAM"
+        },
+        {
           "word": "5A",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": "HACKERS"
+          "word": "6A",
+          "guess": "KALOTI"
         },
         {
           "word": "7A",
@@ -242,7 +242,7 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     }
   ]
 }

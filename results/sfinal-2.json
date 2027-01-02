@@ -47,7 +47,7 @@
       "row": 2,
       "col": 7,
       "answer": "HINTON",
-      "clue": "Nobel laureate known as the godfather of artificial intelligence",
+      "clue": "AI pioneer who warned about the risk of artificial intelligence taking over",
       "topic": "current_affairs",
       "source": {
         "title": "AI takeover in 2027? Geoffrey Hinton warns of ‘very bleak future’ if risks go unchecked",
@@ -75,7 +75,7 @@
       "row": 3,
       "col": 1,
       "answer": "KARWARIYA",
-      "clue": "Former BJP MLA who called for a reservation-free country at a Lucknow event",
+      "clue": "Former legislator whose speech at a Brahmin community gathering stirred debate",
       "topic": "current_affairs",
       "source": {
         "title": "‘Blessing in disguise’: Opposition finds brief common cause in ‘anti-quota remarks’",
@@ -89,7 +89,7 @@
       "row": 3,
       "col": 1,
       "answer": "KALOTI",
-      "clue": "Regulatory authority head who set a January 15 deadline",
+      "clue": "Official whose letter warned of initiating legal action",
       "topic": "current_affairs",
       "source": {
         "title": "End power struggle by January 15 or face action: Ultimatum to Tata Trusts",
@@ -131,83 +131,87 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "BACHCHAN"
+          "word": "1A",
+          "guess": "MAAERI"
         },
         {
           "word": "2D",
-          "guess": "JOHNABR"
+          "guess": "ABRAHAM"
         },
         {
           "word": "3D",
           "guess": "HINTON"
         },
         {
-          "word": "7A",
-          "guess": "TILAK"
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
+        {
+          "word": "5D",
+          "guess": "NOTICE"
         },
         {
           "word": "6D",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": "EUPHOR"
+          "word": "7A",
+          "guess": "TILAK"
         },
         {
           "word": "5A",
-          "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": "MANDEV"
+          "guess": "SURYAKINA"
         }
       ],
-      "gave_up": true,
-      "words_solved": 4
+      "gave_up": false,
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "BACHCHAN"
+          "word": "1A",
+          "guess": "SONEYA"
         },
         {
           "word": "2D",
-          "guess": "JOHNABH"
+          "guess": "ABRAHAM"
         },
         {
           "word": "3D",
           "guess": "HINTON"
         },
         {
-          "word": "7A",
-          "guess": "TILAK"
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
+        {
+          "word": "5D",
+          "guess": "RIJIJU"
         },
         {
           "word": "6D",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "7A",
+          "guess": "TILAK"
         },
         {
           "word": "5A",
           "guess": ""
-        },
-        {
-          "word": "5D",
-          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 5
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
+        {
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
         {
           "word": "3D",
           "guess": "HINTON"
@@ -217,24 +221,20 @@
           "guess": "ABRAHAM"
         },
         {
-          "word": "7A",
-          "guess": "TILAK"
+          "word": "5D",
+          "guess": "KALOTI"
         },
         {
           "word": "6D",
           "guess": "APOORVA"
         },
         {
-          "word": "5D",
-          "guess": "KALOTI"
+          "word": "7A",
+          "guess": "TILAK"
         },
         {
           "word": "5A",
           "guess": "KARWARIYA"
-        },
-        {
-          "word": "4D",
-          "guess": ""
         },
         {
           "word": "1A",
@@ -242,7 +242,7 @@
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     }
   ]
 }

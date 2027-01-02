@@ -3,14 +3,14 @@
   "news_date": "2026-12-31",
   "grid": [
     "YAMAGUCHI",
-    "########N",
-    "##ANGELES",
-    "##R#####T",
+    "#N#######",
+    "#T###P##D",
     "SHUBMAN#A",
-    "H#N#####G",
-    "A#I#DADAR",
-    "H#K#####A",
-    "#MAHIRA#M"
+    "#R###T##D",
+    "#O#MAHIRA",
+    "#P#A#A##R",
+    "WILLIAMS#",
+    "#C#I#N###"
   ],
   "words": [
     {
@@ -31,27 +31,13 @@
       "id": "2D",
       "direction": "down",
       "row": 1,
-      "col": 9,
-      "answer": "INSTAGRAM",
-      "clue": "Meta-owned photo-sharing platform featuring Karan's 2026 recap",
-      "topic": "entertainment",
+      "col": 2,
+      "answer": "ANTHROPIC",
+      "clue": "AI company that disclosed it thwarted cyber attack attempts during Christmas week",
+      "topic": "current_affairs",
       "source": {
-        "title": "Karan Johar reflects on Koffee with Karan’s ‘fair share of troubles’; announces return to direction in 2027",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/karan-johar-reflects-on-koffee-with-karans-fair-share-of-troubles-11028117/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "3A",
-      "direction": "across",
-      "row": 3,
-      "col": 3,
-      "answer": "ANGELES",
-      "clue": "City hosting the 2028 quadrennial multi-sport Olympic event",
-      "topic": "sports",
-      "source": {
-        "title": "Indian men’s and women’s cricket team book berth for 2028 LA Olympics",
-        "url": "https://indianexpress.com/article/sports/cricket/india-men-women-cricket-teams-qualify-2028-los-angeles-olympics-la28-11028598/",
+        "title": "Google and Anthropic targeted in cyber attacks: Why AI model weights, other IP are at risk",
+        "url": "https://indianexpress.com/article/technology/artificial-intelligence/google-gemini-4-breach-anthropic-cyberattack-ai-espionage-11028178/",
         "published_date": "2026-12-31"
       }
     },
@@ -59,20 +45,34 @@
       "id": "3D",
       "direction": "down",
       "row": 3,
-      "col": 3,
-      "answer": "ARUNIKA",
-      "clue": "Girlfriend of Paras Kalnawat who recently got engaged to him",
+      "col": 6,
+      "answer": "PATHAAN",
+      "clue": "Earlier successful collaboration between a major star and director Anand",
       "topic": "entertainment",
       "source": {
-        "title": "Anupamaa actor Paras Kalnawat gets engaged to Arunika Khanna, drops romantic photos: ‘Its done bro’",
-        "url": "https://indianexpress.com/article/entertainment/television/anupamaa-actor-paras-kalnawat-gets-engaged-to-arunika-khanna-11028622/",
+        "title": "‘King’ makers issue public apology for controversial Durga Puja scene, confirm CBFC recertification",
+        "url": "https://www.thehindu.com/entertainment/movies/king-makers-issue-public-apology-for-controversial-durga-puja-scene-confirm-cbfc-recertification/article71875887.ece",
         "published_date": "2026-12-31"
       }
     },
     {
-      "id": "4A",
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 9,
+      "answer": "DADAR",
+      "clue": "Childhood area of the man behind Bollywood musical whistles",
+      "topic": "entertainment",
+      "source": {
+        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "5A",
       "direction": "across",
-      "row": 5,
+      "row": 4,
       "col": 1,
       "answer": "SHUBMAN",
       "clue": "This batsman finished 2026 with an impressive average of 96.50",
@@ -84,44 +84,44 @@
       }
     },
     {
-      "id": "4D",
-      "direction": "down",
-      "row": 5,
-      "col": 1,
-      "answer": "SHAH",
-      "clue": "The central minister whose meeting on the Mahanadi dispute is being questioned by BJD",
-      "topic": "current_affairs",
-      "source": {
-        "title": "Why Mahanadi is stirring political waters in Odisha as state moves to ‘resolve’ issue with Chhattisgarh",
-        "url": "https://indianexpress.com/article/political-pulse/mahanadi-water-dispute-odisha-chhattisgarh-bjd-naveen-patnaik-mohan-majhi-11028391/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 7,
-      "col": 5,
-      "answer": "DADAR",
-      "clue": "Locality in Mumbai near the home of composer Pyarelal",
-      "topic": "entertainment",
-      "source": {
-        "title": "Man behind Shah Rukh Khan’s iconic whistles never got the credit; Kishore Kumar called him ‘flawless’",
-        "url": "https://indianexpress.com/article/entertainment/bollywood/shah-rukh-khan-iconic-whistles-nagesh-surve-never-got-credit-kishore-kumar-called-him-flawless-11028080/",
-        "published_date": "2026-12-31"
-      }
-    },
-    {
       "id": "6A",
       "direction": "across",
-      "row": 9,
-      "col": 2,
+      "row": 6,
+      "col": 4,
       "answer": "MAHIRA",
-      "clue": "Humsafar lead who addressed her Bollywood experience with Zeteo",
+      "clue": "Raees actress discussing political restrictions on foreign actors",
       "topic": "entertainment",
       "source": {
         "title": "Mahira Khan ‘rejected’ India offers after Raees ban, calls Pakistani actors ‘soft targets’",
         "url": "https://indianexpress.com/article/entertainment/bollywood/mahira-khan-rejected-india-offers-after-raees-ban-calls-pakistani-actors-soft-targets-11027795/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "6D",
+      "direction": "down",
+      "row": 6,
+      "col": 4,
+      "answer": "MALI",
+      "clue": "The graphics processing unit series used alongside the T8300 chipset",
+      "topic": "current_affairs",
+      "source": {
+        "title": "What Makes a Smartphone Processor Matter? Understanding the Technology Behind the POCO C85x 5G",
+        "url": "https://indianexpress.com/article/technology/sponsored/what-makes-a-smartphone-processor-matter-understanding-the-technology-behind-the-poco-c85x-5g-11028505/",
+        "published_date": "2026-12-31"
+      }
+    },
+    {
+      "id": "7A",
+      "direction": "across",
+      "row": 8,
+      "col": 1,
+      "answer": "WILLIAMS",
+      "clue": "The iconic lead of the original 1995 jungle-themed movie",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Jumanji: Open World’ movie review: For a final throw of the CGI dice",
+        "url": "https://www.thehindu.com/entertainment/movies/jumanji-open-world-movie-review-for-a-final-throw-of-the-cgi-dice-dwanye-johnson-jack-black-kevin-hart/article71876533.ece",
         "published_date": "2026-12-31"
       }
     }
@@ -131,36 +131,36 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "3A",
-          "guess": "LOSANGE"
-        },
-        {
-          "word": "4A",
-          "guess": "SHUBMAN"
-        },
-        {
           "word": "1A",
           "guess": "YAMAGUCHI"
         },
         {
           "word": "2D",
-          "guess": "INSTAGRAM"
-        },
-        {
-          "word": "3D",
-          "guess": "ARUNIKA"
-        },
-        {
-          "word": "4D",
-          "guess": "SEVA"
+          "guess": "ANTHROPIC"
         },
         {
           "word": "5A",
-          "guess": "DADAR"
+          "guess": "SHUBMAN"
         },
         {
           "word": "6A",
           "guess": "MAHIRA"
+        },
+        {
+          "word": "7A",
+          "guess": "WILLIAMS"
+        },
+        {
+          "word": "3D",
+          "guess": "RASHMAN"
+        },
+        {
+          "word": "4D",
+          "guess": ""
+        },
+        {
+          "word": "6D",
+          "guess": "MALI"
         }
       ],
       "gave_up": false,
@@ -170,79 +170,79 @@
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "ARUNIKA"
+          "word": "1A",
+          "guess": "YAMAGUCHI"
         },
         {
           "word": "2D",
-          "guess": "INSTAGRAM"
-        },
-        {
-          "word": "3A",
-          "guess": "ANGELES"
+          "guess": "ANTHROPIC"
         },
         {
           "word": "6A",
           "guess": "MAHIRA"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "7A",
+          "guess": "WILLIAMS"
         },
         {
-          "word": "4A",
-          "guess": "SHUBMAN"
+          "word": "3D",
+          "guess": "BASHHAA"
         },
         {
           "word": "4D",
-          "guess": "SHAH"
+          "guess": "DADAR"
         },
         {
           "word": "5A",
-          "guess": "BANDR"
+          "guess": "SHUBMAN"
+        },
+        {
+          "word": "6D",
+          "guess": "MALI"
         }
       ],
       "gave_up": false,
-      "words_solved": 6
+      "words_solved": 7
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
           "word": "2D",
-          "guess": "INSTAGRAM"
+          "guess": "ANTHROPIC"
         },
         {
-          "word": "3A",
-          "guess": "ANGELES"
-        },
-        {
-          "word": "3D",
-          "guess": "ARUNIKA"
-        },
-        {
-          "word": "4D",
-          "guess": "AMIT"
-        },
-        {
-          "word": "4A",
-          "guess": "GAURAVS"
-        },
-        {
-          "word": "1A",
-          "guess": ""
+          "word": "6D",
+          "guess": "MALI"
         },
         {
           "word": "6A",
           "guess": "MAHIRA"
         },
         {
+          "word": "7A",
+          "guess": "WILLIAMS"
+        },
+        {
+          "word": "1A",
+          "guess": "YAMAGUCHI"
+        },
+        {
+          "word": "3D",
+          "guess": "PATHAAN"
+        },
+        {
+          "word": "4D",
+          "guess": "KERAL"
+        },
+        {
           "word": "5A",
-          "guess": "BANDR"
+          "guess": "SHUBMAN"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     }
   ]
 }

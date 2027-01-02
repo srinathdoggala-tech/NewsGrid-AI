@@ -2,91 +2,21 @@
   "puzzle_id": "sword-4",
   "news_date": "2026-12-30",
   "grid": [
-    "CUBA#####",
-    "##A###A#I",
-    "SUDHARSAN",
-    "##R###H#F",
-    "##I###W#I",
     "CENTURION",
-    "A#A###N#I",
-    "P#T#####T",
-    "E#H#LATTE"
+    "###E#####",
+    "#MANGILAL",
+    "#Y#D###S#",
+    "#S#U#V#H#",
+    "#U#L#I#W#",
+    "#R#KARTIK",
+    "CUBA#A#N#",
+    "###R#T###"
   ],
   "words": [
     {
       "id": "1A",
       "direction": "across",
       "row": 1,
-      "col": 1,
-      "answer": "CUBA",
-      "clue": "Country where the year 2026 ended with a strike at Havana's port",
-      "topic": "current_affairs",
-      "source": {
-        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
-        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 3,
-      "answer": "BADRINATH",
-      "clue": "Former cricketer predicting India's semi-final ceiling for 2027",
-      "topic": "sports",
-      "source": {
-        "title": "‘I don’t think they have the team to reach or win the final’: Badrinath on India’s chances at 2027 World Cup",
-        "url": "https://indianexpress.com/article/sports/cricket/subramaniam-badrinath-india-2027-odi-world-cup-semi-final-prediction-virat-kohli-11027420/",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "3D",
-      "direction": "down",
-      "row": 2,
-      "col": 7,
-      "answer": "ASHWIN",
-      "clue": "Spinner commenting on workload management for a pace spearhead",
-      "topic": "sports",
-      "source": {
-        "title": "‘He shouldn’t have that power’: Ashwin on who decides the Tests Jasprit Bumrah can skip",
-        "url": "https://indianexpress.com/article/sports/cricket/jasprit-bumrah-injury-ashwin-india-vs-australia-test-series-11026771/",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 2,
-      "col": 9,
-      "answer": "INFINITE",
-      "clue": "Word preceding emotions in a group art exhibition title",
-      "topic": "entertainment",
-      "source": {
-        "title": "Infinite emotions find expression on canvas",
-        "url": "https://www.thehindu.com/entertainment/art/infinite-emotions-find-expression-on-canvas/article71868941.ece",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
-      "row": 3,
-      "col": 1,
-      "answer": "SUDHARSAN",
-      "clue": "Skipper whose prolific run-scoring powered an early winning streak",
-      "topic": "sports",
-      "source": {
-        "title": "Tamil Nadu fails to seize its moment after yet another group-stage exit in the Hazare Trophy",
-        "url": "https://www.thehindu.com/sport/cricket/tamil-nadu-fails-to-seize-its-moment-after-yet-another-group-stage-exit-in-the-hazare-trophy/article71872957.ece",
-        "published_date": "2026-12-30"
-      }
-    },
-    {
-      "id": "6A",
-      "direction": "across",
-      "row": 6,
       "col": 1,
       "answer": "CENTURION",
       "clue": "Ground hosting a Test victory that bolstered South Africa's standings",
@@ -98,30 +28,100 @@
       }
     },
     {
-      "id": "6D",
+      "id": "2D",
       "direction": "down",
-      "row": 6,
-      "col": 1,
-      "answer": "CAPE",
-      "clue": "Archipelago nation imagined pulling off a stunning football upset",
+      "row": 1,
+      "col": 4,
+      "answer": "TENDULKAR",
+      "clue": "Legendary batsman holding the benchmark of one hundred centuries",
       "topic": "sports",
       "source": {
-        "title": "2026 Re-imagined: What if Cape Verde had sent Messi’s Argentina out of FIFA WC in R32",
-        "url": "https://indianexpress.com/article/sports/football/2026-reimagined-what-if-cape-verde-beat-messi-argentina-fifa-world-cup-r32-11026418/",
+        "title": "Can Virat Kohli reach 100 hundreds? Not if he retires after 2027 World Cup, says former India opener",
+        "url": "https://indianexpress.com/article/sports/cricket/virat-kohli-100-centuries-hundreds-sachin-tendulkar-2027-world-cup-retirement-11027042/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3A",
+      "direction": "across",
+      "row": 3,
+      "col": 2,
+      "answer": "MANGILAL",
+      "clue": "ICAR Director General present at the New Year Resolution press conference",
+      "topic": "current_affairs",
+      "source": {
+        "title": "Agriculture Minister outlines government’s key priorities for farm sector in 2027",
+        "url": "https://indianexpress.com/article/india/government-agriculture-priorities-2027-farmers-income-exports-11027453/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "3D",
+      "direction": "down",
+      "row": 3,
+      "col": 2,
+      "answer": "MYSURU",
+      "clue": "Southern city where mid-week horse racing was called off",
+      "topic": "sports",
+      "source": {
+        "title": "Mysuru races for Wednesday cancelled",
+        "url": "https://www.thehindu.com/sport/races/mysuru-races-for-wednesday-cancelled/article71873349.ece",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "4D",
+      "direction": "down",
+      "row": 3,
+      "col": 8,
+      "answer": "ASHWIN",
+      "clue": "Spinner commenting on workload management for a pace spearhead",
+      "topic": "sports",
+      "source": {
+        "title": "‘He shouldn’t have that power’: Ashwin on who decides the Tests Jasprit Bumrah can skip",
+        "url": "https://indianexpress.com/article/sports/cricket/jasprit-bumrah-injury-ashwin-india-vs-australia-test-series-11026771/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 5,
+      "col": 6,
+      "answer": "VIRAT",
+      "clue": "Cricketer whose spiritual side was recalled by a megastar",
+      "topic": "entertainment",
+      "source": {
+        "title": "‘Virat Kohli has a spiritual side to him’: Amitabh Bachchan recalls their meeting in Rishikesh",
+        "url": "https://indianexpress.com/article/entertainment/television/virat-kohli-spiritual-side-amitabh-bachchan-meeting-in-rishikesh-kbc-11027223/",
+        "published_date": "2026-12-30"
+      }
+    },
+    {
+      "id": "6A",
+      "direction": "across",
+      "row": 7,
+      "col": 4,
+      "answer": "KARTIK",
+      "clue": "Ex-boyfriend dialled by Ananya Panday during a show segment",
+      "topic": "entertainment",
+      "source": {
+        "title": "Koffee With Karan’s Koffee Awards: Shah Rukh Khan wins despite being a no-show",
+        "url": "https://indianexpress.com/article/entertainment/web-series/koffee-with-karan-koffee-awards-winners-list-shah-rukh-khan-ravi-kishan-ibrahim-ali-khan-kareena-kapoor-11027359/",
         "published_date": "2026-12-30"
       }
     },
     {
       "id": "7A",
       "direction": "across",
-      "row": 9,
-      "col": 5,
-      "answer": "LATTE",
-      "clue": "Style of artistic coffee preparation demonstrated by robotic hands in Beijing",
+      "row": 8,
+      "col": 1,
+      "answer": "CUBA",
+      "clue": "Country where the year 2026 ended with a strike at Havana's port",
       "topic": "current_affairs",
       "source": {
-        "title": "China’s push to bring robots into everyday life",
-        "url": "https://www.thehindu.com/sci-tech/technology/chinas-push-to-bring-robots-into-everyday-life/article71873825.ece",
+        "title": "From Iran to Cuba: 8 countries where Trump used US military power in 2026 | Immersive",
+        "url": "https://indianexpress.com/article/world/donald-trump-us-military-operations-2026-war-map-iran-cuba-middle-east-11027379/",
         "published_date": "2026-12-30"
       }
     }
@@ -131,118 +131,118 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "2D",
-          "guess": "BADRINATH"
-        },
-        {
           "word": "3D",
-          "guess": "ASHWIN"
+          "guess": "MYSORE"
         },
         {
-          "word": "6D",
-          "guess": "CAPE"
-        },
-        {
-          "word": "5A",
-          "guess": "SUDHARSAN"
+          "word": "5D",
+          "guess": "KOHLI"
         },
         {
           "word": "4D",
-          "guess": "INFINITE"
+          "guess": "ASHWIN"
         },
         {
-          "word": "1A",
-          "guess": "CUBA"
-        },
-        {
-          "word": "6A",
-          "guess": "CENTURION"
+          "word": "2D",
+          "guess": "TENDULKAR"
         },
         {
           "word": "7A",
-          "guess": "LATTE"
+          "guess": "CUBA"
+        },
+        {
+          "word": "1A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "6A",
+          "guess": "KARTIK"
+        },
+        {
+          "word": "3A",
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 8
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "INFINITE"
-        },
-        {
-          "word": "1A",
-          "guess": "CUBA"
-        },
-        {
-          "word": "2D",
-          "guess": "BADRINATH"
-        },
-        {
           "word": "3D",
+          "guess": "MYSURU"
+        },
+        {
+          "word": "5D",
+          "guess": "KOHLI"
+        },
+        {
+          "word": "4D",
           "guess": "ASHWIN"
         },
         {
-          "word": "5A",
+          "word": "2D",
+          "guess": "TENDULKAR"
+        },
+        {
+          "word": "7A",
+          "guess": "CUBA"
+        },
+        {
+          "word": "1A",
+          "guess": ""
+        },
+        {
+          "word": "3A",
           "guess": ""
         },
         {
           "word": "6A",
-          "guess": "CENTURION"
-        },
-        {
-          "word": "6D",
-          "guess": "CAPE"
-        },
-        {
-          "word": "7A",
-          "guess": "LATTE"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 4
     },
     {
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "CUBA"
-        },
-        {
-          "word": "6D",
-          "guess": "CAPE"
-        },
-        {
-          "word": "4D",
-          "guess": "INFINITE"
-        },
-        {
           "word": "2D",
-          "guess": "BADRINATH"
+          "guess": "TENDULKAR"
         },
         {
           "word": "3D",
+          "guess": "MYSURU"
+        },
+        {
+          "word": "4D",
           "guess": "ASHWIN"
         },
         {
-          "word": "5A",
-          "guess": ""
-        },
-        {
-          "word": "6A",
-          "guess": "CENTURION"
+          "word": "5D",
+          "guess": "KOHLI"
         },
         {
           "word": "7A",
-          "guess": "LATTE"
+          "guess": "CUBA"
+        },
+        {
+          "word": "1A",
+          "guess": "CENTURION"
+        },
+        {
+          "word": "3A",
+          "guess": "MANDALAM"
+        },
+        {
+          "word": "6A",
+          "guess": "KARTIK"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     }
   ]
 }

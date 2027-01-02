@@ -8,7 +8,7 @@
     "R#####A#M",
     "Y##MUMBAI",
     "P#####L#L",
-    "T##PUNE#A",
+    "TARIQUE#A",
     "O#######N",
     "SONAMARG#"
   ],
@@ -101,13 +101,13 @@
       "id": "6A",
       "direction": "across",
       "row": 7,
-      "col": 4,
-      "answer": "PUNE",
-      "clue": "Maharashtra city that recently hosted a blazing half-century knock by a young batting star",
-      "topic": "sports",
+      "col": 1,
+      "answer": "TARIQUE",
+      "clue": "Prime minister who criticized a deposed leader's return attempt",
+      "topic": "current_affairs",
       "source": {
-        "title": "What goes on in Vaibhav Sooryavanshi’s head before facing first ball?",
-        "url": "https://indianexpress.com/article/sports/cricket/inside-vaibhav-sooryavanshi-head-facing-first-ball-india-crowd-feeling-11025409/",
+        "title": "Tarique Rahman slams Sheikh Hasina return bid; India flags ‘gun-wielding miscreants’ at Bangladesh border",
+        "url": "https://indianexpress.com/article/world/bangladesh-pm-tarique-rahman-india-sheikh-hasina-border-bid-dinesh-trivedi-summoned-11026014/",
         "published_date": "2026-12-29"
       }
     },
@@ -131,20 +131,20 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "1A",
-          "guess": "PRANAVVEN"
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "3A",
+          "guess": "CIRCUIT"
+        },
+        {
+          "word": "3D",
+          "guess": "CRYPTOS"
         },
         {
           "word": "2D",
           "guess": "HARMILAN"
-        },
-        {
-          "word": "3A",
-          "guess": "FIDESET"
-        },
-        {
-          "word": "4D",
-          "guess": "TABLE"
         },
         {
           "word": "5A",
@@ -152,19 +152,19 @@
         },
         {
           "word": "6A",
-          "guess": "PUNE"
+          "guess": "TARIQUE"
         },
         {
           "word": "7A",
           "guess": "SRINAGAR"
         },
         {
-          "word": "3D",
-          "guess": "BITCOIN"
+          "word": "1A",
+          "guess": "VENKATESH"
         }
       ],
       "gave_up": false,
-      "words_solved": 4
+      "words_solved": 7
     },
     {
       "persona": "entertainment_fan",
@@ -174,20 +174,24 @@
           "guess": "VENKATESH"
         },
         {
-          "word": "3A",
-          "guess": "CIRCUIT"
+          "word": "2D",
+          "guess": "HARMILAN"
         },
         {
-          "word": "4D",
-          "guess": "TABLE"
+          "word": "3A",
+          "guess": "CIRCUIT"
         },
         {
           "word": "3D",
           "guess": "CRYPTOS"
         },
         {
-          "word": "2D",
-          "guess": "HARMILAN"
+          "word": "4D",
+          "guess": "TABLE"
+        },
+        {
+          "word": "7A",
+          "guess": "SRINAGAR"
         },
         {
           "word": "5A",
@@ -195,15 +199,11 @@
         },
         {
           "word": "6A",
-          "guess": "PUNE"
-        },
-        {
-          "word": "7A",
-          "guess": "SRINAGAR"
+          "guess": ""
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 6
     },
     {
       "persona": "current_affairs_fan",
@@ -213,36 +213,36 @@
           "guess": "VENKATESH"
         },
         {
-          "word": "3D",
-          "guess": "CRYPTOS"
+          "word": "2D",
+          "guess": "HARMILAN"
         },
         {
           "word": "3A",
           "guess": "CIRCUIT"
         },
         {
+          "word": "3D",
+          "guess": "CRYPTOS"
+        },
+        {
           "word": "4D",
           "guess": "TABLE"
         },
         {
-          "word": "2D",
-          "guess": "HARMILAN"
+          "word": "7A",
+          "guess": "SONAMARG"
         },
         {
           "word": "5A",
-          "guess": ""
+          "guess": "MUMBAI"
         },
         {
           "word": "6A",
-          "guess": ""
-        },
-        {
-          "word": "7A",
-          "guess": "SRINAGAR"
+          "guess": "TARIQUE"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     }
   ]
 }

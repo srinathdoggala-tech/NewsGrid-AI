@@ -131,8 +131,8 @@
       "persona": "sports_fan",
       "attempts": [
         {
-          "word": "4D",
-          "guess": "BACHCHAN"
+          "word": "1A",
+          "guess": "MAAERI"
         },
         {
           "word": "2D",
@@ -141,45 +141,49 @@
         {
           "word": "3D",
           "guess": "HINTON"
+        },
+        {
+          "word": "4D",
+          "guess": "BACHCHAN"
+        },
+        {
+          "word": "6D",
+          "guess": "APOORVA"
         },
         {
           "word": "7A",
           "guess": "TILAK"
         },
         {
-          "word": "1A",
-          "guess": ""
-        },
-        {
           "word": "5A",
-          "guess": ""
+          "guess": "SURYAJITA"
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "TRUSTS"
         }
       ],
-      "gave_up": true,
-      "words_solved": 4
+      "gave_up": false,
+      "words_solved": 6
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "HINTON"
+          "word": "1A",
+          "guess": "SONEYA"
         },
         {
           "word": "2D",
           "guess": "ABRAHAM"
         },
         {
-          "word": "4D",
-          "guess": "BACHCHAN"
+          "word": "3D",
+          "guess": "HINTON"
         },
         {
-          "word": "1A",
-          "guess": ""
+          "word": "4D",
+          "guess": "BACHCHAN"
         },
         {
           "word": "6D",
@@ -195,7 +199,7 @@
         },
         {
           "word": "5D",
-          "guess": ""
+          "guess": "JAYAKU"
         }
       ],
       "gave_up": false,
@@ -205,40 +209,40 @@
       "persona": "current_affairs_fan",
       "attempts": [
         {
-          "word": "3D",
-          "guess": "HINTON"
+          "word": "1A",
+          "guess": "MAAERI"
         },
         {
           "word": "2D",
           "guess": "ABRAHAM"
         },
         {
-          "word": "5D",
-          "guess": "KALOTI"
+          "word": "3D",
+          "guess": "HINTON"
         },
         {
           "word": "4D",
-          "guess": ""
+          "guess": "BACHCHAN"
         },
         {
           "word": "5A",
-          "guess": "KARVARIYA"
+          "guess": "KARWARIYA"
         },
         {
-          "word": "7A",
-          "guess": "TILAK"
+          "word": "5D",
+          "guess": "KALOTI"
         },
         {
           "word": "6D",
           "guess": "APOORVA"
         },
         {
-          "word": "1A",
-          "guess": "ORANGA"
+          "word": "7A",
+          "guess": "TILAK"
         }
       ],
       "gave_up": false,
-      "words_solved": 5
+      "words_solved": 8
     }
   ]
 }

@@ -2,92 +2,92 @@
   "puzzle_id": "sword-6",
   "news_date": "2027-01-01",
   "grid": [
-    "##N#V#O#D",
-    "#VIDARBHA",
-    "##E#R#S#P",
-    "M#M#N#E#R",
-    "ADANI#S#A",
-    "H#N#S#S#M",
-    "A#N#H#I##",
-    "######V##",
-    "##TRIBE##"
+    "########S",
+    "#STOKES#H",
+    "###D####A",
+    "##JIOSTAR",
+    "#M#Y##I#M",
+    "DAMAN#R#A",
+    "#H#N##K##",
+    "#A####E##",
+    "##JORDY##"
   ],
   "words": [
     {
       "id": "1D",
       "direction": "down",
       "row": 1,
-      "col": 3,
-      "answer": "NIEMANN",
-      "clue": "American Grandmaster involved in a swearing complaint with Carlsen",
+      "col": 9,
+      "answer": "SHARMA",
+      "clue": "Veteran opener returning to Eden Gardens for his milestone match",
       "topic": "sports",
       "source": {
-        "title": "Carlsen hits back at Hans Niemann’s swearing complaint: ‘Arbiter didn’t think it was anything’",
-        "url": "https://indianexpress.com/article/sports/chess/magnus-carlsen-reply-hans-niemann-swearing-complaint-world-blitz-11029871/",
+        "title": "Rohit Sharma returns to Eden Gardens to complete a love story",
+        "url": "https://indianexpress.com/article/sports/cricket/rohit-sharma-300th-odi-eden-gardens-india-vs-zimbabwe-2027-world-cup-11029734/",
         "published_date": "2027-01-01"
       }
     },
     {
-      "id": "2D",
-      "direction": "down",
-      "row": 1,
-      "col": 5,
-      "answer": "VARNISH",
-      "clue": "Protective glossy coating applied to banknotes to resist moisture",
-      "topic": "current_affairs",
+      "id": "2A",
+      "direction": "across",
+      "row": 2,
+      "col": 2,
+      "answer": "STOKES",
+      "clue": "England all-rounder speaking on the 'That's Not Cricket' podcast",
+      "topic": "sports",
       "source": {
-        "title": "RBI to upgrade Rs 10, Rs 20 and Rs 100 notes with new security, durability features",
-        "url": "https://indianexpress.com/article/india/rbi-new-features-rs-10-rs-20-rs-100-notes-11029921/",
+        "title": "‘To pull them away from IPL…’: Why Ben Stokes doesn’t mind PSL’s ‘poach’ approach",
+        "url": "https://indianexpress.com/article/sports/cricket/ben-stokes-backs-psl-overseas-player-salaries-compete-with-ipl-11029428/",
         "published_date": "2027-01-01"
       }
     },
     {
       "id": "3D",
       "direction": "down",
-      "row": 1,
-      "col": 7,
-      "answer": "OBSESSIVE",
-      "clue": "Characterizing Jack's relentless pursuit in the show",
-      "topic": "entertainment",
-      "source": {
-        "title": "‘12 12 12’ series review: Anthony Mackie hunts Jamie Dornan in convoluted heist thriller",
-        "url": "https://www.thehindu.com/entertainment/movies/12-12-12-series-review/article71879980.ece",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "4D",
-      "direction": "down",
-      "row": 1,
-      "col": 9,
-      "answer": "DAPRAM",
-      "clue": "First word in Madhu C Narayanan's second feature film title",
-      "topic": "entertainment",
-      "source": {
-        "title": "A trumpet, a spotlight, and an ID badge: what is Naslen up to in Dapram Brocode?",
-        "url": "https://indianexpress.com/article/entertainment/malayalam/dapram-brocode-first-look-kumbalangi-nights-fame-madhu-narayanan-naslen-11029865/",
-        "published_date": "2027-01-01"
-      }
-    },
-    {
-      "id": "5A",
-      "direction": "across",
       "row": 2,
-      "col": 2,
-      "answer": "VIDARBHA",
-      "clue": "Defending champion team topping Group A in the Hazare Trophy",
+      "col": 4,
+      "answer": "ODIYAN",
+      "clue": "Dharma Productions' debut Malayalam film venture",
+      "topic": "entertainment",
+      "source": {
+        "title": "Manju Warrier and a towering elephant: Odiyan’s first look hides more than it shows",
+        "url": "https://indianexpress.com/article/entertainment/malayalam/prithviraj-and-manju-warrier-film-odiyan-first-look-hides-more-than-it-shows-11029616/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "4A",
+      "direction": "across",
+      "row": 4,
+      "col": 3,
+      "answer": "JIOSTAR",
+      "clue": "Broadcaster listed alongside Sony and Zee on the committee",
       "topic": "sports",
       "source": {
-        "title": "Hazare Trophy: Powerhouses run into giant-killers in last eight",
-        "url": "https://www.thehindu.com/sport/powerhouses-run-into-giant-killers-in-last-eight/article71881320.ece",
+        "title": "Sports Ministry invites IPL stakeholders for meeting",
+        "url": "https://indianexpress.com/article/sports/sports-ministry-ipl-stakeholders-meeting-sustainability-mandaviya-11029951/",
+        "published_date": "2027-01-01"
+      }
+    },
+    {
+      "id": "5D",
+      "direction": "down",
+      "row": 4,
+      "col": 7,
+      "answer": "TIRKEY",
+      "clue": "Predecessor to the newly elected hockey association president",
+      "topic": "sports",
+      "source": {
+        "title": "Interview: Hockey India chief on selection calls, domestic game & widening talent pool",
+        "url": "https://indianexpress.com/article/sports/hockey/rp-singh-selection-domestic-game-talent-pool-interview-11029924/",
         "published_date": "2027-01-01"
       }
     },
     {
       "id": "6D",
       "direction": "down",
-      "row": 4,
-      "col": 1,
+      "row": 5,
+      "col": 2,
       "answer": "MAHA",
       "clue": "First word of Allani Sreedhar's docudrama title",
       "topic": "entertainment",
@@ -100,14 +100,14 @@
     {
       "id": "7A",
       "direction": "across",
-      "row": 5,
+      "row": 6,
       "col": 1,
-      "answer": "ADANI",
-      "clue": "Corporate group announcing a massive $100 billion AI infrastructure investment",
+      "answer": "DAMAN",
+      "clue": "Union Territory whose MP offered free beds on New Year's Eve",
       "topic": "current_affairs",
       "source": {
-        "title": "Adani Group bets $100 billion on AI data centres, energy and manufacturing",
-        "url": "https://www.thehindu.com/business/adani-group-bets-100-billion-on-ai-data-centres-energy-and-manufacturing/article71881345.ece",
+        "title": "No hotel rooms? Daman MP offers revellers beds on New Year’s Eve to avoid Gujarat cops",
+        "url": "https://indianexpress.com/article/political-pulse/daman-mp-umeshbhai-patel-hosts-327-new-year-revellers-overnight-to-shield-them-from-gujarat-prohibition-arrests-and-curb-drunk-driving-11029841/",
         "published_date": "2027-01-01"
       }
     },
@@ -116,12 +116,12 @@
       "direction": "across",
       "row": 9,
       "col": 3,
-      "answer": "TRIBE",
-      "clue": "Batsman who underwent emergency surgery right before Christmas",
-      "topic": "sports",
+      "answer": "JORDY",
+      "clue": "Salman's manager who shared a picture on Instagram",
+      "topic": "entertainment",
       "source": {
-        "title": "How a Christmas eve surgery saved England batter Asa Tribe from losing his eyesight",
-        "url": "https://indianexpress.com/article/sports/cricket/asa-tribe-eye-surgery-saved-eyesight-england-south-africa-test-11029698/",
+        "title": "Salman Khan’s photo with bruised eye sparks concern among fans",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/salman-khans-photo-with-bruised-eye-sparks-concern-among-fans-11029934/",
         "published_date": "2027-01-01"
       }
     }
@@ -132,74 +132,74 @@
       "attempts": [
         {
           "word": "1D",
-          "guess": "NIEMANN"
+          "guess": "SHARMA"
+        },
+        {
+          "word": "2A",
+          "guess": "STOKES"
+        },
+        {
+          "word": "4A",
+          "guess": "JIOSTAR"
+        },
+        {
+          "word": "5D",
+          "guess": "TIRKEY"
         },
         {
           "word": "7A",
-          "guess": "ADANI"
-        },
-        {
-          "word": "8A",
-          "guess": "TRIBE"
-        },
-        {
-          "word": "4D",
-          "guess": "DAPRAM"
-        },
-        {
-          "word": "2D",
-          "guess": "VARNISH"
+          "guess": "DAMAN"
         },
         {
           "word": "3D",
           "guess": ""
         },
         {
-          "word": "5A",
-          "guess": "VIDARBHA"
+          "word": "6D",
+          "guess": "DADA"
         },
         {
-          "word": "6D",
-          "guess": "MAHA"
+          "word": "8A",
+          "guess": "JOLLY"
         }
       ],
-      "gave_up": false,
-      "words_solved": 7
+      "gave_up": true,
+      "words_solved": 5
     },
     {
       "persona": "entertainment_fan",
       "attempts": [
         {
-          "word": "8A",
-          "guess": "TRIBE"
-        },
-        {
-          "word": "7A",
-          "guess": "ADANI"
-        },
-        {
           "word": "1D",
-          "guess": "NIEMANN"
+          "guess": "SHARMA"
         },
         {
-          "word": "2D",
-          "guess": ""
+          "word": "2A",
+          "guess": "STOKES"
         },
         {
           "word": "3D",
-          "guess": ""
+          "guess": "ODIYAN"
         },
         {
-          "word": "4D",
-          "guess": "DAPRAM"
+          "word": "7A",
+          "guess": "DAMAN"
         },
         {
-          "word": "5A",
-          "guess": ""
+          "word": "8A",
+          "guess": "JORDY"
+        },
+        {
+          "word": "4A",
+          "guess": "DISNEYR"
+        },
+        {
+          "word": "5D",
+          "guess": "DILIPY"
         },
         {
           "word": "6D",
-          "guess": "MAHA"
+          "guess": "DAPA"
         }
       ],
       "gave_up": false,
@@ -210,39 +210,39 @@
       "attempts": [
         {
           "word": "1D",
-          "guess": "NIEMANN"
+          "guess": "SHARMA"
         },
         {
-          "word": "2D",
-          "guess": "VARNISH"
+          "word": "2A",
+          "guess": "STOKES"
         },
         {
           "word": "7A",
-          "guess": "ADANI"
+          "guess": "DAMAN"
         },
         {
           "word": "8A",
-          "guess": "TRIBE"
-        },
-        {
-          "word": "5A",
-          "guess": "VIDARBHA"
+          "guess": "IULIA"
         },
         {
           "word": "3D",
           "guess": ""
         },
         {
-          "word": "4D",
-          "guess": "DAPRAM"
+          "word": "4A",
+          "guess": ""
+        },
+        {
+          "word": "5D",
+          "guess": "TIRKEY"
         },
         {
           "word": "6D",
-          "guess": "MAHA"
+          "guess": "DATA"
         }
       ],
       "gave_up": false,
-      "words_solved": 7
+      "words_solved": 4
     }
   ]
 }

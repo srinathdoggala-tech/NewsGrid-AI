@@ -71,11 +71,11 @@
           <div class="stage-figures" aria-label="Verified run summary">
             <div class="stat-item">
               <div class="stat-val stat-val--accent" id="hero-off-target">1.83</div>
-              <div class="stat-label" id="hero-off-target-label">Words-only off-target (base 2.50)</div>
+              <div class="stat-label" id="hero-off-target-label">Full 11-feat off-target (base 2.50)</div>
             </div>
             <div class="stat-item">
-              <div class="stat-val" id="hero-brier">0.146</div>
-              <div class="stat-label" id="hero-brier-label">OOD Brier (BSS +27.8%)</div>
+              <div class="stat-val" id="hero-brier">0.155</div>
+              <div class="stat-label" id="hero-brier-label">Held-out Brier (BSS +22.9%)</div>
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-violations">0 / 0</div>
@@ -83,22 +83,22 @@
             </div>
             <div class="stat-item">
               <div class="stat-val" id="hero-pass">43 / 43</div>
-              <div class="stat-label" id="hero-pass-label">Loaded puzzles pass (57 on disk)</div>
+              <div class="stat-label" id="hero-pass-label">Loaded puzzles pass (80 on disk)</div>
             </div>
           </div>
         </div>
 
         <figure class="plate" aria-label="Interactive isometric crossword grid of final-3 (sfinal-6)">
           <div class="plate-head">
-            <span class="plate-name">final-3, 01 Jan 2027 (4 / 6 / 4)</span>
+            <span class="plate-name">final-3, 01 Jan 2027 (6 / 6 / 3)</span>
             <output class="plate-read" id="hl-read" aria-live="polite">rest</output>
           </div>
           <div class="hairline-host" id="hl-stage"></div>
           <div class="lens-bar" role="group" aria-label="Persona solve lens">
             <button class="chip-btn" type="button" data-lens="rest" aria-pressed="true">Rest</button>
-            <button class="chip-btn" type="button" data-lens="sports_fan" aria-pressed="false">Sports (4/8)</button>
+            <button class="chip-btn" type="button" data-lens="sports_fan" aria-pressed="false">Sports (6/8)</button>
             <button class="chip-btn" type="button" data-lens="entertainment_fan" aria-pressed="false">Ent. (6/8)</button>
-            <button class="chip-btn" type="button" data-lens="current_affairs_fan" aria-pressed="false">CA (4/8)</button>
+            <button class="chip-btn" type="button" data-lens="current_affairs_fan" aria-pressed="false">CA (3/8)</button>
           </div>
           <figcaption class="plate-controls">
             <span class="plate-caption">Hover a tile to lift its run, press a crossing to flip, or apply a persona lens.</span>
@@ -188,7 +188,7 @@
                     </tbody>
                   </table>
                 </div>
-                <p class="caption note-after" id="audit-note">Zero active crossing, length, or repeat errors. Two partial place nouns remain disclosed in the report (CAPE, ANGELES).</p>
+                <p class="caption note-after" id="audit-note">Zero active crossing, length, repeat, generic, partial-noun, or taste violations across all 23 active dual-model puzzles.</p>
               </article>
             </div>
 
@@ -320,9 +320,10 @@
               <div class="chart-frame" id="chart-feature-stability"></div>
               <div class="chart-readout" id="readout-stability" aria-live="polite">Hover any bar for exact MAP weight in both runs.</div>
               <div class="chart-legend">
-                <span class="legend-item"><span class="swatch swatch-first"></span>Run 1 (Dec 25 to 29, n = 119)</span>
-                <span class="legend-item"><span class="swatch swatch-stable"></span>Run 2 stable sign (Dec 22 to 26, n = 120)</span>
-                <span class="legend-item"><span class="swatch swatch-tier"></span>Run 2 flipped sign</span>
+                <span class="legend-item"><span class="swatch swatch-first"></span>v1 archived (n = 119, 9 features)</span>
+                <span class="legend-item"><span class="swatch swatch-stable"></span>v3 stable sign (n = 120)</span>
+                <span class="legend-item"><span class="swatch swatch-tier"></span>v3 flipped sign</span>
+                <span class="legend-item"><span class="swatch swatch-learned"></span>v3 new feature (hl_solvable, zipf_in)</span>
               </div>
             </article>
 
