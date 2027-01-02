@@ -21,6 +21,7 @@
     ablation: null,
     surrogateEval: null,
     surrogateV1Eval: null,
+    zipfTable: null,
     strategy0: null,
     strategiesByRound: [],
     comparisons: [],
@@ -40,6 +41,7 @@
       limits: { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 },
       access: "recorded",
       weightsMode: "run2",
+      attrPersona: "mean",
       tierOverrides: {},
     },
     cmdItems: [],
@@ -141,13 +143,17 @@
   /* ── Hairline Persona Solve Lenses ─────────────────────────── */
   function bindLenses() {
     const buttons = document.querySelectorAll("[data-lens]");
+    const setActiveBtn = (lens) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lens || "rest") === lens)));
+    };
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const lens = btn.dataset.lens || "rest";
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        setActiveBtn(lens);
         window.hairline?.figure?.setPersonaLens?.(lens);
       });
     });
+    $("hl-stage")?.addEventListener("newsgrid:lens-reset", () => setActiveBtn("rest"));
   }
 
   /* ── Tabs & URL hash state ─────────────────────────────────── */
@@ -775,10 +781,21 @@
     return words.includes(String(answer || "").toLowerCase());
   }
 
+  function getSandboxFeatureNames() {
+    if (app.sandbox.weightsMode === "run1" && app.surrogateV1Eval?.feature_names?.length) {
+      return app.surrogateV1Eval.feature_names;
+    }
+    return app.surrogateEval?.feature_names || [
+      "bias", "own_topic", "in_reading_set", "in_any_headline",
+      "tier2", "tier3", "length_scaled", "revealed_fraction", "clue_headline_overlap",
+    ];
+  }
+
   function getSandboxWeights() {
-    if (app.sandbox.weightsMode === "zero") return new Array(9).fill(0);
+    const fnames = getSandboxFeatureNames();
+    if (app.sandbox.weightsMode === "zero") return new Array(fnames.length).fill(0);
     if (app.sandbox.weightsMode === "run1" && app.surrogateV1Eval?.final_w_map) return app.surrogateV1Eval.final_w_map;
-    return app.surrogateEval?.final_w_map || new Array(9).fill(0);
+    return app.surrogateEval?.final_w_map || new Array(fnames.length).fill(0);
   }
 
   function getRecordedTiers(puzzleId) {
@@ -786,6 +803,13 @@
     if (!m) return {};
     const idx = Number(m[1]) - 1;
     return app.surrogateEval?.final_days_detail?.[idx]?.tiers_surrogate || {};
+  }
+
+  function getRecordedHlSolvable(puzzleId) {
+    const m = /^(sfinal|sword|sbase)-(\d+)$/.exec(puzzleId);
+    if (!m) return {};
+    const row = app.surrogateEval?.final_days_detail?.[Number(m[2]) - 1];
+    return row?.[`hl_solvable_${m[1]}`] || {};
   }
 
   function computeWordCrossings(words) {
@@ -822,29 +846,39 @@
     return { revByMask, crossCount };
   }
 
-  function buildFeatureVec(persona, w, allHeadlines, tier, revealedFrac) {
-    const ownTopic = w.topic === persona.topic ? 1 : 0;
+  function buildFeatureVec(persona, w, hlTokens, tier, revealedFrac, hlSolvable, fnames) {
+    if (window.NewsGridDP?.extractFeatures) {
+      return window.NewsGridDP.extractFeatures(
+        persona.key, w, tier, revealedFrac, hlTokens, hlSolvable, app.zipfTable, app.sandbox.access, fnames
+      );
+    }
+    const ownRaw = w.topic === persona.topic ? 1 : 0;
+    const ownTopic = app.sandbox.access === "all_headlines" ? 0 : (app.sandbox.access === "all_full" ? 1 : ownRaw);
     const headline = w.source?.title || "";
     const inOwnHl = hasWholeWord(headline, w.answer);
-    const inAnyHl = inOwnHl || allHeadlines.some((h) => hasWholeWord(h, w.answer));
-    let inReadingSet = (ownTopic || inAnyHl) ? 1 : 0;
-    if (app.sandbox.access === "all_headlines") inReadingSet = inAnyHl ? 1 : 0;
-    if (app.sandbox.access === "all_full") inReadingSet = 1;
-    return [
-      1,
-      ownTopic,
-      inReadingSet,
-      inAnyHl ? 1 : 0,
-      tier === 2 ? 1 : 0,
-      tier === 3 ? 1 : 0,
-      (w.answer.length - 6) / 3,
-      Math.max(0, Math.min(1, revealedFrac)),
-      jaccard(w.clue, headline),
-    ];
+    const inAnyHl = inOwnHl || hlTokens.has(String(w.answer || "").toLowerCase());
+    const inReadingSet = (ownTopic || inAnyHl) ? 1 : 0;
+    const map = {
+      bias: 1,
+      own_topic: ownTopic,
+      in_reading_set: inReadingSet,
+      in_any_headline: inAnyHl ? 1 : 0,
+      tier2: tier === 2 ? 1 : 0,
+      tier3: tier === 3 ? 1 : 0,
+      length_scaled: (w.answer.length - 6) / 3,
+      revealed_fraction: Math.max(0, Math.min(1, revealedFrac)),
+      clue_headline_overlap: jaccard(w.clue, headline),
+      hl_solvable: Math.max(0, Math.min(1, Number(hlSolvable || 0))),
+      zipf_in: 0,
+    };
+    return fnames.map((n) => (n in map ? map[n] : 0));
   }
 
-  function orderWords(words, persona, crossCount, mode) {
+  function orderWords(words, persona, crossCount, mode, baseP) {
     const idxs = words.map((_, i) => i);
+    if (mode === "confidence") {
+      return idxs.sort((a, b) => (baseP?.[b] ?? 0) - (baseP?.[a] ?? 0));
+    }
     if (mode === "clue_id_order") {
       return idxs.sort((a, b) => parseInt(words[a].id, 10) - parseInt(words[b].id, 10) || words[a].direction.localeCompare(words[b].direction));
     }
@@ -860,70 +894,87 @@
   }
 
   /* Exact 256-state bitmask DP (mask ∈ [0..255], missStreak ∈ [0..missLimit]).
-     Static features are precomputed once per word so each run is <1ms. */
-  function solveExactDP(words, persona, wVec, missLimit, tiers, revByMask, crossCount, orderMode, disabledIdx = -1) {
-    const allHeadlines = words.map((w) => w.source?.title || "");
-    const order = orderWords(words, persona, crossCount, orderMode);
+     Supports arbitrary feature length (9 or 11 features) and avg3 order averaging. */
+  function solveExactDP(words, persona, wVec, fnames, missLimit, tiers, hlTokens, hlSolvableMap, revByMask, crossCount, orderMode, disabledIdx = -1) {
     const nStates = 256;
     const stride = missLimit + 1;
+    const revIdx = fnames.indexOf("revealed_fraction");
+    const wRev = revIdx >= 0 ? (wVec[revIdx] || 0) : 0;
     const zBase = new Float64Array(words.length);
-    const wRev = wVec[7];
+    const baseP = new Float64Array(words.length);
     for (let wi = 0; wi < words.length; wi++) {
       const w = words[wi];
-      const x0 = buildFeatureVec(persona, w, allHeadlines, tiers[w.id] || 1, 0);
+      const x0 = buildFeatureVec(persona, w, hlTokens, tiers[w.id] || 1, 0, hlSolvableMap[w.id] || 0, fnames);
       let zb = 0;
-      for (let k = 0; k < 9; k++) if (k !== 7) zb += wVec[k] * x0[k];
+      for (let k = 0; k < fnames.length; k++) if (k !== revIdx) zb += (wVec[k] || 0) * x0[k];
       zBase[wi] = zb;
+      baseP[wi] = sigmoid(zb);
     }
-    let cur = new Float64Array(nStates * stride);
-    let nxt = new Float64Array(nStates * stride);
-    cur[0] = 1.0;
 
-    for (let step = 0; step < order.length; step++) {
-      const wi = order[step];
-      const bit = 1 << wi;
-      const zb = zBase[wi];
-      const revs = revByMask[wi];
-      const clearMask = disabledIdx >= 0 ? ~(1 << disabledIdx) : 255;
-      nxt.fill(0);
-      for (let mask = 0; mask < nStates; mask++) {
-        const pSolve = sigmoid(zb + wRev * revs[mask & clearMask]);
-        const pMiss = 1 - pSolve;
-        const base = mask * stride;
-        const hitBase = (mask | bit) * stride;
-        for (let s = 0; s < stride; s++) {
-          const prob = cur[base + s];
-          if (prob === 0) continue;
-          if (s === missLimit) {
-            nxt[base + s] += prob;
-          } else {
-            nxt[hitBase] += prob * pSolve;
-            nxt[base + s + 1] += prob * pMiss;
+    const modes = orderMode === "avg3" ? ["confidence", "own_topic_first", "clue_id_order"] : [orderMode];
+    const avgDist = new Float64Array(9);
+    let avgGaveUp = 0, avgSolved = 0;
+    const clearMask = disabledIdx >= 0 ? ~(1 << disabledIdx) : 255;
+
+    for (const mode of modes) {
+      const order = orderWords(words, persona, crossCount, mode, baseP);
+      let cur = new Float64Array(nStates * stride);
+      let nxt = new Float64Array(nStates * stride);
+      cur[0] = 1.0;
+
+      for (let step = 0; step < order.length; step++) {
+        const wi = order[step];
+        const bit = 1 << wi;
+        const zb = zBase[wi];
+        const revs = revByMask[wi];
+        nxt.fill(0);
+        for (let mask = 0; mask < nStates; mask++) {
+          const pSolve = sigmoid(zb + wRev * revs[mask & clearMask]);
+          const pMiss = 1 - pSolve;
+          const base = mask * stride;
+          const hitBase = (mask | bit) * stride;
+          for (let s = 0; s < stride; s++) {
+            const prob = cur[base + s];
+            if (prob === 0) continue;
+            if (s === missLimit) {
+              nxt[base + s] += prob;
+            } else {
+              nxt[hitBase] += prob * pSolve;
+              nxt[base + s + 1] += prob * pMiss;
+            }
           }
         }
+        const tmp = cur;
+        cur = nxt;
+        nxt = tmp;
       }
-      const tmp = cur;
-      cur = nxt;
-      nxt = tmp;
-    }
 
-    const dist = new Float64Array(9);
-    let gaveUp = 0;
-    let expSolved = 0;
-    for (let mask = 0; mask < nStates; mask++) {
-      let pop = 0;
-      for (let m = mask; m; m &= m - 1) pop++;
-      const base = mask * stride;
-      for (let s = 0; s < stride; s++) {
-        const prob = cur[base + s];
-        if (!prob) continue;
-        dist[pop] += prob;
-        expSolved += pop * prob;
-        if (s === missLimit) gaveUp += prob;
+      for (let mask = 0; mask < nStates; mask++) {
+        let pop = 0;
+        for (let m = mask; m; m &= m - 1) pop++;
+        const base = mask * stride;
+        for (let s = 0; s < stride; s++) {
+          const prob = cur[base + s];
+          if (!prob) continue;
+          avgDist[pop] += prob / modes.length;
+          avgSolved += (pop * prob) / modes.length;
+          if (s === missLimit) avgGaveUp += prob / modes.length;
+        }
       }
     }
-    const inBand = dist[5] + dist[6];
-    return { dist: Array.from(dist), inBand, expSolved, gaveUp };
+    const inBand = avgDist[5] + avgDist[6];
+    let expOff = 0;
+    for (let k = 0; k <= 8; k++) expOff += Math.max(LOW - k, k - HIGH, 0) * avgDist[k];
+    return { dist: Array.from(avgDist), inBand, expSolved: avgSolved, expOff, gaveUp: avgGaveUp };
+  }
+
+  function buildHlTokens(words) {
+    const out = new Set();
+    for (const w of words) {
+      const toks = String(w.source?.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/);
+      for (const tok of toks) if (tok) out.add(tok);
+    }
+    return out;
   }
 
   function renderSandboxInit() {
@@ -943,6 +994,28 @@
     });
     $("sb-order")?.addEventListener("change", (e) => { app.sandbox.order = e.target.value; renderSandbox(); });
     $("sb-weights-mode")?.addEventListener("change", (e) => { app.sandbox.weightsMode = e.target.value; renderSandbox(); });
+    $("sb-attr-persona")?.addEventListener("change", (e) => { app.sandbox.attrPersona = e.target.value; renderSandbox(); });
+    const syncPresetBtns = (activeKey) => {
+      document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === activeKey)));
+    };
+    const PRESETS = {
+      brief: { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 },
+      strict: { sports_fan: 2, entertainment_fan: 2, current_affairs_fan: 2 },
+      casual: { sports_fan: 5, entertainment_fan: 5, current_affairs_fan: 5 },
+    };
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        const lim = PRESETS[key];
+        if (!lim) return;
+        app.sandbox.limits = { ...lim };
+        if ($("sb-lim-sports")) { $("sb-lim-sports").value = String(lim.sports_fan); $("sb-lim-sports-val").textContent = String(lim.sports_fan); }
+        if ($("sb-lim-ent")) { $("sb-lim-ent").value = String(lim.entertainment_fan); $("sb-lim-ent-val").textContent = String(lim.entertainment_fan); }
+        if ($("sb-lim-ca")) { $("sb-lim-ca").value = String(lim.current_affairs_fan); $("sb-lim-ca-val").textContent = String(lim.current_affairs_fan); }
+        syncPresetBtns(key);
+        renderSandbox();
+      });
+    });
     [
       ["sb-lim-sports", "sb-lim-sports-val", "sports_fan"],
       ["sb-lim-ent", "sb-lim-ent-val", "entertainment_fan"],
@@ -952,8 +1025,45 @@
         const v = Number(e.target.value);
         app.sandbox.limits[key] = v;
         if ($(lblId)) $(lblId).textContent = String(v);
+        const match = Object.keys(PRESETS).find((pk) =>
+          PRESETS[pk].sports_fan === app.sandbox.limits.sports_fan &&
+          PRESETS[pk].entertainment_fan === app.sandbox.limits.entertainment_fan &&
+          PRESETS[pk].current_affairs_fan === app.sandbox.limits.current_affairs_fan
+        ) || "";
+        syncPresetBtns(match);
         renderSandbox();
       });
+    });
+    $("btn-sb-optimize")?.addEventListener("click", () => {
+      const rec = app.puzzleMap.get(app.sandbox.puzzleId);
+      if (!rec) return;
+      const p = rec.puzzle;
+      const wVec = getSandboxWeights();
+      const fnames = getSandboxFeatureNames();
+      const hlTokens = buildHlTokens(p.words);
+      const hlSolvableMap = getRecordedHlSolvable(p.puzzle_id);
+      const { revByMask, crossCount } = computeWordCrossings(p.words);
+      const orders = ["own_topic_first", "confidence", "max_crossing_first", "clue_id_order"];
+      let best = null;
+      for (const ord of orders) {
+        for (const t of [1, 2, 3]) {
+          const tiers = {};
+          for (const w of p.words) tiers[w.id] = t;
+          const score = PERSONAS.reduce((acc, persona) => {
+            const r = solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, ord);
+            return acc + (r.inBand - 0.25 * r.expOff - 0.05 * r.gaveUp) / 3;
+          }, 0);
+          if (!best || score > best.score) best = { ord, t, score };
+        }
+      }
+      if (best) {
+        app.sandbox.order = best.ord;
+        app.sandbox.tierOverrides = {};
+        for (const w of p.words) app.sandbox.tierOverrides[w.id] = best.t;
+        if ($("sb-order")) $("sb-order").value = best.ord;
+        renderSandbox();
+        toast(`Applied best uniform preset: ${best.ord.replace(/_/g, " ")}, all T${best.t}`);
+      }
     });
     document.querySelectorAll("[data-access]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -975,12 +1085,15 @@
       app.sandbox.limits = { ...LIMIT };
       app.sandbox.access = "recorded";
       app.sandbox.weightsMode = "run2";
+      app.sandbox.attrPersona = "mean";
       app.sandbox.tierOverrides = {};
       if ($("sb-order")) $("sb-order").value = "own_topic_first";
       if ($("sb-weights-mode")) $("sb-weights-mode").value = "run2";
+      if ($("sb-attr-persona")) $("sb-attr-persona").value = "mean";
       if ($("sb-lim-sports")) { $("sb-lim-sports").value = "3"; $("sb-lim-sports-val").textContent = "3"; }
       if ($("sb-lim-ent")) { $("sb-lim-ent").value = "4"; $("sb-lim-ent-val").textContent = "4"; }
       if ($("sb-lim-ca")) { $("sb-lim-ca").value = "6"; $("sb-lim-ca-val").textContent = "6"; }
+      syncPresetBtns("brief");
       document.querySelectorAll("[data-access]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.access === "recorded")));
       renderSandbox();
       toast("Reset calibration lab to recorded parameters");
@@ -997,6 +1110,7 @@
     const p = rec.puzzle;
     if ($("sb-date-label")) $("sb-date-label").textContent = p.news_date;
     const t0 = performance.now();
+    const fnames = getSandboxFeatureNames();
     const wVec = getSandboxWeights();
     const baseTiers = getRecordedTiers(p.puzzle_id);
     const tiers = {};
@@ -1004,13 +1118,21 @@
       tiers[w.id] = app.sandbox.tierOverrides[w.id] ?? baseTiers[w.id] ?? 1;
     }
     const { revByMask, crossCount } = computeWordCrossings(p.words);
-    const allHeadlines = p.words.map((w) => w.source?.title || "");
+    const hlTokens = buildHlTokens(p.words);
+    const hlSolvableMap = getRecordedHlSolvable(p.puzzle_id);
 
     const results = PERSONAS.map((persona) => {
       const actual = p.plays?.find((pl) => pl.persona === persona.key)?.words_solved;
-      const dp = solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order);
+      const dp = solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, app.sandbox.order);
       return { persona, actual, dp };
     });
+
+    const meanInBand = results.reduce((a, r) => a + r.dp.inBand, 0) / 3;
+    const meanOff = results.reduce((a, r) => a + r.dp.expOff, 0) / 3;
+    const meanGu = results.reduce((a, r) => a + r.dp.gaveUp, 0) / 3;
+    if ($("sb-mean-band")) $("sb-mean-band").textContent = `${(meanInBand * 100).toFixed(1)}%`;
+    if ($("sb-mean-off")) $("sb-mean-off").textContent = `${meanOff.toFixed(2)} words`;
+    if ($("sb-mean-gu")) $("sb-mean-gu").textContent = `${(meanGu * 100).toFixed(1)}%`;
 
     cardsHost.innerHTML = results.map(({ persona, actual, dp }) => {
       const maxP = Math.max(0.25, ...dp.dist);
@@ -1042,21 +1164,38 @@
       </div>`;
     }).join("");
 
-    // Leave-one-out crossing lift (mean P(5..6) drop if word wi never reveals crossings)
-    const meanInBand = results.reduce((a, r) => a + r.dp.inBand, 0) / 3;
+    // Leave-one-out crossing lift + per-persona (or mean) additive log-odds terms
+    const targetPersonas = app.sandbox.attrPersona === "mean"
+      ? PERSONAS
+      : PERSONAS.filter((x) => x.key === app.sandbox.attrPersona);
+    const refInBand = targetPersonas.reduce((acc, tp) => acc + results.find((r) => r.persona.key === tp.key).dp.inBand, 0) / targetPersonas.length;
     const rows = p.words.map((w, wi) => {
       const tier = tiers[w.id];
-      const probs = PERSONAS.map((persona) => {
-        const x = buildFeatureVec(persona, w, allHeadlines, tier, 0);
+      const probs = targetPersonas.map((persona) => {
+        const x = buildFeatureVec(persona, w, hlTokens, tier, 0, hlSolvableMap[w.id] || 0, fnames);
         let z = 0;
-        for (let k = 0; k < 9; k++) z += wVec[k] * x[k];
-        return { p: sigmoid(z), z };
+        const terms = [];
+        for (let k = 0; k < fnames.length; k++) {
+          const term = (wVec[k] || 0) * x[k];
+          z += term;
+          if (Math.abs(term) > 0.005) terms.push(`${fnames[k]} ${term >= 0 ? "+" : ""}${term.toFixed(2)}`);
+        }
+        return { p: sigmoid(z), z, terms };
       });
-      const meanP = probs.reduce((a, x) => a + x.p, 0) / 3;
-      const meanZ = probs.reduce((a, x) => a + x.z, 0) / 3;
-      const withoutCross = PERSONAS.reduce((acc, persona) =>
-        acc + solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order, wi).inBand, 0) / 3;
-      const liftPP = (meanInBand - withoutCross) * 100;
+      const meanP = probs.reduce((a, x) => a + x.p, 0) / probs.length;
+      const meanZ = probs.reduce((a, x) => a + x.z, 0) / probs.length;
+      const tipText = probs.length === 1
+        ? probs[0].terms.join(" | ")
+        : `Mean over 3 personas (${fnames.length} features): ` + fnames.map((fn, k) => {
+            const avgT = targetPersonas.reduce((a, tp) => {
+              const x = buildFeatureVec(tp, w, hlTokens, tier, 0, hlSolvableMap[w.id] || 0, fnames);
+              return a + (wVec[k] || 0) * x[k];
+            }, 0) / targetPersonas.length;
+            return Math.abs(avgT) > 0.005 ? `${fn} ${avgT >= 0 ? "+" : ""}${avgT.toFixed(2)}` : "";
+          }).filter(Boolean).join(" | ");
+      const withoutCross = targetPersonas.reduce((acc, persona) =>
+        acc + solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, app.sandbox.order, wi).inBand, 0) / targetPersonas.length;
+      const liftPP = (refInBand - withoutCross) * 100;
       const barPct = Math.min(48, Math.abs(meanZ) * 18);
       const barStyle = meanZ >= 0 ? `left:50%;width:${barPct.toFixed(1)}%` : `left:${(50 - barPct).toFixed(1)}%;width:${barPct.toFixed(1)}%`;
       const tierBtns = [1, 2, 3].map((t) =>
@@ -1070,7 +1209,7 @@
         <td><div class="tier-group" role="group" aria-label="Tier for ${esc(w.id)}">${tierBtns}</div></td>
         <td class="num">${(meanP * 100).toFixed(0)}%</td>
         <td><span class="${liftCls}">${liftPP >= 0 ? "+" : ""}${liftPP.toFixed(1)} pp</span></td>
-        <td class="num"><div class="cell-bar-wrap"><span class="logodds-track" aria-hidden="true"><span class="logodds-zero"></span><span class="logodds-fill ${meanZ >= 0 ? "logodds-fill--pos" : "logodds-fill--neg"}" style="${barStyle}"></span></span><span>${meanZ >= 0 ? "+" : ""}${meanZ.toFixed(2)}</span></div></td>
+        <td class="num" title="${esc(tipText)}"><div class="cell-bar-wrap"><span class="logodds-track" aria-hidden="true"><span class="logodds-zero"></span><span class="logodds-fill ${meanZ >= 0 ? "logodds-fill--pos" : "logodds-fill--neg"}" style="${barStyle}"></span></span><span>${meanZ >= 0 ? "+" : ""}${meanZ.toFixed(2)}</span></div></td>
       </tr>`;
     }).join("");
     wordsBody.innerHTML = rows;
@@ -1082,7 +1221,7 @@
     });
 
     const elapsed = (performance.now() - t0).toFixed(1);
-    if ($("sb-timing")) $("sb-timing").textContent = `Exact 256-state DP, 3 personas + 8 counterfactuals in ${elapsed} ms`;
+    if ($("sb-timing")) $("sb-timing").textContent = `Exact 256-state DP (${fnames.length} features), 3 personas + 8 counterfactuals in ${elapsed} ms`;
   }
 
   /* ── Timeline ──────────────────────────────────────────────── */
@@ -1662,7 +1801,7 @@
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval, zipfTable] = await Promise.all([
       fetchJSON("archive/rule_v1/metrics.json"),
       fetchJSON("archive/rule_v1/learning_memory.json"),
       fetchJSON("archive/rule_v1/run_config.json"),
@@ -1670,6 +1809,7 @@
       fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
       fetchJSON("archive/surrogate_v1/surrogate_eval.json"),
+      fetchJSON("news_zipf.json"),
     ]);
 
     if (!metrics && !surrogateEval) {
@@ -1707,6 +1847,7 @@
     app.ablation = ablation;
     app.surrogateEval = surrogateEval;
     app.surrogateV1Eval = surrogateV1Eval;
+    app.zipfTable = zipfTable;
     app.strategy0 = strategy0;
     app.strategiesByRound = strategiesByRound.filter((s) => s.data);
     app.comparisons = comparisonsRaw.filter(Boolean);

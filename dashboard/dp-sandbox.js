@@ -78,7 +78,8 @@
 
   function extractFeatures(persona, word, tier, rev, hlTokens, hlSolvable, zipfTable, accessMode, fnames) {
     const ownRaw = word.topic === FAV[persona] ? 1 : 0;
-    const ownTopic = accessMode === "headlines" ? 0 : (accessMode === "all_full" ? 1 : ownRaw);
+    const isHlOnly = accessMode === "headlines" || accessMode === "all_headlines";
+    const ownTopic = isHlOnly ? 0 : (accessMode === "all_full" ? 1 : ownRaw);
     const inOwnHl = plainTokens(word.source?.title || "").includes(word.answer.toLowerCase()) ? 1 : 0;
     const inAnyHl = (inOwnHl || hlTokens.has(word.answer.toLowerCase())) ? 1 : 0;
     const inRead = (ownTopic || inAnyHl) ? 1 : 0;
@@ -250,10 +251,12 @@
     return { objective: objTotal, perPersona, attribs };
   }
 
-  window.NewsGridDP = { evaluatePuzzle, dpOneOrder, extractFeatures, sigmoid, PERSONAS, DEFAULT_LIMIT };
-
+  const api = { evaluatePuzzle, dpOneOrder, extractFeatures, sigmoid, PERSONAS, DEFAULT_LIMIT, plainTokens, jaccard, zipfFallback };
+  if (typeof window !== "undefined") {
+    window.NewsGridDP = api;
+  }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = window.NewsGridDP;
+    module.exports = api;
   }
 
   /* ── Interactive DOM Sandbox Mount ─────────────────────────── */
@@ -472,5 +475,7 @@
     render();
   }
 
-  window.NewsGridDPSandbox = { mount: mountSandbox };
+  if (typeof window !== "undefined") {
+    window.NewsGridDPSandbox = { mount: mountSandbox };
+  }
 })();

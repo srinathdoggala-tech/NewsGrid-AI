@@ -414,7 +414,9 @@
                       <span>Attempt order</span>
                     </label>
                     <select id="sb-order" class="puzzle-select">
-                      <option value="own_topic_first">Own topic first</option>
+                      <option value="avg3">Avg of 3 orders</option>
+                      <option value="own_topic_first" selected>Own topic first</option>
+                      <option value="confidence">Confidence first</option>
                       <option value="max_crossing_first">Most crossings first</option>
                       <option value="clue_id_order">Clue ID order</option>
                     </select>
@@ -462,6 +464,17 @@
 
                   <div class="sandbox-control-group">
                     <div class="sandbox-label-row">
+                      <span>Zero-shot reader preset</span>
+                    </div>
+                    <div class="preset-row">
+                      <button class="chip-btn" type="button" data-preset="brief" aria-pressed="true">Brief 3/4/6</button>
+                      <button class="chip-btn" type="button" data-preset="strict" aria-pressed="false">Strict 2/2/2</button>
+                      <button class="chip-btn" type="button" data-preset="casual" aria-pressed="false">Casual 5/5/5</button>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
                       <label for="sb-weights-mode">Weight vector</label>
                     </div>
                     <select id="sb-weights-mode" class="puzzle-select">
@@ -473,12 +486,41 @@
                 </aside>
 
                 <div class="stack-6">
+                  <div class="dp-summary-bar" id="sb-summary-bar" aria-live="polite">
+                    <div class="dp-summary-stats">
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val dp-summary-val--accent" id="sb-mean-band">-</span>
+                        <span class="dp-summary-lbl">Mean P(5 to 6)</span>
+                      </div>
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val" id="sb-mean-off">-</span>
+                        <span class="dp-summary-lbl">Expected off-target</span>
+                      </div>
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val" id="sb-mean-gu">-</span>
+                        <span class="dp-summary-lbl">Mean give-up risk</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-sm" id="btn-sb-optimize" type="button">Find best order &amp; tier</button>
+                  </div>
+
                   <div class="dp-cards" id="sb-dp-cards"></div>
 
                   <div class="well">
-                    <div class="sheet-head">
-                      <h3>Per-word tier controls and leave-one-out crossing impact</h3>
-                      <span class="caption" id="sb-timing">Computed via exact 256-state DP</span>
+                    <div class="sandbox-table-head">
+                      <div>
+                        <h3>Per-word tier controls and leave-one-out crossing impact</h3>
+                        <span class="caption" id="sb-timing">Computed via exact 256-state DP</span>
+                      </div>
+                      <div class="toolbar-controls">
+                        <label for="sb-attr-persona" class="caption">Attribution</label>
+                        <select id="sb-attr-persona" class="puzzle-select select-compact">
+                          <option value="mean" selected>Mean (3 personas)</option>
+                          <option value="sports_fan">Sports fan</option>
+                          <option value="entertainment_fan">Entertainment fan</option>
+                          <option value="current_affairs_fan">Current affairs fan</option>
+                        </select>
+                      </div>
                     </div>
                     <div class="table-wrap">
                       <table class="ledger">
@@ -698,6 +740,7 @@ python check_puzzle.py deliverables/final-1.json deliverables/final-2.json deliv
     };
   </script>
   <script src="crossword-figure.js"></script>
+  <script src="dp-sandbox.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

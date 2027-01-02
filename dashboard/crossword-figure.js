@@ -114,9 +114,13 @@ function mount({ stage, svg, read }, value) {
   bag.add(B.unregister);
 
   function selectWord(wordId, anchorTile, now) {
+    const exitedLens = activeLens !== "rest";
     activeLens = "rest";
     activeWord = wordId;
     activeAnchor = anchorTile;
+    if (exitedLens) {
+      stage.dispatchEvent(new CustomEvent("newsgrid:lens-reset"));
+    }
     for (const t of tiles) {
       const onWord = !!wordId && t.members.some((m) => m.w.id === wordId);
       const dist = anchorTile ? Math.abs(t.r - anchorTile.r) + Math.abs(t.c - anchorTile.c) : 0;

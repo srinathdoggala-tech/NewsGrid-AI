@@ -170,11 +170,11 @@
   --color-bad-bg: oklch(25% 0.045 25);
   --color-warn: oklch(76% 0.110 72);
   --color-warn-bg: oklch(25% 0.042 78);
-  --color-cell-active: oklch(30% 0.068 350);
-  --color-cell-word: oklch(25.5% 0.022 245);
-  --color-cell-blank: oklch(21.5% 0.015 245);
-  --color-xw-block: oklch(8.5% 0.010 245);
-  --color-xw-gap: oklch(35% 0.015 245);
+  --color-cell-active: oklch(36% 0.075 350);
+  --color-cell-word: oklch(34.5% 0.028 245);
+  --color-cell-blank: oklch(28.5% 0.018 245);
+  --color-xw-block: oklch(6.5% 0.010 245);
+  --color-xw-gap: oklch(40% 0.016 245);
   --color-ink-band-bg: oklch(10.5% 0.012 245);
   --color-ink-band-fg: oklch(93% 0.006 245);
   --color-ink-band-muted: oklch(68% 0.012 245);
@@ -1123,9 +1123,9 @@ table.ledger tbody tr.is-highlight td {
   width: 100%;
   appearance: none;
   -webkit-appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--color-paper-3);
+  height: 6px;
+  border-radius: 3px;
+  background: var(--color-rule);
   cursor: pointer;
 }
 
@@ -1816,6 +1816,66 @@ table.ledger tbody tr.is-highlight td {
   gap: var(--space-4);
 }
 
+.dp-summary-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-surface);
+  background: var(--color-paper-2);
+}
+
+.dp-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.dp-summary-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dp-summary-val {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.dp-summary-val--accent { color: var(--color-accent); }
+
+.dp-summary-lbl {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+}
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.sandbox-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sandbox-table-head h3 { margin: 0; }
+
+.view-panel { scroll-margin-top: 76px; }
+
 /* Responsive */
 @media (max-width: 1024px) {
   .sandbox-grid,
@@ -1829,6 +1889,8 @@ table.ledger tbody tr.is-highlight td {
 }
 
 @media (max-width: 780px) {
+  html, body { scroll-padding-top: 120px; }
+  .view-panel { scroll-margin-top: 124px; }
   .stage-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dp-cards,
   .clue-columns {
@@ -2266,7 +2328,9 @@ table.ledger tbody tr.is-highlight td {
                       <span>Attempt order</span>
                     </label>
                     <select id="sb-order" class="puzzle-select">
-                      <option value="own_topic_first">Own topic first</option>
+                      <option value="avg3">Avg of 3 orders</option>
+                      <option value="own_topic_first" selected>Own topic first</option>
+                      <option value="confidence">Confidence first</option>
                       <option value="max_crossing_first">Most crossings first</option>
                       <option value="clue_id_order">Clue ID order</option>
                     </select>
@@ -2314,6 +2378,17 @@ table.ledger tbody tr.is-highlight td {
 
                   <div class="sandbox-control-group">
                     <div class="sandbox-label-row">
+                      <span>Zero-shot reader preset</span>
+                    </div>
+                    <div class="preset-row">
+                      <button class="chip-btn" type="button" data-preset="brief" aria-pressed="true">Brief 3/4/6</button>
+                      <button class="chip-btn" type="button" data-preset="strict" aria-pressed="false">Strict 2/2/2</button>
+                      <button class="chip-btn" type="button" data-preset="casual" aria-pressed="false">Casual 5/5/5</button>
+                    </div>
+                  </div>
+
+                  <div class="sandbox-control-group">
+                    <div class="sandbox-label-row">
                       <label for="sb-weights-mode">Weight vector</label>
                     </div>
                     <select id="sb-weights-mode" class="puzzle-select">
@@ -2325,12 +2400,41 @@ table.ledger tbody tr.is-highlight td {
                 </aside>
 
                 <div class="stack-6">
+                  <div class="dp-summary-bar" id="sb-summary-bar" aria-live="polite">
+                    <div class="dp-summary-stats">
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val dp-summary-val--accent" id="sb-mean-band">-</span>
+                        <span class="dp-summary-lbl">Mean P(5 to 6)</span>
+                      </div>
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val" id="sb-mean-off">-</span>
+                        <span class="dp-summary-lbl">Expected off-target</span>
+                      </div>
+                      <div class="dp-summary-stat">
+                        <span class="dp-summary-val" id="sb-mean-gu">-</span>
+                        <span class="dp-summary-lbl">Mean give-up risk</span>
+                      </div>
+                    </div>
+                    <button class="btn btn-sm" id="btn-sb-optimize" type="button">Find best order &amp; tier</button>
+                  </div>
+
                   <div class="dp-cards" id="sb-dp-cards"></div>
 
                   <div class="well">
-                    <div class="sheet-head">
-                      <h3>Per-word tier controls and leave-one-out crossing impact</h3>
-                      <span class="caption" id="sb-timing">Computed via exact 256-state DP</span>
+                    <div class="sandbox-table-head">
+                      <div>
+                        <h3>Per-word tier controls and leave-one-out crossing impact</h3>
+                        <span class="caption" id="sb-timing">Computed via exact 256-state DP</span>
+                      </div>
+                      <div class="toolbar-controls">
+                        <label for="sb-attr-persona" class="caption">Attribution</label>
+                        <select id="sb-attr-persona" class="puzzle-select select-compact">
+                          <option value="mean" selected>Mean (3 personas)</option>
+                          <option value="sports_fan">Sports fan</option>
+                          <option value="entertainment_fan">Entertainment fan</option>
+                          <option value="current_affairs_fan">Current affairs fan</option>
+                        </select>
+                      </div>
                     </div>
                     <div class="table-wrap">
                       <table class="ledger">
@@ -3385,9 +3489,13 @@ function mount({ stage, svg, read }, value) {
   bag.add(B.unregister);
 
   function selectWord(wordId, anchorTile, now) {
+    const exitedLens = activeLens !== "rest";
     activeLens = "rest";
     activeWord = wordId;
     activeAnchor = anchorTile;
+    if (exitedLens) {
+      stage.dispatchEvent(new CustomEvent("newsgrid:lens-reset"));
+    }
     for (const t of tiles) {
       const onWord = !!wordId && t.members.some((m) => m.w.id === wordId);
       const dist = anchorTile ? Math.abs(t.r - anchorTile.r) + Math.abs(t.c - anchorTile.c) : 0;
@@ -3464,6 +3572,490 @@ hairline({
 
 </script>
   <script>
+/* Exact 256-state bitmask DP & additive log-odds Shapley attribution sandbox (zero dependencies).
+ * Mathematical parity with surrogate.py exact_dp_score_layout() verified to < 1e-10 in Node vs Python.
+ */
+(() => {
+  const FAV = {
+    sports_fan: "sports",
+    entertainment_fan: "entertainment",
+    current_affairs_fan: "current_affairs",
+  };
+  const DEFAULT_LIMIT = {
+    sports_fan: 3,
+    entertainment_fan: 4,
+    current_affairs_fan: 6,
+  };
+  const PERSONAS = [
+    { key: "sports_fan", label: "Sports fan" },
+    { key: "entertainment_fan", label: "Entertainment fan" },
+    { key: "current_affairs_fan", label: "Current affairs fan" },
+  ];
+  const LOW = 5;
+  const HIGH = 6;
+
+  function sigmoid(z) {
+    if (z >= 35) return 1 - 1e-15;
+    if (z <= -35) return 1e-15;
+    return 1 / (1 + Math.exp(-z));
+  }
+
+  function plainTokens(text) {
+    return String(text || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+  }
+
+  function jaccard(a, b) {
+    const ta = new Set(plainTokens(a).filter((w) => w.length >= 3));
+    const tb = new Set(plainTokens(b).filter((w) => w.length >= 3));
+    if (!ta.size || !tb.size) return 0;
+    let inter = 0;
+    for (const w of ta) if (tb.has(w)) inter++;
+    return inter / (ta.size + tb.size - inter);
+  }
+
+  function wordCells(w) {
+    const down = w.direction === "down";
+    const out = [];
+    for (let i = 0; i < w.answer.length; i++) {
+      out.push(`${w.row + (down ? i : 0)},${w.col + (down ? 0 : i)}`);
+    }
+    return out;
+  }
+
+  function popcount(x) {
+    let c = 0;
+    let v = x;
+    while (v) { v &= v - 1; c++; }
+    return c;
+  }
+
+  function zipfFallback(word, zipfTable) {
+    const w = String(word || "").toLowerCase().replace(/[^a-z]/g, "");
+    if (!w) return 0;
+    if (zipfTable && zipfTable.df && zipfTable.n_docs) {
+      const cnt = Number(zipfTable.df[w] || 0);
+      if (cnt > 0) {
+        const raw = Math.log10(1 + (cnt / Math.max(1, zipfTable.n_docs)) * 1000) / 3;
+        return 2 * Math.max(0.25, Math.min(1, raw)) - 1;
+      }
+    }
+    let vowels = 0, rare = 0;
+    for (const ch of w) {
+      if ("aeiou".includes(ch)) vowels++;
+      if ("qxzjk".includes(ch)) rare++;
+    }
+    const vr = vowels / w.length;
+    const rf = rare / w.length;
+    const fb = 0.22 + 0.14 * (1 - Math.abs(vr - 0.38)) - 0.30 * rf - 0.015 * Math.max(0, w.length - 6);
+    return 2 * Math.max(0, Math.min(0.35, fb)) - 1;
+  }
+
+  function extractFeatures(persona, word, tier, rev, hlTokens, hlSolvable, zipfTable, accessMode, fnames) {
+    const ownRaw = word.topic === FAV[persona] ? 1 : 0;
+    const isHlOnly = accessMode === "headlines" || accessMode === "all_headlines";
+    const ownTopic = isHlOnly ? 0 : (accessMode === "all_full" ? 1 : ownRaw);
+    const inOwnHl = plainTokens(word.source?.title || "").includes(word.answer.toLowerCase()) ? 1 : 0;
+    const inAnyHl = (inOwnHl || hlTokens.has(word.answer.toLowerCase())) ? 1 : 0;
+    const inRead = (ownTopic || inAnyHl) ? 1 : 0;
+    const map = {
+      bias: 1,
+      own_topic: ownTopic,
+      in_reading_set: inRead,
+      in_any_headline: inAnyHl,
+      tier2: tier === 2 ? 1 : 0,
+      tier3: tier === 3 ? 1 : 0,
+      length_scaled: (word.answer.length - 6) / 3,
+      revealed_fraction: Math.max(0, Math.min(1, rev)),
+      clue_headline_overlap: jaccard(word.clue, word.source?.title || ""),
+      hl_solvable: Math.max(0, Math.min(1, Number(hlSolvable || 0))),
+      zipf_in: Math.max(-1, Math.min(1, zipfFallback(word.answer, zipfTable))),
+    };
+    return fnames.map((n) => (n in map ? map[n] : 0));
+  }
+
+  function dot(a, b) {
+    let s = 0;
+    for (let i = 0; i < Math.min(a.length, b.length); i++) s += a[i] * b[i];
+    return s;
+  }
+
+  function dpOneOrder(orderedWords, cellMap, baseXById, wVec, fnames, limit, logitShift) {
+    const n = orderedWords.length;
+    const providers = orderedWords.map((wt, t) =>
+      cellMap[wt.id].map((cell) => {
+        let pm = 0;
+        for (let u = 0; u < t; u++) {
+          if (cellMap[orderedWords[u].id].includes(cell)) pm |= (1 << u);
+        }
+        return pm;
+      })
+    );
+    const revIdx = fnames.indexOf("revealed_fraction");
+    const revW = revIdx >= 0 ? (wVec[revIdx] || 0) : 0;
+    const z0s = orderedWords.map((wt) => dot(wVec, baseXById[wt.id]) + (logitShift || 0));
+
+    let dp = new Map();
+    dp.set(0, 1); // key = mask * 16 + streak
+    const dist = new Array(n + 1).fill(0);
+    let gaveUp = 0;
+
+    for (let t = 0; t < n; t++) {
+      const pms = providers[t];
+      const denom = pms.length;
+      const z0 = z0s[t];
+      const bit = 1 << t;
+      const next = new Map();
+      const pCache = new Float64Array(denom + 1);
+      pCache.fill(-1);
+
+      for (const [key, ps] of dp.entries()) {
+        if (ps <= 0) continue;
+        const mask = key >> 4;
+        const streak = key & 15;
+        let revCnt = 0;
+        for (let i = 0; i < denom; i++) {
+          const pm = pms[i];
+          if (pm && (mask & pm)) revCnt++;
+        }
+        let p = pCache[revCnt];
+        if (p < 0) {
+          p = sigmoid(z0 + revW * (denom > 0 ? revCnt / denom : 0));
+          pCache[revCnt] = p;
+        }
+        const solveKey = ((mask | bit) << 4);
+        next.set(solveKey, (next.get(solveKey) || 0) + ps * p);
+        const pmiss = ps * (1 - p);
+        if (streak + 1 >= limit) {
+          dist[popcount(mask)] += pmiss;
+          gaveUp += pmiss;
+        } else {
+          const missKey = (mask << 4) | (streak + 1);
+          next.set(missKey, (next.get(missKey) || 0) + pmiss);
+        }
+      }
+      dp = next;
+    }
+
+    for (const [key, ps] of dp.entries()) {
+      dist[popcount(key >> 4)] += ps;
+    }
+    const pIn = (dist[LOW] || 0) + (dist[HIGH] || 0);
+    let meanSolved = 0, meanOff = 0;
+    for (let k = 0; k <= n; k++) {
+      meanSolved += k * dist[k];
+      meanOff += Math.max(LOW - k, k - HIGH, 0) * dist[k];
+    }
+    return { dist, p_in_band: pIn, mean_solved: meanSolved, mean_off_target: meanOff, p_gave_up: gaveUp };
+  }
+
+  function orderWords(words, mode, persona, baseP) {
+    const arr = words.slice();
+    if (mode === "confidence") {
+      arr.sort((a, b) => baseP[b.id] - baseP[a.id]);
+    } else if (mode === "own_topic_first") {
+      arr.sort((a, b) => {
+        const oa = a.topic === FAV[persona] ? 0 : 1;
+        const ob = b.topic === FAV[persona] ? 0 : 1;
+        return oa !== ob ? oa - ob : baseP[b.id] - baseP[a.id];
+      });
+    } else if (mode === "clue_id") {
+      arr.sort((a, b) => {
+        const na = parseInt(a.id, 10), nb = parseInt(b.id, 10);
+        return na !== nb ? na - nb : a.id.slice(-1).localeCompare(b.id.slice(-1));
+      });
+    }
+    return arr;
+  }
+
+  function evaluatePuzzle(puzzle, wVec, fnames, opts) {
+    const options = opts || {};
+    const tierMap = options.tierMap || {};
+    const hlSolvableMap = options.hlSolvableMap || {};
+    const zipfTable = options.zipfTable || null;
+    const limits = Object.assign({}, DEFAULT_LIMIT, options.limits || {});
+    const access = options.access || {};
+    const orderMode = options.orderMode || "avg3";
+    const logitShift = Number(options.logitShift || 0);
+    const modes = orderMode === "avg3" ? ["confidence", "own_topic_first", "clue_id"] : [orderMode];
+
+    const hlTokens = new Set();
+    for (const w of puzzle.words) {
+      for (const tok of plainTokens(w.source?.title || "")) hlTokens.add(tok);
+    }
+    const cellMap = {};
+    for (const w of puzzle.words) cellMap[w.id] = wordCells(w);
+
+    const perPersona = {};
+    const attribs = {};
+    let objTotal = 0;
+    for (const { key: persona } of PERSONAS) {
+      const baseX = {};
+      const baseP = {};
+      const pAttr = [];
+      const acc = access[persona] || "beat";
+      for (const w of puzzle.words) {
+        const t = Number(tierMap[w.id] || 1);
+        const hls = Number(hlSolvableMap[w.id] || 0);
+        const x0 = extractFeatures(persona, w, t, 0, hlTokens, hls, zipfTable, acc, fnames);
+        baseX[w.id] = x0;
+        const z0 = dot(wVec, x0) + logitShift;
+        baseP[w.id] = sigmoid(z0);
+        const xCross = extractFeatures(persona, w, t, 0.25, hlTokens, hls, zipfTable, acc, fnames);
+        const pCross = sigmoid(dot(wVec, xCross) + logitShift);
+        const contribs = {};
+        fnames.forEach((n, i) => { contribs[n] = (wVec[i] || 0) * x0[i]; });
+        pAttr.push({ id: w.id, answer: w.answer, topic: w.topic, tier: t, hl_solvable: hls, p0: baseP[w.id], pCross, crossLift: pCross - baseP[w.id], contribs });
+      }
+      attribs[persona] = pAttr;
+
+      const avgDist = new Array(puzzle.words.length + 1).fill(0);
+      let avgIn = 0, avgS = 0, avgOff = 0, avgGu = 0;
+      for (const m of modes) {
+        const ow = orderWords(puzzle.words, m, persona, baseP);
+        const r = dpOneOrder(ow, cellMap, baseX, wVec, fnames, limits[persona], logitShift);
+        for (let k = 0; k < avgDist.length; k++) avgDist[k] += r.dist[k] / modes.length;
+        avgIn += r.p_in_band / modes.length;
+        avgS += r.mean_solved / modes.length;
+        avgOff += r.mean_off_target / modes.length;
+        avgGu += r.p_gave_up / modes.length;
+      }
+      perPersona[persona] = { limit: limits[persona], dist: avgDist, p_in_band: avgIn, mean_solved: avgS, mean_off_target: avgOff, p_gave_up: avgGu };
+      objTotal += avgIn - 0.25 * avgOff - 0.05 * avgGu;
+    }
+    return { objective: objTotal, perPersona, attribs };
+  }
+
+  const api = { evaluatePuzzle, dpOneOrder, extractFeatures, sigmoid, PERSONAS, DEFAULT_LIMIT, plainTokens, jaccard, zipfFallback };
+  if (typeof window !== "undefined") {
+    window.NewsGridDP = api;
+  }
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  }
+
+  /* ── Interactive DOM Sandbox Mount ─────────────────────────── */
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function svgEl(tag, attrs, parent) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+    if (parent) parent.appendChild(el);
+    return el;
+  }
+
+  function mountSandbox(ctx) {
+    const host = document.getElementById("dp-sandbox");
+    if (!host || !ctx?.surrogateEval || !ctx?.puzzles?.length) return;
+    const se = ctx.surrogateEval;
+    const wVec = se.final_w_map || [];
+    const fnames = se.feature_names || [];
+    const zipfTable = ctx.zipfTable || null;
+
+    const dpPuzzles = ctx.puzzles.filter((p) => /^(sfinal|sword|sbase)-\d+$/.test(p.puzzle.puzzle_id));
+    if (!dpPuzzles.length) return;
+
+    const hlByPuzzle = {};
+    const tierByPuzzle = {};
+    (se.final_days_detail || []).forEach((row, i) => {
+      const idx = i + 1;
+      if (row.hl_solvable_sfinal) hlByPuzzle[`sfinal-${idx}`] = row.hl_solvable_sfinal;
+      if (row.hl_solvable_sword) hlByPuzzle[`sword-${idx}`] = row.hl_solvable_sword;
+      if (row.hl_solvable_sbase) hlByPuzzle[`sbase-${idx}`] = row.hl_solvable_sbase;
+      if (row.tiers_surrogate) tierByPuzzle[`sfinal-${idx}`] = row.tiers_surrogate;
+    });
+
+    const state = {
+      puzzleId: dpPuzzles[0].puzzle.puzzle_id,
+      orderMode: "avg3",
+      logitShift: 0,
+      shapleyPersona: "sports_fan",
+      limits: { ...DEFAULT_LIMIT },
+      access: { sports_fan: "beat", entertainment_fan: "beat", current_affairs_fan: "beat" },
+      tierOverrides: {},
+    };
+
+    const pSelect = document.getElementById("dp-puzzle-select");
+    const oSelect = document.getElementById("dp-order-select");
+    const sShift = document.getElementById("dp-shift-slider");
+    const sShiftVal = document.getElementById("dp-shift-val");
+    const shSelect = document.getElementById("dp-shapley-persona");
+    const resetBtn = document.getElementById("dp-reset-btn");
+
+    if (pSelect) {
+      pSelect.innerHTML = dpPuzzles
+        .map((p) => `<option value="${esc(p.puzzle.puzzle_id)}">${esc(p.puzzle.puzzle_id)} (${esc(p.puzzle.news_date)})</option>`)
+        .join("");
+      pSelect.value = state.puzzleId;
+    }
+
+    function currentPuzzleObj() {
+      return (dpPuzzles.find((p) => p.puzzle.puzzle_id === state.puzzleId) || dpPuzzles[0]).puzzle;
+    }
+
+    function render() {
+      const puzzle = currentPuzzleObj();
+      const baseTiers = tierByPuzzle[puzzle.puzzle_id] || {};
+      const tiers = {};
+      for (const w of puzzle.words) tiers[w.id] = state.tierOverrides[w.id] ?? baseTiers[w.id] ?? 1;
+      const hlMap = hlByPuzzle[puzzle.puzzle_id] || {};
+
+      const res = evaluatePuzzle(puzzle, wVec, fnames, {
+        tierMap: tiers,
+        hlSolvableMap: hlMap,
+        zipfTable,
+        limits: state.limits,
+        access: state.access,
+        orderMode: state.orderMode,
+        logitShift: state.logitShift,
+      });
+
+      const cardsHost = document.getElementById("dp-persona-cards");
+      if (cardsHost) {
+        cardsHost.replaceChildren();
+        for (const { key, label } of PERSONAS) {
+          const pd = res.perPersona[key];
+          const card = document.createElement("div");
+          card.className = "dp-card";
+          card.innerHTML = `
+            <div class="dp-card-head">
+              <strong>${esc(label)}</strong>
+              <span class="mono dp-band-val">${(pd.p_in_band * 100).toFixed(1)}% in 5 to 6</span>
+            </div>
+            <div class="dp-chart" data-p="${esc(key)}"></div>
+            <div class="dp-metrics mono">
+              <span>E[solved] ${pd.mean_solved.toFixed(2)}</span>
+              <span>E[off] ${pd.mean_off_target.toFixed(2)}</span>
+              <span>P(quit) ${(pd.p_gave_up * 100).toFixed(1)}%</span>
+            </div>
+          `;
+          cardsHost.appendChild(card);
+
+          const ch = card.querySelector(".dp-chart");
+          const W = 280, H = 96, L = 8, R = 8, T = 12, B = 20;
+          const pw = W - L - R, ph = H - T - B;
+          const maxD = Math.max(0.25, ...pd.dist);
+          const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${label} exact solve distribution` }, ch);
+          const bw = pw / 9;
+          svgEl("rect", { x: L + 5 * bw, y: T, width: 2 * bw, height: ph, fill: "var(--color-target-band)" }, svg);
+          pd.dist.forEach((prob, k) => {
+            const h = (prob / maxD) * ph;
+            const inBand = k === 5 || k === 6;
+            const rect = svgEl("rect", {
+              x: L + k * bw + 3,
+              y: T + ph - h,
+              width: bw - 6,
+              height: Math.max(1, h),
+              fill: inBand ? "var(--color-series-learned)" : "var(--color-series-first)",
+            }, svg);
+            const tip = svgEl("title", {}, rect);
+            tip.textContent = `${k} solved: ${(prob * 100).toFixed(2)}%`;
+            const lbl = svgEl("text", { x: L + (k + 0.5) * bw, y: H - 5, "text-anchor": "middle", fill: "var(--color-muted)", "font-family": "var(--font-mono)", "font-size": 10 }, svg);
+            lbl.textContent = String(k);
+          });
+        }
+      }
+
+      const wordsHost = document.getElementById("dp-tier-toggles");
+      if (wordsHost) {
+        wordsHost.innerHTML = puzzle.words.map((w) => {
+          const curT = tiers[w.id];
+          const btns = [1, 2, 3].map((t) =>
+            `<button type="button" class="dp-tier-btn${curT === t ? " is-active" : ""}" data-wid="${esc(w.id)}" data-tier="${t}">T${t}</button>`
+          ).join("");
+          return `<div class="dp-word-chip"><span class="mono">${esc(w.id)} ${esc(w.answer)}</span><span class="dp-tier-group">${btns}</span></div>`;
+        }).join("");
+        wordsHost.querySelectorAll(".dp-tier-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.tierOverrides[btn.dataset.wid] = Number(btn.dataset.tier);
+            render();
+          });
+        });
+      }
+
+      const shBody = document.getElementById("dp-shapley-body");
+      if (shBody) {
+        const rows = res.attribs[state.shapleyPersona] || [];
+        shBody.innerHTML = rows.map((r) => {
+          const topTerms = Object.entries(r.contribs)
+            .filter(([k, v]) => k !== "bias" && Math.abs(v) >= 0.02)
+            .sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))
+            .slice(0, 3)
+            .map(([k, v]) => `${k} ${v >= 0 ? "+" : ""}${v.toFixed(2)}`)
+            .join(", ");
+          return `<tr>
+            <td class="mono">${esc(r.id)} ${esc(r.answer)}</td>
+            <td class="mono">T${r.tier}</td>
+            <td class="num mono">${(r.p0 * 100).toFixed(1)}%</td>
+            <td class="num mono">${r.crossLift >= 0 ? "+" : ""}${(r.crossLift * 100).toFixed(1)} pp</td>
+            <td class="caption">${esc(topTerms || "bias only")}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      const summaryEl = document.getElementById("dp-summary-obj");
+      if (summaryEl) {
+        summaryEl.textContent = `Exact DP objective: ${res.objective.toFixed(3)} · ${puzzle.words.length} words · 256 states x limit (0 MC noise)`;
+      }
+    }
+
+    pSelect?.addEventListener("change", () => {
+      state.puzzleId = pSelect.value;
+      state.tierOverrides = {};
+      render();
+    });
+    oSelect?.addEventListener("change", () => { state.orderMode = oSelect.value; render(); });
+    shSelect?.addEventListener("change", () => { state.shapleyPersona = shSelect.value; render(); });
+    sShift?.addEventListener("input", () => {
+      state.logitShift = Number(sShift.value);
+      if (sShiftVal) sShiftVal.textContent = `${state.logitShift >= 0 ? "+" : ""}${state.logitShift.toFixed(1)}`;
+      render();
+    });
+    for (const { key } of PERSONAS) {
+      const limEl = document.getElementById(`dp-limit-${key}`);
+      const limVal = document.getElementById(`dp-limit-val-${key}`);
+      limEl?.addEventListener("input", () => {
+        state.limits[key] = Number(limEl.value);
+        if (limVal) limVal.textContent = String(state.limits[key]);
+        render();
+      });
+      const accEl = document.getElementById(`dp-access-${key}`);
+      accEl?.addEventListener("change", () => {
+        state.access[key] = accEl.value;
+        render();
+      });
+    }
+    resetBtn?.addEventListener("click", () => {
+      state.orderMode = "avg3";
+      state.logitShift = 0;
+      state.limits = { ...DEFAULT_LIMIT };
+      state.access = { sports_fan: "beat", entertainment_fan: "beat", current_affairs_fan: "beat" };
+      state.tierOverrides = {};
+      if (oSelect) oSelect.value = "avg3";
+      if (sShift) sShift.value = "0";
+      if (sShiftVal) sShiftVal.textContent = "+0.0";
+      for (const { key } of PERSONAS) {
+        const limEl = document.getElementById(`dp-limit-${key}`);
+        const limVal = document.getElementById(`dp-limit-val-${key}`);
+        const accEl = document.getElementById(`dp-access-${key}`);
+        if (limEl) limEl.value = String(DEFAULT_LIMIT[key]);
+        if (limVal) limVal.textContent = String(DEFAULT_LIMIT[key]);
+        if (accEl) accEl.value = "beat";
+      }
+      render();
+    });
+
+    render();
+  }
+
+  if (typeof window !== "undefined") {
+    window.NewsGridDPSandbox = { mount: mountSandbox };
+  }
+})();
+
+</script>
+  <script>
 /* NewsGrid AI Dashboard — reads real JSON from ../results/, zero fabricated metrics. */
 (() => {
   "use strict";
@@ -3487,6 +4079,7 @@ hairline({
     ablation: null,
     surrogateEval: null,
     surrogateV1Eval: null,
+    zipfTable: null,
     strategy0: null,
     strategiesByRound: [],
     comparisons: [],
@@ -3506,6 +4099,7 @@ hairline({
       limits: { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 },
       access: "recorded",
       weightsMode: "run2",
+      attrPersona: "mean",
       tierOverrides: {},
     },
     cmdItems: [],
@@ -3607,13 +4201,17 @@ hairline({
   /* ── Hairline Persona Solve Lenses ─────────────────────────── */
   function bindLenses() {
     const buttons = document.querySelectorAll("[data-lens]");
+    const setActiveBtn = (lens) => {
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.lens || "rest") === lens)));
+    };
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const lens = btn.dataset.lens || "rest";
-        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        setActiveBtn(lens);
         window.hairline?.figure?.setPersonaLens?.(lens);
       });
     });
+    $("hl-stage")?.addEventListener("newsgrid:lens-reset", () => setActiveBtn("rest"));
   }
 
   /* ── Tabs & URL hash state ─────────────────────────────────── */
@@ -4241,10 +4839,21 @@ hairline({
     return words.includes(String(answer || "").toLowerCase());
   }
 
+  function getSandboxFeatureNames() {
+    if (app.sandbox.weightsMode === "run1" && app.surrogateV1Eval?.feature_names?.length) {
+      return app.surrogateV1Eval.feature_names;
+    }
+    return app.surrogateEval?.feature_names || [
+      "bias", "own_topic", "in_reading_set", "in_any_headline",
+      "tier2", "tier3", "length_scaled", "revealed_fraction", "clue_headline_overlap",
+    ];
+  }
+
   function getSandboxWeights() {
-    if (app.sandbox.weightsMode === "zero") return new Array(9).fill(0);
+    const fnames = getSandboxFeatureNames();
+    if (app.sandbox.weightsMode === "zero") return new Array(fnames.length).fill(0);
     if (app.sandbox.weightsMode === "run1" && app.surrogateV1Eval?.final_w_map) return app.surrogateV1Eval.final_w_map;
-    return app.surrogateEval?.final_w_map || new Array(9).fill(0);
+    return app.surrogateEval?.final_w_map || new Array(fnames.length).fill(0);
   }
 
   function getRecordedTiers(puzzleId) {
@@ -4252,6 +4861,13 @@ hairline({
     if (!m) return {};
     const idx = Number(m[1]) - 1;
     return app.surrogateEval?.final_days_detail?.[idx]?.tiers_surrogate || {};
+  }
+
+  function getRecordedHlSolvable(puzzleId) {
+    const m = /^(sfinal|sword|sbase)-(\d+)$/.exec(puzzleId);
+    if (!m) return {};
+    const row = app.surrogateEval?.final_days_detail?.[Number(m[2]) - 1];
+    return row?.[`hl_solvable_${m[1]}`] || {};
   }
 
   function computeWordCrossings(words) {
@@ -4288,29 +4904,39 @@ hairline({
     return { revByMask, crossCount };
   }
 
-  function buildFeatureVec(persona, w, allHeadlines, tier, revealedFrac) {
-    const ownTopic = w.topic === persona.topic ? 1 : 0;
+  function buildFeatureVec(persona, w, hlTokens, tier, revealedFrac, hlSolvable, fnames) {
+    if (window.NewsGridDP?.extractFeatures) {
+      return window.NewsGridDP.extractFeatures(
+        persona.key, w, tier, revealedFrac, hlTokens, hlSolvable, app.zipfTable, app.sandbox.access, fnames
+      );
+    }
+    const ownRaw = w.topic === persona.topic ? 1 : 0;
+    const ownTopic = app.sandbox.access === "all_headlines" ? 0 : (app.sandbox.access === "all_full" ? 1 : ownRaw);
     const headline = w.source?.title || "";
     const inOwnHl = hasWholeWord(headline, w.answer);
-    const inAnyHl = inOwnHl || allHeadlines.some((h) => hasWholeWord(h, w.answer));
-    let inReadingSet = (ownTopic || inAnyHl) ? 1 : 0;
-    if (app.sandbox.access === "all_headlines") inReadingSet = inAnyHl ? 1 : 0;
-    if (app.sandbox.access === "all_full") inReadingSet = 1;
-    return [
-      1,
-      ownTopic,
-      inReadingSet,
-      inAnyHl ? 1 : 0,
-      tier === 2 ? 1 : 0,
-      tier === 3 ? 1 : 0,
-      (w.answer.length - 6) / 3,
-      Math.max(0, Math.min(1, revealedFrac)),
-      jaccard(w.clue, headline),
-    ];
+    const inAnyHl = inOwnHl || hlTokens.has(String(w.answer || "").toLowerCase());
+    const inReadingSet = (ownTopic || inAnyHl) ? 1 : 0;
+    const map = {
+      bias: 1,
+      own_topic: ownTopic,
+      in_reading_set: inReadingSet,
+      in_any_headline: inAnyHl ? 1 : 0,
+      tier2: tier === 2 ? 1 : 0,
+      tier3: tier === 3 ? 1 : 0,
+      length_scaled: (w.answer.length - 6) / 3,
+      revealed_fraction: Math.max(0, Math.min(1, revealedFrac)),
+      clue_headline_overlap: jaccard(w.clue, headline),
+      hl_solvable: Math.max(0, Math.min(1, Number(hlSolvable || 0))),
+      zipf_in: 0,
+    };
+    return fnames.map((n) => (n in map ? map[n] : 0));
   }
 
-  function orderWords(words, persona, crossCount, mode) {
+  function orderWords(words, persona, crossCount, mode, baseP) {
     const idxs = words.map((_, i) => i);
+    if (mode === "confidence") {
+      return idxs.sort((a, b) => (baseP?.[b] ?? 0) - (baseP?.[a] ?? 0));
+    }
     if (mode === "clue_id_order") {
       return idxs.sort((a, b) => parseInt(words[a].id, 10) - parseInt(words[b].id, 10) || words[a].direction.localeCompare(words[b].direction));
     }
@@ -4326,70 +4952,87 @@ hairline({
   }
 
   /* Exact 256-state bitmask DP (mask ∈ [0..255], missStreak ∈ [0..missLimit]).
-     Static features are precomputed once per word so each run is <1ms. */
-  function solveExactDP(words, persona, wVec, missLimit, tiers, revByMask, crossCount, orderMode, disabledIdx = -1) {
-    const allHeadlines = words.map((w) => w.source?.title || "");
-    const order = orderWords(words, persona, crossCount, orderMode);
+     Supports arbitrary feature length (9 or 11 features) and avg3 order averaging. */
+  function solveExactDP(words, persona, wVec, fnames, missLimit, tiers, hlTokens, hlSolvableMap, revByMask, crossCount, orderMode, disabledIdx = -1) {
     const nStates = 256;
     const stride = missLimit + 1;
+    const revIdx = fnames.indexOf("revealed_fraction");
+    const wRev = revIdx >= 0 ? (wVec[revIdx] || 0) : 0;
     const zBase = new Float64Array(words.length);
-    const wRev = wVec[7];
+    const baseP = new Float64Array(words.length);
     for (let wi = 0; wi < words.length; wi++) {
       const w = words[wi];
-      const x0 = buildFeatureVec(persona, w, allHeadlines, tiers[w.id] || 1, 0);
+      const x0 = buildFeatureVec(persona, w, hlTokens, tiers[w.id] || 1, 0, hlSolvableMap[w.id] || 0, fnames);
       let zb = 0;
-      for (let k = 0; k < 9; k++) if (k !== 7) zb += wVec[k] * x0[k];
+      for (let k = 0; k < fnames.length; k++) if (k !== revIdx) zb += (wVec[k] || 0) * x0[k];
       zBase[wi] = zb;
+      baseP[wi] = sigmoid(zb);
     }
-    let cur = new Float64Array(nStates * stride);
-    let nxt = new Float64Array(nStates * stride);
-    cur[0] = 1.0;
 
-    for (let step = 0; step < order.length; step++) {
-      const wi = order[step];
-      const bit = 1 << wi;
-      const zb = zBase[wi];
-      const revs = revByMask[wi];
-      const clearMask = disabledIdx >= 0 ? ~(1 << disabledIdx) : 255;
-      nxt.fill(0);
-      for (let mask = 0; mask < nStates; mask++) {
-        const pSolve = sigmoid(zb + wRev * revs[mask & clearMask]);
-        const pMiss = 1 - pSolve;
-        const base = mask * stride;
-        const hitBase = (mask | bit) * stride;
-        for (let s = 0; s < stride; s++) {
-          const prob = cur[base + s];
-          if (prob === 0) continue;
-          if (s === missLimit) {
-            nxt[base + s] += prob;
-          } else {
-            nxt[hitBase] += prob * pSolve;
-            nxt[base + s + 1] += prob * pMiss;
+    const modes = orderMode === "avg3" ? ["confidence", "own_topic_first", "clue_id_order"] : [orderMode];
+    const avgDist = new Float64Array(9);
+    let avgGaveUp = 0, avgSolved = 0;
+    const clearMask = disabledIdx >= 0 ? ~(1 << disabledIdx) : 255;
+
+    for (const mode of modes) {
+      const order = orderWords(words, persona, crossCount, mode, baseP);
+      let cur = new Float64Array(nStates * stride);
+      let nxt = new Float64Array(nStates * stride);
+      cur[0] = 1.0;
+
+      for (let step = 0; step < order.length; step++) {
+        const wi = order[step];
+        const bit = 1 << wi;
+        const zb = zBase[wi];
+        const revs = revByMask[wi];
+        nxt.fill(0);
+        for (let mask = 0; mask < nStates; mask++) {
+          const pSolve = sigmoid(zb + wRev * revs[mask & clearMask]);
+          const pMiss = 1 - pSolve;
+          const base = mask * stride;
+          const hitBase = (mask | bit) * stride;
+          for (let s = 0; s < stride; s++) {
+            const prob = cur[base + s];
+            if (prob === 0) continue;
+            if (s === missLimit) {
+              nxt[base + s] += prob;
+            } else {
+              nxt[hitBase] += prob * pSolve;
+              nxt[base + s + 1] += prob * pMiss;
+            }
           }
         }
+        const tmp = cur;
+        cur = nxt;
+        nxt = tmp;
       }
-      const tmp = cur;
-      cur = nxt;
-      nxt = tmp;
-    }
 
-    const dist = new Float64Array(9);
-    let gaveUp = 0;
-    let expSolved = 0;
-    for (let mask = 0; mask < nStates; mask++) {
-      let pop = 0;
-      for (let m = mask; m; m &= m - 1) pop++;
-      const base = mask * stride;
-      for (let s = 0; s < stride; s++) {
-        const prob = cur[base + s];
-        if (!prob) continue;
-        dist[pop] += prob;
-        expSolved += pop * prob;
-        if (s === missLimit) gaveUp += prob;
+      for (let mask = 0; mask < nStates; mask++) {
+        let pop = 0;
+        for (let m = mask; m; m &= m - 1) pop++;
+        const base = mask * stride;
+        for (let s = 0; s < stride; s++) {
+          const prob = cur[base + s];
+          if (!prob) continue;
+          avgDist[pop] += prob / modes.length;
+          avgSolved += (pop * prob) / modes.length;
+          if (s === missLimit) avgGaveUp += prob / modes.length;
+        }
       }
     }
-    const inBand = dist[5] + dist[6];
-    return { dist: Array.from(dist), inBand, expSolved, gaveUp };
+    const inBand = avgDist[5] + avgDist[6];
+    let expOff = 0;
+    for (let k = 0; k <= 8; k++) expOff += Math.max(LOW - k, k - HIGH, 0) * avgDist[k];
+    return { dist: Array.from(avgDist), inBand, expSolved: avgSolved, expOff, gaveUp: avgGaveUp };
+  }
+
+  function buildHlTokens(words) {
+    const out = new Set();
+    for (const w of words) {
+      const toks = String(w.source?.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/);
+      for (const tok of toks) if (tok) out.add(tok);
+    }
+    return out;
   }
 
   function renderSandboxInit() {
@@ -4409,6 +5052,28 @@ hairline({
     });
     $("sb-order")?.addEventListener("change", (e) => { app.sandbox.order = e.target.value; renderSandbox(); });
     $("sb-weights-mode")?.addEventListener("change", (e) => { app.sandbox.weightsMode = e.target.value; renderSandbox(); });
+    $("sb-attr-persona")?.addEventListener("change", (e) => { app.sandbox.attrPersona = e.target.value; renderSandbox(); });
+    const syncPresetBtns = (activeKey) => {
+      document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === activeKey)));
+    };
+    const PRESETS = {
+      brief: { sports_fan: 3, entertainment_fan: 4, current_affairs_fan: 6 },
+      strict: { sports_fan: 2, entertainment_fan: 2, current_affairs_fan: 2 },
+      casual: { sports_fan: 5, entertainment_fan: 5, current_affairs_fan: 5 },
+    };
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.preset;
+        const lim = PRESETS[key];
+        if (!lim) return;
+        app.sandbox.limits = { ...lim };
+        if ($("sb-lim-sports")) { $("sb-lim-sports").value = String(lim.sports_fan); $("sb-lim-sports-val").textContent = String(lim.sports_fan); }
+        if ($("sb-lim-ent")) { $("sb-lim-ent").value = String(lim.entertainment_fan); $("sb-lim-ent-val").textContent = String(lim.entertainment_fan); }
+        if ($("sb-lim-ca")) { $("sb-lim-ca").value = String(lim.current_affairs_fan); $("sb-lim-ca-val").textContent = String(lim.current_affairs_fan); }
+        syncPresetBtns(key);
+        renderSandbox();
+      });
+    });
     [
       ["sb-lim-sports", "sb-lim-sports-val", "sports_fan"],
       ["sb-lim-ent", "sb-lim-ent-val", "entertainment_fan"],
@@ -4418,8 +5083,45 @@ hairline({
         const v = Number(e.target.value);
         app.sandbox.limits[key] = v;
         if ($(lblId)) $(lblId).textContent = String(v);
+        const match = Object.keys(PRESETS).find((pk) =>
+          PRESETS[pk].sports_fan === app.sandbox.limits.sports_fan &&
+          PRESETS[pk].entertainment_fan === app.sandbox.limits.entertainment_fan &&
+          PRESETS[pk].current_affairs_fan === app.sandbox.limits.current_affairs_fan
+        ) || "";
+        syncPresetBtns(match);
         renderSandbox();
       });
+    });
+    $("btn-sb-optimize")?.addEventListener("click", () => {
+      const rec = app.puzzleMap.get(app.sandbox.puzzleId);
+      if (!rec) return;
+      const p = rec.puzzle;
+      const wVec = getSandboxWeights();
+      const fnames = getSandboxFeatureNames();
+      const hlTokens = buildHlTokens(p.words);
+      const hlSolvableMap = getRecordedHlSolvable(p.puzzle_id);
+      const { revByMask, crossCount } = computeWordCrossings(p.words);
+      const orders = ["own_topic_first", "confidence", "max_crossing_first", "clue_id_order"];
+      let best = null;
+      for (const ord of orders) {
+        for (const t of [1, 2, 3]) {
+          const tiers = {};
+          for (const w of p.words) tiers[w.id] = t;
+          const score = PERSONAS.reduce((acc, persona) => {
+            const r = solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, ord);
+            return acc + (r.inBand - 0.25 * r.expOff - 0.05 * r.gaveUp) / 3;
+          }, 0);
+          if (!best || score > best.score) best = { ord, t, score };
+        }
+      }
+      if (best) {
+        app.sandbox.order = best.ord;
+        app.sandbox.tierOverrides = {};
+        for (const w of p.words) app.sandbox.tierOverrides[w.id] = best.t;
+        if ($("sb-order")) $("sb-order").value = best.ord;
+        renderSandbox();
+        toast(`Applied best uniform preset: ${best.ord.replace(/_/g, " ")}, all T${best.t}`);
+      }
     });
     document.querySelectorAll("[data-access]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4441,12 +5143,15 @@ hairline({
       app.sandbox.limits = { ...LIMIT };
       app.sandbox.access = "recorded";
       app.sandbox.weightsMode = "run2";
+      app.sandbox.attrPersona = "mean";
       app.sandbox.tierOverrides = {};
       if ($("sb-order")) $("sb-order").value = "own_topic_first";
       if ($("sb-weights-mode")) $("sb-weights-mode").value = "run2";
+      if ($("sb-attr-persona")) $("sb-attr-persona").value = "mean";
       if ($("sb-lim-sports")) { $("sb-lim-sports").value = "3"; $("sb-lim-sports-val").textContent = "3"; }
       if ($("sb-lim-ent")) { $("sb-lim-ent").value = "4"; $("sb-lim-ent-val").textContent = "4"; }
       if ($("sb-lim-ca")) { $("sb-lim-ca").value = "6"; $("sb-lim-ca-val").textContent = "6"; }
+      syncPresetBtns("brief");
       document.querySelectorAll("[data-access]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.access === "recorded")));
       renderSandbox();
       toast("Reset calibration lab to recorded parameters");
@@ -4463,6 +5168,7 @@ hairline({
     const p = rec.puzzle;
     if ($("sb-date-label")) $("sb-date-label").textContent = p.news_date;
     const t0 = performance.now();
+    const fnames = getSandboxFeatureNames();
     const wVec = getSandboxWeights();
     const baseTiers = getRecordedTiers(p.puzzle_id);
     const tiers = {};
@@ -4470,13 +5176,21 @@ hairline({
       tiers[w.id] = app.sandbox.tierOverrides[w.id] ?? baseTiers[w.id] ?? 1;
     }
     const { revByMask, crossCount } = computeWordCrossings(p.words);
-    const allHeadlines = p.words.map((w) => w.source?.title || "");
+    const hlTokens = buildHlTokens(p.words);
+    const hlSolvableMap = getRecordedHlSolvable(p.puzzle_id);
 
     const results = PERSONAS.map((persona) => {
       const actual = p.plays?.find((pl) => pl.persona === persona.key)?.words_solved;
-      const dp = solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order);
+      const dp = solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, app.sandbox.order);
       return { persona, actual, dp };
     });
+
+    const meanInBand = results.reduce((a, r) => a + r.dp.inBand, 0) / 3;
+    const meanOff = results.reduce((a, r) => a + r.dp.expOff, 0) / 3;
+    const meanGu = results.reduce((a, r) => a + r.dp.gaveUp, 0) / 3;
+    if ($("sb-mean-band")) $("sb-mean-band").textContent = `${(meanInBand * 100).toFixed(1)}%`;
+    if ($("sb-mean-off")) $("sb-mean-off").textContent = `${meanOff.toFixed(2)} words`;
+    if ($("sb-mean-gu")) $("sb-mean-gu").textContent = `${(meanGu * 100).toFixed(1)}%`;
 
     cardsHost.innerHTML = results.map(({ persona, actual, dp }) => {
       const maxP = Math.max(0.25, ...dp.dist);
@@ -4508,21 +5222,38 @@ hairline({
       </div>`;
     }).join("");
 
-    // Leave-one-out crossing lift (mean P(5..6) drop if word wi never reveals crossings)
-    const meanInBand = results.reduce((a, r) => a + r.dp.inBand, 0) / 3;
+    // Leave-one-out crossing lift + per-persona (or mean) additive log-odds terms
+    const targetPersonas = app.sandbox.attrPersona === "mean"
+      ? PERSONAS
+      : PERSONAS.filter((x) => x.key === app.sandbox.attrPersona);
+    const refInBand = targetPersonas.reduce((acc, tp) => acc + results.find((r) => r.persona.key === tp.key).dp.inBand, 0) / targetPersonas.length;
     const rows = p.words.map((w, wi) => {
       const tier = tiers[w.id];
-      const probs = PERSONAS.map((persona) => {
-        const x = buildFeatureVec(persona, w, allHeadlines, tier, 0);
+      const probs = targetPersonas.map((persona) => {
+        const x = buildFeatureVec(persona, w, hlTokens, tier, 0, hlSolvableMap[w.id] || 0, fnames);
         let z = 0;
-        for (let k = 0; k < 9; k++) z += wVec[k] * x[k];
-        return { p: sigmoid(z), z };
+        const terms = [];
+        for (let k = 0; k < fnames.length; k++) {
+          const term = (wVec[k] || 0) * x[k];
+          z += term;
+          if (Math.abs(term) > 0.005) terms.push(`${fnames[k]} ${term >= 0 ? "+" : ""}${term.toFixed(2)}`);
+        }
+        return { p: sigmoid(z), z, terms };
       });
-      const meanP = probs.reduce((a, x) => a + x.p, 0) / 3;
-      const meanZ = probs.reduce((a, x) => a + x.z, 0) / 3;
-      const withoutCross = PERSONAS.reduce((acc, persona) =>
-        acc + solveExactDP(p.words, persona, wVec, app.sandbox.limits[persona.key], tiers, revByMask, crossCount, app.sandbox.order, wi).inBand, 0) / 3;
-      const liftPP = (meanInBand - withoutCross) * 100;
+      const meanP = probs.reduce((a, x) => a + x.p, 0) / probs.length;
+      const meanZ = probs.reduce((a, x) => a + x.z, 0) / probs.length;
+      const tipText = probs.length === 1
+        ? probs[0].terms.join(" | ")
+        : `Mean over 3 personas (${fnames.length} features): ` + fnames.map((fn, k) => {
+            const avgT = targetPersonas.reduce((a, tp) => {
+              const x = buildFeatureVec(tp, w, hlTokens, tier, 0, hlSolvableMap[w.id] || 0, fnames);
+              return a + (wVec[k] || 0) * x[k];
+            }, 0) / targetPersonas.length;
+            return Math.abs(avgT) > 0.005 ? `${fn} ${avgT >= 0 ? "+" : ""}${avgT.toFixed(2)}` : "";
+          }).filter(Boolean).join(" | ");
+      const withoutCross = targetPersonas.reduce((acc, persona) =>
+        acc + solveExactDP(p.words, persona, wVec, fnames, app.sandbox.limits[persona.key], tiers, hlTokens, hlSolvableMap, revByMask, crossCount, app.sandbox.order, wi).inBand, 0) / targetPersonas.length;
+      const liftPP = (refInBand - withoutCross) * 100;
       const barPct = Math.min(48, Math.abs(meanZ) * 18);
       const barStyle = meanZ >= 0 ? `left:50%;width:${barPct.toFixed(1)}%` : `left:${(50 - barPct).toFixed(1)}%;width:${barPct.toFixed(1)}%`;
       const tierBtns = [1, 2, 3].map((t) =>
@@ -4536,7 +5267,7 @@ hairline({
         <td><div class="tier-group" role="group" aria-label="Tier for ${esc(w.id)}">${tierBtns}</div></td>
         <td class="num">${(meanP * 100).toFixed(0)}%</td>
         <td><span class="${liftCls}">${liftPP >= 0 ? "+" : ""}${liftPP.toFixed(1)} pp</span></td>
-        <td class="num"><div class="cell-bar-wrap"><span class="logodds-track" aria-hidden="true"><span class="logodds-zero"></span><span class="logodds-fill ${meanZ >= 0 ? "logodds-fill--pos" : "logodds-fill--neg"}" style="${barStyle}"></span></span><span>${meanZ >= 0 ? "+" : ""}${meanZ.toFixed(2)}</span></div></td>
+        <td class="num" title="${esc(tipText)}"><div class="cell-bar-wrap"><span class="logodds-track" aria-hidden="true"><span class="logodds-zero"></span><span class="logodds-fill ${meanZ >= 0 ? "logodds-fill--pos" : "logodds-fill--neg"}" style="${barStyle}"></span></span><span>${meanZ >= 0 ? "+" : ""}${meanZ.toFixed(2)}</span></div></td>
       </tr>`;
     }).join("");
     wordsBody.innerHTML = rows;
@@ -4548,7 +5279,7 @@ hairline({
     });
 
     const elapsed = (performance.now() - t0).toFixed(1);
-    if ($("sb-timing")) $("sb-timing").textContent = `Exact 256-state DP, 3 personas + 8 counterfactuals in ${elapsed} ms`;
+    if ($("sb-timing")) $("sb-timing").textContent = `Exact 256-state DP (${fnames.length} features), 3 personas + 8 counterfactuals in ${elapsed} ms`;
   }
 
   /* ── Timeline ──────────────────────────────────────────────── */
@@ -5128,7 +5859,7 @@ hairline({
     activateTab((location.hash || "#overview").slice(1), false);
 
     const status = $("load-status");
-    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval] = await Promise.all([
+    const [metrics, memory, config, ablation, strategy0, surrogateEval, surrogateV1Eval, zipfTable] = await Promise.all([
       fetchJSON("archive/rule_v1/metrics.json"),
       fetchJSON("archive/rule_v1/learning_memory.json"),
       fetchJSON("archive/rule_v1/run_config.json"),
@@ -5136,6 +5867,7 @@ hairline({
       fetchJSON("archive/rule_v1/strategy-0.json"),
       fetchJSON("surrogate_eval.json"),
       fetchJSON("archive/surrogate_v1/surrogate_eval.json"),
+      fetchJSON("news_zipf.json"),
     ]);
 
     if (!metrics && !surrogateEval) {
@@ -5173,6 +5905,7 @@ hairline({
     app.ablation = ablation;
     app.surrogateEval = surrogateEval;
     app.surrogateV1Eval = surrogateV1Eval;
+    app.zipfTable = zipfTable;
     app.strategy0 = strategy0;
     app.strategiesByRound = strategiesByRound.filter((s) => s.data);
     app.comparisons = comparisonsRaw.filter(Boolean);
